@@ -115,20 +115,36 @@ export function chooseMobSpawn(seed, defs, ctx = {}, rng) {
 
   const next = typeof rng === 'function' ? rng : makeRng(`${seed}:${ctx.biome || ''}:${ctx.band || ''}`);
   const structureKind = ctx.structureKind || null;
-  const weights = candidates.map((def) => {
+  // Explicit guard pass: ruins/outposts strongly prefer guards.
+  let guardPool = candidates;
+  if (structureKind === 'ruin') {
+    const guards = candidates.filter((d) => d.id === 'ruin_king' || d.role === MOB_ROLES.HOSTILE || d.role === MOB_ROLES.NIGHT);
+    if (guards.length && next() < 0.75) guardPool = guards;
+  } else if (structureKind === 'outpost') {
+    const guards = candidates.filter((d) => d.role === MOB_ROLES.HOSTILE || d.role === MOB_ROLES.NIGHT);
+    if (guards.length && next() < 0.65) guardPool = guards;
+  } else if (structureKind === 'shrine') {
+    const calm = candidates.filter((d) => d.role === MOB_ROLES.PASSIVE || d.role === MOB_ROLES.NEUTRAL || d.role === MOB_ROLES.RESIDENT);
+    if (calm.length) guardPool = calm;
+  } else if (structureKind === 'camp') {
+    const calm = candidates.filter((d) => d.role === MOB_ROLES.PASSIVE || d.role === MOB_ROLES.RESIDENT || d.role === MOB_ROLES.NEUTRAL);
+    if (calm.length && next() < 0.85) guardPool = calm;
+  }
+  const weights = guardPool.map((def) => {
     let w = Math.max(0, (Number(def.weight) || 1) * jitter(seed, def, ctx));
     if (structureKind === 'ruin') {
-      if (def.id === 'ruin_king') w *= 8;
-      else if (def.role === MOB_ROLES.HOSTILE || def.role === MOB_ROLES.NIGHT) w *= 2.2;
-      else if (def.role === MOB_ROLES.PASSIVE) w *= 0.25;
+      if (def.id === 'ruin_king') w *= 10;
+      else if (def.role === MOB_ROLES.HOSTILE || def.role === MOB_ROLES.NIGHT) w *= 2.8;
+      else if (def.role === MOB_ROLES.PASSIVE) w *= 0.15;
     } else if (structureKind === 'outpost') {
-      if (def.role === MOB_ROLES.HOSTILE || def.role === MOB_ROLES.NIGHT) w *= 2.0;
-      else if (def.role === MOB_ROLES.PASSIVE) w *= 0.4;
+      if (def.role === MOB_ROLES.HOSTILE || def.role === MOB_ROLES.NIGHT) w *= 2.8;
+      else if (def.role === MOB_ROLES.PASSIVE) w *= 0.25;
     } else if (structureKind === 'shrine') {
-      if (def.role === MOB_ROLES.PASSIVE) w *= 1.5;
+      if (def.role === MOB_ROLES.PASSIVE) w *= 1.8;
+      if (def.role === MOB_ROLES.NEUTRAL) w *= 1.2;
     } else if (structureKind === 'camp') {
-      if (def.role === MOB_ROLES.PASSIVE) w *= 1.6;
-      if (def.role === MOB_ROLES.HOSTILE || def.role === MOB_ROLES.NIGHT) w *= 0.35;
+      if (def.role === MOB_ROLES.PASSIVE) w *= 1.8;
+      if (def.role === MOB_ROLES.HOSTILE || def.role === MOB_ROLES.NIGHT) w *= 0.2;
     }
     const caveBiome = ctx.caveBiome || null;
     if (caveBiome === 'crystal_caves') {
@@ -147,11 +163,11 @@ export function chooseMobSpawn(seed, defs, ctx = {}, rng) {
   if (!(total > 0)) return null;
 
   let roll = next() * total;
-  for (let i = 0; i < candidates.length; i++) {
+  for (let i = 0; i < guardPool.length; i++) {
     roll -= weights[i];
-    if (roll < 0) return candidates[i];
+    if (roll < 0) return guardPool[i];
   }
-  return candidates[candidates.length - 1];
+  return guardPool[guardPool.length - 1];
 }
 
 export function spawnPlan(seed, ctx = {}, count = 0) {

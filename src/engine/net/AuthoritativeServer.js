@@ -696,30 +696,45 @@ export class AuthoritativeServer {
 
   _lootCrateKey(x, y, z) { return `${x|0},${y|0},${z|0}`; }
 
-  _lootPoolFor(x, y, z) {
+  _lootProfileFor(x, y, z) {
     const surface = terrainHeight(Math.floor(x), Math.floor(z), this.world.seed, this.world.height);
     const biome = surface?.biome || 'plains';
     const kind = extraStructureKindAt(Math.floor(x), Math.floor(z), this.world.seed, biome);
-    if (kind === 'ruin') return ['gold_ore','iron_ore','diamond_ore','crystal','bread','torch'];
-    if (kind === 'shrine') return ['crystal','glow_moss','apple','bread','gold_ore','torch'];
-    if (kind === 'outpost') return ['iron_ore','coal_ore','bread','torch','apple','planks'];
-    if (kind === 'camp') return ['apple','bread','torch','wood','planks','coal_ore'];
-    return ['apple','bread','coal_ore','iron_ore','gold_ore','diamond_ore','crystal','glow_moss','torch'];
+    const h = (n) => { let v = ((this.world.seed ^ Math.imul((x|0) + n, 374761393) ^ Math.imul((y|0) + n * 3, 668265263) ^ Math.imul((z|0) + n * 7, 1442695041)) >>> 0); v = Math.imul(v ^ (v >>> 13), 1274126177); return ((v ^ (v >>> 16)) >>> 0) / 4294967296; };
+    const roll = h(101);
+    let rarity = 'common';
+    if (kind === 'ruin') rarity = roll > 0.82 ? 'rare' : (roll > 0.45 ? 'uncommon' : 'common');
+    else if (kind === 'outpost') rarity = roll > 0.88 ? 'rare' : (roll > 0.55 ? 'uncommon' : 'common');
+    else if (kind === 'shrine') rarity = roll > 0.75 ? 'rare' : (roll > 0.35 ? 'uncommon' : 'common');
+    else if (kind === 'camp') rarity = roll > 0.92 ? 'uncommon' : 'common';
+    else rarity = roll > 0.95 ? 'rare' : (roll > 0.75 ? 'uncommon' : 'common');
+    const pools = {
+      ruin:    { common:['iron_ore','bread','torch','coal_ore'], uncommon:['gold_ore','iron_ore','crystal','bread'], rare:['diamond_ore','crystal','gold_ore','glow_moss'] },
+      shrine:  { common:['apple','bread','glow_moss','torch'], uncommon:['crystal','glow_moss','gold_ore','bread'], rare:['crystal','diamond_ore','glow_moss','gold_ore'] },
+      outpost: { common:['bread','torch','coal_ore','planks'], uncommon:['iron_ore','bread','torch','apple'], rare:['iron_ore','gold_ore','diamond_ore','torch'] },
+      camp:    { common:['apple','bread','torch','wood'], uncommon:['bread','apple','coal_ore','planks'], rare:['iron_ore','bread','torch','apple'] },
+      default: { common:['apple','bread','coal_ore','torch'], uncommon:['iron_ore','gold_ore','glow_moss','bread'], rare:['diamond_ore','crystal','gold_ore','iron_ore'] },
+    };
+    const p = pools[kind] || pools.default;
+    const pool = p[rarity] || p.common;
+    const count = rarity === 'rare' ? 4 + Math.floor(h(11) * 2) : rarity === 'uncommon' ? 3 + Math.floor(h(11) * 2) : 2 + Math.floor(h(11) * 2);
+    return { kind, rarity, pool, count, h };
   }
+
+  _lootPoolFor(x, y, z) { return this._lootProfileFor(x, y, z).pool; }
 
   _ensureContainer(x, y, z) {
     if (!this.containers) this.containers = new Map();
     const key = this._lootCrateKey(x, y, z);
     if (this.containers.has(key)) return this.containers.get(key);
-    const h = (n) => { let v = ((this.world.seed ^ Math.imul((x|0) + n, 374761393) ^ Math.imul((y|0) + n * 3, 668265263) ^ Math.imul((z|0) + n * 7, 1442695041)) >>> 0); v = Math.imul(v ^ (v >>> 13), 1274126177); return ((v ^ (v >>> 16)) >>> 0) / 4294967296; };
-    const pool = this._lootPoolFor(x, y, z);
-    const count = 2 + Math.floor(h(11) * 3);
+    const prof = this._lootProfileFor(x, y, z);
+    const h = prof.h;
     const slots = Array.from({ length: 9 }, () => null);
-    for (let i = 0; i < count; i++) {
-      const id = pool[Math.floor(h(20 + i * 13) * pool.length)];
+    for (let i = 0; i < prof.count; i++) {
+      const id = prof.pool[Math.floor(h(20 + i * 13) * prof.pool.length)];
       if (BLOCK_BY_ID[id]) slots[i] = { id, count: 1 };
     }
-    const cont = { x: x|0, y: y|0, z: z|0, slots };
+    const cont = { x: x|0, y: y|0, z: z|0, slots, rarity: prof.rarity, kind: prof.kind || null };
     this.containers.set(key, cont);
     return cont;
   }
@@ -732,12 +747,11 @@ export class AuthoritativeServer {
       return cont.slots.filter(Boolean).map((it) => ({ id: it.id, count: Math.max(1, it.count|0) }));
     }
     // Not opened before: generate deterministic drops.
-    const h = (n) => { let v = ((this.world.seed ^ Math.imul((x|0) + n, 374761393) ^ Math.imul((y|0) + n * 3, 668265263) ^ Math.imul((z|0) + n * 7, 1442695041)) >>> 0); v = Math.imul(v ^ (v >>> 13), 1274126177); return ((v ^ (v >>> 16)) >>> 0) / 4294967296; };
-    const pool = this._lootPoolFor(x, y, z);
-    const count = 2 + Math.floor(h(11) * 3);
+    const prof = this._lootProfileFor(x, y, z);
+    const h = prof.h;
     const drops = [];
-    for (let i = 0; i < count; i++) {
-      const id = pool[Math.floor(h(20 + i * 13) * pool.length)];
+    for (let i = 0; i < prof.count; i++) {
+      const id = prof.pool[Math.floor(h(20 + i * 13) * prof.pool.length)];
       if (BLOCK_BY_ID[id]) drops.push({ id, count: 1 });
     }
     return drops;

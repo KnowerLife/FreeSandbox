@@ -1144,12 +1144,37 @@ export class Game {
     this.drops.push(mesh);
   }
 
+  _lootProfileFor(x, y, z) {
+    const biome = this.biomeAtWorld ? this.biomeAtWorld(x, z) : (this.world?.terrainHeight?.(Math.floor(x), Math.floor(z))?.biome);
+    const kind = typeof extraStructureKindAt === 'function' ? extraStructureKindAt(Math.floor(x), Math.floor(z), this.seed, biome) : null;
+    const h = (n) => { let v = (this.seed ^ Math.imul((x|0) + n, 374761393) ^ Math.imul((y|0) + n * 3, 668265263) ^ Math.imul((z|0) + n * 7, 1442695041)) >>> 0; v = Math.imul(v ^ (v >>> 13), 1274126177); return ((v ^ (v >>> 16)) >>> 0) / 4294967296; };
+    const roll = h(101);
+    let rarity = 'common';
+    if (kind === 'ruin') rarity = roll > 0.82 ? 'rare' : (roll > 0.45 ? 'uncommon' : 'common');
+    else if (kind === 'outpost') rarity = roll > 0.88 ? 'rare' : (roll > 0.55 ? 'uncommon' : 'common');
+    else if (kind === 'shrine') rarity = roll > 0.75 ? 'rare' : (roll > 0.35 ? 'uncommon' : 'common');
+    else if (kind === 'camp') rarity = roll > 0.92 ? 'uncommon' : 'common';
+    else rarity = roll > 0.95 ? 'rare' : (roll > 0.75 ? 'uncommon' : 'common');
+    const pools = {
+      ruin:    { common:['iron_ore','bread','torch','coal_ore'], uncommon:['gold_ore','iron_ore','crystal','bread'], rare:['diamond_ore','crystal','gold_ore','glow_moss'] },
+      shrine:  { common:['apple','bread','glow_moss','torch'], uncommon:['crystal','glow_moss','gold_ore','bread'], rare:['crystal','diamond_ore','glow_moss','gold_ore'] },
+      outpost: { common:['bread','torch','coal_ore','planks'], uncommon:['iron_ore','bread','torch','apple'], rare:['iron_ore','gold_ore','diamond_ore','torch'] },
+      camp:    { common:['apple','bread','torch','wood'], uncommon:['bread','apple','coal_ore','planks'], rare:['iron_ore','bread','torch','apple'] },
+      default: { common:['apple','bread','coal_ore','torch'], uncommon:['iron_ore','gold_ore','glow_moss','bread'], rare:['diamond_ore','crystal','gold_ore','iron_ore'] },
+    };
+    const p = pools[kind] || pools.default;
+    const pool = p[rarity] || p.common;
+    const count = rarity === 'rare' ? 4 + Math.floor(h(11) * 2) : rarity === 'uncommon' ? 3 + Math.floor(h(11) * 2) : 2 + Math.floor(h(11) * 2);
+    return { kind, rarity, pool, count, h };
+  }
+
+  _lootPoolFor(x, y, z) { return this._lootProfileFor(x, y, z).pool; }
+
   spawnLootCrateDrops(x, y, z) {
-    const h = (n) => { let v = (this.seed ^ Math.imul(Math.floor(x) + n, 374761393) ^ Math.imul(Math.floor(y) + n * 3, 668265263) ^ Math.imul(Math.floor(z) + n * 7, 1442695041)) >>> 0; v = Math.imul(v ^ (v >>> 13), 1274126177); return ((v ^ (v >>> 16)) >>> 0) / 4294967296; };
-    const pool = ['apple','bread','coal_ore','iron_ore','gold_ore','diamond_ore','crystal','glow_moss','torch'];
-    const count = 2 + Math.floor(h(11) * 3); // 2-4
-    for (let i = 0; i < count; i++) {
-      const id = pool[Math.floor(h(20 + i * 13) * pool.length)];
+    const prof = this._lootProfileFor(x, y, z);
+    const h = prof.h;
+    for (let i = 0; i < prof.count; i++) {
+      const id = prof.pool[Math.floor(h(20 + i * 13) * prof.pool.length)];
       if (this.blockById[id]) this.spawnDrop(x + (h(40 + i) - 0.5) * 0.4, y, z + (h(60 + i) - 0.5) * 0.4, id);
     }
   }
@@ -1158,15 +1183,14 @@ export class Game {
     this.containers = this.containers || {};
     if (this.containers[key]) return this.containers[key];
     const [x, y, z] = key.split(',').map(Number);
-    const h = (n) => { let v = (this.seed ^ Math.imul((x|0) + n, 374761393) ^ Math.imul((y|0) + n * 3, 668265263) ^ Math.imul((z|0) + n * 7, 1442695041)) >>> 0; v = Math.imul(v ^ (v >>> 13), 1274126177); return ((v ^ (v >>> 16)) >>> 0) / 4294967296; };
-    const pool = ['apple','bread','coal_ore','iron_ore','gold_ore','diamond_ore','crystal','glow_moss','torch'];
-    const count = 2 + Math.floor(h(11) * 3);
+    const prof = this._lootProfileFor(x, y, z);
+    const h = prof.h;
     const slots = Array.from({ length: 9 }, () => null);
-    for (let i = 0; i < count; i++) {
-      const id = pool[Math.floor(h(20 + i * 13) * pool.length)];
+    for (let i = 0; i < prof.count; i++) {
+      const id = prof.pool[Math.floor(h(20 + i * 13) * prof.pool.length)];
       if (this.blockById?.[id]) slots[i] = { id, count: 1 };
     }
-    this.containers[key] = { slots };
+    this.containers[key] = { slots, rarity: prof.rarity, kind: prof.kind || null };
     return this.containers[key];
   }
 

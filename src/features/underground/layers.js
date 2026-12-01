@@ -229,27 +229,45 @@ export function caveBiomeAt(x, y, z, seed) {
   return 'deepstone_caves';
 }
 
-// Small deterministic biome pockets: crystal geodes, fungal rooms, magma chambers.
+// Deterministic biome pockets: single/multi-room crystal geodes, fungal rooms, magma chambers.
 function cavePocketType(x, y, z, seed) {
   if (y >= -2 || y < -31) return null;
   const cell = 18;
   const cx = Math.floor(x / cell), cy = Math.floor(y / 10), cz = Math.floor(z / cell);
   const roll = hash3s(seed, 0xC0C4, cx, cy, cz);
   const biome = caveBiomeAt(cx * cell + 9, cy * 10 - 5, cz * cell + 9, seed);
-  let chance = 0.06;
-  if (biome === 'crystal_caves') chance = 0.14;
-  else if (biome === 'moss_caves') chance = 0.12;
-  else if (biome === 'magma_caves') chance = 0.10;
+  let chance = 0.07;
+  if (biome === 'crystal_caves') chance = 0.16;
+  else if (biome === 'moss_caves') chance = 0.14;
+  else if (biome === 'magma_caves') chance = 0.12;
   if (roll > chance) return null;
-  const px = cx * cell + 3 + Math.floor(hash3s(seed, 0xC0C5, cx, cy, cz) * (cell - 6));
-  const py = cy * 10 - 8 + Math.floor(hash3s(seed, 0xC0C6, cx, cy, cz) * 6);
-  const pz = cz * cell + 3 + Math.floor(hash3s(seed, 0xC0C7, cx, cy, cz) * (cell - 6));
-  const r = 2.2 + hash3s(seed, 0xC0C8, cx, cy, cz) * 1.8;
-  const dx = x - px, dy = (y - py) * 1.2, dz = z - pz;
-  const d2 = dx*dx + dy*dy + dz*dz;
-  if (d2 > r*r) return null;
-  const edge = d2 > (r - 1.1) * (r - 1.1);
-  return { biome, edge, r, px, py, pz };
+  const baseX = cx * cell + 3 + Math.floor(hash3s(seed, 0xC0C5, cx, cy, cz) * (cell - 6));
+  const baseY = cy * 10 - 8 + Math.floor(hash3s(seed, 0xC0C6, cx, cy, cz) * 6);
+  const baseZ = cz * cell + 3 + Math.floor(hash3s(seed, 0xC0C7, cx, cy, cz) * (cell - 6));
+  const baseR = 2.2 + hash3s(seed, 0xC0C8, cx, cy, cz) * 1.8;
+  const rooms = [{ px: baseX, py: baseY, pz: baseZ, r: baseR }];
+  const extra = 1 + (hash3s(seed, 0xC0CA, cx, cy, cz) > 0.55 ? 1 : 0); // 1-2 extra rooms
+  for (let i = 0; i < extra; i++) {
+    const ang = hash3s(seed, 0xC0CB + i * 11, cx, cy, cz) * Math.PI * 2;
+    const dist = 1.8 + hash3s(seed, 0xC0CC + i * 11, cx, cy, cz) * 2.2;
+    const rr = 1.8 + hash3s(seed, 0xC0CD + i * 11, cx, cy, cz) * 1.4;
+    rooms.push({
+      px: baseX + Math.round(Math.cos(ang) * dist),
+      py: baseY + Math.round((hash3s(seed, 0xC0CE + i * 11, cx, cy, cz) - 0.5) * 2),
+      pz: baseZ + Math.round(Math.sin(ang) * dist),
+      r: rr,
+    });
+  }
+  let best = null;
+  for (const room of rooms) {
+    const dx = x - room.px, dy = (y - room.py) * 1.2, dz = z - room.pz;
+    const d2 = dx*dx + dy*dy + dz*dz;
+    if (d2 > room.r * room.r) continue;
+    const edge = d2 > (room.r - 1.1) * (room.r - 1.1);
+    const cand = { biome, edge, r: room.r, px: room.px, py: room.py, pz: room.pz };
+    if (!best || (cand.edge === false && best.edge === true)) best = cand;
+  }
+  return best;
 }
 
 export function undergroundBlockAt(x, y, z, seed, surfaceY, height = WORLD_MAX_Y, minY = WORLD_MIN_Y) {
@@ -272,20 +290,26 @@ export function undergroundBlockAt(x, y, z, seed, surfaceY, height = WORLD_MAX_Y
     if (pocket) {
       const local = hash3s(seed, 0xC0C9, x, y, z);
       if (pocket.edge) {
-        if (pocket.biome === 'crystal_caves') return local < 0.35 ? 'crystal' : (local < 0.5 ? 'glow_moss' : 'deepstone');
-        if (pocket.biome === 'moss_caves') return local < 0.35 ? 'moss' : (local < 0.45 ? 'glow_moss' : 'stone');
-        if (pocket.biome === 'magma_caves') return local < 0.25 ? 'lava' : (local < 0.45 ? 'gravel' : 'deepstone');
-        return local < 0.3 ? 'gravel' : (bandForY(y) === 'shallow' ? 'stone' : 'deepstone');
+        if (pocket.biome === 'crystal_caves') return local < 0.40 ? 'crystal' : (local < 0.56 ? 'glow_moss' : 'deepstone');
+        if (pocket.biome === 'moss_caves') return local < 0.38 ? 'moss' : (local < 0.50 ? 'glow_moss' : 'stone');
+        if (pocket.biome === 'magma_caves') return local < 0.28 ? 'lava' : (local < 0.50 ? 'gravel' : 'deepstone');
+        return local < 0.34 ? 'gravel' : (bandForY(y) === 'shallow' ? 'stone' : 'deepstone');
       }
-      // Pocket floor decoration pass (air above floor).
+      // Pocket floor/ceiling decoration pass.
       const floorY = Math.floor(pocket.py - pocket.r / 1.2) + 1;
+      const ceilY = Math.floor(pocket.py + pocket.r / 1.2) - 1;
       if (y === floorY) {
-        if (pocket.biome === 'moss_caves' && local < 0.22) return local < 0.10 ? 'glow_moss' : 'mushroom';
-        if (pocket.biome === 'crystal_caves' && local < 0.18) return local < 0.08 ? 'crystal' : 'glow_moss';
-        if (pocket.biome === 'magma_caves' && local < 0.10) return 'gravel';
-        if (pocket.biome === 'gravel_caves' && local < 0.12) return 'gravel';
+        if (pocket.biome === 'moss_caves' && local < 0.30) return local < 0.12 ? 'glow_moss' : (local < 0.24 ? 'mushroom' : 'moss');
+        if (pocket.biome === 'crystal_caves' && local < 0.24) return local < 0.10 ? 'crystal' : 'glow_moss';
+        if (pocket.biome === 'magma_caves' && local < 0.14) return local < 0.05 ? 'lava' : 'gravel';
+        if (pocket.biome === 'gravel_caves' && local < 0.16) return 'gravel';
       }
-      if (pocket.biome === 'moss_caves' && y <= pocket.py - Math.floor(pocket.r * 0.4) && local < 0.18) return 'water';
+      if (y === ceilY) {
+        if (pocket.biome === 'crystal_caves' && local < 0.18) return local < 0.08 ? 'crystal' : 'glow_moss';
+        if (pocket.biome === 'moss_caves' && local < 0.12) return 'glow_moss';
+        if (pocket.biome === 'magma_caves' && local < 0.08) return 'gravel';
+      }
+      if (pocket.biome === 'moss_caves' && y <= pocket.py - Math.floor(pocket.r * 0.4) && local < 0.20) return 'water';
       return null;
     }
     return null;
