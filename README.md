@@ -1,93 +1,246 @@
 # FreeSandbox
 
-Browser-based voxel sandbox prototype inspired by Minecraft, with stylized pixel blocks.
+<div align="center">
 
-## Run
+**Browser-based pixel-voxel sandbox. Mine, build, explore.**
 
-Static ES modules + local vendored Three.js (no install/build required).
+[![CI](https://github.com/KnowerLife/FreeSandbox/actions/workflows/ci.yml/badge.svg)](https://github.com/KnowerLife/FreeSandbox/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
+[![Node 22+](https://img.shields.io/badge/node-22%2B-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
+[![No Build Step](https://img.shields.io/badge/build-none-static-blue)](#quick-start)
+[![Three.js Vendored](https://img.shields.io/badge/Three.js-vendored-black?logo=three.js&logoColor=white)](./src/vendor/three.module.js)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](./CONTRIBUTING.md)
+
+[Quick Start](#quick-start) • [Features](#features) • [Controls](#controls) • [Screenshots](#screenshots) • [Dedicated Server](#dedicated-server) • [Development](#development) • [Docs](#documentation)
+
+</div>
+
+---
+
+## Overview
+
+FreeSandbox is a lightweight voxel sandbox prototype inspired by Minecraft, with stylized pixel blocks and a no-build browser runtime. It runs as static ES modules with vendored Three.js, supports local saves, PWA install, RU/EN localization, and includes an optional dedicated authoritative WebSocket server.
+
+> **Status:** active prototype (`v148a` evidence pass). Gameplay, UI, performance, and visual evidence are tracked in [`artifacts/game-progress.md`](./artifacts/game-progress.md) and [`docs/screenshots/v148-visual-evidence-148a.html`](./docs/screenshots/v148-visual-evidence-148a.html).
+
+## Features
+
+### World & gameplay
+- **Seeded procedural terrain** with biomes, caves, underground layers, structures/settlements, water, trees, ores, and loot.
+- **Block interaction**: break/place blocks, chunked rendering, greedy meshing for opaque blocks, instanced transparent/non-solid blocks.
+- **Survival loop**: health, hunger, oxygen, fall damage, food, drops/pickup, crafting, inventory, equipment, mobs, and bosses.
+- **Player experience**: first/third-person camera, pixel player avatar, hold-RMB look-around, HUD/minimap, notifications, settings.
+
+### Engineering & runtime
+- **No build step**: static ES modules + vendored Three.js.
+- **Persistence**: local save, JSON export/import, `.freesandbox` export/import, legacy migration support.
+- **PWA shell**: installable manifest/service worker for local/offline shell behavior.
+- **i18n**: Russian and English UI, language selector, runtime/localized content names.
+- **Dedicated server**: Node.js authoritative WebSocket server with `/health`, `/metrics`, opt-in PvP, auth hooks, validation/rate limits.
+
+### Quality gates
+- Deterministic browser tools/checkers for input, mobile layout, i18n, PWA, block break, pixel textures, camera, equipment, mobs, settlements, underground, perf/capacity, and more.
+- Visual evidence bundle generated as screenshots + HTML report.
+
+## Quick Start
+
+### Requirements
+- Python 3 for the simple static server, **or** any static HTTP server.
+- Modern browser (Chromium recommended for full tool parity).
+- Node.js 22+ for tests/tools/dedicated server.
+
+### Run locally
 
 ```bash
-cd <repo-root>
+git clone https://github.com/KnowerLife/FreeSandbox.git
+cd FreeSandbox
 python3 -m http.server 4173
 ```
 
-Open `http://localhost:4173`
+Open: <http://localhost:4173>
+
+> The game uses ES modules, so serve it over HTTP; do not open `index.html` directly via `file://`.
 
 ## Controls
 
 ### Desktop
-- Click canvas: capture mouse
-- `WASD`: move
-- `Space`: jump
-- `Mouse`: look
-- `LMB`: break block
-- `RMB`: place selected block
-- `1-8` / `Q E` / wheel: select block
-- `F5`: chunk debug wireframe
-- `Esc`: pause/menu
+
+| Input | Action |
+|---|---|
+| Click canvas | Capture mouse |
+| `W A S D` | Move |
+| `Mouse` | Look |
+| Hold `RMB` | Look around (hold gesture) |
+| `LMB` | Break block |
+| `RMB` | Place selected block |
+| `Space` | Jump |
+| `Shift` | Sprint |
+| `F` | Eat selected food |
+| `1-8` / `Q E` / Wheel | Select hotbar slot |
+| `V` | Toggle camera mode |
+| `I` | Inventory |
+| `F5` | Chunk debug wireframe |
+| `Esc` | Pause / menu |
 
 ### Mobile / Touch
-- Left joystick: move
-- Drag right side: look
-- Buttons: Jump / Break / Place / Menu
-- Tap hotbar: select block
 
-## Current Status
+| Input | Action |
+|---|---|
+| Left joystick | Move |
+| Drag look area | Look |
+| Two-finger swipe | Open inventory |
+| Buttons | Jump / Break / Place / Eat / Menu / Inventory / Camera |
 
-- Seeded procedural terrain generation with simple biomes (plains/forest/desert/hills), trees, leaves, water, and stylized blocks
-- First-person movement with gravity/collision, water movement, block breaking/placing, item drops/pickup, and passive mobs
-- 10 block types, inventory counts, expanded crafting, hotbar with `1-8`/`Q E`/wheel
-- Chunked rendering (16x16): greedy meshing for opaque blocks, instanced transparent/non-solid blocks, frustum/distance culling, `F5` debug
-- Game feel: trauma camera shake, hit-stop, block particles, reduce-motion/shake settings
-- Persistence v3: IndexedDB save with localStorage migration/fallback, compact save changes, export/import/reset, `.freesandbox` CCW3 binary export/import (gzip when available)
-- PWA shell: manifest, service worker cache, update prompt with save-before-reload, online/offline HUD, install button hook
-- Mod API: block/recipe registries, event bus, data-pack loader, `window.FreeSandboxModAPI`
-- Desktop and mobile controls, pause/settings/crafting UI, live 3D world preview on home screen
-- Dev checks: `package.json`, `tsconfig`, `vite.config.js` scaffold; Node syntax checks and `node --test` save tests
+## Screenshots
+
+<details open>
+<summary><strong>Gameplay & world</strong></summary>
+
+| Home (EN) | Surface | Third person |
+|---|---|---|
+| ![Home EN](./docs/screenshots/v148-home-en-148a.png) | ![Surface](./docs/screenshots/v148-surface-148a.png) | ![Third person](./docs/screenshots/v148-third-person-148a.png) |
+
+| Underground | Settlement | Pixel avatar |
+|---|---|---|
+| ![Underground](./docs/screenshots/v148-underground-148a.png) | ![Settlement](./docs/screenshots/v148-settlement-148a.png) | ![Pixel avatar](./docs/screenshots/v148-pixel-avatar-148a.png) |
+
+</details>
+
+<details>
+<summary><strong>Mobs, bosses & combat</strong></summary>
+
+| Mobs A | Mobs B | Bosses |
+|---|---|---|
+| ![Mobs A](./docs/screenshots/v148-mobs-a-148a.png) | ![Mobs B](./docs/screenshots/v148-mobs-b-148a.png) | ![Bosses](./docs/screenshots/v148-bosses-148a.png) |
+
+</details>
+
+<details>
+<summary><strong>UI / inventory / equipment</strong></summary>
+
+| Inventory filter | Equipment | Landscape inventory |
+|---|---|---|
+| ![Inventory filter](./docs/screenshots/v148-inventory-filter-148a.png) | ![Equipment](./docs/screenshots/v148-equipment-148a.png) | ![Landscape inventory](./docs/screenshots/v148-landscape-inventory-148a.png) |
+
+| Crafting groups | Toast stack | RMB look |
+|---|---|---|
+| ![Crafting groups](./docs/screenshots/v148-crafting-groups-148a.png) | ![Toast stack](./docs/screenshots/v148-toast-stack-148a.png) | ![RMB look](./docs/screenshots/v148-rmb-look-148a.png) |
+
+</details>
+
+Full visual evidence: [`docs/screenshots/v148-visual-evidence-148a.html`](./docs/screenshots/v148-visual-evidence-148a.html)
+
+## Dedicated Server
+
+FreeSandbox includes an optional dedicated authoritative WebSocket server.
+
+```bash
+node server/ws-server.mjs
+# [ws-server] listening ws://localhost:8788 ...
+```
+
+### Environment variables
+
+| Variable | Default | Description |
+|---|---:|---|
+| `PORT` | `8788` | WebSocket server port |
+| `SEED` | `1337` | World seed |
+| `PVP` | off | Set `PVP=1` to enable opt-in PvP |
+| `MAX_MSGS_PER_SEC` | `200` | Per-client message rate limit |
+| `MAX_EDITS_PER_SEC` | `30` | Per-client edit rate limit |
+| `AUTH_TOKENS` | `{}` | JSON token registry for auth hook |
+
+Runtime contract defaults: `MAX_CLIENTS=32`, `MAX_SUBS=64`, 20 Hz snapshots with degradation, `/health`, `/metrics`.
+
+Minimal legacy HTTP skeleton is also available: `node server/index.js`.
 
 ## Project Structure
 
 ```text
-index.html
-src/
-  main.js               # app bootstrap / UI wiring / PWA
-  game.js               # legacy browser gameplay (migration source)
-  engine/               # NEW: platform-agnostic voxel engine core
-    voxel/              # VoxelChunk, coords, dense storage
-    world/              # WorldState, authoritative commands/changes
-    sim/                # fixed-step simulation shell
-    net/                # transport/protocol abstractions
-    protocol.js         # network message schema
-  platform/             # browser/node adapters (target)
-  server/               # dedicated server skeleton
-  core/constants.js     # blocks, recipes, world/player config
-  world/generate.js     # seeded terrain generation
-  world/storage.js      # IndexedDB/localStorage save/export/import
-  render/               # Three.js rendering/meshing
-  input/controller.js   # keyboard/mouse/touch input
-  ui/dom.js             # HUD/hotbar/preview/crafting UI
-  mod/api.js            # mod registries/event bus
-docs/
-  VOXEL_ENGINE_ARCHITECTURE.md
+.
+├── .github/                 # CI, issue/PR templates, release draft workflow
+├── artifacts/               # Generated evidence, check outputs, visual artifacts
+├── docs/                    # Plans, specs, architecture, screenshots, perf notes
+├── locales/                 # Localization resources
+├── server/                  # Dedicated/WS server and HTTP/HTTPS helpers
+├── src/
+│   ├── audio/               # Audio engine/SFX
+│   ├── core/                # Constants, logging
+│   ├── engine/              # Sim/net/protocol/voxel engine pieces
+│   ├── entities/            # Mob defs/mesh
+│   ├── features/            # Avatar, equipment, mobs, settlements, underground...
+│   ├── i18n/                # Localization runtime
+│   ├── input/               # Input/controller handling
+│   ├── render/              # Rendering, textures, block geometry
+│   ├── ui/                  # DOM/HUD/inventory/settings/PWA UI
+│   ├── world/               # Generation, storage, save format
+│   ├── game.js              # Stable game facade
+│   └── main.js              # Browser bootstrap
+├── tests/                   # Node test suite
+├── tools/                   # Deterministic checks and evidence generators
+├── index.html               # App entry
+├── sw.js                    # Service worker
+└── package.json
 ```
 
-## Roadmap Status
+## Development
 
-1. **Vite + TypeScript migration** — **partial/scaffolded**: added `package.json`, `tsconfig.json` (`allowJs`+`checkJs`), `vite.config.js`, `src/types.d.ts`; full Vite/TS dependency install blocked by npm registry timeout in this environment. No-build static ES module flow remains functional and verified.
-2. **Chunk system/greedy meshing/LOD** — **implemented**: 16x16 chunked rendering, greedy meshing for opaque blocks, instanced meshes for transparent blocks, frustum + distance culling, auto/high/low LOD setting, `F5` chunk debug. Remaining: texture atlas and worker meshing (scaffold files added).
-3. **Persistence v2 binary/compression** — **implemented**: v3 compact deltas, IndexedDB + localStorage migration/fallback, CCW3 `.freesandbox` binary export/import with gzip when available, format module + tests. Remaining: dedicated chunk-delta binary layout/benchmarks, corruption recovery fuzz tests.
-4. **Gameplay** — **implemented**: inventory counts, expanded crafting, drops/pickup, passive mobs, water, simple biomes, small structures, day/night. Remaining: hostile mobs/AI, richer physics, more structures/biomes.
-5. **Mod API** — **implemented (safe mode)**: block/recipe registries, event bus, runtime hooks, validated data-pack loader (`loadDataPack`), sandboxed-script guard (`runScript` disabled by design), `window.FreeSandboxModAPI`. Remaining: mod UI/permissions, full versioned data-pack docs.
-6. **PWA polish** — **mostly implemented**: manifest/SW cache, update prompt with save-before-reload, install prompt hook/status, online/offline HUD. Remaining: full install UX/offline audit, state-preserving update flow, real mobile device verification.
+### Install
 
-## Verification
+No runtime install is required for the browser game. For development checks, use Node 22+ already available on your system.
 
-- `node --check` on core modules
-- `node --test` (6/6 pass: storage migration, CCW3 format, mod schema)
-- Browser smoke (clean SW/cache/IDB): clean boot, no console/boot errors, play world, greedy chunk meshes, biomes/mobs, Mod API data-pack load, sandbox guard
+```bash
+# optional: run tests/tools with local Node
+/opt/homebrew/bin/node --test tests/*.test.js
+```
 
-## Notes
+### Useful scripts
 
-- Vite/TypeScript full dependency install is environment-blocked (`npm install` ETIMEDOUT). The app remains fully playable as no-build static ES modules.
-- Sandboxed arbitrary JS mods are intentionally disabled; use validated data packs via `FreeSandboxModAPI.loadDataPack`.
-- Hard refresh/clear SW after updates (current shell cache is versioned in `sw.js`).
+```bash
+npm run start      # python3 -m http.server 4173
+npm run check:js   # syntax checks for core browser files
+npm test           # node --test
+```
+
+### Common checks
+
+```bash
+node --check src/main.js src/game.js src/world/storage.js sw.js
+node --check server/index.js server/ws-server.mjs server/app.mjs server/config.mjs
+node --test tests/*.test.js
+
+# targeted tools
+node tools/i18n_check.mjs
+node tools/input_check.mjs
+node tools/mobile_layout_check.mjs
+node tools/pwa_check.mjs
+node tools/pixel_texture_check.mjs
+node tools/block_break_check.mjs
+```
+
+## Documentation
+
+- [Development Plan](./docs/DEVELOPMENT_PLAN.md)
+- [Voxel Engine Architecture](./docs/VOXEL_ENGINE_ARCHITECTURE.md)
+- [Current brief](./docs/brief.md)
+- [Game progress / evidence status](./artifacts/game-progress.md)
+- [v148 visual evidence](./docs/screenshots/v148-visual-evidence-148a.html)
+- [Specs & plans](./docs/superpowers/)
+
+## Releases & Packages
+
+- **Releases:** use Git tags (`v*`) to trigger the draft release workflow in [`.github/workflows/release-draft.yml`](./.github/workflows/release-draft.yml). Create/publish releases from GitHub Releases UI after review.
+- **Packages:** no npm package is published; this repo is a static browser game + optional Node server. If package publishing is needed later, add a scoped package name and publish workflow deliberately.
+
+## Contributing
+
+Contributions are welcome. Please read [CONTRIBUTING.md](./CONTRIBUTING.md) and follow the PR template.
+
+- [Bug report](.github/ISSUE_TEMPLATE/bug_report.yml)
+- [Feature request](.github/ISSUE_TEMPLATE/feature_request.yml)
+- [Code of Conduct](./CODE_OF_CONDUCT.md)
+- [Security policy](./SECURITY.md)
+
+## License
+
+[MIT](./LICENSE) © KNOWER LIFE

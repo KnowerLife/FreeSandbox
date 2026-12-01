@@ -12,5 +12,27 @@
     "preview": "vite preview",
     "check:js": "node --check src/main.js && node --check src/game.js && node --check src/world/storage.js"
   },
-  "devDependencies": {}
+  "devDependencies": {},
+  "description": "Browser-based pixel-voxel sandbox prototype. Mine, build, explore.",
+  "license": "MIT",
+  "author": "KNOWER LIFE",
+  "homepage": "https://github.com/KnowerLife/FreeSandbox#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KnowerLife/FreeSandbox.git"
+  },
+  "bugs": {
+    "url": "https://github.com/KnowerLife/FreeSandbox/issues"
+  },
+  "keywords": [
+    "voxel",
+    "sandbox",
+    "game",
+    "threejs",
+    "browser-game",
+    "webgl",
+    "pwa",
+    "multiplayer",
+    "procedural-generation"
+  ]
 }

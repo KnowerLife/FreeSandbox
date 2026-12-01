@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Syntax checks
+        run: |
+          node --check src/main.js
+          node --check src/game.js
+          node --check src/world/storage.js
+          node --check sw.js
+          node --check server/index.js
+          node --check server/ws-server.mjs
+          node --check server/app.mjs
+          node --check server/config.mjs
+
+      - name: Tests
+        run: node --test tests/*.test.js
