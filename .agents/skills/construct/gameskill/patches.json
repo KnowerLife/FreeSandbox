@@ -1,0 +1,14 @@
+[
+  {
+    "file": "SKILL.md",
+    "find": "description: Turn a description into a hologram and a 3D model.\n",
+    "replace": "description: Turn a description into a hologram and a 3D model. Use this skill when you need a game prop or blockout built from data (parts in metres, a lid, door or hinge that opens, assembly order) and exported as a glTF/glb model with named parts, joints and colliders for Godot, Unity, Unreal or Blender, or as an animated hologram page.\n",
+    "why": "The original description says what it makes but not when to use it, so agents rarely pick it for game props. We added one sentence saying when to use it; the original sentence is kept first."
+  },
+  {
+    "file": "SKILL.md",
+    "find": "each door or lid one more on its hinge (`--colliders`: a box per\n   part; `--pieces` alone: pieces that break apart).",
+    "replace": "each door or lid one more on its hinge (`--colliders`: a box per\n   part; `--pieces` alone: pieces that break apart). GameSkill: Godot reads the joints from metadata only; copy\n   `upstream-support/hosts/godot/construct_joints.gd` into the project and call `connect_joints()` on the imported\n   prop (`upstream-support/docs/GODOT.md` says what arrives in Godot).",
+    "why": "Glued pieces need the author's construct_joints.gd to hang on their hinges in Godot, and that script lives outside the skill folder in the repository. GameSkill ships it unchanged in upstream-support/; this note says where it is."
+  }
+]

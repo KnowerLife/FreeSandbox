@@ -1,0 +1,8 @@
+{
+  "game": { "en": "Lantern Moth", "zh": "灯蛾", "note": "Fictional example: our own demo game, not a real Steam release" },
+  "launch": "2027-03-11",
+  "today": "2026-10-28",
+  "appFeePaid": null,
+  "holidays": ["2027-01-01", "2027-01-18", "2027-02-15"],
+  "done": []
+}

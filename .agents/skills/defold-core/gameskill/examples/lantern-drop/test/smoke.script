@@ -1,0 +1,25 @@
+-- Smoke-test bootstrap: loads the real main collection, lets it run, then exits.
+go.property("seconds", 3)
+
+local PROXY_LOADED = hash("proxy_loaded")
+
+function init(self)
+	msg.post(".", "acquire_input_focus")
+	msg.post("#game", "load")
+	self.time = 0
+end
+
+function update(self, dt)
+	self.time = self.time + dt
+	if self.time >= self.seconds then
+		print("SMOKE done")
+		sys.exit(0)
+	end
+end
+
+function on_message(self, message_id, message, sender)
+	if message_id == PROXY_LOADED then
+		msg.post(sender, "init")
+		msg.post(sender, "enable")
+	end
+end

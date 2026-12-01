@@ -1,0 +1,5 @@
+; Potting Shed - GameSkill godot-blender-import-hook example (MIT), an original prop
+config_version=5
+
+[application]
+config/name="Potting Shed"

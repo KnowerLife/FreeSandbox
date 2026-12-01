@@ -1,0 +1,17 @@
+{
+  "name": "bad_cycle",
+  "workflow": "standard",
+  "review_mode": "lean",
+  "concept_exists": true,
+  "headings": ["Overview", "Systems Enumeration", "Dependency Map", "Recommended Design Order"],
+  "enum_columns": ["#", "Name", "Category", "Priority", "Status", "Design Doc", "Depends On"],
+  "systems": ["Light Core", "Moth Flight", "Garden Layout"],
+  "deps": {
+    "Light Core": ["Garden Layout"],
+    "Moth Flight": ["Light Core"],
+    "Garden Layout": ["Moth Flight"]
+  },
+  "priority": {"Light Core": "MVP", "Moth Flight": "MVP", "Garden Layout": "MVP"},
+  "gate_verdict": "APPROVE",
+  "pr_scope_verdict": "REALISTIC"
+}

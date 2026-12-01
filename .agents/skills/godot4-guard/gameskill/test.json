@@ -1,0 +1,35 @@
+{
+  "engine": "Godot 4.7.2 (headless import, script load, scene run, Movie Maker)",
+  "env": [
+    "Python 3 standard library only",
+    "Godot 4.7.2-stable headless: --import, --script, --quit-after",
+    "xvfb + OpenGL 3 (opengl3) and --write-movie for the screenshot"
+  ],
+  "runs": [
+    {
+      "name": "Beacon Keeper clean; Godot 3 habits copy: 15 findings, 3 parse errors, --fix 10 renames; runtime-error copy caught in the run",
+      "cwd": "../original",
+      "cmd": ["env", "GODOT={godot}", "python3", "test/run_tests.py"]
+    }
+  ],
+  "screenshot": {
+    "name": "Beacon Keeper after the guarded run, all three beacons lit",
+    "cwd": ".",
+    "file": "screenshot.png",
+    "cmd": ["env", "GODOT={godot}", "python3", "../original/test/screenshot.py", "screenshot.png"]
+  },
+  "triggers": {
+    "positive": [
+      "Check my Godot 4 project for Godot 3 GDScript like yield, export var and KinematicBody2D before I commit",
+      "Port this Godot 3 script to Godot 4 and make sure every script loads headless without errors",
+      "My Godot game exits 0 but scripts fail to load, add a headless check that catches script errors"
+    ],
+    "negative": [
+      "Design a skill tree for my RPG",
+      "Make a pixel art tileset for a forest level"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: keep a Godot 4 project free of Godot 3 API and script errors (lint with fixes, headless load, headless run with an expected line). Writing the game code itself stays with the Godot engine and mechanic skills."
+  }
+}

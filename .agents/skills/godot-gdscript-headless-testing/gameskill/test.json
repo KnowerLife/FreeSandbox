@@ -1,0 +1,55 @@
+{
+  "engine": "Godot 4.7.2",
+  "env": [
+    "Godot 4.7.2-stable (linux x86_64), headless, runners launched as child processes with timeout",
+    "xvfb + OpenGL 3 (gl_compatibility) for the screenshot"
+  ],
+  "runs": [
+    {
+      "name": "headless checks",
+      "cwd": "examples",
+      "cmd": [
+        "{godot}",
+        "--headless",
+        "--path",
+        ".",
+        "-s",
+        "tests/run_tests.gd"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "xvfb-run",
+      "-a",
+      "-s",
+      "-screen 0 1280x720x24",
+      "{godot}",
+      "--path",
+      ".",
+      "--rendering-driver",
+      "opengl3",
+      "--resolution",
+      "640x360",
+      "-s",
+      "tests/screenshot.gd"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "Run my GDScript tests headless in CI with godot --headless",
+      "My godot --headless test runner exits 0 even though tests fail",
+      "Write a SceneTree test runner that exits non-zero for GitHub Actions"
+    ],
+    "negative": [
+      "Build a tower defense with waves",
+      "Design RPG stats and leveling"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: running GDScript tests from the command line with a real exit code (runner, async tests, import on fresh checkout, CI timeouts). Writing game logic and exporting builds are other skills."
+  }
+}

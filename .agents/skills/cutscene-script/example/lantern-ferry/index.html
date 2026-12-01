@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Lantern Ferry</title>
+<link rel="icon" href="data:,">
+<style>
+  html, body { margin: 0; height: 100%; background: #000; display: grid; place-items: center; }
+  canvas { image-rendering: pixelated; display: block; }
+</style>
+</head>
+<body>
+<canvas id="stage" width="320" height="180"></canvas>
+<script>
+  function fit() {
+    const c = document.getElementById('stage');
+    const s = Math.max(1, Math.floor(Math.min(innerWidth / 320, innerHeight / 180)));
+    c.style.width = 320 * s + 'px'; c.style.height = 180 * s + 'px';
+  }
+  addEventListener('resize', fit); fit();
+</script>
+<script type="module" src="./ferry.js"></script>
+</body>
+</html>

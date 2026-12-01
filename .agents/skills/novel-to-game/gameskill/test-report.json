@@ -1,0 +1,217 @@
+{
+  "slug": "novel-to-game-pipeline",
+  "skill": "novel-to-game",
+  "upstream": "zenstory-ai/novel-to-game@9dddcd2dfdf02d46da23b1050aa7e45dfac3fae9",
+  "upstreamSha": "9dddcd2dfdf02d46da23b1050aa7e45dfac3fae9",
+  "date": "2026-10-30",
+  "engine": "agent skill (design docs), no engine",
+  "env": [
+    "Node v24.22.1",
+    "Python 3.13 (no third-party packages; Pillow only for the screenshot)",
+    "no agent run: the checks cover the skill's rules as code on our own fixtures"
+  ],
+  "trigger": "static",
+  "passed": 37,
+  "total": 37,
+  "commands": [
+    "(cd examples && python3 tests/run_rules.py)",
+    "(cd examples && python3 tests/card.py novel-to-game pipeline: brief and gate rules ../screenshot.png -- python3 tests/run_rules.py)"
+  ],
+  "checks": [
+    {
+      "criterion": "trigger",
+      "name": "SKILL.md description says when to use it",
+      "pass": true,
+      "detail": "\"Turn a novel into a fully playable game on the selected target platform. Orchestrates the whole adaptation pipeline — r"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Turn this novel into a fully playable game on the target platform\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 6"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Adapt this book into a playable prototype with evidence-based QA\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 6"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Make an interactive story from this novel, any language\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 5"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Fix the movement speed in my pygame game\"",
+      "pass": true,
+      "detail": "rank 19/117, overlap 0"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Design sound effects for my game\"",
+      "pass": true,
+      "detail": "rank 12/117, overlap 1"
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: workspace_required_files",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: workspace_path",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: brief_good_valid",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: brief_missing_dimension",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: brief_blocking_blocks",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: brief_good_no_block",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: brief_profile_enum",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: brief_targetfinish_enum",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: brief_empty_needs_na",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: state_vocab",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: scope_gate_pass",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: scope_gate_missing_handoff",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: scope_gate_runtime",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: playable_gate_pass",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: playable_gate_notrun",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: playable_gate_badstate",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: verdict_notrun",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: verdict_fail",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: verdict_pass",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: route_finding",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: budget_review",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: budget_exhausted_no_pass",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: resume_stage",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: mode_default",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: director_stops",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "output",
+      "name": "screenshot screenshot.png rendered",
+      "pass": true
+    },
+    {
+      "criterion": "output",
+      "name": "self-check list has at least 3 items",
+      "pass": true,
+      "detail": "5 items"
+    },
+    {
+      "criterion": "single",
+      "name": "one job per skill (reviewed)",
+      "pass": true,
+      "detail": "One job: orchestrate the whole novel-to-game pipeline and hand off analysis, concept, and build to sibling skills."
+    },
+    {
+      "criterion": "bilingual",
+      "name": "English SKILL.md from upstream",
+      "pass": true
+    },
+    {
+      "criterion": "bilingual",
+      "name": "Chinese guide written",
+      "pass": true,
+      "detail": "1163 chars"
+    }
+  ]
+}

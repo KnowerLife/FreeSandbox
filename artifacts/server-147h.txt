@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: normalizeChunkKeys rejects malformed keys and honours the cap
+ok 1 - normalizeChunkKeys rejects malformed keys and honours the cap
+  ---
+  duration_ms: 0.80025
+  type: 'test'
+  ...
+# Subtest: snapshot ack advances only for inputs actually stepped
+ok 2 - snapshot ack advances only for inputs actually stepped
+  ---
+  duration_ms: 1.916875
+  type: 'test'
+  ...
+# Subtest: chunk subscriptions validate keys and respect the per-client cap
+ok 3 - chunk subscriptions validate keys and respect the per-client cap
+  ---
+  duration_ms: 0.354417
+  type: 'test'
+  ...
+# Subtest: block events reach only interested clients and never echo to the editor
+ok 4 - block events reach only interested clients and never echo to the editor
+  ---
+  duration_ms: 0.475625
+  type: 'test'
+  ...
+# Subtest: resume restores player, ack and interest while dropping stale input
+ok 5 - resume restores player, ack and interest while dropping stale input
+  ---
+  duration_ms: 0.142125
+  type: 'test'
+  ...
+# Subtest: repeated JOIN messages do not duplicate the player entity
+ok 6 - repeated JOIN messages do not duplicate the player entity
+  ---
+  duration_ms: 0.267709
+  type: 'test'
+  ...
+# Subtest: entity spawn and despawn follow chunk interest and exclude the local player
+ok 7 - entity spawn and despawn follow chunk interest and exclude the local player
+  ---
+  duration_ms: 0.60275
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 79.415

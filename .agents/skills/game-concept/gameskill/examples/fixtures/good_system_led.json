@@ -1,0 +1,49 @@
+{
+  "name": "good_system_led",
+  "brief": {
+    "platform": "pc",
+    "input": "mouse+keyboard",
+    "audience": "adult",
+    "rating": "teen",
+    "duration": "short",
+    "target_market": "global",
+    "non_goals": "no combat",
+    "language": "en",
+    "duration_cap_min": "30"
+  },
+  "concept": {
+    "locked": {"platform": "pc", "input": "mouse+keyboard", "audience": "adult"},
+    "locked_and_open": "locked: platform/input/audience; open: rating, duration",
+    "experience_promise": {
+      "promise": "route light through a garden grid",
+      "observable": "paths light up",
+      "failure": "grid goes dark"
+    },
+    "precedents": "borrow tile-routing; reject combat",
+    "candidate_cards": [
+      {
+        "id": "router",
+        "main_genre": "puzzle",
+        "experienceProfile": "system-led",
+        "borrowed_precedents": ["tile routing"],
+        "rejected_precedents": ["combat"],
+        "core_action_loop": "place mirrors, reroute light, observe grid",
+        "pressure": "limited mirrors",
+        "failure": "no path to gate",
+        "world_response": "garden tiles bloom along lit path",
+        "player_identity": "the moth who plans the route",
+        "signature_command": "N/A",
+        "source_tension_via_action": "every mirror is a trade-off",
+        "signature_image": "mirrors fanning light across a hedge maze",
+        "minimal_slice": {"duration_min": 15, "needs_unavailable_tools": false},
+        "max_risk": "routing feels like a generic puzzle",
+        "veto_observation": "if no trade-off felt, veto generic_template",
+        "vetoes": {},
+        "evidence": 2
+      }
+    ],
+    "veto_and_choice": "no hard vetoes fire; trade-off: mirror scarcity vs. route options; recommended: router; state: selected",
+    "agency_contract": "player plans every route; non-negotiable: each mirror placement changes the lit path",
+    "validation_questions": "does routing read as trade-offs? open: is a single grid enough variety?"
+  }
+}

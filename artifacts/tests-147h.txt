@@ -1,0 +1,910 @@
+TAP version 13
+# Subtest: test_envelope_at_attack_decay_sustain_release_stays_bounded_and_shaped
+ok 1 - test_envelope_at_attack_decay_sustain_release_stays_bounded_and_shaped
+  ---
+  duration_ms: 2.237708
+  type: 'test'
+  ...
+# Subtest: test_envelope_at_percussive_sustain_zero_never_produces_nan
+ok 2 - test_envelope_at_percussive_sustain_zero_never_produces_nan
+  ---
+  duration_ms: 0.120708
+  type: 'test'
+  ...
+# Subtest: test_seeded_noise_is_deterministic_bounded_and_seed_sensitive
+ok 3 - test_seeded_noise_is_deterministic_bounded_and_seed_sensitive
+  ---
+  duration_ms: 1.365625
+  type: 'test'
+  ...
+# Subtest: test_pitch_variation_is_deterministic_bounded_and_seed_sensitive
+ok 4 - test_pitch_variation_is_deterministic_bounded_and_seed_sensitive
+  ---
+  duration_ms: 0.246667
+  type: 'test'
+  ...
+# Subtest: test_sfx_recipes_cover_required_names_and_validate
+ok 5 - test_sfx_recipes_cover_required_names_and_validate
+  ---
+  duration_ms: 1.224541
+  type: 'test'
+  ...
+# Subtest: test_validate_recipe_rejects_bad_envelope_frequency_and_gain
+ok 6 - test_validate_recipe_rejects_bad_envelope_frequency_and_gain
+  ---
+  duration_ms: 0.198333
+  type: 'test'
+  ...
+# Subtest: test_clamp_helpers_bound_volume_pan_and_rate
+ok 7 - test_clamp_helpers_bound_volume_pan_and_rate
+  ---
+  duration_ms: 0.541666
+  type: 'test'
+  ...
+# Subtest: test_choose_ambient_layers_selects_day_night_and_biome_sets
+ok 8 - test_choose_ambient_layers_selects_day_night_and_biome_sets
+  ---
+  duration_ms: 0.254916
+  type: 'test'
+  ...
+# Subtest: test_choose_music_settings_shift_with_biome_and_phase
+ok 9 - test_choose_music_settings_shift_with_biome_and_phase
+  ---
+  duration_ms: 0.826917
+  type: 'test'
+  ...
+# Subtest: test_voice_limiter_thins_rapid_sounds_and_steals_oldest
+ok 10 - test_voice_limiter_thins_rapid_sounds_and_steals_oldest
+  ---
+  duration_ms: 1.487042
+  type: 'test'
+  ...
+# Subtest: test_audio_engine_unlock_builds_bus_chain_and_resumes_suspended_context
+ok 11 - test_audio_engine_unlock_builds_bus_chain_and_resumes_suspended_context
+  ---
+  duration_ms: 1.306292
+  type: 'test'
+  ...
+# Subtest: test_audio_engine_set_volume_and_mute_apply_clamped_gains
+ok 12 - test_audio_engine_set_volume_and_mute_apply_clamped_gains
+  ---
+  duration_ms: 0.498083
+  type: 'test'
+  ...
+# Subtest: test_audio_engine_play_schedules_voices_and_respects_limits
+ok 13 - test_audio_engine_play_schedules_voices_and_respects_limits
+  ---
+  duration_ms: 4.06325
+  type: 'test'
+  ...
+# Subtest: test_audio_engine_update_crossfades_ambient_layers_and_music
+ok 14 - test_audio_engine_update_crossfades_ambient_layers_and_music
+  ---
+  duration_ms: 3.098375
+  type: 'test'
+  ...
+# Subtest: food and water are inventory items, not placeable world blocks
+ok 15 - food and water are inventory items, not placeable world blocks
+  ---
+  duration_ms: 1.207541
+  type: 'test'
+  ...
+# Subtest: X-facing side UVs put Z on U and Y on V
+ok 16 - X-facing side UVs put Z on U and Y on V
+  ---
+  duration_ms: 3.714958
+  type: 'test'
+  ...
+# Subtest: capacity constants match the 32-player / 20 Hz target
+ok 17 - capacity constants match the 32-player / 20 Hz target
+  ---
+  duration_ms: 1.030417
+  type: 'test'
+  ...
+# Subtest: per-client snapshot rate degrades on backpressure and restores with hysteresis
+ok 18 - per-client snapshot rate degrades on backpressure and restores with hysteresis
+  ---
+  duration_ms: 0.169333
+  type: 'test'
+  ...
+# Subtest: adaptive entity cap shrinks under load and recovers one at a time
+ok 19 - adaptive entity cap shrinks under load and recovers one at a time
+  ---
+  duration_ms: 0.228792
+  type: 'test'
+  ...
+# Subtest: a backpressured client receives half-rate snapshots while healthy clients stay at 20 Hz
+ok 20 - a backpressured client receives half-rate snapshots while healthy clients stay at 20 Hz
+  ---
+  duration_ms: 5.378334
+  type: 'test'
+  ...
+# Subtest: connection cap rejects clients beyond MAX_CLIENTS with a clear error
+ok 21 - connection cap rejects clients beyond MAX_CLIENTS with a clear error
+  ---
+  duration_ms: 3.64975
+  type: 'test'
+  ...
+# Subtest: health and metrics expose uptime, players, tick rate and PvP counters
+ok 22 - health and metrics expose uptime, players, tick rate and PvP counters
+  ---
+  duration_ms: 0.275459
+  type: 'test'
+  ...
+# Subtest: CCW3 roundtrip header
+ok 23 - CCW3 roundtrip header
+  ---
+  duration_ms: 2.142833
+  type: 'test'
+  ...
+# Subtest: ChunkManager compat chunk stores and reads blocks
+ok 24 - ChunkManager compat chunk stores and reads blocks
+  ---
+  duration_ms: 170.728208
+  type: 'test'
+  ...
+# Subtest: normalizeSave migrates v3 array changes to schema v4
+ok 25 - normalizeSave migrates v3 array changes to schema v4
+  ---
+  duration_ms: 1.750083
+  type: 'test'
+  ...
+# Subtest: VoxelChunk set/get and compact roundtrip
+ok 26 - VoxelChunk set/get and compact roundtrip
+  ---
+  duration_ms: 2.051833
+  type: 'test'
+  ...
+# Subtest: WorldState applies commands and tracks changes
+ok 27 - WorldState applies commands and tracks changes
+  ---
+  duration_ms: 1.106708
+  type: 'test'
+  ...
+# Subtest: registry generates every slot/tier item with parseable ids and scaling stats
+ok 28 - registry generates every slot/tier item with parseable ids and scaling stats
+  ---
+  duration_ms: 3.557041
+  type: 'test'
+  ...
+# Subtest: enchantment definitions stay slot-scoped and capped at level 3
+ok 29 - enchantment definitions stay slot-scoped and capped at level 3
+  ---
+  duration_ms: 0.109291
+  type: 'test'
+  ...
+# Subtest: pixel icons are 16x16, hex-only and deterministic per slot/tier
+ok 30 - pixel icons are 16x16, hex-only and deterministic per slot/tier
+  ---
+  duration_ms: 1.320708
+  type: 'test'
+  ...
+# Subtest: equip and unequip round-trip items and return the replaced piece
+ok 31 - equip and unequip round-trip items and return the replaced piece
+  ---
+  duration_ms: 1.175125
+  type: 'test'
+  ...
+# Subtest: equipment rejects invalid shapes and items above the player level
+ok 32 - equipment rejects invalid shapes and items above the player level
+  ---
+  duration_ms: 0.451875
+  type: 'test'
+  ...
+# Subtest: durability costs are deterministic with an injected rng and break at zero
+ok 33 - durability costs are deterministic with an injected rng and break at zero
+  ---
+  duration_ms: 1.333708
+  type: 'test'
+  ...
+# Subtest: repair costs use tier resources (gold uses diamond) and restore full durability
+ok 34 - repair costs use tier resources (gold uses diamond) and restore full durability
+  ---
+  duration_ms: 0.476584
+  type: 'test'
+  ...
+# Subtest: enchanting enforces slot limits, max levels, xp and resources
+ok 35 - enchanting enforces slot limits, max levels, xp and resources
+  ---
+  duration_ms: 0.280542
+  type: 'test'
+  ...
+# Subtest: two-piece and four-piece sets grant move speed and damage reduction
+ok 36 - two-piece and four-piece sets grant move speed and damage reduction
+  ---
+  duration_ms: 0.558833
+  type: 'test'
+  ...
+# Subtest: weight speed multiplier clamps at a 30 percent penalty
+ok 37 - weight speed multiplier clamps at a 30 percent penalty
+  ---
+  duration_ms: 0.421291
+  type: 'test'
+  ...
+# Subtest: damage and mining helpers fold in sharpness and efficiency
+ok 38 - damage and mining helpers fold in sharpness and efficiency
+  ---
+  duration_ms: 0.18125
+  type: 'test'
+  ...
+# Subtest: save serialization round-trips equipment and rejects malformed data
+ok 39 - save serialization round-trips equipment and rejects malformed data
+  ---
+  duration_ms: 3.708125
+  type: 'test'
+  ...
+# Subtest: xp thresholds follow the square rule and addXp recalculates level
+ok 40 - xp thresholds follow the square rule and addXp recalculates level
+  ---
+  duration_ms: 0.232125
+  type: 'test'
+  ...
+# Subtest: feature registry validates hooks and calls only enabled features
+ok 41 - feature registry validates hooks and calls only enabled features
+  ---
+  duration_ms: 3.663416
+  type: 'test'
+  ...
+# Subtest: feature context exposes a narrow, solid-aware API
+ok 42 - feature context exposes a narrow, solid-aware API
+  ---
+  duration_ms: 1.038583
+  type: 'test'
+  ...
+# Subtest: test_mobs_defs_required_ids_and_role_coverage_present
+ok 43 - test_mobs_defs_required_ids_and_role_coverage_present
+  ---
+  duration_ms: 0.942417
+  type: 'test'
+  ...
+# Subtest: test_mobs_defs_shape_validation_face_palette_and_boss_phases
+ok 44 - test_mobs_defs_shape_validation_face_palette_and_boss_phases
+  ---
+  duration_ms: 5.971875
+  type: 'test'
+  ...
+# Subtest: test_mobs_fsm_hostile_idle_wander_alert_chase_attack
+ok 45 - test_mobs_fsm_hostile_idle_wander_alert_chase_attack
+  ---
+  duration_ms: 0.911875
+  type: 'test'
+  ...
+# Subtest: test_mobs_fsm_passive_damage_causes_flee
+ok 46 - test_mobs_fsm_passive_damage_causes_flee
+  ---
+  duration_ms: 0.140083
+  type: 'test'
+  ...
+# Subtest: test_mobs_fsm_damage_can_kill_and_stop_the_ai
+ok 47 - test_mobs_fsm_damage_can_kill_and_stop_the_ai
+  ---
+  duration_ms: 0.209875
+  type: 'test'
+  ...
+# Subtest: test_mobs_fsm_resident_uses_schedule_state
+ok 48 - test_mobs_fsm_resident_uses_schedule_state
+  ---
+  duration_ms: 0.118792
+  type: 'test'
+  ...
+# Subtest: test_mobs_fsm_underground_mob_is_bounded_to_its_band
+ok 49 - test_mobs_fsm_underground_mob_is_bounded_to_its_band
+  ---
+  duration_ms: 0.545125
+  type: 'test'
+  ...
+# Subtest: test_mobs_boss_telegraph_precedes_attack_within_one_second
+ok 50 - test_mobs_boss_telegraph_precedes_attack_within_one_second
+  ---
+  duration_ms: 0.7615
+  type: 'test'
+  ...
+# Subtest: test_mobs_boss_hp_thresholds_and_timers_change_phase
+ok 51 - test_mobs_boss_hp_thresholds_and_timers_change_phase
+  ---
+  duration_ms: 0.857417
+  type: 'test'
+  ...
+# Subtest: test_mobs_fsm_boss_exposes_telegraph_and_attack_intents
+ok 52 - test_mobs_fsm_boss_exposes_telegraph_and_attack_intents
+  ---
+  duration_ms: 1.800875
+  type: 'test'
+  ...
+# Subtest: test_mobs_boss_drops_are_deterministic_and_phase_aware
+ok 53 - test_mobs_boss_drops_are_deterministic_and_phase_aware
+  ---
+  duration_ms: 0.540542
+  type: 'test'
+  ...
+# Subtest: test_mobs_can_spawn_rejects_solid_water_and_respects_caps
+ok 54 - test_mobs_can_spawn_rejects_solid_water_and_respects_caps
+  ---
+  duration_ms: 0.43575
+  type: 'test'
+  ...
+# Subtest: test_mobs_can_spawn_respects_band_and_time_of_day
+ok 55 - test_mobs_can_spawn_respects_band_and_time_of_day
+  ---
+  duration_ms: 0.208625
+  type: 'test'
+  ...
+# Subtest: test_mobs_can_spawn_residents_and_bosses_respect_settlement_and rarity
+ok 56 - test_mobs_can_spawn_residents_and_bosses_respect_settlement_and rarity
+  ---
+  duration_ms: 0.371375
+  type: 'test'
+  ...
+# Subtest: test_mobs_choose_mob_spawn_filters_by_biome_band_and_time
+ok 57 - test_mobs_choose_mob_spawn_filters_by_biome_band_and_time
+  ---
+  duration_ms: 2.479084
+  type: 'test'
+  ...
+# Subtest: test_mobs_spawn_plan_is_deterministic_for_a_seed
+ok 58 - test_mobs_spawn_plan_is_deterministic_for_a_seed
+  ---
+  duration_ms: 0.678
+  type: 'test'
+  ...
+# Subtest: mob definitions include the six planned species with usable face art
+ok 59 - mob definitions include the six planned species with usable face art
+  ---
+  duration_ms: 2.618666
+  type: 'test'
+  ...
+# Subtest: mobRng is deterministic for a seed and changes with another seed
+ok 60 - mobRng is deterministic for a seed and changes with another seed
+  ---
+  duration_ms: 0.240084
+  type: 'test'
+  ...
+# Subtest: chooseMobType only returns species allowed in the requested biome
+ok 61 - chooseMobType only returns species allowed in the requested biome
+  ---
+  duration_ms: 2.940084
+  type: 'test'
+  ...
+# Subtest: chooseMobType falls back to a defined species for an unknown biome
+ok 62 - chooseMobType falls back to a defined species for an unknown biome
+  ---
+  duration_ms: 0.273333
+  type: 'test'
+  ...
+# Subtest: bodyTextureRows produces palette-only 16x16 pixel rows
+ok 63 - bodyTextureRows produces palette-only 16x16 pixel rows
+  ---
+  duration_ms: 8.865667
+  type: 'test'
+  ...
+# Subtest: spotted coat adds patches that plain coat does not
+ok 64 - spotted coat adds patches that plain coat does not
+  ---
+  duration_ms: 2.337542
+  type: 'test'
+  ...
+# Subtest: bodyTextureRows is deterministic for the same mob and pattern
+ok 65 - bodyTextureRows is deterministic for the same mob and pattern
+  ---
+  duration_ms: 0.260625
+  type: 'test'
+  ...
+# Subtest: pickStartingTypes returns distinct biome-valid species
+ok 66 - pickStartingTypes returns distinct biome-valid species
+  ---
+  duration_ms: 0.246041
+  type: 'test'
+  ...
+# Subtest: validates data pack
+ok 67 - validates data pack
+  ---
+  duration_ms: 0.59125
+  type: 'test'
+  ...
+# Subtest: compact chunk decode uses palette indices, not spatial cell indices
+ok 68 - compact chunk decode uses palette indices, not spatial cell indices
+  ---
+  duration_ms: 167.449041
+  type: 'test'
+  ...
+# Subtest: compact chunk decode no longer grows dark pillars above the surface
+ok 69 - compact chunk decode no longer grows dark pillars above the surface
+  ---
+  duration_ms: 91.2845
+  type: 'test'
+  ...
+# Subtest: compact chunk decode rejects malformed payloads
+ok 70 - compact chunk decode rejects malformed payloads
+  ---
+  duration_ms: 0.088375
+  type: 'test'
+  ...
+# Subtest: JOIN is sent by the client on transport_open and carries the session id
+ok 71 - JOIN is sent by the client on transport_open and carries the session id
+  ---
+  duration_ms: 0.844667
+  type: 'test'
+  ...
+# Subtest: sendInput uses one sequence for both seq and inputSeq
+ok 72 - sendInput uses one sequence for both seq and inputSeq
+  ---
+  duration_ms: 0.271833
+  type: 'test'
+  ...
+# Subtest: WELCOME prefers the live server connection id over a resumed session id
+ok 73 - WELCOME prefers the live server connection id over a resumed session id
+  ---
+  duration_ms: 0.173708
+  type: 'test'
+  ...
+# Subtest: reconnect sends exactly one JOIN per transport open without duplicate handlers
+ok 74 - reconnect sends exactly one JOIN per transport open without duplicate handlers
+  ---
+  duration_ms: 0.464083
+  type: 'test'
+  ...
+# Subtest: transport close schedules reconnect and close() cancels it
+ok 75 - transport close schedules reconnect and close() cancels it
+  ---
+  duration_ms: 0.213417
+  type: 'test'
+  ...
+# Subtest: reconcile replays unacked inputs from an authoritative state and reports correction
+ok 76 - reconcile replays unacked inputs from an authoritative state and reports correction
+  ---
+  duration_ms: 2.714416
+  type: 'test'
+  ...
+# Subtest: reconcile with no server snapshot leaves the predicted state alone
+ok 77 - reconcile with no server snapshot leaves the predicted state alone
+  ---
+  duration_ms: 0.3375
+  type: 'test'
+  ...
+# Subtest: stale and duplicate server acks are ignored (never rewind or double-replay)
+ok 78 - stale and duplicate server acks are ignored (never rewind or double-replay)
+  ---
+  duration_ms: 0.338417
+  type: 'test'
+  ...
+# Subtest: a fully acked reconciler snaps to authority and clears pending inputs
+ok 79 - a fully acked reconciler snaps to authority and clears pending inputs
+  ---
+  duration_ms: 0.402167
+  type: 'test'
+  ...
+# Subtest: duplicate input sequences are not replayed twice
+ok 80 - duplicate input sequences are not replayed twice
+  ---
+  duration_ms: 0.33725
+  type: 'test'
+  ...
+# Subtest: interest diffs chunk entry, duplicate updates and chunk exit
+ok 81 - interest diffs chunk entry, duplicate updates and chunk exit
+  ---
+  duration_ms: 0.368167
+  type: 'test'
+  ...
+# Subtest: interest deduplicates keys and tracks players independently
+ok 82 - interest deduplicates keys and tracks players independently
+  ---
+  duration_ms: 0.391125
+  type: 'test'
+  ...
+# Subtest: rate limiter enforces max per sliding window and isolates keys
+ok 83 - rate limiter enforces max per sliding window and isolates keys
+  ---
+  duration_ms: 1.890417
+  type: 'test'
+  ...
+# Subtest: validateEdit checks bounds, block ids, distance and cooldown
+ok 84 - validateEdit checks bounds, block ids, distance and cooldown
+  ---
+  duration_ms: 24.079583
+  type: 'test'
+  ...
+# Subtest: authenticate resolves tokens from Maps/objects and rejects mismatches
+ok 85 - authenticate resolves tokens from Maps/objects and rejects mismatches
+  ---
+  duration_ms: 1.071917
+  type: 'test'
+  ...
+# Subtest: session store saves/loads isolated snapshots with schema versioning
+ok 86 - session store saves/loads isolated snapshots with schema versioning
+  ---
+  duration_ms: 0.709291
+  type: 'test'
+  ...
+# Subtest: session store rejects invalid snapshots, migrates legacy ones and clears sessions
+ok 87 - session store rejects invalid snapshots, migrates legacy ones and clears sessions
+  ---
+  duration_ms: 0.283167
+  type: 'test'
+  ...
+# Subtest: binary codec round-trips the small message subset
+ok 88 - binary codec round-trips the small message subset
+  ---
+  duration_ms: 0.851667
+  type: 'test'
+  ...
+# Subtest: binary codec rejects unsupported messages and malformed frames
+ok 89 - binary codec rejects unsupported messages and malformed frames
+  ---
+  duration_ms: 0.890042
+  type: 'test'
+  ...
+# Subtest: protocol messages are stamped with version 2
+ok 90 - protocol messages are stamped with version 2
+  ---
+  duration_ms: 2.039792
+  type: 'test'
+  ...
+# Subtest: entity packets preserve signed y and add mob/ai fields
+ok 91 - entity packets preserve signed y and add mob/ai fields
+  ---
+  duration_ms: 0.315084
+  type: 'test'
+  ...
+# Subtest: equipment is sent on change only
+ok 92 - equipment is sent on change only
+  ---
+  duration_ms: 23.239875
+  type: 'test'
+  ...
+# Subtest: binary codec emits v2 and accepts legacy v1 frames
+ok 93 - binary codec emits v2 and accepts legacy v1 frames
+  ---
+  duration_ms: 0.816291
+  type: 'test'
+  ...
+# Subtest: attack protocol helper emits the CMD shape the server handles
+ok 94 - attack protocol helper emits the CMD shape the server handles
+  ---
+  duration_ms: 1.71725
+  type: 'test'
+  ...
+# Subtest: PvP is inert by default: no damage, events or errors
+ok 95 - PvP is inert by default: no damage, events or errors
+  ---
+  duration_ms: 4.488541
+  type: 'test'
+  ...
+# Subtest: attacks reject unjoined targets, self-targets and out-of-range targets
+ok 96 - attacks reject unjoined targets, self-targets and out-of-range targets
+  ---
+  duration_ms: 1.186875
+  type: 'test'
+  ...
+# Subtest: cooldown is per attacker and invulnerability is per target
+ok 97 - cooldown is per attacker and invulnerability is per target
+  ---
+  duration_ms: 3.922666
+  type: 'test'
+  ...
+# Subtest: line of sight blocks solid and unknown voxels, water does not
+ok 98 - line of sight blocks solid and unknown voxels, water does not
+  ---
+  duration_ms: 1.849292
+  type: 'test'
+  ...
+# Subtest: a hit emits pvp_hit with ids/health/position; a kill emits pvp_kill and respawns without drops
+ok 99 - a hit emits pvp_hit with ids/health/position; a kill emits pvp_kill and respawns without drops
+  ---
+  duration_ms: 0.351709
+  type: 'test'
+  ...
+# Subtest: entity id and session id both resolve as attack targets
+ok 100 - entity id and session id both resolve as attack targets
+  ---
+  duration_ms: 0.383417
+  type: 'test'
+  ...
+# Subtest: normalizeSave migrates v1 object changes to the v4 array format
+ok 101 - normalizeSave migrates v1 object changes to the v4 array format
+  ---
+  duration_ms: 4.754875
+  type: 'test'
+  ...
+# Subtest: normalizeSave migrates v2/v3 to v4 without shifting coordinates
+ok 102 - normalizeSave migrates v2/v3 to v4 without shifting coordinates
+  ---
+  duration_ms: 0.6065
+  type: 'test'
+  ...
+# Subtest: v4 saves normalize equipment and settlement overrides with safe defaults
+ok 103 - v4 saves normalize equipment and settlement overrides with safe defaults
+  ---
+  duration_ms: 0.388875
+  type: 'test'
+  ...
+# Subtest: buildSavePayload writes every v4 field and survives a save/load round-trip
+ok 104 - buildSavePayload writes every v4 field and survives a save/load round-trip
+  ---
+  duration_ms: 0.260292
+  type: 'test'
+  ...
+# Subtest: selectSavedState restores every saved field when the seed matches
+ok 105 - selectSavedState restores every saved field when the seed matches
+  ---
+  duration_ms: 1.045291
+  type: 'test'
+  ...
+# Subtest: selectSavedState never reads saved fields from the boolean decision
+ok 106 - selectSavedState never reads saved fields from the boolean decision
+  ---
+  duration_ms: 0.099459
+  type: 'test'
+  ...
+# Subtest: selectSavedState accepts a seedless load as a save restore
+ok 107 - selectSavedState accepts a seedless load as a save restore
+  ---
+  duration_ms: 0.098541
+  type: 'test'
+  ...
+# Subtest: buildSavePayload writes survival state into the save
+ok 108 - buildSavePayload writes survival state into the save
+  ---
+  duration_ms: 1.061541
+  type: 'test'
+  ...
+# Subtest: sectionsForEdit covers the edit and its one-block face halo
+ok 109 - sectionsForEdit covers the edit and its one-block face halo
+  ---
+  duration_ms: 1.30125
+  type: 'test'
+  ...
+# Subtest: mesh job and mesh ids keep full chunks separate from sections
+ok 110 - mesh job and mesh ids keep full chunks separate from sections
+  ---
+  duration_ms: 0.087917
+  type: 'test'
+  ...
+# Subtest: a section result purges the stale full-chunk mesh
+ok 111 - a section result purges the stale full-chunk mesh
+  ---
+  duration_ms: 0.141375
+  type: 'test'
+  ...
+# Subtest: a section emits only faces owned by its own band
+ok 112 - a section emits only faces owned by its own band
+  ---
+  duration_ms: 6.451041
+  type: 'test'
+  ...
+# Subtest: a solid band crossing a section border emits no false cap
+ok 113 - a solid band crossing a section border emits no false cap
+  ---
+  duration_ms: 3.297208
+  type: 'test'
+  ...
+# Subtest: normalizeChunkKeys rejects malformed keys and honours the cap
+ok 114 - normalizeChunkKeys rejects malformed keys and honours the cap
+  ---
+  duration_ms: 2.1945
+  type: 'test'
+  ...
+# Subtest: snapshot ack advances only for inputs actually stepped
+ok 115 - snapshot ack advances only for inputs actually stepped
+  ---
+  duration_ms: 2.897334
+  type: 'test'
+  ...
+# Subtest: chunk subscriptions validate keys and respect the per-client cap
+ok 116 - chunk subscriptions validate keys and respect the per-client cap
+  ---
+  duration_ms: 3.342666
+  type: 'test'
+  ...
+# Subtest: block events reach only interested clients and never echo to the editor
+ok 117 - block events reach only interested clients and never echo to the editor
+  ---
+  duration_ms: 1.161459
+  type: 'test'
+  ...
+# Subtest: resume restores player, ack and interest while dropping stale input
+ok 118 - resume restores player, ack and interest while dropping stale input
+  ---
+  duration_ms: 0.334958
+  type: 'test'
+  ...
+# Subtest: repeated JOIN messages do not duplicate the player entity
+ok 119 - repeated JOIN messages do not duplicate the player entity
+  ---
+  duration_ms: 0.582625
+  type: 'test'
+  ...
+# Subtest: entity spawn and despawn follow chunk interest and exclude the local player
+ok 120 - entity spawn and despawn follow chunk interest and exclude the local player
+  ---
+  duration_ms: 1.021208
+  type: 'test'
+  ...
+# Subtest: layout is deterministic and all four settlement types occur
+ok 121 - layout is deterministic and all four settlement types occur
+  ---
+  duration_ms: 39.246791
+  type: 'test'
+  ...
+# Subtest: ocean biomes never host settlements
+ok 122 - ocean biomes never host settlements
+  ---
+  duration_ms: 2.190125
+  type: 'test'
+  ...
+# Subtest: footprint query and world-coordinate query agree with the cell layout
+ok 123 - footprint query and world-coordinate query agree with the cell layout
+  ---
+  duration_ms: 0.316959
+  type: 'test'
+  ...
+# Subtest: settlement blocks are supported, terrain-anchored and capped at y=24
+ok 124 - settlement blocks are supported, terrain-anchored and capped at y=24
+  ---
+  duration_ms: 139.050542
+  type: 'test'
+  ...
+# Subtest: terrain foundation failures produce no blocks
+ok 125 - terrain foundation failures produce no blocks
+  ---
+  duration_ms: 0.346542
+  type: 'test'
+  ...
+# Subtest: LOD thresholds are 2 chunks full, 4 chunks silhouette, then none
+ok 126 - LOD thresholds are 2 chunks full, 4 chunks silhouette, then none
+  ---
+  duration_ms: 0.072583
+  type: 'test'
+  ...
+# Subtest: pure building helpers return stable, supported block ids
+ok 127 - pure building helpers return stable, supported block ids
+  ---
+  duration_ms: 0.145875
+  type: 'test'
+  ...
+# Subtest: resident counts, roles, schedules and trade tables are deterministic
+ok 128 - resident counts, roles, schedules and trade tables are deterministic
+  ---
+  duration_ms: 1.593916
+  type: 'test'
+  ...
+# Subtest: decodeChanges handles array format
+ok 129 - decodeChanges handles array format
+  ---
+  duration_ms: 1.100166
+  type: 'test'
+  ...
+# Subtest: decodeChanges handles legacy object format
+ok 130 - decodeChanges handles legacy object format
+  ---
+  duration_ms: 0.092125
+  type: 'test'
+  ...
+# Subtest: survival state has sane defaults and survives a save round trip
+ok 131 - survival state has sane defaults and survives a save round trip
+  ---
+  duration_ms: 0.797875
+  type: 'test'
+  ...
+# Subtest: hunger drains over time and faster while sprinting
+ok 132 - hunger drains over time and faster while sprinting
+  ---
+  duration_ms: 1.828208
+  type: 'test'
+  ...
+# Subtest: starvation damages health and a well-fed player regenerates slowly
+ok 133 - starvation damages health and a well-fed player regenerates slowly
+  ---
+  duration_ms: 0.278125
+  type: 'test'
+  ...
+# Subtest: oxygen drains underwater, recovers in air, and drowning hurts
+ok 134 - oxygen drains underwater, recovers in air, and drowning hurts
+  ---
+  duration_ms: 1.886084
+  type: 'test'
+  ...
+# Subtest: fall damage applies only above the safe drop and honours the toggle
+ok 135 - fall damage applies only above the safe drop and honours the toggle
+  ---
+  duration_ms: 0.475625
+  type: 'test'
+  ...
+# Subtest: feed and applyDamage clamp to valid ranges
+ok 136 - feed and applyDamage clamp to valid ranges
+  ---
+  duration_ms: 0.243417
+  type: 'test'
+  ...
+# Subtest: same seed gives identical samples, different seed differs
+ok 137 - same seed gives identical samples, different seed differs
+  ---
+  duration_ms: 12.614666
+  type: 'test'
+  ...
+# Subtest: undergroundBlockAt returns null at and above y=0
+ok 138 - undergroundBlockAt returns null at and above y=0
+  ---
+  duration_ms: 0.130041
+  type: 'test'
+  ...
+# Subtest: bandForY covers all four band boundaries
+ok 139 - bandForY covers all four band boundaries
+  ---
+  duration_ms: 0.16675
+  type: 'test'
+  ...
+# Subtest: oreAtDepth never produces diamond above -25
+ok 140 - oreAtDepth never produces diamond above -25
+  ---
+  duration_ms: 4.36625
+  type: 'test'
+  ...
+# Subtest: a 96x96 scan finds a reachable entrance
+ok 141 - a 96x96 scan finds a reachable entrance
+  ---
+  duration_ms: 0.6625
+  type: 'test'
+  ...
+# Subtest: undergroundBlockAt stays inside the requested vertical range
+ok 142 - undergroundBlockAt stays inside the requested vertical range
+  ---
+  duration_ms: 4.679667
+  type: 'test'
+  ...
+# Subtest: undergroundSectionRange is deterministic and relative to minY
+ok 143 - undergroundSectionRange is deterministic and relative to minY
+  ---
+  duration_ms: 0.223292
+  type: 'test'
+  ...
+# Subtest: underground block definitions and palettes cover every generated id
+ok 144 - underground block definitions and palettes cover every generated id
+  ---
+  duration_ms: 0.130792
+  type: 'test'
+  ...
+# Subtest: ore blocks are defined as solid
+ok 145 - ore blocks are defined as solid
+  ---
+  duration_ms: 0.433792
+  type: 'test'
+  ...
+# Subtest: ore placement is deterministic and seed-sensitive
+ok 146 - ore placement is deterministic and seed-sensitive
+  ---
+  duration_ms: 7.482708
+  type: 'test'
+  ...
+# Subtest: ores generate only inside stone below surface
+ok 147 - ores generate only inside stone below surface
+  ---
+  duration_ms: 1316.28625
+  type: 'test'
+  ...
+# Subtest: caves are deterministic, underground, and do not breach surface or bedrock band
+ok 148 - caves are deterministic, underground, and do not breach surface or bedrock band
+  ---
+  duration_ms: 3181.158041
+  type: 'test'
+  ...
+# Subtest: small extra structure is deterministic, on solid surface, and not floating
+ok 149 - small extra structure is deterministic, on solid surface, and not floating
+  ---
+  duration_ms: 2829.76925
+  type: 'test'
+  ...
+# Subtest: water flow moves down then sideways and is blocked by solids
+ok 150 - water flow moves down then sideways and is blocked by solids
+  ---
+  duration_ms: 0.736
+  type: 'test'
+  ...
+1..150
+# tests 150
+# suites 0
+# pass 150
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7894.211042

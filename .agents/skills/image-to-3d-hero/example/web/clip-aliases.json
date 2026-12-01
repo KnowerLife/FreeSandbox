@@ -1,0 +1,11 @@
+{
+  "note": "Which clip name plays which role. First match wins, case-insensitive, checked in this order.",
+  "roles": ["idle", "walk", "run", "jump", "action"],
+  "patterns": {
+    "idle": ["^idle$", "idle", "breath", "stand"],
+    "walk": ["^walk$", "walk"],
+    "run": ["^run$", "sprint", "run", "jog"],
+    "jump": ["^jump$", "jump"],
+    "action": ["^action$", "wave", "attack", "punch", "slash", "cast", "emote", "interact", "kick"]
+  }
+}

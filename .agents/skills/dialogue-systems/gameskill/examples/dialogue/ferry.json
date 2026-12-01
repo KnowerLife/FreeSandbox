@@ -1,0 +1,97 @@
+{
+  "start": "greet",
+  "vars": {
+    "gold": 60,
+    "met_oren": false,
+    "oren_trust": 0,
+    "crossed": false
+  },
+  "nodes": {
+    "greet": {
+      "speaker": "Oren",
+      "line": "DLG_OREN_GREET",
+      "set": {
+        "met_oren": true
+      },
+      "choices": [
+        {
+          "text": "OPT_PAY",
+          "to": "paid",
+          "if": "gold >= 40",
+          "set": {
+            "gold": "gold - 40"
+          }
+        },
+        {
+          "text": "OPT_HELP",
+          "to": "help",
+          "if": "not crossed"
+        },
+        {
+          "text": "OPT_ASK_RIVER",
+          "to": "river"
+        },
+        {
+          "text": "OPT_LEAVE",
+          "to": "end"
+        }
+      ]
+    },
+    "river": {
+      "speaker": "Oren",
+      "line": "DLG_OREN_RIVER",
+      "set": {
+        "oren_trust": "oren_trust + 1"
+      },
+      "next": "greet"
+    },
+    "help": {
+      "speaker": "Oren",
+      "line": "DLG_OREN_HELP",
+      "choices": [
+        {
+          "text": "OPT_HELP_YES",
+          "to": "crossing",
+          "set": {
+            "oren_trust": "oren_trust + 2"
+          }
+        },
+        {
+          "text": "OPT_HELP_NO",
+          "to": "greet"
+        }
+      ]
+    },
+    "paid": {
+      "speaker": "Oren",
+      "line": "DLG_OREN_PAID",
+      "next": "crossing"
+    },
+    "crossing": {
+      "speaker": "",
+      "line": "DLG_CROSSING",
+      "set": {
+        "crossed": true
+      },
+      "choices": [
+        {
+          "text": "OPT_THANK",
+          "to": "farewell_warm",
+          "if": "oren_trust >= 2"
+        },
+        {
+          "text": "OPT_NOD",
+          "to": "end"
+        }
+      ]
+    },
+    "farewell_warm": {
+      "speaker": "Oren",
+      "line": "DLG_OREN_WARM",
+      "next": "end"
+    },
+    "end": {
+      "end": true
+    }
+  }
+}

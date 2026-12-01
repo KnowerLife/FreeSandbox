@@ -1,0 +1,34 @@
+{
+  "engine": "Node 22 + Canvas 2D in headless Chrome",
+  "env": [
+    "Node 22 standard library only (built-in WebSocket for the DevTools protocol), no npm packages",
+    "Google Chrome headless=new, driven over the DevTools protocol"
+  ],
+  "runs": [
+    {
+      "name": "Tidepool Hop sim and metrics, lint of a broken round, a draft round with two regressions FAILs, round 1 PASSes in --strict, every change needed, tune and table output; the round applied in headless Chrome (arrow, bot clears, keyboard), no console errors",
+      "cwd": "../original",
+      "cmd": ["node", "test/run_tests.mjs"]
+    }
+  ],
+  "screenshot": {
+    "name": "Tidepool Hop, our original one-level platformer, after round 1: mid-jump with the arrow to the shell",
+    "cwd": ".",
+    "file": "screenshot.png",
+    "cmd": ["node", "../original/test/run_tests.mjs", "--shot", "screenshot.png"]
+  },
+  "triggers": {
+    "positive": [
+      "Players say my platformer's jump feels floaty and they didn't know where to go, what should I change first?",
+      "I made the first version of my game with Codex, here is the playtest feedback, plan the next iteration",
+      "Sort this feedback into gameplay, UI and feel problems and make sure my fixes don't break anything"
+    ],
+    "negative": [
+      "Make a Steam trailer for my game",
+      "Write the store page description for my game"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: turn playtest feedback into a small, classed, measured round of tune changes with regression checks. Building the first version stays with one-sentence-to-game and mechanic skills; feel recipes for a genre stay with feel skills."
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "headings": ["Core Loop", "Mechanics", "Economy", "Success Metrics", "Assumptions", "Open Questions"],
+  "mechanics": [
+    {
+      "name": "Carry Light",
+      "purpose": "Ferry a resource.",
+      "player_experience_goal": "Feel responsible.",
+      "inputs": ["move"],
+      "outputs": ["flag"],
+      "edge_cases": ["dims to zero"],
+      "failure_states": ["drops light"],
+      "playtested": false
+    }
+  ],
+  "economy": {
+    "start": 5,
+    "variables": [
+      {"name": "light_units", "value": "[PLACEHOLDER]", "rationale": "Tuned in playtest.", "playtested": false}
+    ],
+    "paths": [
+      [{"delta": -3}, {"delta": -3}]
+    ]
+  }
+}

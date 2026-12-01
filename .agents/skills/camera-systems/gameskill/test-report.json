@@ -1,0 +1,187 @@
+{
+  "slug": "camera-systems",
+  "skill": "camera-systems",
+  "upstream": "gamedev-skills/awesome-gamedev-agent-skills@19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9",
+  "upstreamSha": "19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9",
+  "date": "2026-10-30",
+  "engine": "Godot 4.7.2",
+  "env": [
+    "Node v22.23.4",
+    "Godot 4.7.2-stable (linux x86_64), headless, pure camera math",
+    "xvfb + OpenGL 3 (gl_compatibility) for the screenshot"
+  ],
+  "trigger": "static",
+  "passed": 31,
+  "total": 31,
+  "commands": [
+    "(cd examples && {godot} --headless --path . -s tests/run_tests.gd)",
+    "(cd examples && xvfb-run -a -s -screen 0 1280x720x24 {godot} --path . --rendering-driver opengl3 --resolution 640x360 -s tests/screenshot.gd)"
+  ],
+  "checks": [
+    {
+      "criterion": "trigger",
+      "name": "SKILL.md description says when to use it",
+      "pass": true,
+      "detail": "Build game cameras that feel good — 2D follow with a deadzone, look-ahead, smoothing, and level-bounds clamping; 3D thir"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Make a 2D camera follow with a deadzone and look-ahead\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 5"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Build a third-person orbit camera with collision\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 5"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Frame multiple targets with camera zoom and add camera shake\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 3"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Build a deckbuilder card game\"",
+      "pass": true,
+      "detail": "rank 4/117, overlap 0"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Make footsteps vary in pitch\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 0"
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: fps_independence",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: smooth_factor_range",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: smooth_factor_dt",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: deadzone_holds",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: deadzone_overflow",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: clamp_view_min",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: clamp_view_max",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: clamp_small_level",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: lookahead_eased",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: orbit_behind",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: orbit_pitch_clamp",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: orbit_collision_pullin",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: orbit_no_hit",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: fp_pitch_clamp",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: framing_center",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: framing_zoom",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: shake_decays",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: shake_seeded",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: shake_amplitude",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "output",
+      "name": "screenshot screenshot.png rendered",
+      "pass": true
+    },
+    {
+      "criterion": "output",
+      "name": "self-check list has at least 3 items",
+      "pass": true,
+      "detail": "5 items"
+    },
+    {
+      "criterion": "single",
+      "name": "one job per skill (reviewed)",
+      "pass": true,
+      "detail": "One job: game cameras (2D follow, deadzone, look-ahead, smoothing, bounds, 3D orbit, first-person look, framing, shake). Player movement is handed to controller skills."
+    },
+    {
+      "criterion": "bilingual",
+      "name": "English SKILL.md from upstream",
+      "pass": true
+    },
+    {
+      "criterion": "bilingual",
+      "name": "Chinese guide written",
+      "pass": true,
+      "detail": "1007 chars"
+    }
+  ]
+}

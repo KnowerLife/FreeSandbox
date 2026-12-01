@@ -1,0 +1,6 @@
+{"targets": {"player_damage_base": [90, 110], "enemy_hp_t1": [200, 300]},
+ "values": {"player_damage_base": 100, "enemy_hp_t1": 240},
+ "combat": [{"name": "sword", "damage": 30, "rate": 1.2, "range": 1.5, "cost": 0},
+            {"name": "bow", "damage": 18, "rate": 1.5, "range": 12, "cost": 1}],
+ "economy": {"faucets": {"quests": 300, "drops": 120}, "sinks": {"repairs": 150, "shop": 200}},
+ "progression": {"xp_per_level": [100, 150, 220, 320, 450, 620], "power_per_level": [10, 14, 18, 23, 28, 34, 40]}}

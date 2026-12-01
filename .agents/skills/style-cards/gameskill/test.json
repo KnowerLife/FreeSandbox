@@ -1,0 +1,34 @@
+{
+  "engine": "Blender 5.2.3 LTS (background, Workbench, glTF) + Python 3 standard library",
+  "env": [
+    "Python 3 standard library only for cards, the PNG checker and pixelize.py",
+    "Blender 5.2.3 LTS (linux x64), background mode, no add-ons, for the example and the GLB checker"
+  ],
+  "runs": [
+    {
+      "name": "16 cards, checkers, and one lighthouse switched between pixel-32, low-poly-flat and voxel-chunky",
+      "cwd": "../original",
+      "cmd": ["env", "BLENDER={blender}", "python3", "test/run_tests.py"]
+    }
+  ],
+  "screenshot": {
+    "name": "one subject, three cards",
+    "cwd": ".",
+    "file": "screenshot.png",
+    "cmd": ["cp", "../original/shots/style-switch.png", "screenshot.png"]
+  },
+  "triggers": {
+    "positive": [
+      "Write a style guide for my game's art so every asset looks consistent",
+      "Show me my game's props in pixel art, low-poly and voxel so I can pick a style",
+      "My AI-generated assets all look different, how do I keep one art style?"
+    ],
+    "negative": [
+      "Set up a multiplayer lobby in Godot",
+      "Write a save system for my RPG"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: define an art style as measurable limits, check assets against them, and switch styles by switching the card. Making the assets themselves is left to the art skills (pixelfx, codixel, construct, Blender skills)."
+  }
+}

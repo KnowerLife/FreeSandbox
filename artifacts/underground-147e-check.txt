@@ -1,0 +1,15 @@
+PASS underground generation is deterministic for the seed - 10764 blocks
+PASS a different seed changes the underground - 10289 blocks
+PASS generated voxels stay inside -32..23 and use known block ids - outOfRange=0, unknown=0
+PASS the chunk contains real negative-y data - 8180 blocks below y=0
+PASS compact chunk payload round-trips negative-y blocks - minY=-32, decoded=8180
+PASS a reachable surface entrance reaches at least y=-12 - (-44,20) type=shaft, surfaceY=7, open=12
+PASS only the exact entrance column is open - neighbour=null
+PASS entrance query remains worker-safe - block=deepstone
+PASS no floating solid blocks in the sampled underground - 5 chunks, floating=0
+PASS world sections cover the full -32..23 range - -4,-3,-2,-1,0,1,2
+PASS mesh bands translate without colliding with the full-chunk id - u0..u6
+PASS all four negative-y sections produce in-band greedy-mesh geometry (boundary faces included) - s-4/u0:1088v@y-32..-24 s-3/u1:56v@y-24..-16 s-2/u2:84v@y-16..-8 s-1/u3:192v@y-8..0
+Wrote artifacts/underground-147e.json
+
+UNDERGROUND_PASS

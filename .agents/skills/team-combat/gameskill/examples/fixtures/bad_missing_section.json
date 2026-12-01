@@ -1,0 +1,16 @@
+{
+  "feature": "lantern-moth-parry",
+  "team_size": "small",
+  "ai_involved": false,
+  "engine_name": "godot",
+  "automation": "guided",
+  "workflow": "standard",
+  "has_numeric_rules": true,
+  "design_doc": {
+    "sections": ["Summary", "Overview", "Detailed Design", "Edge Cases",
+                 "Dependencies"]
+  },
+  "phase_results": [
+    {"id": 1, "blocked": false}
+  ]
+}

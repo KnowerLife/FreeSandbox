@@ -1,0 +1,141 @@
+{
+  "ok": true,
+  "seed": 1337,
+  "results": [
+    {
+      "ok": true,
+      "name": "layout is deterministic for the seed",
+      "detail": "cell=(3,-2), type=town"
+    },
+    {
+      "ok": true,
+      "name": "a different seed changes the layout",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "all four settlement types occur",
+      "detail": "{\"hamlet\":154,\"village\":135,\"town\":136,\"city\":151}"
+    },
+    {
+      "ok": true,
+      "name": "type rolls follow the 25% thresholds within sampling error",
+      "detail": "{\"hamlet\":0.267,\"village\":0.234,\"town\":0.236,\"city\":0.262}"
+    },
+    {
+      "ok": true,
+      "name": "hamlet district count in range",
+      "detail": "1"
+    },
+    {
+      "ok": true,
+      "name": "hamlet has valid building lots",
+      "detail": "3 lots"
+    },
+    {
+      "ok": true,
+      "name": "village district count in range",
+      "detail": "1"
+    },
+    {
+      "ok": true,
+      "name": "village has valid building lots",
+      "detail": "6 lots"
+    },
+    {
+      "ok": true,
+      "name": "town district count in range",
+      "detail": "2"
+    },
+    {
+      "ok": true,
+      "name": "town has valid building lots",
+      "detail": "6 lots"
+    },
+    {
+      "ok": true,
+      "name": "city district count in range",
+      "detail": "2"
+    },
+    {
+      "ok": true,
+      "name": "city has valid building lots",
+      "detail": "7 lots"
+    },
+    {
+      "ok": true,
+      "name": "ocean cells never host settlement blocks",
+      "detail": "violations=0"
+    },
+    {
+      "ok": true,
+      "name": "the real generator emits blocks for every settlement type",
+      "detail": "{\"hamlet\":1154,\"village\":1643,\"town\":5043,\"city\":4895}"
+    },
+    {
+      "ok": true,
+      "name": "generated settlement blocks are terrain-anchored (no floating solids)",
+      "detail": "12735 solid blocks checked, floating=0"
+    },
+    {
+      "ok": true,
+      "name": "settlement queries only use registered block ids",
+      "detail": "bad=0"
+    },
+    {
+      "ok": true,
+      "name": "resident spawn descriptors are deterministic and populated",
+      "detail": "8 residents"
+    },
+    {
+      "ok": true,
+      "name": "residents sit inside their cell and have valid trade tables",
+      "detail": "8 checked"
+    },
+    {
+      "ok": true,
+      "name": "resident schedules send everyone to market by day and home/watch by night",
+      "detail": "2 night guards"
+    },
+    {
+      "ok": true,
+      "name": "trade offers resolve into give/want/count triples",
+      "detail": "8 offers"
+    },
+    {
+      "ok": true,
+      "name": "settlement LOD is full within 2 chunks, silhouette to 4, skipped beyond",
+      "detail": "0,0,0,1,1,2"
+    }
+  ],
+  "counts": {
+    "hamlet": 154,
+    "village": 135,
+    "town": 136,
+    "city": 151
+  },
+  "shares": {
+    "hamlet": 0.267,
+    "village": 0.234,
+    "town": 0.236,
+    "city": 0.262
+  },
+  "settlementCounts": {
+    "hamlet": 1154,
+    "village": 1643,
+    "town": 5043,
+    "city": 4895
+  },
+  "blocksChecked": 12735,
+  "floatingCount": 0,
+  "firstFloating": null,
+  "residents": 8,
+  "lodSamples": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    2
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "engine": "agent skill (design docs), no engine",
+  "env": [
+    "Python 3.13 (no third-party packages; Pillow only for the screenshot)",
+    "no agent run: the checks cover the skill's rules as code on our own fixtures"
+  ],
+  "runs": [
+    {
+      "name": "rules as code",
+      "cwd": "examples",
+      "cmd": [
+        "python3",
+        "tests/run_rules.py"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "python3",
+      "tests/card.py",
+      "monetization: ethics and economy rules",
+      "../screenshot.png",
+      "--",
+      "python3",
+      "tests/run_rules.py"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "Design a battle pass for my free-to-play shooter",
+      "Design an in-game economy with IAPs and a cosmetic shop for my free-to-play game",
+      "Review my cosmetic shop pricing for predatory mechanics"
+    ],
+    "negative": [
+      "Write the core game loop in pygame",
+      "Make a Steam launch checklist for my game"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: produce and check the monetization spec, then hand game design, launch checks, and CCGS launch items to sibling skills."
+  }
+}

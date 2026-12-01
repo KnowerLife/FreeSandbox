@@ -1,0 +1,55 @@
+{
+  "engine": "Godot 4.7.2",
+  "env": [
+    "Godot 4.7.2-stable (linux x86_64), headless, GDScript 2 static typing",
+    "xvfb + OpenGL 3 (gl_compatibility) for the screenshot"
+  ],
+  "runs": [
+    {
+      "name": "headless checks",
+      "cwd": "examples",
+      "cmd": [
+        "{godot}",
+        "--headless",
+        "--path",
+        ".",
+        "-s",
+        "tests/run_tests.gd"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "xvfb-run",
+      "-a",
+      "-s",
+      "-screen 0 1280x720x24",
+      "{godot}",
+      "--path",
+      ".",
+      "--rendering-driver",
+      "opengl3",
+      "--resolution",
+      "640x360",
+      "-s",
+      "tests/screenshot.gd"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "Write idiomatic GDScript for Godot 4.7 with static typing and @export",
+      "My .gd script uses yield and export var, port it to Godot 4.x",
+      "Connect a signal and await it in GDScript instead of polling"
+    ],
+    "negative": [
+      "How should I structure my scene tree and autoloads in Godot?",
+      "Compose a sad piano track for the game over screen"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: write and fix GDScript 2.0 language code (typing, lifecycle, annotations, signals, await, 3.x to 4.x changes), handing scene structure to godot-nodes-scenes and signal architecture to godot-signals-groups."
+  }
+}

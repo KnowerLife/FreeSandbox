@@ -1,0 +1,30 @@
+{
+  "game": "tidepool-hop/metrics.js",
+  "playtest": "3 players on build v1, 2026-11-09",
+  "items": [
+    {
+      "id": "F1",
+      "said": "Jumping feels floaty, like the crab is on the moon.",
+      "class": "feel",
+      "why": "The arc takes 0.5 s to peak; snappy platformers peak in about 0.3 s. Faster run keeps the jump covering ground.",
+      "change": { "feel.gravity": 1400, "feel.jumpVel": 440, "feel.runSpeed": 150 },
+      "check": { "metric": "feel.apexTime", "between": [0.28, 0.4] }
+    },
+    {
+      "id": "F2",
+      "said": "I pressed jump right at the edge and nothing happened.",
+      "class": "feel",
+      "why": "No coyote time or jump buffer: a press a few frames late or early is dropped.",
+      "change": { "feel.coyote": 0.1, "feel.buffer": 0.1 },
+      "check": { "metric": "feel.edgeJump", "is": true }
+    },
+    {
+      "id": "U1",
+      "said": "I didn't know which way to go at first.",
+      "class": "ui",
+      "why": "The shell is off screen at the start and nothing points to it.",
+      "change": { "hud.goalArrow": true },
+      "check": { "metric": "ui.goalGuided", "is": true }
+    }
+  ]
+}

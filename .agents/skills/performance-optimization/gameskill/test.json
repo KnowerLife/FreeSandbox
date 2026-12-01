@@ -1,0 +1,66 @@
+{
+  "engine": "Godot 4.7.2",
+  "env": [
+    "Godot 4.7.2-stable (linux x86_64)",
+    "xvfb + OpenGL 3 (gl_compatibility): draw-call counts need a real renderer"
+  ],
+  "runs": [
+    {
+      "name": "profiling, pooling and draw-call checks (xvfb)",
+      "cwd": "examples",
+      "cmd": [
+        "xvfb-run",
+        "-a",
+        "-s",
+        "-screen 0 1280x720x24",
+        "{godot}",
+        "--path",
+        ".",
+        "--rendering-driver",
+        "opengl3",
+        "--audio-driver",
+        "Dummy",
+        "--resolution",
+        "640x360",
+        "-s",
+        "tests/run_tests.gd"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "xvfb-run",
+      "-a",
+      "-s",
+      "-screen 0 1280x720x24",
+      "{godot}",
+      "--path",
+      ".",
+      "--rendering-driver",
+      "opengl3",
+      "--audio-driver",
+      "Dummy",
+      "--resolution",
+      "640x360",
+      "-s",
+      "tests/screenshot.gd"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "My game stutters, how do I profile and find the bottleneck?",
+      "Too many draw calls from sprites, how do I batch them?",
+      "Add object pooling for bullets to stop GC spikes"
+    ],
+    "negative": [
+      "Build a utility AI for villagers",
+      "Write a sokoban push rule"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: measuring and fixing frame-time problems (budgets, profilers, pooling, draw calls, allocations). Engine-specific deep dives are left to engine skills."
+  }
+}

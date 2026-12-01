@@ -1,0 +1,8 @@
+[
+  {
+    "file": "SKILL.md",
+    "find": "description: \"Structured playtest report template, or turn existing playtest notes into structured feedback.\"",
+    "replace": "description: \"Use when planning a playtest session or turning raw playtest notes into findings. Structured playtest report template, or turn existing playtest notes into structured feedback.\"",
+    "why": "The description did not say when to use the skill, which agents rely on to pick it. Added a leading 'Use when …' sentence taken from what the skill body already covers; the author's text follows unchanged."
+  }
+]

@@ -1,0 +1,167 @@
+{
+  "slug": "game-feel",
+  "skill": "game-feel",
+  "upstream": "gamedev-skills/awesome-gamedev-agent-skills@184b72be02884f782a0058f2eeae2ce4277453e4",
+  "upstreamSha": "184b72be02884f782a0058f2eeae2ce4277453e4",
+  "date": "2026-10-28",
+  "engine": "Godot 4.7.2",
+  "env": [
+    "Node v22.11.0",
+    "Godot 4.7.2-stable (linux x86_64)",
+    "xvfb + OpenGL 3 (gl_compatibility) for the screenshot"
+  ],
+  "trigger": "static",
+  "passed": 27,
+  "total": 27,
+  "commands": [
+    "(cd examples && {godot} --headless --path . -s tests/run_tests.gd)",
+    "(cd examples && xvfb-run -a -s -screen 0 1280x720x24 {godot} --path . --rendering-driver opengl3 --resolution 640x360 -s tests/screenshot.gd)"
+  ],
+  "checks": [
+    {
+      "criterion": "trigger",
+      "name": "SKILL.md description says when to use it",
+      "pass": true,
+      "detail": "Add \"juice\" and game feel that makes actions satisfying — screen shake, hit-stop/freeze frames, tweened/eased motion, sq"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Make the sword hits feel punchy with screen shake and hit stop\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 6"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Add juice: squash and stretch when the player lands\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 3"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"My game feels flat, add impact feedback and easing to pickups\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 5"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Set up save slots with autosave\"",
+      "pass": true,
+      "detail": "rank 10/117, overlap 0"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Set up physics collision layers and masks for my rigid bodies\"",
+      "pass": true,
+      "detail": "rank 19/117, overlap 1"
+    },
+    {
+      "criterion": "runs",
+      "name": "headless game-feel checks: trauma adds up and clamps at 1",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless game-feel checks: roll is enabled (ignore_rotation off)",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless game-feel checks: shake stays within max_offset",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless game-feel checks: trauma decays to zero in about 1/decay seconds",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless game-feel checks: shake follows a steady wave, not per-frame random noise",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless game-feel checks: shake is quadratic in trauma (small hits barely move)",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless game-feel checks: hit-stop drops time scale",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless game-feel checks: time scale restores after ~80 ms of real time",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless game-feel checks: newer hit-stop owns the restore",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless game-feel checks: time scale is 1 afterwards",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless game-feel checks: pop squashes instantly",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless game-feel checks: TRANS_BACK overshoots past 1 on the squashed axis",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless game-feel checks: pop settles at scale 1",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless game-feel checks: large hit adds more trauma than small",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless game-feel checks: only large hits flash and spawn the most particles",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless game-feel checks: exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "output",
+      "name": "screenshot screenshot.png rendered",
+      "pass": true
+    },
+    {
+      "criterion": "output",
+      "name": "self-check list has at least 3 items",
+      "pass": true,
+      "detail": "5 items"
+    },
+    {
+      "criterion": "single",
+      "name": "one job per skill (reviewed)",
+      "pass": true,
+      "detail": "One job: feedback that makes actions feel good (shake, hit-stop, easing, squash and stretch, tiered bundles). Camera rigs and audio mixing are referenced to sibling skills."
+    },
+    {
+      "criterion": "bilingual",
+      "name": "English SKILL.md from upstream",
+      "pass": true
+    },
+    {
+      "criterion": "bilingual",
+      "name": "Chinese guide written",
+      "pass": true,
+      "detail": "709 chars"
+    }
+  ]
+}

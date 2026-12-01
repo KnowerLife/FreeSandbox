@@ -1,0 +1,235 @@
+{
+  "slug": "ccgs-prototype",
+  "skill": "prototype",
+  "upstream": "Donchitos/Claude-Code-Game-Studios@05ad7c8a5b8aa2aa86bbd3439ae7cf7295cac418",
+  "upstreamSha": "05ad7c8a5b8aa2aa86bbd3439ae7cf7295cac418",
+  "patches": {
+    "count": 1,
+    "sha256": "0c1edd886245e79c4530087771b4a83607fcba401aee553578aab8664f759723"
+  },
+  "date": "2026-10-28",
+  "engine": "Claude Code skill (CCGS), no engine",
+  "env": [
+    "Node v22.11.0",
+    "bash 5.2, Python 3.13 (no third-party packages; Pillow only for the screenshot)",
+    "install simulated in a scratch git project, as .claude/skills/<name>/",
+    "no agent run: the checks cover install, the helper call and the skill's decision rules"
+  ],
+  "trigger": "static",
+  "passed": 38,
+  "total": 38,
+  "commands": [
+    "(cd examples && python3 tests/check_install.py tests/config.json)",
+    "(cd examples && python3 tests/card.py ccgs prototype: install checks ../screenshot.png -- python3 tests/check_install.py tests/config.json)"
+  ],
+  "checks": [
+    {
+      "criterion": "trigger",
+      "name": "SKILL.md description says when to use it",
+      "pass": true,
+      "detail": "\"Use when testing a game concept with a quick throwaway prototype before writing GDDs. Concept prototype before GDDs — t"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Build a quick throwaway prototype to test if my core mechanic is fun\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 4"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Should I PROCEED, PIVOT or KILL this game concept? Prototype it first\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 5"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Make a one-day concept prototype before writing the GDD\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 5"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Export my Godot game to the web\"",
+      "pass": true,
+      "detail": "rank 31/117, overlap 0"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Tune the mass and damping of my rigid bodies\"",
+      "pass": true,
+      "detail": "rank 6/117, overlap 0"
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: frontmatter name matches the folder",
+      "pass": true,
+      "detail": "prototype"
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: description is set and under 1024 characters",
+      "pass": true,
+      "detail": "226"
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: allowed-tools lists the helper call",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: the allowed-tools path pattern names the install folder",
+      "pass": true,
+      "detail": "install as .claude/skills/prototype/"
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: every references/*.md that SKILL.md points to is in the folder",
+      "pass": true,
+      "detail": "10 referenced, missing []"
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: SKILL.md has one dynamic-context command",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: installed alone, the context command fails (helper missing)",
+      "pass": true,
+      "detail": "exit 127"
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: with upstream-support merged, the context command exits 0",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: with no project.yaml it falls back to the documented defaults",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: default review_mode resolves to solo",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: default automation resolves to collaborative",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: default workflow resolves to minimal",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: every .claude/docs and hooks file the skill reads is present",
+      "pass": true,
+      "detail": "5 files, missing []"
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: solo review skips the creative-director gate (no CCGS agents needed)",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: prototype-report.md has heading 'Hypothesis'",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: prototype-report.md has heading 'Riskiest Assumption Tested'",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: prototype-report.md has heading 'Result'",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: prototype-report.md has heading 'Recommendation",
+      "pass": true,
+      "detail": "[PROCEED / PIVOT / KILL / NOT ASSESSED'"
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: sample sample-prototype-report.md has 'Hypothesis'",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: sample sample-prototype-report.md has 'Riskiest Assumption Tested'",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: sample sample-prototype-report.md has 'Approach'",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: sample sample-prototype-report.md has 'Result'",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: sample sample-prototype-report.md has 'Metrics'",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: sample sample-prototype-report.md has 'Recommendation:'",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: sample sample-prototype-report.md has 'Lessons Learned'",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: sample sample-prototype-report.md states one allowed verdict",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "output",
+      "name": "screenshot screenshot.png rendered",
+      "pass": true
+    },
+    {
+      "criterion": "output",
+      "name": "self-check list has at least 3 items",
+      "pass": true,
+      "detail": "6 items"
+    },
+    {
+      "criterion": "single",
+      "name": "one job per skill (reviewed)",
+      "pass": true,
+      "detail": "One job: a time-boxed concept prototype that ends in a PROCEED / PIVOT / KILL / NOT ASSESSED verdict. Full-loop validation is handed to /vertical-slice."
+    },
+    {
+      "criterion": "bilingual",
+      "name": "English SKILL.md from upstream",
+      "pass": true
+    },
+    {
+      "criterion": "bilingual",
+      "name": "Chinese guide written",
+      "pass": true,
+      "detail": "1389 chars"
+    }
+  ]
+}

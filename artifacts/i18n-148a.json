@@ -1,0 +1,294 @@
+{
+  "version": "148a",
+  "ok": true,
+  "checks": [
+    {
+      "name": "key-parity",
+      "ok": true,
+      "enCount": 398,
+      "ruCount": 398,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "name": "ru-plural-categories",
+      "ok": true,
+      "invalid": []
+    },
+    {
+      "name": "russian-text",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "name": "ru-plural-resolution",
+      "ok": true,
+      "results": [
+        {
+          "count": 1,
+          "expectedCategory": "one",
+          "actualCategory": "one",
+          "helperCategory": "one",
+          "expectedMessage": "1 изменение",
+          "actualMessage": "1 изменение",
+          "ok": true
+        },
+        {
+          "count": 2,
+          "expectedCategory": "few",
+          "actualCategory": "few",
+          "helperCategory": "few",
+          "expectedMessage": "2 изменения",
+          "actualMessage": "2 изменения",
+          "ok": true
+        },
+        {
+          "count": 5,
+          "expectedCategory": "many",
+          "actualCategory": "many",
+          "helperCategory": "many",
+          "expectedMessage": "5 изменений",
+          "actualMessage": "5 изменений",
+          "ok": true
+        },
+        {
+          "count": 11,
+          "expectedCategory": "many",
+          "actualCategory": "many",
+          "helperCategory": "many",
+          "expectedMessage": "11 изменений",
+          "actualMessage": "11 изменений",
+          "ok": true
+        },
+        {
+          "count": 21,
+          "expectedCategory": "one",
+          "actualCategory": "one",
+          "helperCategory": "one",
+          "expectedMessage": "21 изменение",
+          "actualMessage": "21 изменение",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "placeholders",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "name": "detect-locale",
+      "ok": true,
+      "results": [
+        {
+          "name": "url-lang-overrides-saved-en",
+          "expected": "ru",
+          "actual": "ru",
+          "ok": true
+        },
+        {
+          "name": "saved-ru-overrides-browser-en-US",
+          "expected": "ru",
+          "actual": "ru",
+          "ok": true
+        },
+        {
+          "name": "unsupported-falls-back-to-en",
+          "expected": "en",
+          "actual": "en",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "registry",
+      "ok": true,
+      "results": [
+        {
+          "name": "baseLocale('ru-RU')",
+          "expected": "ru",
+          "actual": "ru",
+          "ok": true
+        },
+        {
+          "name": "fallbackChain('ru')",
+          "expected": [
+            "ru",
+            "en"
+          ],
+          "actual": [
+            "ru",
+            "en"
+          ],
+          "ok": true
+        },
+        {
+          "name": "fallbackChain('en')",
+          "expected": [
+            "en"
+          ],
+          "actual": [
+            "en"
+          ],
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "static-html-keys",
+      "ok": true,
+      "count": 142,
+      "keys": [
+        "crafting.title",
+        "home.badge",
+        "home.footer",
+        "home.install",
+        "home.language",
+        "home.languageAria",
+        "home.lead",
+        "home.newSeed",
+        "home.play",
+        "home.previewAria",
+        "home.seedAria",
+        "home.seedLabel",
+        "home.statCross",
+        "home.statCrossHint",
+        "home.statPixel",
+        "home.statPixelHint",
+        "home.statSave",
+        "home.statSaveHint",
+        "home.title",
+        "hud.airLabel",
+        "hud.canvasAria",
+        "hud.capture",
+        "hud.controls",
+        "hud.foodLabel",
+        "hud.gameAria",
+        "hud.hotbar",
+        "hud.hpLabel",
+        "hud.inventoryAria",
+        "hud.minimapAria",
+        "hud.released",
+        "hud.seedDisplayAria",
+        "hud.spawn",
+        "hud.statusAria",
+        "hud.survivalAria",
+        "hud.title",
+        "hud.touchAria",
+        "hud.viewFirst",
+        "hud.viewFirstAria",
+        "inventory.allItems",
+        "inventory.close",
+        "inventory.closeAria",
+        "inventory.craftAria",
+        "inventory.craftGear",
+        "inventory.detailsAria",
+        "inventory.eatOne",
+        "inventory.equippedAria",
+        "inventory.filtersAria",
+        "inventory.help",
+        "inventory.importAria",
+        "inventory.inspectHint",
+        "inventory.noSelection",
+        "inventory.noSelectionHint",
+        "inventory.ownedAria",
+        "inventory.ownedGear",
+        "inventory.ownedOnly",
+        "inventory.profile",
+        "inventory.propertiesAria",
+        "inventory.search",
+        "inventory.searchAria",
+        "inventory.searchPlaceholder",
+        "inventory.selectForHotbar",
+        "inventory.slotsAria",
+        "inventory.sort",
+        "inventory.sortAria",
+        "inventory.sortCount",
+        "inventory.sortCountAria",
+        "inventory.sortDefault",
+        "inventory.sortName",
+        "inventory.sortNameAria",
+        "inventory.sortReset",
+        "inventory.sortResetAria",
+        "inventory.sortType",
+        "inventory.sortTypeAria",
+        "inventory.tabCrafting",
+        "inventory.tabEquipment",
+        "inventory.tabInventory",
+        "inventory.tabsAria",
+        "inventory.title",
+        "meta.title",
+        "pause.crafting",
+        "pause.exportCc",
+        "pause.exportJson",
+        "pause.help",
+        "pause.home",
+        "pause.import",
+        "pause.inventory",
+        "pause.newSeed",
+        "pause.pregen",
+        "pause.reset",
+        "pause.resume",
+        "pause.save",
+        "pause.settings",
+        "pause.title",
+        "settings.ambient",
+        "settings.blockDetail",
+        "settings.blockDetail.auto",
+        "settings.blockDetail.detailed",
+        "settings.blockDetail.fast",
+        "settings.daySpeed",
+        "settings.density",
+        "settings.density.comfortable",
+        "settings.density.compact",
+        "settings.density.normal",
+        "settings.fog",
+        "settings.fov",
+        "settings.group.audio",
+        "settings.group.gameplay",
+        "settings.group.graphics",
+        "settings.group.interface",
+        "settings.hud",
+        "settings.hud.crosshair",
+        "settings.hud.help",
+        "settings.hud.hotbar",
+        "settings.hud.minimap",
+        "settings.hud.reticle",
+        "settings.hud.statusPills",
+        "settings.hud.survival",
+        "settings.language",
+        "settings.lod",
+        "settings.master",
+        "settings.music",
+        "settings.mute",
+        "settings.pregenRadius",
+        "settings.quality",
+        "settings.quality.auto",
+        "settings.quality.high",
+        "settings.quality.low",
+        "settings.quality.medium",
+        "settings.reduceMotion",
+        "settings.sensitivity",
+        "settings.sfx",
+        "settings.shake",
+        "settings.simDist",
+        "settings.title",
+        "settings.viewDistance",
+        "touch.break",
+        "touch.eat",
+        "touch.jump",
+        "touch.look",
+        "touch.menu",
+        "touch.place",
+        "touch.view"
+      ],
+      "missingInEn": [],
+      "missingInRu": []
+    }
+  ],
+  "summary": {
+    "total": 8,
+    "passed": 8,
+    "failed": 0
+  }
+}

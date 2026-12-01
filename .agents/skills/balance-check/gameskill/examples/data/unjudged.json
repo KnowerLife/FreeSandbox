@@ -1,0 +1,2 @@
+{"targets": {"player_damage_base": [90, 110]},
+ "values": {"player_damage_base": 100, "crit_chance": 0.4}}

@@ -1,0 +1,17 @@
+{
+  "id": "one-bit-dither",
+  "name": "One-bit with ordered dither",
+  "kind": "image",
+  "use_for": "Moody black-and-white scenes and UI",
+  "limits": {
+    "canvas_multiple": 1,
+    "max_colours": 2,
+    "alpha": "none",
+    "coverage": 1.0
+  },
+  "prompt": "Black and white only (two colours). Mid-tones are made with an ordered 4x4 Bayer dither, never grey. Fully opaque.",
+  "avoid": [
+    "grey pixels",
+    "error-diffusion noise on large flat areas"
+  ]
+}

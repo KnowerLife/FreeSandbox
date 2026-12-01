@@ -1,0 +1,89 @@
+{
+  "model": "example/moss-mailbox.glb",
+  "accepted": true,
+  "failed": 0,
+  "checks": [
+    {
+      "id": "import",
+      "status": "PASS",
+      "name": "Godot imports it without errors",
+      "detail": "no errors"
+    },
+    {
+      "detail": "12 nodes",
+      "id": "loads",
+      "name": "the GLB loads as a scene",
+      "status": "PASS"
+    },
+    {
+      "budget": 3000,
+      "detail": "164 triangles, budget 3000",
+      "id": "tris",
+      "name": "triangles within the budget",
+      "status": "PASS",
+      "tris": 164
+    },
+    {
+      "detail": "0.465 x 1.395 x 0.331 m vs 0.46,1.4,0.33, worst 1.1% (tolerance 5%)",
+      "id": "size",
+      "min_y": 0.0,
+      "name": "size in metres matches what the game expects",
+      "ratio": 1.0,
+      "size": [
+        0.465,
+        1.395,
+        0.331
+      ],
+      "status": "PASS"
+    },
+    {
+      "detail": "lowest point y = 0.000 m",
+      "id": "ground",
+      "min_y": 0.0,
+      "name": "origin sits at the base (lowest point at y = 0)",
+      "status": "PASS"
+    },
+    {
+      "detail": "centre offset x 0.013 m, z 0.004 m",
+      "id": "centred",
+      "name": "origin is under the object, not off to one side",
+      "status": "PASS"
+    },
+    {
+      "detail": "0 surface(s) without one",
+      "id": "materials",
+      "name": "every surface has a material",
+      "status": "PASS"
+    },
+    {
+      "detail": "2 collision shape(s)",
+      "id": "colliders",
+      "name": "the file brings its own colliders",
+      "shapes": 2,
+      "status": "PASS"
+    },
+    {
+      "clips": [
+        "open"
+      ],
+      "detail": "have [\"open\"]",
+      "id": "clips",
+      "name": "the clips the game calls are there",
+      "status": "PASS"
+    },
+    {
+      "detail": "after 120 frames: lowest point -0.007 m, tilt 0.0 deg, speed 0.000 m/s",
+      "id": "physics",
+      "low": -0.007,
+      "name": "it rests on a floor without sinking or tipping",
+      "status": "PASS",
+      "tilt": 0.0
+    },
+    {
+      "id": "errors",
+      "status": "PASS",
+      "name": "no Godot errors while it runs",
+      "detail": "no errors"
+    }
+  ]
+}

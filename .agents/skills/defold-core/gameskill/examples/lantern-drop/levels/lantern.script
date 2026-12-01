@@ -1,0 +1,17 @@
+-- A lantern falls at fall_speed, tells its spawner where it landed, then deletes itself.
+go.property("fall_speed", 200)
+go.property("floor", 40)
+go.property("spawner", msg.url())
+go.property("column", 0)
+
+function update(self, dt)
+	local pos = go.get_position()
+	pos.y = pos.y - self.fall_speed * dt
+	if pos.y <= self.floor and not self.done then
+		self.done = true
+		msg.post(self.spawner, "lantern_landed", { x = pos.x, column = self.column })
+		go.delete()
+		return
+	end
+	go.set_position(pos)
+end

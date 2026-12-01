@@ -1,0 +1,41 @@
+{
+  "engine": "pygame-ce 2.5.8 (SDL 2.32.10)",
+  "env": [
+    "Python 3.13.5",
+    "SDL_VIDEODRIVER=dummy, SDL_AUDIODRIVER=dummy (headless)"
+  ],
+  "runs": [
+    {
+      "name": "pygame checks",
+      "cwd": "examples",
+      "cmd": [
+        "python3",
+        "tests/run_tests.py"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "python3",
+      "tests/screenshot.py",
+      "../screenshot.png"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "Structure a pygame game loop with delta-time movement",
+      "Use pygame Sprite groups and collision in my Python game",
+      "Debug keyboard and mouse input in pygame"
+    ],
+    "negative": [
+      "Set up a Godot TileMapLayer with collision",
+      "Build a first-person shooter in Unreal"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: the pygame core (loop, dt movement, Surface and Rect drawing, input, Sprite and Group collision). Genre rules and art are other skills."
+  }
+}

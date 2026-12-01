@@ -1,0 +1,55 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scenes/item_card.gd" id="1_card"]
+[ext_resource type="Texture2D" path="res://assets/card.png" id="2_card"]
+[ext_resource type="Texture2D" path="res://assets/coin.png" id="3_coin"]
+
+[node name="ItemCard" type="NinePatchRect"]
+custom_minimum_size = Vector2(360, 440)
+offset_right = 360.0
+offset_bottom = 440.0
+texture = ExtResource("2_card")
+patch_margin_left = 12
+patch_margin_top = 12
+patch_margin_right = 12
+patch_margin_bottom = 12
+script = ExtResource("1_card")
+
+[node name="Icon" type="TextureRect" parent="."]
+mouse_filter = 2
+offset_left = 110.0
+offset_top = 40.0
+offset_right = 250.0
+offset_bottom = 180.0
+texture = ExtResource("3_coin")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="NameLabel" type="Label" parent="."]
+mouse_filter = 2
+offset_left = 20.0
+offset_top = 200.0
+offset_right = 340.0
+offset_bottom = 250.0
+theme_override_font_sizes/font_size = 34
+text = "Sword"
+horizontal_alignment = 1
+
+[node name="PriceLabel" type="Label" parent="."]
+mouse_filter = 2
+offset_left = 20.0
+offset_top = 260.0
+offset_right = 340.0
+offset_bottom = 300.0
+theme_override_colors/font_color = Color(1, 0.82, 0.35, 1)
+theme_override_font_sizes/font_size = 28
+text = "120"
+horizontal_alignment = 1
+
+[node name="BuyButton" type="Button" parent="."]
+offset_left = 60.0
+offset_top = 340.0
+offset_right = 300.0
+offset_bottom = 400.0
+theme_override_font_sizes/font_size = 26
+text = "Buy"

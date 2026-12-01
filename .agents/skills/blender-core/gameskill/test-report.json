@@ -1,0 +1,218 @@
+{
+  "slug": "blender-core",
+  "skill": "blender-core",
+  "upstream": "EL4CTEO/blender-skills@71d031dab8bc6729504d11a78cbe91945401045f",
+  "upstreamSha": "71d031dab8bc6729504d11a78cbe91945401045f",
+  "date": "2026-10-30",
+  "engine": "Blender 5.2.3 LTS",
+  "env": [
+    "Node v24.22.1",
+    "Blender 5.2.3 LTS (linux x64), background mode",
+    "Python 3.13 test driver, no third-party packages"
+  ],
+  "trigger": "static",
+  "passed": 33,
+  "total": 33,
+  "commands": [
+    "(cd examples && env BLENDER={blender} python3 tests/run_tests.py)",
+    "(cd examples && {blender} -b --factory-startup -P tests/screenshot.py -- out ../screenshot.png)"
+  ],
+  "checks": [
+    {
+      "criterion": "trigger",
+      "name": "SKILL.md description says when to use it",
+      "pass": true,
+      "detail": "Foundation for any Blender 5.2+ task an agent drives - running bpy via MCP (live) or headless CLI, context overrides, lo"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Run bpy headless on this .blend and print the scene object counts\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 3"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Set up a Blender 5.2 session and check the API changes before writing code\"",
+      "pass": true,
+      "detail": "rank 2/117, overlap 3"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Run a bpy script headless with context overrides in Blender 5.2\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 5"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Export this character to glTF for Unity\"",
+      "pass": true,
+      "detail": "rank 35/117, overlap 0"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Reduce the poly budget and make LODs for this prop\"",
+      "pass": true,
+      "detail": "rank 8/117, overlap 0"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: build_scene.py writes the .blend (data API, no operators for meshes)",
+      "pass": true,
+      "detail": "Info: Saved as \"lantern_moth.blend\""
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: units",
+      "pass": true,
+      "detail": "metric, scale_length 1.0 (rule 'Scale: 1 unit = 1 m')"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: naming",
+      "pass": true,
+      "detail": "explicit SM_/RIG_/CAM_ names exist (rule 'Never trust default names'): []"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: collections",
+      "pass": true,
+      "detail": "CHR_Moth and PROP_Garden hold the right objects (scene-setup routing)"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: data API",
+      "pass": true,
+      "detail": "moth body is a real mesh with tris and a material"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: scale",
+      "pass": true,
+      "detail": "garden stones are non-uniformly scaled in the source (needs transform_apply)"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: rigging",
+      "pass": true,
+      "detail": "body parented to RIG_Moth with ARMATURE modifier and 'body' vgroup"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: rigging",
+      "pass": true,
+      "detail": "RIG_Moth has root+body bones (bone collections era, no bone layers): ['root', 'body']"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: animation",
+      "pass": true,
+      "detail": "lantern action has location fcurves via channelbag (5.x action slots): ['location']"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: animation",
+      "pass": true,
+      "detail": "frame range 1-60 at 24 fps: [1, 60, 24]"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: env_report.py",
+      "pass": true,
+      "detail": "returns ok JSON with version, engines, units (skill 'First call'): {'ok': True, 'blender': '5.2.3 LTS', 'python': '3.13.13', 'background': True, 'file': '/workspace/gs-adapt-b1/onsite/blender-core/gameskill/examples/out/lantern_moth.blend', 'engines': ['BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES'], 'engine': 'BLENDER_EEVEE', 'gpu': {'backend': 'NONE', 'devices': []}, 'addons_enabled': ['bl_pkg', 'cycles', 'io_anim_bvh', 'io_curve_svg', 'io_mesh_uv_layout', 'io_scene_fbx', 'io_scene_gltf2', 'pose_library'], 'rigify_available': True, 'units': {'system': 'METRIC', 'scale_length': 1.0, 'length': 'METERS'}, 'color': {'view': 'AgX', 'look': 'None', 'display': 'sRGB'}, 'frame_range': [1, 60, 24], 'objects': {'CAMERA': 1, 'LIGHT': 1, 'MESH': 8, 'ARMATURE': 1}, 'data': {'meshes': 8, 'materials': 8, 'images': 0, 'actions': 1, 'node_groups': 0, 'collections': 2}}"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: env_report.py",
+      "pass": true,
+      "detail": "reports scene object counts and data counts: {'CAMERA': 1, 'LIGHT': 1, 'MESH': 8, 'ARMATURE': 1}"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: run_in_blender.py --expr",
+      "pass": true,
+      "detail": "prints the Blender version (host driver works): 5.2.3 LTS"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: run_in_blender.py",
+      "pass": true,
+      "detail": "runs env_report.py on the .blend and forwards its JSON: lable\":true,\"units\":{\"system\":\"METRIC\",\"scale_length\":1.0,\"length\":\"METERS\"},\"color\":{\"view\":\"AgX\",\"look\":\"None\",\"display\":\"sRGB\"},\"frame_range\":[1,60,24],\"objects\":{\"CAMERA\":1,\"LIGHT\":1,\"MESH\":8,\"ARMATURE\":1},\"data\":{\"meshes\":8,\"materials\":8,\"images\":0,\"actions\":1,\"node_groups\":0,\"collections\":2}}"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: _bpyx.set_enum assigns a dynamic enum enum_ids under-reports (rule 'Enums')",
+      "pass": true,
+      "detail": "{'ok': True, 'ids': ['BLENDER_EEVEE'], 'engine': 'BLENDER_WORKBENCH', 'bad': 'engine=\\'NOT_AN_ENGINE\\' invalid: bpy_struct: item.attr = val: enum \"NOT_AN_ENGINE\" not found in (\\'BLENDER_EEVEE\\', \\'BLENDER_WORKBENCH\\', \\'CYCLES\\')'}"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: _bpyx.set_enum rejects a bad value with a message naming the valid ones",
+      "pass": true,
+      "detail": "engine='NOT_AN_ENGINE' invalid: bpy_struct: item.attr = val: enum \"NOT_AN_ENGINE\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: temp_override",
+      "pass": true,
+      "detail": "modifier_apply returns FINISHED and evaluated tris grow (rule 'Operators'): {'ok': True, 'tris': 480, 'mods': ['ARMATURE']}"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: paths",
+      "pass": true,
+      "detail": "save_as_mainfile(copy=True) writes a backup and abspath resolves // (rule 'Paths'): {'ok': True, 'abs': '/workspace/gs-adapt-b1/onsite/blender-core/gameskill/examples/out/x'}"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: gpu",
+      "pass": true,
+      "detail": "gpu.init() works in background and bgl is gone (rule 'GPU module in background'): {'ok': True, 'has_bgl': False}"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: rigify",
+      "pass": true,
+      "detail": "addon_enable(module='rigify') succeeds or falls back gracefully (bundled add-on): {'ok': True}"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: verify",
+      "pass": true,
+      "detail": "the saved .blend exists and is non-zero (rule 'Re-read your own output'): 100898"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "output",
+      "name": "screenshot screenshot.png rendered",
+      "pass": true
+    },
+    {
+      "criterion": "output",
+      "name": "self-check list has at least 3 items",
+      "pass": true,
+      "detail": "5 items"
+    },
+    {
+      "criterion": "single",
+      "name": "one job per skill (reviewed)",
+      "pass": true,
+      "detail": "One job: run bpy (live or headless), handle context, enums and 5.x API, and verify output, then hand the actual task to the specialized blender-* skills."
+    },
+    {
+      "criterion": "bilingual",
+      "name": "English SKILL.md from upstream",
+      "pass": true
+    },
+    {
+      "criterion": "bilingual",
+      "name": "Chinese guide written",
+      "pass": true,
+      "detail": "1864 chars"
+    }
+  ]
+}

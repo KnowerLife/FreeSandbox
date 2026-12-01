@@ -1,0 +1,25 @@
+{
+  "game": "Lantern Moth",
+  "model": "f2p_cosmetic_battlepass",
+  "has_loot_boxes": true,
+  "odds": [0.5, 1.25, 0.01],
+  "spending_cap": 50,
+  "parental_gate": true,
+  "battle_pass": {
+    "tier_count": 100,
+    "completion_hours": 60,
+    "price_usd": 10,
+    "earned_hard_currency": 1000
+  },
+  "currencies": [
+    {"type": "soft", "source": "matches", "sinks": "wing recolors"},
+    {"type": "hard", "source": "cash", "sinks": "battle pass, skins"}
+  ],
+  "soft_generation": 1000,
+  "soft_sink": 950,
+  "store_items": [
+    {"id": "common_glow", "tier": "common", "price_gems": 300, "direct_purchase": true, "grants_power": false},
+    {"id": "rare_wing", "tier": "rare", "price_gems": 800, "direct_purchase": true, "grants_power": false},
+    {"id": "legend_moth", "tier": "legendary", "price_gems": 1800, "direct_purchase": true, "grants_power": false}
+  ]
+}

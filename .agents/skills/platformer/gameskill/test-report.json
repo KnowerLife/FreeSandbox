@@ -1,0 +1,187 @@
+{
+  "slug": "platformer",
+  "skill": "platformer",
+  "upstream": "gamedev-skills/awesome-gamedev-agent-skills@19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9",
+  "upstreamSha": "19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9",
+  "date": "2026-10-30",
+  "engine": "Godot 4.7.2",
+  "env": [
+    "Node v22.23.4",
+    "Godot 4.7.2-stable (linux x86_64), headless, CharacterBody2D at 60 Hz",
+    "xvfb + OpenGL 3 (gl_compatibility) for the screenshot"
+  ],
+  "trigger": "static",
+  "passed": 31,
+  "total": 31,
+  "commands": [
+    "(cd examples && {godot} --headless --path . -s tests/run_tests.gd)",
+    "(cd examples && xvfb-run -a -s -screen 0 1280x720x24 {godot} --path . --rendering-driver opengl3 --resolution 640x360 -s tests/screenshot.gd)"
+  ],
+  "checks": [
+    {
+      "criterion": "trigger",
+      "name": "SKILL.md description says when to use it",
+      "pass": true,
+      "detail": "Build a 2D platformer: run/jump control with coyote time, jump buffering, and variable jump height, wall slide and wall "
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Tune my platformer jump with coyote time and jump buffering\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 5"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Add wall slide and wall jump to my 2D platformer\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 4"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Make variable jump height for a platformer character\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 4"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Build a deckbuilder card game\"",
+      "pass": true,
+      "detail": "rank 4/117, overlap 0"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Export my Godot game to the web\"",
+      "pass": true,
+      "detail": "rank 31/117, overlap 0"
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: gravity from height/time",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: jump velocity from height/time",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: fall gravity heavier than rise",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: player rests on floor",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: measured jump height near formula",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: short hop lower than full jump",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: coyote jump allowed just after leaving the ledge",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: coyote jump denied after the window",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: buffered jump fires on landing",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: wall slide caps fall speed",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: wall jump pushes away from wall",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: dt-scaled acceleration (3 x 1/60 s == 1 x 1/20 s)",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: single press = single jump (no double)",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: jump cut ignored while falling",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: hazard respawns player to spawn",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: wall jump does not spend air jump",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: apex hang active near top",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: no wall slide when pushing away",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: terminal velocity clamped",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "output",
+      "name": "screenshot screenshot.png rendered",
+      "pass": true
+    },
+    {
+      "criterion": "output",
+      "name": "self-check list has at least 3 items",
+      "pass": true,
+      "detail": "5 items"
+    },
+    {
+      "criterion": "single",
+      "name": "one job per skill (reviewed)",
+      "pass": true,
+      "detail": "One job: 2D platformer control and hazards (jump arc, coyote, buffer, variable height, wall slide and jump). Level pacing and camera are handed to sibling skills."
+    },
+    {
+      "criterion": "bilingual",
+      "name": "English SKILL.md from upstream",
+      "pass": true
+    },
+    {
+      "criterion": "bilingual",
+      "name": "Chinese guide written",
+      "pass": true,
+      "detail": "1004 chars"
+    }
+  ]
+}

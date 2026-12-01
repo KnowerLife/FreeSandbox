@@ -1,0 +1,197 @@
+{
+  "slug": "novel-to-game-qa",
+  "skill": "game-qa",
+  "upstream": "zenstory-ai/novel-to-game@9dddcd2dfdf02d46da23b1050aa7e45dfac3fae9",
+  "upstreamSha": "9dddcd2dfdf02d46da23b1050aa7e45dfac3fae9",
+  "date": "2026-10-30",
+  "engine": "agent skill (design docs), no engine",
+  "env": [
+    "Node v22.23.4",
+    "Python 3.13 (no third-party packages; Pillow only for the screenshot)",
+    "no agent run: the checks cover the skill's rules as code on our own fixtures"
+  ],
+  "trigger": "static",
+  "passed": 33,
+  "total": 33,
+  "commands": [
+    "(cd examples && python3 tests/run_rules.py)",
+    "(cd examples && python3 tests/card.py novel-to-game qa: report schema rules ../screenshot.png -- python3 tests/run_rules.py)"
+  ],
+  "checks": [
+    {
+      "criterion": "trigger",
+      "name": "SKILL.md description says when to use it",
+      "pass": true,
+      "detail": "\"Verify a game with evidence on its selected target runtime. Launch the actual build and prove real rendering, input, th"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Test a generated game and check whether it is fully playable\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 6"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"QA a game build on its selected target runtime\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 3"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Verify the build with real rendering and input evidence\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 5"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Design the game world and level layout\"",
+      "pass": true,
+      "detail": "rank 22/117, overlap 1"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Write a playtest report for a card game\"",
+      "pass": true,
+      "detail": "rank 15/117, overlap 0"
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: schema_version",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: top_level_exact",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: six_checks_exact",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: missing_check_rejected",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: status_enum",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: evidence_schema_v1",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: evidence_runid_matches",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: evidence_no_copy_command",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: evidence_visual_exists",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: evidence_visual_missing_rejected",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: evidence_outcome_consistency",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: evidence_restart_consistency",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: evidence_input_trace_nonempty",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: good_pass_valid",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: soft_pass_rejected",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: not_run_not_pass",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: no_pass_with_gaps",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: evidence_path_relative",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: runtime_conflict_errors",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: runtime_mismatch_limitation",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: issue_category",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "output",
+      "name": "screenshot screenshot.png rendered",
+      "pass": true
+    },
+    {
+      "criterion": "output",
+      "name": "self-check list has at least 3 items",
+      "pass": true,
+      "detail": "5 items"
+    },
+    {
+      "criterion": "single",
+      "name": "one job per skill (reviewed)",
+      "pass": true,
+      "detail": "One job: verify the candidate build with real run evidence and hand world design, playtesting, and playtest reporting to sibling skills."
+    },
+    {
+      "criterion": "bilingual",
+      "name": "English SKILL.md from upstream",
+      "pass": true
+    },
+    {
+      "criterion": "bilingual",
+      "name": "Chinese guide written",
+      "pass": true,
+      "detail": "1472 chars"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "engine": "Blender 5.2.3 LTS",
+  "env": [
+    "Blender 5.2.3 LTS (linux x64), background mode",
+    "Python 3.13 test driver, no third-party packages",
+    "Rigify (bundled with Blender)"
+  ],
+  "runs": [
+    {
+      "name": "skill scripts on our scene",
+      "cwd": "examples",
+      "cmd": [
+        "env",
+        "BLENDER={blender}",
+        "python3",
+        "tests/run_tests.py"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "{blender}",
+      "-b",
+      "--factory-startup",
+      "-P",
+      "tests/screenshot.py",
+      "--",
+      "out",
+      "../screenshot.png"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "Rig this character in Blender with Rigify and skin the mesh",
+      "My bone heat weighting failed, set up skinning and weights for this armature",
+      "Build a Unity game skeleton from my Rigify rig and validate it"
+    ],
+    "negative": [
+      "Export this Blender model to GLB for Godot",
+      "Export the rigged character to glTF for the web"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: build the Rigify rig, skin the mesh, validate it and stress-test the deformation, handing animation to blender-animation and export to blender-export-pipelines."
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "engine": "Blender 5.2.3 LTS",
+  "env": [
+    "Blender 5.2.3 LTS (linux x64), background mode",
+    "Godot 4.7.2-stable to import the Godot-preset GLB",
+    "Python 3.13 test driver, no third-party packages"
+  ],
+  "runs": [
+    {
+      "name": "export every preset and re-import",
+      "cwd": "examples",
+      "cmd": [
+        "env",
+        "BLENDER={blender}",
+        "GODOT={godot}",
+        "python3",
+        "tests/run_tests.py"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "{blender}",
+      "-b",
+      "--factory-startup",
+      "-P",
+      "tests/screenshot.py",
+      "--",
+      "out/export",
+      "../screenshot.png"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "Export my Blender character to Unreal as FBX without the 100x scale problem",
+      "Export a GLB from Blender for Godot with animations",
+      "Batch export props from Blender to Unity, one FBX per object"
+    ],
+    "negative": [
+      "Make a Godot HUD with health bars",
+      "Write an art bible for our game"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: getting assets out of Blender into an engine with the right preset, then verifying the file. Modelling, rigging and QA before export are handed to the other blender-* skills."
+  }
+}

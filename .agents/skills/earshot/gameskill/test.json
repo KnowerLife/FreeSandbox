@@ -1,0 +1,43 @@
+{
+  "engine": "Python 3.13 + torch 2.15 CPU + transformers 5 (earshot 0.4.0 from upstream-support/), ffmpeg 7",
+  "env": [
+    "venv: torch CPU wheel from download.pytorch.org, earshot's dependencies from PyPI (about 1.7 GB)",
+    "models from Hugging Face at earshot's pinned revisions, cached once: laion/larger_clap_general (Apache-2.0), MIT/ast-finetuned-audioset-10-10-0.4593 (BSD-3-Clause), 1.1 GB",
+    "EARSHOT_OFFLINE=1 during the run: no network after the one-time download"
+  ],
+  "runs": [
+    {
+      "name": "skill text, shipped package, doctor, bank render + audit, rank, find, realness, picture sync on two clips, sync sheet",
+      "cwd": "examples",
+      "cmd": [
+        "sh",
+        "-c",
+        "${EARSHOT_PY:-/home/box/venvs/earshot/bin/python} tests/run_tests.py"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "earshot sync sheet: the lantern cut at 1.0 s with its bell on the cut",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "sh",
+      "-c",
+      "${EARSHOT_PY:-/home/box/venvs/earshot/bin/python} tests/run_tests.py --shot ../screenshot.png"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "Which of these sound effects sounds most like a small bell? You cannot hear them, so measure",
+      "Check that every hit in my trailer lands on its picture cut and tell me the loudness",
+      "Is this downloaded sound effect a real recording or a cheap synth?"
+    ],
+    "negative": [
+      "Rig my character in Blender",
+      "Write the store description for my game"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: let the agent judge sound by measurement (match, find, realness, loudness, picture sync) and render bank effects, before it says anything about how audio sounds. Composing music and recording sound are out of scope."
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "pixel-diorama-game",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "serve": "node test/serve.mjs",
+    "test": "node test/browser.test.mjs"
+  },
+  "devDependencies": { "puppeteer-core": "^24.0.0" }
+}

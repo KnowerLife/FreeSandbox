@@ -1,0 +1,8 @@
+[
+  {
+    "file": "SKILL.md",
+    "find": "name: level-design\n",
+    "replace": "name: level-design-encounters\n",
+    "why": "GameSkill already hosts a different skill named level-design (from awesome-gamedev-agent-skills). Two skills with the same name in one skills folder clash, so this copy is renamed level-design-encounters, matching its folder; the skill text is unchanged."
+  }
+]

@@ -1,0 +1,48 @@
+{
+  "engine": "Blender 5.2.3 LTS",
+  "env": [
+    "Blender 5.2.3 LTS (linux x64), background mode",
+    "Python 3.13 test driver, no third-party packages"
+  ],
+  "runs": [
+    {
+      "name": "skill scripts on our scene",
+      "cwd": "examples",
+      "cmd": [
+        "env",
+        "BLENDER={blender}",
+        "python3",
+        "tests/run_tests.py"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "{blender}",
+      "-b",
+      "--factory-startup",
+      "-P",
+      "tests/screenshot.py",
+      "--",
+      "out",
+      "../screenshot.png"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "Reconstruct this Gaussian splat scene as editable native Blender Geometry Nodes meshes and Shader Node materials",
+      "Run a matched-camera analysis and make a reference-versus-Blender comparison video for this splat",
+      "Audit the native Blender scene and check the procedural reconstruction against the splat"
+    ],
+    "negative": [
+      "Write a pygame game loop with sprite collision",
+      "Set up a Blender export pipeline to glTF for a game engine"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: turn a Gaussian splat into an editable native Blender Geometry Nodes scene with matched-camera comparisons, handing off capture, core Blender work and export to sibling skills."
+  }
+}

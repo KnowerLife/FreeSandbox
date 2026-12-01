@@ -1,0 +1,49 @@
+{
+  "engine": "Blender 5.2.3 LTS (background) + three.js r186 in Chrome 156 headless",
+  "env": [
+    "Blender 5.2.3 LTS (linux x64), background mode, no add-ons or Python packages",
+    "Node 20+ for the spec linter and GLB validator (no dependencies)",
+    "three.js r186 vendored in viewer/vendor/three, puppeteer-core 24 from package-lock.json",
+    "Google Chrome 156 headless (SwiftShader WebGL)"
+  ],
+  "runs": [
+    {
+      "name": "spec linter, GLB reader and validator, shipped example rig and build report, CLI exit codes",
+      "cwd": "../original",
+      "format": "tap",
+      "cmd": ["sh", "-c", "npm ci --silent --no-audit --no-fund && node --test --test-reporter=tap test/logic.test.mjs"]
+    },
+    {
+      "name": "Blender: build the example rig, mechanism check, rebuild matches the shipped GLB, AI route on a stand-in generated mesh",
+      "cwd": "../original",
+      "format": "tap",
+      "cmd": ["env", "BLENDER={blender}", "node", "test/blender.test.mjs"]
+    },
+    {
+      "name": "FPS viewer in headless Chrome: clips on shoot / R / F, muzzle flash on the socket, reload not interrupted, fallbacks",
+      "cwd": "../original",
+      "format": "tap",
+      "cmd": ["node", "test/browser.test.mjs"]
+    }
+  ],
+  "screenshot": {
+    "name": "rig poses in Blender and the same GLB as the FPS viewmodel",
+    "cwd": ".",
+    "file": "screenshot.png",
+    "cmd": ["cp", "../original/shots/sheet.png", "screenshot.png"]
+  },
+  "triggers": {
+    "positive": [
+      "I generated a sci-fi tool prop with an AI 3D model, split it into parts and rig it with fire and reload animations for my FPS",
+      "Rig this blaster prop for first person: slide, trigger and magazine bones plus a muzzle socket, export GLB",
+      "Check my viewmodel GLB: are the weapon bones, sockets and fire/reload clips set up right?"
+    ],
+    "negative": [
+      "Tune the recoil pattern and ADS feel of my FPS gun",
+      "Export my Blender character to Unreal as FBX"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: turn one fictional prop mesh into a rigged, animated first-person viewmodel GLB (split by colour, rigid rig with sockets, fire/reload/inspect clips, mechanism and GLB checks) and show it in an FPS viewer. Gun feel and recoil stay in threejs-fps-weapon-feel; general Blender export presets in blender-export-pipelines; generating the mesh itself is the user's image-to-3D tool."
+  }
+}

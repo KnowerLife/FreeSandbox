@@ -1,0 +1,197 @@
+{
+  "slug": "visual-novel",
+  "skill": "visual-novel",
+  "upstream": "gamedev-skills/awesome-gamedev-agent-skills@19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9",
+  "upstreamSha": "19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9",
+  "date": "2026-10-30",
+  "engine": "Godot 4.7.2",
+  "env": [
+    "Node v22.23.4",
+    "Godot 4.7.2-stable (linux x86_64), headless, pure GDScript logic",
+    "xvfb + OpenGL 3 (gl_compatibility) for the screenshot"
+  ],
+  "trigger": "static",
+  "passed": 33,
+  "total": 33,
+  "commands": [
+    "(cd examples && {godot} --headless --path . -s tests/run_tests.gd)",
+    "(cd examples && xvfb-run -a -s -screen 0 1280x720x24 {godot} --path . --rendering-driver opengl3 --resolution 640x360 -s tests/screenshot.gd)"
+  ],
+  "checks": [
+    {
+      "criterion": "trigger",
+      "name": "SKILL.md description says when to use it",
+      "pass": true,
+      "detail": "Build a visual novel: a branching script, character and background display, a text box with choices, save/load, backlog,"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Build a visual novel with a branching script, choices, backlog, and skip/auto.\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 8"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"I'm making a dating sim; how should I structure routes and story flags?\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 3"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Add save-anywhere, rollback, and skip-read to my branching story game.\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 4"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Design the card battle rules and deck building for my CCG.\"",
+      "pass": true,
+      "detail": "rank 42/117, overlap 0"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Set up input mapping and gamepad support for my platformer.\"",
+      "pass": true,
+      "detail": "rank 22/117, overlap 0"
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: script_parses",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: start_on_line",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: typewriter_partial",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: typewriter_full",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: backlog_appended",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: seen_tracked",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: advance_line",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: advance_completes_then_moves",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: choice_options",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: choice_sets_flag",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: choice_jumps",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: rollback_restores",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: save_load_position",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: save_load_vars",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: skip_stops_at_unseen",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: skip_reads_seen",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: backlog_cap",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: choice_gated",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: flag_branch_warm",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: rollback_empty",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: reaches_end",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "output",
+      "name": "screenshot screenshot.png rendered",
+      "pass": true
+    },
+    {
+      "criterion": "output",
+      "name": "self-check list has at least 3 items",
+      "pass": true,
+      "detail": "5 items"
+    },
+    {
+      "criterion": "single",
+      "name": "one job per skill (reviewed)",
+      "pass": true,
+      "detail": "One job: define the visual-novel script model, routes, flags, and reading conveniences, handing the dialogue engine to `dialogue-systems`, the text box and backlog UI to `game-ui-ux`/`godot-ui-control`, and save slots to `save-systems`."
+    },
+    {
+      "criterion": "bilingual",
+      "name": "English SKILL.md from upstream",
+      "pass": true
+    },
+    {
+      "criterion": "bilingual",
+      "name": "Chinese guide written",
+      "pass": true,
+      "detail": "1336 chars"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+PASS all simulated clients connected - 32/32
+snapshots/client/s: min=18.7 avg=18.9 max=19 (target 20 Hz)
+PASS server healthy after load - {"ok":true,"uptime":89.513,"uptimeMs":89513,"players":32,"clients":32,"tickRate":20,"tick":1743,"pvp":true,"maxClients":32,"degradedClients":0}
+PASS /metrics responds
+PASS player count within capacity - 32/32
+PASS all clients counted on server - 32 vs 32
+PASS server tick advanced under load - 1684 -> 1743
+PASS inbound snapshot rate within capacity target - 18.9 Hz avg
+PASS snapshots flowed - 1819 total
+PASS no hard socket/protocol errors
+PASS server tick p95 <= 20 ms - 11.23300000000745 ms
+wrote artifacts/capacity-147h.json
+PASS capacity check

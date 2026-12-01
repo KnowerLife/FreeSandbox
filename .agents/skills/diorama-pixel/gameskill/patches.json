@@ -1,0 +1,8 @@
+[
+  {
+    "file": "SKILL.md",
+    "find": "Use it whenever someone asks",
+    "replace": "Use this skill whenever someone asks",
+    "why": "'Use it whenever' is not matched by the 'Use when/whenever' phrase agents and skill loaders look for; changed 'it' to 'this skill'. No other wording changed."
+  }
+]

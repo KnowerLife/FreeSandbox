@@ -1,0 +1,182 @@
+{
+  "slug": "roguelike",
+  "skill": "roguelike",
+  "upstream": "gamedev-skills/awesome-gamedev-agent-skills@19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9",
+  "upstreamSha": "19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9",
+  "date": "2026-10-30",
+  "engine": "Godot 4.7.2",
+  "env": [
+    "Node v22.23.4",
+    "Godot 4.7.2-stable (linux x86_64), headless, pure GDScript logic on a grid",
+    "xvfb + OpenGL 3 (gl_compatibility) for the screenshot"
+  ],
+  "trigger": "static",
+  "passed": 30,
+  "total": 30,
+  "commands": [
+    "(cd examples && {godot} --headless --path . -s tests/run_tests.gd)",
+    "(cd examples && xvfb-run -a -s -screen 0 1280x720x24 {godot} --path . --rendering-driver opengl3 --resolution 640x360 -s tests/screenshot.gd)"
+  ],
+  "checks": [
+    {
+      "criterion": "trigger",
+      "name": "SKILL.md description says when to use it",
+      "pass": true,
+      "detail": "Build a roguelike: turn-based grid movement, procedural dungeons, permadeath, field-of-view, and loot tables. Use for a "
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Build a turn-based roguelike with procedural dungeons and permadeath\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 6"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Add field of view and explored memory to my grid dungeon crawler\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 5"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Make roguelike loot tables and a seeded run\"",
+      "pass": true,
+      "detail": "rank 2/117, overlap 3"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Export my Godot game to the web\"",
+      "pass": true,
+      "detail": "rank 31/117, overlap 0"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Make footsteps vary in pitch\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 0"
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: same seed same dungeon",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: different seed different dungeon",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: all floor connected",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: start is floor",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: stairs reachable",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: rooms generated",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: fov origin visible",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: fov symmetric",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: fov within radius",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: fast acts more",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: equal speeds both act",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: energy non-negative",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: loot deterministic",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: loot depth gated",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: loot valid ids",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: permadeath wipes run",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: profile survives death",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: new run fresh",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "output",
+      "name": "screenshot screenshot.png rendered",
+      "pass": true
+    },
+    {
+      "criterion": "output",
+      "name": "self-check list has at least 3 items",
+      "pass": true,
+      "detail": "5 items"
+    },
+    {
+      "criterion": "single",
+      "name": "one job per skill (reviewed)",
+      "pass": true,
+      "detail": "One job: the roguelike genre loop (seeded dungeon, turns, FOV, loot, permadeath). Tile rendering, saving and level pacing are handed to sibling skills."
+    },
+    {
+      "criterion": "bilingual",
+      "name": "English SKILL.md from upstream",
+      "pass": true
+    },
+    {
+      "criterion": "bilingual",
+      "name": "Chinese guide written",
+      "pass": true,
+      "detail": "966 chars"
+    }
+  ]
+}

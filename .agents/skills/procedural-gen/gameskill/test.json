@@ -1,0 +1,55 @@
+{
+  "engine": "Godot 4.7.2",
+  "env": [
+    "Godot 4.7.2-stable (linux x86_64), headless, seeded generators",
+    "xvfb + OpenGL 3 (gl_compatibility) for the screenshot"
+  ],
+  "runs": [
+    {
+      "name": "headless checks",
+      "cwd": "examples",
+      "cmd": [
+        "{godot}",
+        "--headless",
+        "--path",
+        ".",
+        "-s",
+        "tests/run_tests.gd"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "xvfb-run",
+      "-a",
+      "-s",
+      "-screen 0 1280x720x24",
+      "{godot}",
+      "--path",
+      ".",
+      "--rendering-driver",
+      "opengl3",
+      "--resolution",
+      "640x360",
+      "-s",
+      "tests/screenshot.gd"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "Generate a dungeon from a random seed with rooms and corridors",
+      "Use perlin noise to build a terrain heightmap",
+      "Pick loot drops from a weighted table with a seeded RNG"
+    ],
+    "negative": [
+      "Paint the generated tile grid into a Godot TileMapLayer",
+      "Write pathfinding for enemies across the map"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: produce deterministic content data (noise, dungeons, caves, WFC, loot) from a seed, and hand the plain grid to sibling skills for painting, pathfinding, or pacing."
+  }
+}

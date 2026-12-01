@@ -1,0 +1,55 @@
+{
+  "engine": "Godot 4.7.2",
+  "env": [
+    "Godot 4.7.2-stable (linux x86_64), headless, real physics frames",
+    "xvfb + OpenGL 3 (gl_compatibility) for the screenshot"
+  ],
+  "runs": [
+    {
+      "name": "headless checks",
+      "cwd": "examples",
+      "cmd": [
+        "{godot}",
+        "--headless",
+        "--path",
+        ".",
+        "-s",
+        "tests/run_tests.gd"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "xvfb-run",
+      "-a",
+      "-s",
+      "-screen 0 1280x720x24",
+      "{godot}",
+      "--path",
+      ".",
+      "--rendering-driver",
+      "opengl3",
+      "--resolution",
+      "640x360",
+      "-s",
+      "tests/screenshot.gd"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "Set up collision layers and masks in my Godot 2D project so the player collides with walls but not with pickups",
+      "My Area2D body_entered signal never fires, help me fix the overlap detection",
+      "Cast a ray in Godot to check line of sight and ground under the player"
+    ],
+    "negative": [
+      "Write a CharacterBody2D move_and_slide controller with jump and coyote time",
+      "Tune the jump feel: gravity, jump height and timestep in my platformer"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: pick the right Godot physics body, set layers/masks, wire Area overlap signals and cast rays; character controllers go to godot-2d-movement and feel tuning to physics-tuning."
+  }
+}

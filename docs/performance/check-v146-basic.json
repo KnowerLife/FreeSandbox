@@ -1,0 +1,111 @@
+{
+  "label": "v146-basic",
+  "url": "http://127.0.0.1:4173/index.html?autostart=1&seed=1337",
+  "cpuRate": 4,
+  "frames": 240,
+  "errors": [],
+  "checks": [
+    {
+      "ok": true,
+      "name": "game booted with spawn chunks and idle mesh queue",
+      "detail": "chunks=9",
+      "fix": ""
+    },
+    {
+      "ok": true,
+      "name": "collected enough measured frames",
+      "detail": "228/240",
+      "fix": "increase warmup or reduce scenario frame count"
+    },
+    {
+      "ok": false,
+      "name": "p95 frame time <= 33.3 ms",
+      "detail": "83.3 ms",
+      "fix": "reduce section count/draw calls; verify culling is active under throttle"
+    },
+    {
+      "ok": false,
+      "name": "median frame time <= 25 ms",
+      "detail": "33.3 ms",
+      "fix": "profile hot loop; reduce per-frame work"
+    },
+    {
+      "ok": true,
+      "name": "no JS errors",
+      "detail": "",
+      "fix": "fix runtime errors before claiming a perf pass"
+    }
+  ],
+  "summary": {
+    "samples": 228,
+    "p50Ms": 33.3,
+    "p95Ms": 83.3,
+    "maxMs": 133.4,
+    "fpsFromP50": 30,
+    "fpsFromP95": 12,
+    "drawCalls": 24.6,
+    "triangles": 4263,
+    "visibleSections": 19.3,
+    "totalSections": 107,
+    "visibleGroups": 19.3,
+    "totalGroups": 107,
+    "cull": {
+      "frustum": 74,
+      "distance": 0,
+      "visible": 32
+    },
+    "perfAvailable": true,
+    "oldGateSkips": 17,
+    "stages": {
+      "idle": {
+        "count": 286,
+        "avgMs": 6.09,
+        "p50Ms": 0,
+        "p95Ms": 71.8,
+        "maxMs": 128.5
+      },
+      "chunks": {
+        "count": 286,
+        "avgMs": 0.01,
+        "p50Ms": 0,
+        "p95Ms": 0,
+        "maxMs": 0.6
+      },
+      "world": {
+        "count": 286,
+        "avgMs": 0.33,
+        "p50Ms": 0.2,
+        "p95Ms": 0.8,
+        "maxMs": 1.9
+      },
+      "gameplay": {
+        "count": 286,
+        "avgMs": 0.7,
+        "p50Ms": 0.7,
+        "p95Ms": 2.2,
+        "maxMs": 4.9
+      },
+      "visibility": {
+        "count": 286,
+        "avgMs": 0.25,
+        "p50Ms": 0,
+        "p95Ms": 0.9,
+        "maxMs": 1.4
+      },
+      "pick": {
+        "count": 286,
+        "avgMs": 2.11,
+        "p50Ms": 0.8,
+        "p95Ms": 1.5,
+        "maxMs": 161.6
+      },
+      "render": {
+        "count": 285,
+        "avgMs": 25.48,
+        "p50Ms": 27.2,
+        "p95Ms": 50.3,
+        "maxMs": 116.8
+      }
+    }
+  }
+}

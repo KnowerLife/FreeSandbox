@@ -1,0 +1,9 @@
+# Fictional numbers for Lantern Moth (our demo game), first 30 days. Not real sales data.
+metric,value
+gross,2480
+net,1690
+units,812
+refunds,205
+wishlists,5300
+median_playtime_minutes,52
+price,4.99

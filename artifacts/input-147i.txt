@@ -1,0 +1,14 @@
+PASS game exposes window.__gameInput.debug()
+PASS game element "canvas" found and clicked
+PASS holding a key (with 12 OS repeats) is one press, held until release - presses +1
+PASS releasing the key releases the action - held []
+PASS WASD uses physical keys (AZERTY: the W position works, the key labelled W does not move) - code KeyW/key z -> [up], code KeyZ/key w -> []
+PASS two keys at once (up + left) are both held - [up,left]
+PASS two keys bound to one action: released only when both are up - after ArrowLeft up [left], after A up []
+PASS window blur (alt-tab) releases held keys - held after blur []
+PASS 3 quick taps (down and up inside one frame) give 3 presses - presses +3
+PASS typing "wasd j" in #hudSeedInput does not move the game, and the text arrives - held while typing [], value "1337wasd j"
+SKIP scroll check (page is not taller than the window)
+PASS Tab, F5, Ctrl+R and Ctrl+W are not blocked
+PASS no JavaScript errors on the page
+12/12 passed

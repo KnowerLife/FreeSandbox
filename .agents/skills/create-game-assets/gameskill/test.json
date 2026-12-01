@@ -1,0 +1,42 @@
+{
+  "engine": "Python 3.13 + Pillow 12.3 (no image generator)",
+  "env": [
+    "Python 3.13.5",
+    "Pillow 12.3.0",
+    "the skill's scripts/asset_report.py and scripts/build_preview_sheet.py run as shipped"
+  ],
+  "runs": [
+    {
+      "name": "asset pipeline checks",
+      "cwd": "examples",
+      "cmd": [
+        "python3",
+        "tests/run_tests.py"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "python3",
+      "tests/screenshot.py",
+      "../screenshot.png"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "Plan an art direction and asset manifest for my game sprites",
+      "Write a style bible so my sprites and tilesets look cohesive",
+      "Validate and normalize my visual game assets before import"
+    ],
+    "negative": [
+      "Tune my platformer jump with coyote time",
+      "Run GDScript tests headless in CI"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: producing a cohesive, checked visual asset set (brief, manifest, QA, preview, provenance). Engine import and UI layout go to sibling skills."
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "mechanic-one-button-flight",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "serve": "node test/serve.mjs",
+    "test": "node --test test/logic.test.mjs",
+    "test:browser": "node test/browser.test.mjs"
+  },
+  "devDependencies": { "puppeteer-core": "^24.0.0" }
+}

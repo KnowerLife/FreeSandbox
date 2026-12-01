@@ -1,0 +1,7 @@
+PASS game booted for camera check
+PASS first person renders at the eye with crosshair only - {"mode":"first","delta":0,"crosshair":true,"reticle":false,"avatar":false,"button":"Third"}
+PASS third person shows the avatar and world reticle - {"mode":"third","distance":4.2,"rigDistance":4.2,"crosshair":false,"reticle":true,"avatar":true,"button":"First"}
+PASS third person camera sits behind the player at the configured distance - 4.2 units
+PASS third person camera follows small moves with no image jump - maxStep=0.030, distance=4.20..4.20
+PASS switching back to first person restores the eye and HUD - {"mode":"first","delta":0,"crosshair":true,"reticle":false,"avatar":false,"button":"Third"}
+ARTIFACT artifacts/camera-147i.json

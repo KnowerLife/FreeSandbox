@@ -1,0 +1,1969 @@
+{
+  "url": "https://gameskill.dev/dl/all-skills.zip",
+  "skills": 269,
+  "entries": [
+    {
+      "slug": "ai-behavior-trees-utility-ai",
+      "title": "Behavior Trees & Utility AI",
+      "kind": "hosted",
+      "license": "Apache-2.0",
+      "author": "gamedev-skills",
+      "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+      "page": "https://gameskill.dev/skills/ai-behavior-trees-utility-ai",
+      "folder": "ai-behavior-trees-utility-ai",
+      "skills": [
+        "ai-behavior-trees-utility-ai"
+      ]
+    },
+    {
+      "slug": "ai-mesh-weapon-rig",
+      "title": "AI Mesh Weapon Rig (split, rig, fire/reload, FPS viewmodel)",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "GameSkill",
+      "page": "https://gameskill.dev/skills/ai-mesh-weapon-rig",
+      "folder": "ai-mesh-weapon-rig",
+      "skills": [
+        "ai-mesh-weapon-rig"
+      ]
+    },
+    {
+      "slug": "anymove-creature-mocap",
+      "title": "anymove (creature motion capture from one AI video)",
+      "kind": "hosted",
+      "license": "Apache-2.0",
+      "author": "Patch",
+      "repo": "patch-gg/anymove",
+      "page": "https://gameskill.dev/skills/anymove-creature-mocap",
+      "folder": "anymove-creature-mocap",
+      "skills": [
+        "anymove",
+        "anymove-capture",
+        "anymove-film",
+        "anymove-lora",
+        "anymove-reader",
+        "anymove-rig"
+      ]
+    },
+    {
+      "slug": "audio-design",
+      "title": "Game Audio Design",
+      "kind": "hosted",
+      "license": "Apache-2.0",
+      "author": "gamedev-skills",
+      "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+      "page": "https://gameskill.dev/skills/audio-design",
+      "folder": "audio-design",
+      "skills": [
+        "audio-design"
+      ]
+    },
+    {
+      "slug": "bevy-ecs",
+      "title": "Bevy ECS",
+      "kind": "hosted",
+      "license": "Apache-2.0",
+      "author": "gamedev-skills",
+      "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+      "page": "https://gameskill.dev/skills/bevy-ecs",
+      "folder": "bevy-ecs",
+      "skills": [
+        "bevy-ecs"
+      ]
+    },
+    {
+      "slug": "blender-addon-development",
+      "title": "Blender Add-on Development",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "EL4CTEO",
+      "repo": "EL4CTEO/blender-skills",
+      "page": "https://gameskill.dev/skills/blender-addon-development",
+      "folder": "blender-addon-development",
+      "skills": [
+        "blender-addon-development"
+      ]
+    },
+    {
+      "slug": "blender-animation",
+      "title": "Blender Animation",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "EL4CTEO",
+      "repo": "EL4CTEO/blender-skills",
+      "page": "https://gameskill.dev/skills/blender-animation",
+      "folder": "blender-animation",
+      "skills": [
+        "blender-animation"
+      ]
+    },
+    {
+      "slug": "blender-asset-qa",
+      "title": "Blender Asset QA",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "EL4CTEO",
+      "repo": "EL4CTEO/blender-skills",
+      "page": "https://gameskill.dev/skills/blender-asset-qa",
+      "folder": "blender-asset-qa",
+      "skills": [
+        "blender-asset-qa"
+      ]
+    },
+    {
+      "slug": "blender-character-rigging",
+      "title": "Blender Character Rigging",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "EL4CTEO",
+      "repo": "EL4CTEO/blender-skills",
+      "page": "https://gameskill.dev/skills/blender-character-rigging",
+      "folder": "blender-character-rigging",
+      "skills": [
+        "blender-character-rigging"
+      ]
+    },
+    {
+      "slug": "blender-core",
+      "title": "Blender Core",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "EL4CTEO",
+      "repo": "EL4CTEO/blender-skills",
+      "page": "https://gameskill.dev/skills/blender-core",
+      "folder": "blender-core",
+      "skills": [
+        "blender-core"
+      ]
+    },
+    {
+      "slug": "blender-export-pipelines",
+      "title": "Blender Export Pipelines",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "EL4CTEO",
+      "repo": "EL4CTEO/blender-skills",
+      "page": "https://gameskill.dev/skills/blender-export-pipelines",
+      "folder": "blender-export-pipelines",
+      "skills": [
+        "blender-export-pipelines"
+      ]
+    },
+    {
+      "slug": "blender-facial-shapekeys",
+      "title": "Blender Facial Shape Keys",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "EL4CTEO",
+      "repo": "EL4CTEO/blender-skills",
+      "page": "https://gameskill.dev/skills/blender-facial-shapekeys",
+      "folder": "blender-facial-shapekeys",
+      "skills": [
+        "blender-facial-shapekeys"
+      ]
+    },
+    {
+      "slug": "blender-game-optimization",
+      "title": "Blender Game Optimization",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "EL4CTEO",
+      "repo": "EL4CTEO/blender-skills",
+      "page": "https://gameskill.dev/skills/blender-game-optimization",
+      "folder": "blender-game-optimization",
+      "skills": [
+        "blender-game-optimization"
+      ]
+    },
+    {
+      "slug": "browser-game-input-check",
+      "title": "Browser Game Input Check (keyboard that just works)",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "GameSkill",
+      "page": "https://gameskill.dev/skills/browser-game-input-check",
+      "folder": "browser-game-input-check",
+      "skills": [
+        "browser-game-input-check"
+      ]
+    },
+    {
+      "slug": "camera-systems",
+      "title": "Game Camera Systems",
+      "kind": "hosted",
+      "license": "Apache-2.0",
+      "author": "gamedev-skills",
+      "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+      "page": "https://gameskill.dev/skills/camera-systems",
+      "folder": "camera-systems",
+      "skills": [
+        "camera-systems"
+      ]
+    },
+    {
+      "slug": "card-game",
+      "title": "Card Game",
+      "kind": "hosted",
+      "license": "Apache-2.0",
+      "author": "gamedev-skills",
+      "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+      "page": "https://gameskill.dev/skills/card-game",
+      "folder": "card-game",
+      "skills": [
+        "card-game"
+      ]
+    },
+    {
+      "slug": "ccgs-art-bible",
+      "title": "Art Bible (Claude Code Game Studios)",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "Donchitos",
+      "repo": "Donchitos/Claude-Code-Game-Studios",
+      "page": "https://gameskill.dev/skills/ccgs-art-bible",
+      "folder": "art-bible",
+      "skills": [
+        "art-bible"
+      ]
+    },
+    {
+      "slug": "ccgs-balance-check",
+      "title": "Balance Check (Claude Code Game Studios)",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "Donchitos",
+      "repo": "Donchitos/Claude-Code-Game-Studios",
+      "page": "https://gameskill.dev/skills/ccgs-balance-check",
+      "folder": "balance-check",
+      "skills": [
+        "balance-check"
+      ]
+    },
+    {
+      "slug": "ccgs-brainstorm",
+      "title": "Brainstorm (Claude Code Game Studios)",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "Donchitos",
+      "repo": "Donchitos/Claude-Code-Game-Studios",
+      "page": "https://gameskill.dev/skills/ccgs-brainstorm",
+      "folder": "brainstorm",
+      "skills": [
+        "brainstorm"
+      ]
+    },
+    {
+      "slug": "ccgs-launch-checklist",
+      "title": "Launch Checklist (Claude Code Game Studios)",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "Donchitos",
+      "repo": "Donchitos/Claude-Code-Game-Studios",
+      "page": "https://gameskill.dev/skills/ccgs-launch-checklist",
+      "folder": "launch-checklist",
+      "skills": [
+        "launch-checklist"
+      ]
+    },
+    {
+      "slug": "ccgs-localize",
+      "title": "Localize (Claude Code Game Studios)",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "Donchitos",
+      "repo": "Donchitos/Claude-Code-Game-Studios",
+      "page": "https://gameskill.dev/skills/ccgs-localize",
+      "folder": "localize",
+      "skills": [
+        "localize"
+      ]
+    },
+    {
+      "slug": "ccgs-map-systems",
+      "title": "Map Systems (Claude Code Game Studios)",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "Donchitos",
+      "repo": "Donchitos/Claude-Code-Game-Studios",
+      "page": "https://gameskill.dev/skills/ccgs-map-systems",
+      "folder": "map-systems",
+      "skills": [
+        "map-systems"
+      ]
+    },
+    {
+      "slug": "ccgs-playtest-report",
+      "title": "Playtest Report (Claude Code Game Studios)",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "Donchitos",
+      "repo": "Donchitos/Claude-Code-Game-Studios",
+      "page": "https://gameskill.dev/skills/ccgs-playtest-report",
+      "folder": "playtest-report",
+      "skills": [
+        "playtest-report"
+      ]
+    },
+    {
+      "slug": "ccgs-prototype",
+      "title": "Prototype (Claude Code Game Studios)",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "Donchitos",
+      "repo": "Donchitos/Claude-Code-Game-Studios",
+      "page": "https://gameskill.dev/skills/ccgs-prototype",
+      "folder": "prototype",
+      "skills": [
+        "prototype"
+      ]
+    },
+    {
+      "slug": "ccgs-quick-design",
+      "title": "Quick Design (Claude Code Game Studios)",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "Donchitos",
+      "repo": "Donchitos/Claude-Code-Game-Studios",
+      "page": "https://gameskill.dev/skills/ccgs-quick-design",
+      "folder": "quick-design",
+      "skills": [
+        "quick-design"
+      ]
+    },
+    {
+      "slug": "ccgs-team-audio",
+      "title": "Team Audio (Claude Code Game Studios)",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "Donchitos",
+      "repo": "Donchitos/Claude-Code-Game-Studios",
+      "page": "https://gameskill.dev/skills/ccgs-team-audio",
+      "folder": "team-audio",
+      "skills": [
+        "team-audio"
+      ]
+    },
+    {
+      "slug": "ccgs-team-combat",
+      "title": "Team Combat (Claude Code Game Studios)",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "Donchitos",
+      "repo": "Donchitos/Claude-Code-Game-Studios",
+      "page": "https://gameskill.dev/skills/ccgs-team-combat",
+      "folder": "team-combat",
+      "skills": [
+        "team-combat"
+      ]
+    },
+    {
+      "slug": "ccgs-team-level",
+      "title": "Team Level (Claude Code Game Studios)",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "Donchitos",
+      "repo": "Donchitos/Claude-Code-Game-Studios",
+      "page": "https://gameskill.dev/skills/ccgs-team-level",
+      "folder": "team-level",
+      "skills": [
+        "team-level"
+      ]
+    },
+    {
+      "slug": "claude-pxl",
+      "title": "pxl: Pixel Art as Code",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "crsolver",
+      "repo": "crsolver/claude-pxl",
+      "page": "https://gameskill.dev/skills/claude-pxl",
+      "folder": "pxl-pixel-art",
+      "skills": [
+        "pxl-pixel-art"
+      ]
+    },
+    {
+      "slug": "code-sprites-16",
+      "title": "Code Sprites 16 (pixel sprites drawn in code, locked palette)",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "GameSkill",
+      "page": "https://gameskill.dev/skills/code-sprites-16",
+      "folder": "code-sprites-16",
+      "skills": [
+        "code-sprites-16"
+      ]
+    },
+    {
+      "slug": "codixel",
+      "title": "Codixel",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "mankidev",
+      "repo": "mankidev/codixel",
+      "page": "https://gameskill.dev/skills/codixel",
+      "folder": "codixel",
+      "skills": [
+        "codixel"
+      ]
+    },
+    {
+      "slug": "construct",
+      "title": "Construct",
+      "kind": "hosted",
+      "license": "Apache-2.0",
+      "author": "rtmandreyev",
+      "repo": "rtmandreyev/construct",
+      "page": "https://gameskill.dev/skills/construct",
+      "folder": "construct",
+      "skills": [
+        "construct"
+      ]
+    },
+    {
+      "slug": "create-game-assets",
+      "title": "Create Game Assets",
+      "kind": "hosted",
+      "license": "Apache-2.0",
+      "author": "gamedev-skills",
+      "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+      "page": "https://gameskill.dev/skills/create-game-assets",
+      "folder": "create-game-assets",
+      "skills": [
+        "create-game-assets"
+      ]
+    },
+    {
+      "slug": "cutscene-script",
+      "title": "Cutscene Script (in-engine cutscenes as checked data)",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "GameSkill",
+      "page": "https://gameskill.dev/skills/cutscene-script",
+      "folder": "cutscene-script",
+      "skills": [
+        "cutscene-script"
+      ]
+    },
+    {
+      "slug": "defold-core",
+      "title": "Defold Core",
+      "kind": "hosted",
+      "license": "Apache-2.0",
+      "author": "gamedev-skills",
+      "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+      "page": "https://gameskill.dev/skills/defold-core",
+      "folder": "defold-core",
+      "skills": [
+        "defold-core"
+      ]
+    },
+    {
+      "slug": "dialogue-systems",
+      "title": "Dialogue Systems",
+      "kind": "hosted",
+      "license": "Apache-2.0",
+      "author": "gamedev-skills",
+      "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+      "page": "https://gameskill.dev/skills/dialogue-systems",
+      "folder": "dialogue-systems",
+      "skills": [
+        "dialogue-systems"
+      ]
+    },
+    {
+      "slug": "diorama",
+      "title": "Diorama (pixel-art Three.js dioramas)",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "sloemo01",
+      "repo": "sloemo01/diorama",
+      "page": "https://gameskill.dev/skills/diorama",
+      "folder": "diorama",
+      "skills": [
+        "diorama"
+      ]
+    },
+    {
+      "slug": "diorama-educlopez",
+      "title": "Diorama (educlopez): animated isometric illustrations",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "educlopez",
+      "repo": "educlopez/diorama",
+      "page": "https://gameskill.dev/skills/diorama-educlopez",
+      "folder": "diorama-pixel",
+      "skills": [
+        "diorama-pixel"
+      ]
+    },
+    {
+      "slug": "earshot",
+      "title": "earshot: ears for coding agents (judge, find, time-align and make game sound on CPU)",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "Leonxlnx",
+      "repo": "Leonxlnx/earshot",
+      "page": "https://gameskill.dev/skills/earshot",
+      "folder": "earshot",
+      "skills": [
+        "earshot"
+      ]
+    },
+    {
+      "slug": "ebitengine-game",
+      "title": "Ebitengine Game",
+      "kind": "hosted",
+      "license": "Apache-2.0",
+      "author": "gamedev-skills",
+      "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+      "page": "https://gameskill.dev/skills/ebitengine-game",
+      "folder": "ebitengine-game",
+      "skills": [
+        "ebitengine-game"
+      ]
+    },
+    {
+      "slug": "effekseer-vfx",
+      "title": "Effekseer VFX (game effects as code, checked in a real Godot render)",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "kanaworksai-hue",
+      "repo": "kanaworksai-hue/effekseer-vfx-skill",
+      "page": "https://gameskill.dev/skills/effekseer-vfx",
+      "folder": "effekseer-vfx-pack",
+      "skills": [
+        "effekseer-vfx",
+        "vfx-review"
+      ]
+    },
+    {
+      "slug": "forgeskills",
+      "title": "ForgeSkills",
+      "kind": "hosted",
+      "license": "Apache-2.0",
+      "author": "sekaikx",
+      "repo": "sekaikx/ForgeSkills",
+      "page": "https://gameskill.dev/skills/forgeskills",
+      "folder": "forgeskills",
+      "skills": [
+        "gamedev-animation",
+        "gamedev-art-direction",
+        "gamedev-audio-wire",
+        "gamedev-blender-headless",
+        "gamedev-boss-encounter",
+        "gamedev-camera",
+        "gamedev-concept-judge",
+        "gamedev-concept-lab",
+        "gamedev-debugging",
+        "gamedev-foliage",
+        "gamedev-game-testing",
+        "gamedev-gameplay-systems",
+        "gamedev-godot-pipeline",
+        "gamedev-godot-visual-polish",
+        "gamedev-lighting",
+        "gamedev-locomotion",
+        "gamedev-modular-kit",
+        "gamedev-orchestrator",
+        "gamedev-performance",
+        "gamedev-procedural-modeling",
+        "gamedev-reference-reconstruction",
+        "gamedev-texture-authoring",
+        "gamedev-verification",
+        "gamedev-vfx-impact",
+        "gamedev-visual-artifacts",
+        "gamedev-visual-iteration",
+        "gamedev-world-from-data"
+      ]
+    },
+    {
+      "slug": "fps-shooter",
+      "title": "FPS Shooter",
+      "kind": "hosted",
+      "license": "Apache-2.0",
+      "author": "gamedev-skills",
+      "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+      "page": "https://gameskill.dev/skills/fps-shooter",
+      "folder": "fps-shooter",
+      "skills": [
+        "fps-shooter"
+      ]
+    },
+    {
+      "slug": "free-game-stack",
+      "title": "Free Game Stack (pick from 12 free open-source repos, wire them, ship to itch.io)",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "GameSkill",
+      "page": "https://gameskill.dev/skills/free-game-stack",
+      "folder": "free-game-stack",
+      "skills": [
+        "free-game-stack"
+      ]
+    },
+    {
+      "slug": "game-ai",
+      "title": "Game AI: FSM, Behavior Trees & Pathfinding",
+      "kind": "hosted",
+      "license": "Apache-2.0",
+      "author": "gamedev-skills",
+      "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+      "page": "https://gameskill.dev/skills/game-ai",
+      "folder": "game-ai",
+      "skills": [
+        "game-ai"
+      ]
+    },
+    {
+      "slug": "game-design-gdd",
+      "title": "Game Design: GDD & Systems",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "poorvith-mp",
+      "repo": "poorvith-mp/skills-gamedev",
+      "page": "https://gameskill.dev/skills/game-design-gdd",
+      "folder": "game-design",
+      "skills": [
+        "game-design"
+      ]
+    },
+    {
+      "slug": "game-feel",
+      "title": "Game Feel & Juice",
+      "kind": "hosted",
+      "license": "Apache-2.0",
+      "author": "gamedev-skills",
+      "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+      "page": "https://gameskill.dev/skills/game-feel",
+      "folder": "game-feel",
+      "skills": [
+        "game-feel"
+      ]
+    },
+    {
+      "slug": "game-monetization",
+      "title": "Game Monetization",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "poorvith-mp",
+      "repo": "poorvith-mp/skills-gamedev",
+      "page": "https://gameskill.dev/skills/game-monetization",
+      "folder": "game-monetization",
+      "skills": [
+        "game-monetization"
+      ]
+    },
+    {
+      "slug": "game-trailer-from-code",
+      "title": "Game Trailer from Code (Steam trailer and store images)",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "GameSkill",
+      "page": "https://gameskill.dev/skills/game-trailer-from-code",
+      "folder": "game-trailer-from-code",
+      "skills": [
+        "game-trailer-from-code"
+      ]
+    },
+    {
+      "slug": "game-ui-de-ai",
+      "title": "De-AI Game UI (remove the generic AI look from menus and HUDs, checked by a lint)",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "GameSkill",
+      "page": "https://gameskill.dev/skills/game-ui-de-ai",
+      "folder": "game-ui-de-ai",
+      "skills": [
+        "game-ui-de-ai"
+      ]
+    },
+    {
+      "slug": "game-ui-ux",
+      "title": "Game UI/UX",
+      "kind": "hosted",
+      "license": "Apache-2.0",
+      "author": "gamedev-skills",
+      "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+      "page": "https://gameskill.dev/skills/game-ui-ux",
+      "folder": "game-ui-ux",
+      "skills": [
+        "game-ui-ux"
+      ]
+    },
+    {
+      "slug": "gamedev-router",
+      "title": "Gamedev Router",
+      "kind": "hosted",
+      "license": "Apache-2.0",
+      "author": "gamedev-skills",
+      "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+      "page": "https://gameskill.dev/skills/gamedev-router",
+      "folder": "router",
+      "skills": [
+        "router"
+      ]
+    },
+    {
+      "slug": "gaussian-splat-to-blender-nodes",
+      "title": "Gaussian Splat to Blender Nodes",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "gokayfem",
+      "repo": "gokayfem/gaussian-splat-to-blender-nodes",
+      "page": "https://gameskill.dev/skills/gaussian-splat-to-blender-nodes",
+      "folder": "gaussian-splat-to-blender-nodes",
+      "skills": [
+        "gaussian-splat-to-blender-nodes"
+      ]
+    },
+    {
+      "slug": "glb-godot-acceptance",
+      "title": "GLB to Godot Acceptance (is this model really done?)",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "GameSkill",
+      "page": "https://gameskill.dev/skills/glb-godot-acceptance",
+      "folder": "glb-godot-acceptance",
+      "skills": [
+        "glb-godot-acceptance"
+      ]
+    },
+    {
+      "slug": "godot-2d-movement",
+      "title": "Godot 2D Movement",
+      "kind": "hosted",
+      "license": "Apache-2.0",
+      "author": "gamedev-skills",
+      "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+      "page": "https://gameskill.dev/skills/godot-2d-movement",
+      "folder": "godot-2d-movement",
+      "skills": [
+        "godot-2d-movement"
+      ]
+    },
+    {
+      "slug": "godot-3d-essentials",
+      "title": "Godot 3D Essentials",
+      "kind": "hosted",
+      "license": "Apache-2.0",
+      "author": "gamedev-skills",
+      "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+      "page": "https://gameskill.dev/skills/godot-3d-essentials",
+      "folder": "godot-3d-essentials",
+      "skills": [
+        "godot-3d-essentials"
+      ]
+    },
+    {
+      "slug": "godot-animation",
+      "title": "Godot Animation",
+      "kind": "hosted",
+      "license": "Apache-2.0",
+      "author": "gamedev-skills",
+      "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+      "page": "https://gameskill.dev/skills/godot-animation",
+      "folder": "godot-animation",
+      "skills": [
+        "godot-animation"
+      ]
+    },
+    {
+      "slug": "godot-audio",
+      "title": "Godot Audio",
+      "kind": "hosted",
+      "license": "Apache-2.0",
+      "author": "gamedev-skills",
+      "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+      "page": "https://gameskill.dev/skills/godot-audio",
+      "folder": "godot-audio",
+      "skills": [
+        "godot-audio"
+      ]
+    },
+    {
+      "slug": "godot-blender-import-hook",
+      "title": "Godot Blender Import Hook (tags in Blender, colliders in Godot)",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "GameSkill",
+      "page": "https://gameskill.dev/skills/godot-blender-import-hook",
+      "folder": "godot-blender-import-hook",
+      "skills": [
+        "godot-blender-import-hook"
+      ]
+    },
+    {
+      "slug": "godot-csharp",
+      "title": "Godot C#",
+      "kind": "hosted",
+      "license": "Apache-2.0",
+      "author": "gamedev-skills",
+      "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+      "page": "https://gameskill.dev/skills/godot-csharp",
+      "folder": "godot-csharp",
+      "skills": [
+        "godot-csharp"
+      ]
+    },
+    {
+      "slug": "godot-export",
+      "title": "Godot Export",
+      "kind": "hosted",
+      "license": "Apache-2.0",
+      "author": "gamedev-skills",
+      "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+      "page": "https://gameskill.dev/skills/godot-export",
+      "folder": "godot-export",
+      "skills": [
+        "godot-export"
+      ]
+    },
+    {
+      "slug": "godot-gdscript",
+      "title": "GDScript for Godot 4",
+      "kind": "hosted",
+      "license": "Apache-2.0",
+      "author": "gamedev-skills",
+      "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+      "page": "https://gameskill.dev/skills/godot-gdscript",
+      "folder": "godot-gdscript",
+      "skills": [
+        "godot-gdscript"
+      ]
+    },
+    {
+      "slug": "godot-gdscript-headless-testing",
+      "title": "Godot Headless Testing",
+      "kind": "hosted",
+      "license": "Apache-2.0",
+      "author": "gamedev-skills",
+      "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+      "page": "https://gameskill.dev/skills/godot-gdscript-headless-testing",
+      "folder": "godot-gdscript-headless-testing",
+      "skills": [
+        "godot-gdscript-headless-testing"
+      ]
+    },
+    {
+      "slug": "godot-mcp",
+      "title": "Godot MCP (bundled server, run and read errors)",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "GameSkill",
+      "page": "https://gameskill.dev/skills/godot-mcp",
+      "folder": "godot-mcp",
+      "skills": [
+        "godot-mcp"
+      ]
+    },
+    {
+      "slug": "godot-multiplayer",
+      "title": "Godot Multiplayer",
+      "kind": "hosted",
+      "license": "Apache-2.0",
+      "author": "gamedev-skills",
+      "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+      "page": "https://gameskill.dev/skills/godot-multiplayer",
+      "folder": "godot-multiplayer",
+      "skills": [
+        "godot-multiplayer"
+      ]
+    },
+    {
+      "slug": "godot-nodes-scenes",
+      "title": "Godot Nodes & Scenes",
+      "kind": "hosted",
+      "license": "Apache-2.0",
+      "author": "gamedev-skills",
+      "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+      "page": "https://gameskill.dev/skills/godot-nodes-scenes",
+      "folder": "godot-nodes-scenes",
+      "skills": [
+        "godot-nodes-scenes"
+      ]
+    },
+    {
+      "slug": "godot-one-mechanic",
+      "title": "Godot, One Mechanic at a Time (reference folder, grey box, tested mechanics)",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "GameSkill",
+      "page": "https://gameskill.dev/skills/godot-one-mechanic",
+      "folder": "godot-one-mechanic",
+      "skills": [
+        "godot-one-mechanic"
+      ]
+    },
+    {
+      "slug": "godot-physics",
+      "title": "Godot Physics",
+      "kind": "hosted",
+      "license": "Apache-2.0",
+      "author": "gamedev-skills",
+      "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+      "page": "https://gameskill.dev/skills/godot-physics",
+      "folder": "godot-physics",
+      "skills": [
+        "godot-physics"
+      ]
+    },
+    {
+      "slug": "godot-prompter",
+      "title": "GodotPrompter",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "jame581",
+      "repo": "jame581/GodotPrompter",
+      "page": "https://gameskill.dev/skills/godot-prompter",
+      "folder": "godot-prompter",
+      "skills": [
+        "2d-essentials",
+        "3d-essentials",
+        "ability-system",
+        "addon-development",
+        "ai-navigation",
+        "animation-system",
+        "assets-pipeline",
+        "audio-system",
+        "beehave",
+        "camera-system",
+        "component-system",
+        "csharp-godot",
+        "csharp-signals",
+        "dedicated-server",
+        "dependency-injection",
+        "dialogue-manager",
+        "dialogue-system",
+        "event-bus",
+        "export-pipeline",
+        "gdextension",
+        "gdscript-advanced",
+        "gdscript-patterns",
+        "godot-brainstorming",
+        "godot-code-review",
+        "godot-debugging",
+        "godot-grill",
+        "godot-mentor",
+        "godot-optimization",
+        "godot-project-setup",
+        "godot-testing",
+        "godot-ui",
+        "hud-system",
+        "input-handling",
+        "inventory-system",
+        "limboai",
+        "localization",
+        "math-essentials",
+        "mobile-development",
+        "multiplayer-basics",
+        "multiplayer-sync",
+        "multithreading",
+        "particles-vfx",
+        "phantom-camera",
+        "physics-system",
+        "player-controller",
+        "popochiu",
+        "procedural-generation",
+        "rendering-pipeline",
+        "resource-pattern",
+        "responsive-ui",
+        "save-load",
+        "scene-organization",
+        "shader-basics",
+        "state-machine",
+        "tween-animation",
+        "using-godot-prompter",
+        "web-export",
+        "web-services",
+        "xr-development"
+      ]
+    },
+    {
+      "slug": "godot-resources",
+      "title": "Godot Resources",
+      "kind": "hosted",
+      "license": "Apache-2.0",
+      "author": "gamedev-skills",
+      "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+      "page": "https://gameskill.dev/skills/godot-resources",
+      "folder": "godot-resources",
+      "skills": [
+        "godot-resources"
+      ]
+    },
+    {
+      "slug": "godot-shaders",
+      "title": "Godot Shaders",
+      "kind": "hosted",
+      "license": "Apache-2.0",
+      "author": "gamedev-skills",
+      "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+      "page": "https://gameskill.dev/skills/godot-shaders",
+      "folder": "godot-shaders",
+      "skills": [
+        "godot-shaders"
+      ]
+    },
+    {
+      "slug": "godot-signals-groups",
+      "title": "Godot Signals & Groups",
+      "kind": "hosted",
+      "license": "Apache-2.0",
+      "author": "gamedev-skills",
+      "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+      "page": "https://gameskill.dev/skills/godot-signals-groups",
+      "folder": "godot-signals-groups",
+      "skills": [
+        "godot-signals-groups"
+      ]
+    },
+    {
+      "slug": "godot-tilemap",
+      "title": "Godot TileMap",
+      "kind": "hosted",
+      "license": "Apache-2.0",
+      "author": "gamedev-skills",
+      "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+      "page": "https://gameskill.dev/skills/godot-tilemap",
+      "folder": "godot-tilemap",
+      "skills": [
+        "godot-tilemap"
+      ]
+    },
+    {
+      "slug": "godot-ui-control",
+      "title": "Godot UI (Control Nodes)",
+      "kind": "hosted",
+      "license": "Apache-2.0",
+      "author": "gamedev-skills",
+      "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+      "page": "https://gameskill.dev/skills/godot-ui-control",
+      "folder": "godot-ui-control",
+      "skills": [
+        "godot-ui-control"
+      ]
+    },
+    {
+      "slug": "godot-ui-integration",
+      "title": "Godot UI Integration",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "zimo-xiao-zheng",
+      "repo": "zimo-xiao-zheng/godot-ui-integration",
+      "page": "https://gameskill.dev/skills/godot-ui-integration",
+      "folder": "godot-ui-integration",
+      "skills": [
+        "godot-ui-integration"
+      ]
+    },
+    {
+      "slug": "godot4-guard",
+      "title": "Godot 4 Guard (no Godot 3 code, no silent script errors)",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "GameSkill",
+      "page": "https://gameskill.dev/skills/godot4-guard",
+      "folder": "godot4-guard",
+      "skills": [
+        "godot4-guard"
+      ]
+    },
+    {
+      "slug": "hand-gestures",
+      "title": "Hand Gestures (webcam hand controls for browser games)",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "abouchedidxcode",
+      "repo": "abouchedidxcode/open-source-hands",
+      "page": "https://gameskill.dev/skills/hand-gestures",
+      "folder": "hand-gestures",
+      "skills": [
+        "hand-gestures"
+      ]
+    },
+    {
+      "slug": "image-to-3d-hero",
+      "title": "Image to 3D Hero (one picture to a playable rigged GLB, free open-source route, three.js WASD)",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "GameSkill",
+      "page": "https://gameskill.dev/skills/image-to-3d-hero",
+      "folder": "image-to-3d-hero",
+      "skills": [
+        "image-to-3d-hero"
+      ]
+    },
+    {
+      "slug": "img2threejs",
+      "title": "img2threejs",
+      "kind": "hosted",
+      "license": "Apache-2.0",
+      "author": "img2threejs",
+      "repo": "img2threejs/img2threejs",
+      "page": "https://gameskill.dev/skills/img2threejs",
+      "folder": "img2threejs",
+      "skills": [
+        "img2threejs"
+      ]
+    },
+    {
+      "slug": "input-systems",
+      "title": "Game Input Systems",
+      "kind": "hosted",
+      "license": "Apache-2.0",
+      "author": "gamedev-skills",
+      "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+      "page": "https://gameskill.dev/skills/input-systems",
+      "folder": "input-systems",
+      "skills": [
+        "input-systems"
+      ]
+    },
+    {
+      "slug": "iteration-triage",
+      "title": "Iteration Triage (playtest feedback into measured fixes)",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "GameSkill",
+      "page": "https://gameskill.dev/skills/iteration-triage",
+      "folder": "iteration-triage",
+      "skills": [
+        "iteration-triage"
+      ]
+    },
+    {
+      "slug": "level-design",
+      "title": "Level Design",
+      "kind": "hosted",
+      "license": "Apache-2.0",
+      "author": "gamedev-skills",
+      "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+      "page": "https://gameskill.dev/skills/level-design",
+      "folder": "level-design",
+      "skills": [
+        "level-design"
+      ]
+    },
+    {
+      "slug": "level-design-encounters",
+      "title": "Level Design: Encounters & Pacing",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "poorvith-mp",
+      "repo": "poorvith-mp/skills-gamedev",
+      "page": "https://gameskill.dev/skills/level-design-encounters",
+      "folder": "level-design-encounters",
+      "skills": [
+        "level-design-encounters"
+      ]
+    },
+    {
+      "slug": "love2d-core",
+      "title": "LÖVE (Love2D) Core",
+      "kind": "hosted",
+      "license": "Apache-2.0",
+      "author": "gamedev-skills",
+      "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+      "page": "https://gameskill.dev/skills/love2d-core",
+      "folder": "love2d-core",
+      "skills": [
+        "love2d-core"
+      ]
+    },
+    {
+      "slug": "ludra",
+      "title": "Ludra",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "ersingvn",
+      "repo": "ersingvn/ludra",
+      "page": "https://gameskill.dev/skills/ludra",
+      "folder": "make-2d-platformer-games",
+      "skills": [
+        "make-2d-platformer-games"
+      ]
+    },
+    {
+      "slug": "mechanic-kart-drift-boost",
+      "title": "Kart Drift Boost (tiers, windows, ramps)",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "GameSkill",
+      "page": "https://gameskill.dev/skills/mechanic-kart-drift-boost",
+      "folder": "mechanic-kart-drift-boost",
+      "skills": [
+        "mechanic-kart-drift-boost"
+      ]
+    },
+    {
+      "slug": "mechanic-one-button-flight",
+      "title": "One-button Flight (fair tap-to-flap)",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "GameSkill",
+      "page": "https://gameskill.dev/skills/mechanic-one-button-flight",
+      "folder": "mechanic-one-button-flight",
+      "skills": [
+        "mechanic-one-button-flight"
+      ]
+    },
+    {
+      "slug": "mechanic-picker",
+      "title": "Mechanic Picker (choose 2-3 mechanics that need each other, one page, bot playtest)",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "GameSkill",
+      "page": "https://gameskill.dev/skills/mechanic-picker",
+      "folder": "mechanic-picker",
+      "skills": [
+        "mechanic-picker"
+      ]
+    },
+    {
+      "slug": "mechanic-tower-defense-power-grid",
+      "title": "Tower Defense Power Grid (relays, light beam, night)",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "GameSkill",
+      "page": "https://gameskill.dev/skills/mechanic-tower-defense-power-grid",
+      "folder": "mechanic-tower-defense-power-grid",
+      "skills": [
+        "mechanic-tower-defense-power-grid"
+      ]
+    },
+    {
+      "slug": "motion-showreel",
+      "title": "Motion Showreel (code-rendered motion video)",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "ConardLi",
+      "repo": "ConardLi/garden-skills",
+      "page": "https://gameskill.dev/skills/motion-showreel",
+      "folder": "motion-showreel",
+      "skills": [
+        "motion-showreel"
+      ]
+    },
+    {
+      "slug": "multiview-to-web-3d-asset",
+      "title": "Multi-view to Web-ready 3D Asset",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "GameSkill",
+      "page": "https://gameskill.dev/skills/multiview-to-web-3d-asset",
+      "folder": "multiview-to-web-3d-asset",
+      "skills": [
+        "multiview-to-web-3d-asset"
+      ]
+    },
+    {
+      "slug": "narrative-design",
+      "title": "Narrative Design",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "poorvith-mp",
+      "repo": "poorvith-mp/skills-gamedev",
+      "page": "https://gameskill.dev/skills/narrative-design",
+      "folder": "narrative-design",
+      "skills": [
+        "narrative-design"
+      ]
+    },
+    {
+      "slug": "novel-to-game-analyze",
+      "title": "Novel to Game: Book Analysis",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "zenstory-ai",
+      "repo": "zenstory-ai/novel-to-game",
+      "page": "https://gameskill.dev/skills/novel-to-game-analyze",
+      "folder": "novel-game-analyze",
+      "skills": [
+        "novel-game-analyze"
+      ]
+    },
+    {
+      "slug": "novel-to-game-art-direction",
+      "title": "Novel to Game: Art Direction",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "zenstory-ai",
+      "repo": "zenstory-ai/novel-to-game",
+      "page": "https://gameskill.dev/skills/novel-to-game-art-direction",
+      "folder": "game-art-direction",
+      "skills": [
+        "game-art-direction"
+      ]
+    },
+    {
+      "slug": "novel-to-game-build",
+      "title": "Novel to Game: Build",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "zenstory-ai",
+      "repo": "zenstory-ai/novel-to-game",
+      "page": "https://gameskill.dev/skills/novel-to-game-build",
+      "folder": "game-build",
+      "skills": [
+        "game-build"
+      ]
+    },
+    {
+      "slug": "novel-to-game-concept",
+      "title": "Novel to Game: Concept",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "zenstory-ai",
+      "repo": "zenstory-ai/novel-to-game",
+      "page": "https://gameskill.dev/skills/novel-to-game-concept",
+      "folder": "game-concept",
+      "skills": [
+        "game-concept"
+      ]
+    },
+    {
+      "slug": "novel-to-game-pipeline",
+      "title": "Novel to Game: Full Pipeline",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "zenstory-ai",
+      "repo": "zenstory-ai/novel-to-game",
+      "page": "https://gameskill.dev/skills/novel-to-game-pipeline",
+      "folder": "novel-to-game",
+      "skills": [
+        "novel-to-game"
+      ]
+    },
+    {
+      "slug": "novel-to-game-qa",
+      "title": "Novel to Game: QA",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "zenstory-ai",
+      "repo": "zenstory-ai/novel-to-game",
+      "page": "https://gameskill.dev/skills/novel-to-game-qa",
+      "folder": "game-qa",
+      "skills": [
+        "game-qa"
+      ]
+    },
+    {
+      "slug": "novel-to-game-world-design",
+      "title": "Novel to Game: World Design",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "zenstory-ai",
+      "repo": "zenstory-ai/novel-to-game",
+      "page": "https://gameskill.dev/skills/novel-to-game-world-design",
+      "folder": "game-world-design",
+      "skills": [
+        "game-world-design"
+      ]
+    },
+    {
+      "slug": "one-sentence-to-game",
+      "title": "One Sentence to Game (prompt, iterate, check)",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "GameSkill",
+      "page": "https://gameskill.dev/skills/one-sentence-to-game",
+      "folder": "one-sentence-to-game",
+      "skills": [
+        "one-sentence-to-game"
+      ]
+    },
+    {
+      "slug": "open-game-skills",
+      "title": "open-game-skills",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "jammyfu",
+      "repo": "jammyfu/open-game-skills",
+      "page": "https://gameskill.dev/skills/open-game-skills",
+      "folder": "open-game-skills",
+      "skills": [
+        "open-game-skills"
+      ]
+    },
+    {
+      "slug": "performance-optimization",
+      "title": "Game Performance Optimization",
+      "kind": "hosted",
+      "license": "Apache-2.0",
+      "author": "gamedev-skills",
+      "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+      "page": "https://gameskill.dev/skills/performance-optimization",
+      "folder": "performance-optimization",
+      "skills": [
+        "performance-optimization"
+      ]
+    },
+    {
+      "slug": "physics-tuning",
+      "title": "Game Physics Tuning",
+      "kind": "hosted",
+      "license": "Apache-2.0",
+      "author": "gamedev-skills",
+      "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+      "page": "https://gameskill.dev/skills/physics-tuning",
+      "folder": "physics-tuning",
+      "skills": [
+        "physics-tuning"
+      ]
+    },
+    {
+      "slug": "pixel-blocks-motion",
+      "title": "Pixel Blocks Motion: 8-bit motion graphics drawn by code",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "chessunyan",
+      "repo": "chessunyan/renoise-motion-skills",
+      "page": "https://gameskill.dev/skills/pixel-blocks-motion",
+      "folder": "pixel-blocks-motion",
+      "skills": [
+        "pixel-blocks-motion"
+      ]
+    },
+    {
+      "slug": "pixel-diorama-game",
+      "title": "Pixel Diorama Game (tiny isometric pixel games with seamless ambience)",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "GameSkill",
+      "page": "https://gameskill.dev/skills/pixel-diorama-game",
+      "folder": "pixel-diorama-game",
+      "skills": [
+        "pixel-diorama-game"
+      ]
+    },
+    {
+      "slug": "pixel-render-3d",
+      "title": "Pixel Render 3D (three.js scenes as true pixel art)",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "GameSkill",
+      "page": "https://gameskill.dev/skills/pixel-render-3d",
+      "folder": "pixel-render-3d",
+      "skills": [
+        "pixel-render-3d"
+      ]
+    },
+    {
+      "slug": "pixel-snap-cleanup",
+      "title": "Pixel Snap Cleanup (AI fake pixels to true pixel art)",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "GameSkill",
+      "page": "https://gameskill.dev/skills/pixel-snap-cleanup",
+      "folder": "pixel-snap-cleanup",
+      "skills": [
+        "pixel-snap-cleanup"
+      ]
+    },
+    {
+      "slug": "pixelfx",
+      "title": "pixelfx",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "patch-gg",
+      "repo": "patch-gg/pixelfx",
+      "page": "https://gameskill.dev/skills/pixelfx",
+      "folder": "pixelfx",
+      "skills": [
+        "pixelfx"
+      ]
+    },
+    {
+      "slug": "pixelwright",
+      "title": "pixelwright",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "m4bwav",
+      "repo": "m4bwav/pixelwright",
+      "page": "https://gameskill.dev/skills/pixelwright",
+      "folder": "pixelwright-pack",
+      "skills": [
+        "pixelwright",
+        "pixelwright-animate",
+        "pixelwright-make"
+      ]
+    },
+    {
+      "slug": "pixijs-skills",
+      "title": "PixiJS Skills (official, v8)",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "PixiJS",
+      "repo": "pixijs/pixijs-skills",
+      "page": "https://gameskill.dev/skills/pixijs-skills",
+      "folder": "pixijs-skills",
+      "skills": [
+        "pixijs",
+        "pixijs-accessibility",
+        "pixijs-application",
+        "pixijs-assets",
+        "pixijs-blend-modes",
+        "pixijs-color",
+        "pixijs-core-concepts",
+        "pixijs-create",
+        "pixijs-custom-rendering",
+        "pixijs-environments",
+        "pixijs-events",
+        "pixijs-filters",
+        "pixijs-html-source",
+        "pixijs-math",
+        "pixijs-migration-v8",
+        "pixijs-performance",
+        "pixijs-scene-container",
+        "pixijs-scene-core-concepts",
+        "pixijs-scene-dom-container",
+        "pixijs-scene-gif",
+        "pixijs-scene-graphics",
+        "pixijs-scene-mesh",
+        "pixijs-scene-particle-container",
+        "pixijs-scene-sprite",
+        "pixijs-scene-text",
+        "pixijs-ticker"
+      ]
+    },
+    {
+      "slug": "platformer",
+      "title": "2D Platformer",
+      "kind": "hosted",
+      "license": "Apache-2.0",
+      "author": "gamedev-skills",
+      "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+      "page": "https://gameskill.dev/skills/platformer",
+      "folder": "platformer",
+      "skills": [
+        "platformer"
+      ]
+    },
+    {
+      "slug": "playtesting",
+      "title": "Playtesting",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "poorvith-mp",
+      "repo": "poorvith-mp/skills-gamedev",
+      "page": "https://gameskill.dev/skills/playtesting",
+      "folder": "playtesting",
+      "skills": [
+        "playtesting"
+      ]
+    },
+    {
+      "slug": "procedural-gen",
+      "title": "Procedural Generation",
+      "kind": "hosted",
+      "license": "Apache-2.0",
+      "author": "gamedev-skills",
+      "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+      "page": "https://gameskill.dev/skills/procedural-gen",
+      "folder": "procedural-gen",
+      "skills": [
+        "procedural-gen"
+      ]
+    },
+    {
+      "slug": "procedural-lowpoly-building",
+      "title": "Procedural Low-Poly Buildings (kit, validator, views)",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "GameSkill",
+      "page": "https://gameskill.dev/skills/procedural-lowpoly-building",
+      "folder": "procedural-lowpoly-building",
+      "skills": [
+        "procedural-lowpoly-building"
+      ]
+    },
+    {
+      "slug": "puzzle",
+      "title": "Puzzle Game",
+      "kind": "hosted",
+      "license": "Apache-2.0",
+      "author": "gamedev-skills",
+      "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+      "page": "https://gameskill.dev/skills/puzzle",
+      "folder": "puzzle",
+      "skills": [
+        "puzzle"
+      ]
+    },
+    {
+      "slug": "pygame-core",
+      "title": "Pygame Core",
+      "kind": "hosted",
+      "license": "Apache-2.0",
+      "author": "gamedev-skills",
+      "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+      "page": "https://gameskill.dev/skills/pygame-core",
+      "folder": "pygame-core",
+      "skills": [
+        "pygame-core"
+      ]
+    },
+    {
+      "slug": "pyxel-skill",
+      "title": "pyxel-skill",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "kitao",
+      "repo": "kitao/pyxel-skill",
+      "page": "https://gameskill.dev/skills/pyxel-skill",
+      "folder": "pyxel",
+      "skills": [
+        "pyxel"
+      ]
+    },
+    {
+      "slug": "reanimate",
+      "title": "reanimate: clone an animation and prove it moves the same",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "NiazMorshed2007",
+      "repo": "NiazMorshed2007/reanimate",
+      "page": "https://gameskill.dev/skills/reanimate",
+      "folder": "reanimate",
+      "skills": [
+        "reanimate"
+      ]
+    },
+    {
+      "slug": "rng-vfx",
+      "title": "rng-vfx",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "MRRengi",
+      "repo": "MRRengi/rng-vfx",
+      "page": "https://gameskill.dev/skills/rng-vfx",
+      "folder": "rng-vfx",
+      "skills": [
+        "rng-vfx"
+      ]
+    },
+    {
+      "slug": "roblox-simulator-economy",
+      "title": "Roblox Simulator Economy",
+      "kind": "hosted",
+      "license": "Apache-2.0",
+      "author": "gamedev-skills",
+      "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+      "page": "https://gameskill.dev/skills/roblox-simulator-economy",
+      "folder": "roblox-simulator-economy",
+      "skills": [
+        "roblox-simulator-economy"
+      ]
+    },
+    {
+      "slug": "roguelike",
+      "title": "Roguelike",
+      "kind": "hosted",
+      "license": "Apache-2.0",
+      "author": "gamedev-skills",
+      "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+      "page": "https://gameskill.dev/skills/roguelike",
+      "folder": "roguelike",
+      "skills": [
+        "roguelike"
+      ]
+    },
+    {
+      "slug": "rpg",
+      "title": "RPG Systems",
+      "kind": "hosted",
+      "license": "Apache-2.0",
+      "author": "gamedev-skills",
+      "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+      "page": "https://gameskill.dev/skills/rpg",
+      "folder": "rpg",
+      "skills": [
+        "rpg"
+      ]
+    },
+    {
+      "slug": "sand3d-props",
+      "title": "sand3d Props (articulated game props written as code)",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "GameSkill",
+      "page": "https://gameskill.dev/skills/sand3d-props",
+      "folder": "sand3d-props",
+      "skills": [
+        "sand3d-props"
+      ]
+    },
+    {
+      "slug": "save-systems",
+      "title": "Game Save Systems",
+      "kind": "hosted",
+      "license": "Apache-2.0",
+      "author": "gamedev-skills",
+      "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+      "page": "https://gameskill.dev/skills/save-systems",
+      "folder": "save-systems",
+      "skills": [
+        "save-systems"
+      ]
+    },
+    {
+      "slug": "scenario-godot-2d",
+      "title": "Godot 2D Game Kit (Scenario)",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "Scenario",
+      "repo": "scenario-labs/skills",
+      "page": "https://gameskill.dev/skills/scenario-godot-2d",
+      "folder": "scenario-godot-2d",
+      "skills": [
+        "scenario-godot-2d"
+      ]
+    },
+    {
+      "slug": "scenario-godot-vfx",
+      "title": "Godot VFX & Game Feel (Scenario)",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "Scenario",
+      "repo": "scenario-labs/skills",
+      "page": "https://gameskill.dev/skills/scenario-godot-vfx",
+      "folder": "scenario-godot-vfx",
+      "skills": [
+        "scenario-godot-vfx"
+      ]
+    },
+    {
+      "slug": "shader-art-coding",
+      "title": "Shader Art Coding (GLSL / Shadertoy)",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "gokayfem",
+      "repo": "gokayfem/shader-skills",
+      "page": "https://gameskill.dev/skills/shader-art-coding",
+      "folder": "shader-art-coding",
+      "skills": [
+        "shader-art-coding"
+      ]
+    },
+    {
+      "slug": "shader-programming",
+      "title": "Shader Programming",
+      "kind": "hosted",
+      "license": "Apache-2.0",
+      "author": "gamedev-skills",
+      "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+      "page": "https://gameskill.dev/skills/shader-programming",
+      "folder": "shader-programming",
+      "skills": [
+        "shader-programming"
+      ]
+    },
+    {
+      "slug": "sprite-gen",
+      "title": "sprite-gen",
+      "kind": "hosted",
+      "license": "Apache-2.0",
+      "author": "aldegad",
+      "repo": "aldegad/sprite-gen",
+      "page": "https://gameskill.dev/skills/sprite-gen",
+      "folder": "sprite-gen",
+      "skills": [
+        "sprite-gen"
+      ]
+    },
+    {
+      "slug": "steam-launch-check",
+      "title": "Steam Launch Check (countdown, refunds, AI disclosure, retro)",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "GameSkill",
+      "page": "https://gameskill.dev/skills/steam-launch-check",
+      "folder": "steam-launch-check",
+      "skills": [
+        "steam-launch-check"
+      ]
+    },
+    {
+      "slug": "style-cards",
+      "title": "Style Cards (one art style as hard limits, switch looks by switching cards)",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "GameSkill",
+      "page": "https://gameskill.dev/skills/style-cards",
+      "folder": "style-cards",
+      "skills": [
+        "style-cards"
+      ]
+    },
+    {
+      "slug": "survival-crafting",
+      "title": "Survival Crafting",
+      "kind": "hosted",
+      "license": "Apache-2.0",
+      "author": "gamedev-skills",
+      "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+      "page": "https://gameskill.dev/skills/survival-crafting",
+      "folder": "survival-crafting",
+      "skills": [
+        "survival-crafting"
+      ]
+    },
+    {
+      "slug": "threejs-fps-weapon-feel",
+      "title": "Three.js FPS Weapon Feel (recoil, ADS, touch aim)",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "GameSkill",
+      "page": "https://gameskill.dev/skills/threejs-fps-weapon-feel",
+      "folder": "threejs-fps-weapon-feel",
+      "skills": [
+        "threejs-fps-weapon-feel"
+      ]
+    },
+    {
+      "slug": "threejs-game-skills",
+      "title": "Three.js Game Skills",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "majidmanzarpour",
+      "repo": "majidmanzarpour/threejs-game-skills",
+      "page": "https://gameskill.dev/skills/threejs-game-skills",
+      "folder": "threejs-game-skills",
+      "skills": [
+        "threejs-3d-generator",
+        "threejs-aaa-graphics-builder",
+        "threejs-audio-generator",
+        "threejs-debug-profiler",
+        "threejs-game-director",
+        "threejs-game-ui-designer",
+        "threejs-gameplay-systems",
+        "threejs-image-generator",
+        "threejs-qa-release"
+      ]
+    },
+    {
+      "slug": "threejs-glb-scene-assembly",
+      "title": "Three.js: Load a glb and Assemble a Scene",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "GameSkill",
+      "page": "https://gameskill.dev/skills/threejs-glb-scene-assembly",
+      "folder": "threejs-glb-scene-assembly",
+      "skills": [
+        "threejs-glb-scene-assembly"
+      ]
+    },
+    {
+      "slug": "tower-defense",
+      "title": "Tower Defense",
+      "kind": "hosted",
+      "license": "Apache-2.0",
+      "author": "gamedev-skills",
+      "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+      "page": "https://gameskill.dev/skills/tower-defense",
+      "folder": "tower-defense",
+      "skills": [
+        "tower-defense"
+      ]
+    },
+    {
+      "slug": "video-to-blender",
+      "title": "Video to Blender (procedural-blender-nodes)",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "gokayfem",
+      "repo": "gokayfem/video-to-blender",
+      "page": "https://gameskill.dev/skills/video-to-blender",
+      "folder": "procedural-blender-nodes",
+      "skills": [
+        "procedural-blender-nodes"
+      ]
+    },
+    {
+      "slug": "video-to-game",
+      "title": "Video to Game",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "lovisdotio",
+      "repo": "lovisdotio/video-to-game",
+      "page": "https://gameskill.dev/skills/video-to-game",
+      "folder": "video-to-game",
+      "skills": [
+        "video-to-game"
+      ]
+    },
+    {
+      "slug": "video-to-sprite-sheet",
+      "title": "Video to Sprite Sheet (AI clip to looping game sprites)",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "GameSkill",
+      "page": "https://gameskill.dev/skills/video-to-sprite-sheet",
+      "folder": "video-to-sprite-sheet",
+      "skills": [
+        "video-to-sprite-sheet"
+      ]
+    },
+    {
+      "slug": "visual-novel",
+      "title": "Visual Novel",
+      "kind": "hosted",
+      "license": "Apache-2.0",
+      "author": "gamedev-skills",
+      "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+      "page": "https://gameskill.dev/skills/visual-novel",
+      "folder": "visual-novel",
+      "skills": [
+        "visual-novel"
+      ]
+    },
+    {
+      "slug": "web-audio-sfx-synth",
+      "title": "Web Audio SFX Synth (no audio files)",
+      "kind": "hosted",
+      "license": "MIT",
+      "author": "GameSkill",
+      "page": "https://gameskill.dev/skills/web-audio-sfx-synth",
+      "folder": "web-audio-sfx-synth",
+      "skills": [
+        "web-audio-sfx-synth"
+      ]
+    },
+    {
+      "slug": "hit-juice",
+      "title": "Hit Juice",
+      "kind": "free-pack",
+      "license": "MIT",
+      "author": "GameSkill",
+      "page": "https://gameskill.dev/pro/hit-juice",
+      "folder": "hit-juice",
+      "skills": [
+        "hit-juice"
+      ]
+    },
+    {
+      "slug": "screen-transition-kit",
+      "title": "Screen Transition Kit",
+      "kind": "free-pack",
+      "license": "MIT",
+      "author": "GameSkill",
+      "page": "https://gameskill.dev/pro/screen-transition-kit",
+      "folder": "screen-transition-kit",
+      "skills": [
+        "screen-transition-kit"
+      ]
+    },
+    {
+      "slug": "game-ui-kit",
+      "title": "Game UI Kit",
+      "kind": "free-pack",
+      "license": "MIT",
+      "author": "GameSkill",
+      "page": "https://gameskill.dev/pro/game-ui-kit",
+      "folder": "game-ui-kit",
+      "skills": [
+        "game-ui-kit"
+      ]
+    }
+  ]
+}

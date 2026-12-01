@@ -1,0 +1,252 @@
+{
+  "slug": "ccgs-balance-check",
+  "skill": "balance-check",
+  "upstream": "Donchitos/Claude-Code-Game-Studios@05ad7c8a5b8aa2aa86bbd3439ae7cf7295cac418",
+  "upstreamSha": "05ad7c8a5b8aa2aa86bbd3439ae7cf7295cac418",
+  "patches": {
+    "count": 1,
+    "sha256": "487ea96037a93f19804f914e41475441091fe9d47ec675022d7287303fff88f4"
+  },
+  "date": "2026-10-28",
+  "engine": "Claude Code skill (CCGS), no engine",
+  "env": [
+    "Node v22.11.0",
+    "bash 5.2, Python 3.13 (no third-party packages; Pillow only for the screenshot)",
+    "install simulated in a scratch git project, as .claude/skills/<name>/",
+    "no agent run: the checks cover install, the helper call and the skill's decision rules"
+  ],
+  "trigger": "static",
+  "passed": 39,
+  "total": 39,
+  "commands": [
+    "(cd examples && python3 tests/check_install.py tests/config.json)",
+    "(cd examples && python3 tests/run_balance.py)",
+    "(cd examples && python3 tests/card.py ccgs balance-check: verdict rules on sample data ../screenshot.png -- python3 tests/run_balance.py)"
+  ],
+  "checks": [
+    {
+      "criterion": "trigger",
+      "name": "SKILL.md description says when to use it",
+      "pass": true,
+      "detail": "\"Use when checking game balance in formulas or data files. Find balance outliers, broken progressions, degenerate strate"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Check game balance: find outliers and dominant weapons in my data\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 5"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Is my in-game economy balanced? Look for faucets without sinks\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 4"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Find dead zones and power spikes in my XP progression curve\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 2"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Write a sokoban push rule\"",
+      "pass": true,
+      "detail": "rank 11/117, overlap 0"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Add a crossfade between music tracks\"",
+      "pass": true,
+      "detail": "rank 8/117, overlap 0"
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: frontmatter name matches the folder",
+      "pass": true,
+      "detail": "balance-check"
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: description is set and under 1024 characters",
+      "pass": true,
+      "detail": "211"
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: allowed-tools lists the helper call",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: the allowed-tools path pattern names the install folder",
+      "pass": true,
+      "detail": "install as .claude/skills/balance-check/"
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: every references/*.md that SKILL.md points to is in the folder",
+      "pass": true,
+      "detail": "0 referenced, missing []"
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: SKILL.md has one dynamic-context command",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: installed alone, the context command fails (helper missing)",
+      "pass": true,
+      "detail": "exit 127"
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: with upstream-support merged, the context command exits 0",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: with no project.yaml it falls back to the documented defaults",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: default automation resolves to collaborative",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: every .claude/docs and hooks file the skill reads is present",
+      "pass": true,
+      "detail": "1 files, missing []"
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "runs",
+      "name": "verdict rules as code (balance.py): no input at all is NOT ASSESSED, not HEALTHY",
+      "pass": true,
+      "detail": "NOT ASSESSED"
+    },
+    {
+      "criterion": "runs",
+      "name": "verdict rules as code (balance.py): every value inside its target range is HEALTHY",
+      "pass": true,
+      "detail": "HEALTHY"
+    },
+    {
+      "criterion": "runs",
+      "name": "verdict rules as code (balance.py): player_damage_base 140 against 90-110 is an outlier",
+      "pass": true,
+      "detail": "CONCERNS: CONCERNS"
+    },
+    {
+      "criterion": "runs",
+      "name": "verdict rules as code (balance.py): a weapon better on DPS, range and cost than all others is CRITICAL",
+      "pass": true,
+      "detail": "CRITICAL ISSUES"
+    },
+    {
+      "criterion": "runs",
+      "name": "verdict rules as code (balance.py): currency faucets with no sink is CRITICAL",
+      "pass": true,
+      "detail": "CRITICAL ISSUES"
+    },
+    {
+      "criterion": "runs",
+      "name": "verdict rules as code (balance.py): a flat stretch and a jump in the power curve are CONCERNS",
+      "pass": true,
+      "detail": "CONCERNS"
+    },
+    {
+      "criterion": "runs",
+      "name": "verdict rules as code (balance.py): values with no targets anywhere are NOT ASSESSED",
+      "pass": true,
+      "detail": "NOT ASSESSED"
+    },
+    {
+      "criterion": "runs",
+      "name": "verdict rules as code (balance.py): a value with no stated range is not judged",
+      "pass": true,
+      "detail": "NOT ASSESSED: NOT ASSESSED"
+    },
+    {
+      "criterion": "runs",
+      "name": "verdict rules as code (balance.py): first match wins",
+      "pass": true,
+      "detail": "an outlier outranks an unjudged value: CONCERNS"
+    },
+    {
+      "criterion": "runs",
+      "name": "verdict rules as code (balance.py): the outlier row names value, range and actual",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "verdict rules as code (balance.py): the unjudged value is listed as 'no stated range — not judged'",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "verdict rules as code (balance.py): the dead zone is located (levels 4-6 gain nothing)",
+      "pass": true,
+      "detail": "['dead zone ending at level 6', 'power spike at level 8 (38 vs mean 6.8)']"
+    },
+    {
+      "criterion": "runs",
+      "name": "verdict rules as code (balance.py): the power spike is located (level 8, +38)",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "verdict rules as code (balance.py): economy projection",
+      "pass": true,
+      "detail": "+70 per hour, +700 after 10 h: {'in_per_hour': 420, 'out_per_hour': 350, 'after_10h': 700}"
+    },
+    {
+      "criterion": "runs",
+      "name": "verdict rules as code (balance.py): sword and bow trade off, so no dominant weapon",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "verdict rules as code (balance.py): exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "output",
+      "name": "screenshot screenshot.png rendered",
+      "pass": true
+    },
+    {
+      "criterion": "output",
+      "name": "self-check list has at least 3 items",
+      "pass": true,
+      "detail": "6 items"
+    },
+    {
+      "criterion": "single",
+      "name": "one job per skill (reviewed)",
+      "pass": true,
+      "detail": "One job: judge balance data against stated targets and report outliers, degenerate strategies and curve problems with a single verdict. Designing the system is handed to /design-system."
+    },
+    {
+      "criterion": "bilingual",
+      "name": "English SKILL.md from upstream",
+      "pass": true
+    },
+    {
+      "criterion": "bilingual",
+      "name": "Chinese guide written",
+      "pass": true,
+      "detail": "1429 chars"
+    }
+  ]
+}

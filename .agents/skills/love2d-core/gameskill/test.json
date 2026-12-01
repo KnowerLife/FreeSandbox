@@ -1,0 +1,43 @@
+{
+  "engine": "LÖVE 11.5",
+  "env": [
+    "LÖVE 11.5 (LuaJIT, official x86_64 AppImage, extracted)",
+    "xvfb for the window; tests drive modules directly, no keyboard"
+  ],
+  "runs": [
+    {
+      "name": "LÖVE checks",
+      "cwd": "examples",
+      "cmd": [
+        "xvfb-run",
+        "-a",
+        "/home/box/tools/love/squashfs-root/AppRun",
+        "tests"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "bash",
+      "-c",
+      "xvfb-run -a -s '-screen 0 1280x720x24' /home/box/tools/love/squashfs-root/AppRun shot \"$PWD/../screenshot.png\""
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "Set up a LÖVE 11.5 game with main.lua and conf.lua and a love.load/update/draw loop",
+      "My LÖVE player moves faster at higher frame rate, fix the delta-time movement",
+      "Add a pause screen state stack to my Love2D game"
+    ],
+    "negative": [
+      "Write a Box2D physics body and joint setup in LÖVE",
+      "Write a GLSL shader for love.graphics"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: the LÖVE callback loop, dt movement, input, and screen states; save/load goes to `save-systems`, rebindable input to `input-systems`."
+  }
+}

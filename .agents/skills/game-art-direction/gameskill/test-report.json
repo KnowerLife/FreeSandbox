@@ -1,0 +1,202 @@
+{
+  "slug": "novel-to-game-art-direction",
+  "skill": "game-art-direction",
+  "upstream": "zenstory-ai/novel-to-game@9dddcd2dfdf02d46da23b1050aa7e45dfac3fae9",
+  "upstreamSha": "9dddcd2dfdf02d46da23b1050aa7e45dfac3fae9",
+  "date": "2026-10-30",
+  "engine": "agent skill (design docs), no engine",
+  "env": [
+    "Node v22.23.4",
+    "Python 3.13 (no third-party packages; Pillow only for the screenshot)",
+    "no agent run: the checks cover the skill's rules as code on our own fixtures"
+  ],
+  "trigger": "static",
+  "passed": 34,
+  "total": 34,
+  "commands": [
+    "(cd examples && python3 tests/run_rules.py)",
+    "(cd examples && python3 tests/card.py novel-to-game art direction rules ../screenshot.png -- python3 tests/run_rules.py)"
+  ],
+  "checks": [
+    {
+      "criterion": "trigger",
+      "name": "SKILL.md description says when to use it",
+      "pass": true,
+      "detail": "\"Direct game art and creative vision. Turn GAME_DESIGN into ART_DIRECTION defining a recognizable visual identity, funct"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"What should the game look like? Set the art direction from GAME_DESIGN.\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 6"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Define the visual style and a recognizable visual identity for this game.\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 5"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Turn GAME_DESIGN into ART_DIRECTION with functional visual and audio feedback.\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 8"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Write the pygame main loop with event, update and draw.\"",
+      "pass": true,
+      "detail": "rank 34/117, overlap 0"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Design the sound effects and music layers for the game.\"",
+      "pass": true,
+      "detail": "rank 22/117, overlap 1"
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: inputs_required",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: inputs_present_ok",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: fallback_blocked",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: good_fixture_passes",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: missing_section_rejected",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: fields_present",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: target_finish_valid",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: target_finish_invalid",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: narrative_needed",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: narrative_ok",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: color_only_rejected",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: low_motion_required",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: spoiler_rejected",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: promise_rejected",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: shrink_font_rejected",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: fixed_video_rejected",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: voice_subtitle_required",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: targets_gate_off",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: targets_gate_on",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: good_targets_pass",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: poster_targets_rejected",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: art_direction_path",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "output",
+      "name": "screenshot screenshot.png rendered",
+      "pass": true
+    },
+    {
+      "criterion": "output",
+      "name": "self-check list has at least 3 items",
+      "pass": true,
+      "detail": "5 items"
+    },
+    {
+      "criterion": "single",
+      "name": "one job per skill (reviewed)",
+      "pass": true,
+      "detail": "One job: turn GAME_DESIGN into design/ART_DIRECTION.md, handing world grammar to novel-to-game-world-design, the art bible to ccgs-art-bible, and asset production to create-game-assets."
+    },
+    {
+      "criterion": "bilingual",
+      "name": "English SKILL.md from upstream",
+      "pass": true
+    },
+    {
+      "criterion": "bilingual",
+      "name": "Chinese guide written",
+      "pass": true,
+      "detail": "1136 chars"
+    }
+  ]
+}

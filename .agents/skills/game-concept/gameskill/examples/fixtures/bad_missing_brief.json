@@ -1,0 +1,6 @@
+{
+  "name": "bad_missing_brief",
+  "brief": null,
+  "concept": null,
+  "note": "PRODUCT_BRIEF.md absent -> gate_inputs must stop and report the gap"
+}

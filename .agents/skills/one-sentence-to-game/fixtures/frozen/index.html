@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Comet Dodge (frozen)</title>
+<style>html,body{margin:0;background:#0b1020}canvas{display:block}</style>
+</head>
+<body>
+<canvas id="c" width="480" height="270"></canvas>
+<script>
+// No errors and a nice first frame, but nothing reacts: the loop was never started and no input is read.
+const c = document.getElementById('c'), g = c.getContext('2d');
+g.fillStyle = '#0b1020'; g.fillRect(0, 0, 480, 270);
+g.fillStyle = '#e07a4a'; for (let i = 0; i < 6; i++) { g.beginPath(); g.arc(40 + i * 80, 60 + (i % 3) * 40, 10, 0, 7); g.fill(); }
+g.fillStyle = '#7fe0ff'; g.beginPath(); g.moveTo(240, 234); g.lineTo(251, 256); g.lineTo(229, 256); g.closePath(); g.fill();
+g.fillStyle = '#fff'; g.font = '700 14px system-ui'; g.fillText('Score 0', 10, 20);
+function loop() { /* update() and draw() were planned here */ }
+</script>
+</body>
+</html>

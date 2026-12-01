@@ -1,0 +1,7 @@
+# Lantern Moth — scan fixture (Godot project, code root src/)
+# Tags are the stand-in for an agent's judgement.
+[hardcoded] src/ui/hud.gd:42  "Lanterns: " + str(count)
+[placeholder] src/ui/hud.gd:51  "You have %d lanterns"  (positional, want {count})
+[ltr] src/ui/hud.gd:60  label.text = name + " " + score
+[plural] src/ui/hud.gd:71  "1 lantern" / "lanterns"  (no plural forms)
+[hardcoded] src/ui/menu.gd:12  "Play"

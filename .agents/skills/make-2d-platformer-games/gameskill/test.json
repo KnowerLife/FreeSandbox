@@ -1,0 +1,41 @@
+{
+  "engine": "Ludra 0.92 (@ludra/cli)",
+  "env": [
+    "Node 22 + npm; @ludra/cli 0.92 from npm, run with npx as SKILL.md says (pinned to 0.92 so reruns match)",
+    "Google Chrome headless for play --screenshot"
+  ],
+  "runs": [
+    {
+      "name": "our level through the Ludra CLI",
+      "cwd": "examples",
+      "cmd": [
+        "python3",
+        "tests/run_tests.py"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "python3",
+      "tests/screenshot.py",
+      "../screenshot.png"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "Make a 2D platformer with coins, enemies and moving platforms and prove it can be completed",
+      "Build a breakout game and play-test it headlessly",
+      "Fix my game in a project with a ludra.json and review it for anything unfinished"
+    ],
+    "negative": [
+      "Write a Unity C# character controller",
+      "Make a pixel art sprite sheet from my drawing"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: build, test and polish small games with the Ludra engine through its CLI loop (check, play, test, review)."
+  }
+}

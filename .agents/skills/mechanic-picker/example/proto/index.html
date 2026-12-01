@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>Lantern Ferry (grey box)</title>
+<style>
+  body { margin: 0; background: #1b2430; color: #e8e2d0; font: 14px/1.4 system-ui, sans-serif; }
+  canvas { display: block; }
+  #hud { position: absolute; left: 12px; top: 8px; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<div id="hud"></div>
+<canvas id="c" width="960" height="540"></canvas>
+<script type="module">
+import { LEVELS, best, play, planned } from './ferry.js';
+// ?level=0..2&speed=8 replays the best plan (a bot) at `speed` x real time; ?t=16 draws one still frame at 16 s.
+// Keys for a human player are the next build step.
+const q = new URLSearchParams(location.search);
+const lv = LEVELS[+(q.get('level') ?? 0)];
+const speed = +(q.get('speed') ?? 8);
+const plan = best(lv).plan;
+const result = play(lv, planned(plan));
+window.result = { level: lv.name, delivered: result.delivered, trips: result.trips.length };
+const g = document.getElementById('c').getContext('2d');
+const hud = document.getElementById('hud');
+const harbourX = 90, scale = 7.2, waterY = 300;
+const pierX = (i) => harbourX + lv.piers[i].dist * scale;
+const still = q.has('t') ? +q.get('t') : null;
+const t0 = performance.now();
+function frame(now) {
+  const t = still ?? Math.min(((now - t0) / 1000) * speed, lv.tide);
+  g.fillStyle = '#1b2430'; g.fillRect(0, 0, 960, 540);
+  g.fillStyle = '#24476b'; g.fillRect(0, waterY, 960, 240);
+  // tide bar: the closing window
+  const left = 1 - t / lv.tide;
+  g.fillStyle = '#3a3f4a'; g.fillRect(12, 40, 300, 12);
+  g.fillStyle = left > 0.25 ? '#d9a441' : '#c4462f'; g.fillRect(12, 40, 300 * left, 12);
+  // harbour and piers
+  g.fillStyle = '#7a6a55'; g.fillRect(harbourX - 50, waterY - 40, 50, 40);
+  const stock = lv.piers.map((p) => p.stock); let delivered = 0, boatX = harbourX, load = 0;
+  for (const trip of result.trips) {
+    if (t >= trip.end) { stock[trip.pier] -= trip.n; delivered += trip.n; continue; }
+    if (t >= trip.start) {
+      const out = (lv.piers[trip.pier].dist / lv.speed);
+      const dt = t - trip.start;
+      if (dt < out) boatX = harbourX + (pierX(trip.pier) - harbourX) * (dt / out);
+      else { stock[trip.pier] -= trip.n; load = trip.n; boatX = pierX(trip.pier) - (pierX(trip.pier) - harbourX) * ((dt - out) / (trip.end - trip.start - out)); }
+    }
+  }
+  lv.piers.forEach((p, i) => {
+    g.fillStyle = '#5b4d3d'; g.fillRect(pierX(i) - 6, waterY - 24, 12, 60);
+    for (let k = 0; k < stock[i]; k++) { g.fillStyle = '#f2c14e'; g.fillRect(pierX(i) - 5 + (k % 2) * 8, waterY - 36 - Math.floor(k / 2) * 9, 6, 7); }
+  });
+  g.fillStyle = '#d8d2c0'; g.fillRect(boatX - 18, waterY - 10, 36, 12);
+  for (let k = 0; k < load; k++) { g.fillStyle = '#f2c14e'; g.fillRect(boatX - 15 + k * 5, waterY - 18, 4, 6); }
+  hud.textContent = `${lv.name} · delivered ${delivered} · tide ${Math.max(0, lv.tide - t).toFixed(1)} s`;
+  if (still === null && t < lv.tide) requestAnimationFrame(frame); else window.done = true;
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "world": "Wind-worn sea cliffs at dawn; a courier in a short cape glides between ledges.",
+  "camera": "Side view, orthographic, the player one fifth of the screen height.",
+  "palette": ["#2b2d3a", "#4c5a6e", "#8a9bb0", "#d9dde3", "#e8743b", "#f2c14e", "#5e8c61", "#a7c4a0"],
+  "shapes": "Big flat rock masses with few, chunky steps; the only warm colour is the player and pickups.",
+  "light": "Low sun from the left; one shadow tone per material, no gradients.",
+  "mood": "Quiet and airy: long gaps, little clutter, wind you can see in the cape.",
+  "references": [
+    {
+      "file": "refs/palette.png",
+      "take": "These eight colours and the rule that warm means interactive.",
+      "ignore": "The swatch order; it is not a ramp."
+    },
+    {
+      "file": "refs/silhouette-sketch.png",
+      "take": "Cliff proportions, gap width relative to the figure, the cape as a readable shape.",
+      "ignore": "The background ridge detail; the game keeps backgrounds flatter."
+    }
+  ],
+  "never": ["outlines on terrain", "more than one warm colour on terrain", "text or logos in the world"],
+  "greybox_first": true
+}

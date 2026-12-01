@@ -1,0 +1,44 @@
+{
+  "engine": "Godot 4.7.2",
+  "env": [
+    "Godot 4.7.2-stable (linux x86_64), Forward+ on Vulkan (Mesa lavapipe, software) under xvfb",
+    "Python 3.13 + Pillow 12.3",
+    "scenario-godot-expert scripts from the same commit (shipped under upstream-support/)"
+  ],
+  "runs": [
+    {
+      "name": "SKILL.md workflow steps 1-8 on a scratch project",
+      "cwd": "examples",
+      "cmd": [
+        "env",
+        "GODOT={godot}",
+        "bash",
+        "tests/run.sh"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "cp",
+      "out/contact_sheet.png",
+      "../screenshot.png"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "My Godot GPUParticles3D color curve does nothing",
+      "Make an explosion effect with sparks and smoke in Godot 4",
+      "Add hit-stop and screen shake to my Godot game"
+    ],
+    "negative": [
+      "Export my Blender character to Unreal",
+      "Write a launch checklist for release day"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: particle effects and juice in Godot 4.7 (build, audit, capture, tier per renderer). Project tooling comes from scenario-godot-expert; 2D movement and tiles go to scenario-godot-2d."
+  }
+}

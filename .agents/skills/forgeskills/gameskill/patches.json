@@ -1,0 +1,62 @@
+[
+  {
+    "file": "gamedev-art-direction/SKILL.md",
+    "find": "# Art Direction and Cohesion\n",
+    "replace": "# Art Direction and Cohesion\n\n> GameSkill install: `tools/` and `docs/` are in `../forgeskills/upstream-support/`; run `tools/...` from there.\n",
+    "why": "The skill calls tools/ and docs/ by path from the ForgeSkills repo root, which is not where an installed skill folder sits. GameSkill ships those repo-root files unchanged in forgeskills/upstream-support/; this one added line says where they are (short, so every body stays within the author's 2,100-token cap)."
+  },
+  {
+    "file": "gamedev-blender-headless/SKILL.md",
+    "find": "# Blender headless — script everything\n",
+    "replace": "# Blender headless — script everything\n\n> GameSkill install: `tools/` and `docs/` are in `../forgeskills/upstream-support/`; run `tools/...` from there.\n",
+    "why": "The skill calls tools/ and docs/ by path from the ForgeSkills repo root, which is not where an installed skill folder sits. GameSkill ships those repo-root files unchanged in forgeskills/upstream-support/; this one added line says where they are (short, so every body stays within the author's 2,100-token cap)."
+  },
+  {
+    "file": "gamedev-godot-visual-polish/SKILL.md",
+    "find": "# Godot Visual Polish (settings, not assets)\n",
+    "replace": "# Godot Visual Polish (settings, not assets)\n\n> GameSkill install: `tools/` and `docs/` are in `../forgeskills/upstream-support/`; run `tools/...` from there.\n",
+    "why": "The skill calls tools/ and docs/ by path from the ForgeSkills repo root, which is not where an installed skill folder sits. GameSkill ships those repo-root files unchanged in forgeskills/upstream-support/; this one added line says where they are (short, so every body stays within the author's 2,100-token cap)."
+  },
+  {
+    "file": "gamedev-reference-reconstruction/SKILL.md",
+    "find": "# Reference → 3D Reconstruction\n",
+    "replace": "# Reference → 3D Reconstruction\n\n> GameSkill install: `tools/` and `docs/` are in `../forgeskills/upstream-support/`; run `tools/...` from there.\n",
+    "why": "The skill calls tools/ and docs/ by path from the ForgeSkills repo root, which is not where an installed skill folder sits. GameSkill ships those repo-root files unchanged in forgeskills/upstream-support/; this one added line says where they are (short, so every body stays within the author's 2,100-token cap)."
+  },
+  {
+    "file": "gamedev-texture-authoring/SKILL.md",
+    "find": "# Texture authoring — make surfaces read as material\n",
+    "replace": "# Texture authoring — make surfaces read as material\n\n> GameSkill install: `tools/` and `docs/` are in `../forgeskills/upstream-support/`; run `tools/...` from there.\n",
+    "why": "The skill calls tools/ and docs/ by path from the ForgeSkills repo root, which is not where an installed skill folder sits. GameSkill ships those repo-root files unchanged in forgeskills/upstream-support/; this one added line says where they are (short, so every body stays within the author's 2,100-token cap)."
+  },
+  {
+    "file": "gamedev-visual-artifacts/SKILL.md",
+    "find": "# Visual Artifacts and Stutter\n",
+    "replace": "# Visual Artifacts and Stutter\n\n> GameSkill install: `tools/` and `docs/` are in `../forgeskills/upstream-support/`; run `tools/...` from there.\n",
+    "why": "The skill calls tools/ and docs/ by path from the ForgeSkills repo root, which is not where an installed skill folder sits. GameSkill ships those repo-root files unchanged in forgeskills/upstream-support/; this one added line says where they are (short, so every body stays within the author's 2,100-token cap)."
+  },
+  {
+    "file": "gamedev-visual-iteration/SKILL.md",
+    "find": "# Visual iteration — close the loop on purpose\n",
+    "replace": "# Visual iteration — close the loop on purpose\n\n> GameSkill install: `tools/` and `docs/` are in `../forgeskills/upstream-support/`; run `tools/...` from there.\n",
+    "why": "The skill calls tools/ and docs/ by path from the ForgeSkills repo root, which is not where an installed skill folder sits. GameSkill ships those repo-root files unchanged in forgeskills/upstream-support/; this one added line says where they are (short, so every body stays within the author's 2,100-token cap)."
+  },
+  {
+    "file": "gamedev-procedural-modeling/SKILL.md",
+    "find": "# Procedural modelling — parameters over sculpting\n",
+    "replace": "# Procedural modelling — parameters over sculpting\n\n> GameSkill install: `tools/` and `docs/` are in `../forgeskills/upstream-support/`; run `tools/...` from there.\n",
+    "why": "The skill calls tools/ and docs/ by path from the ForgeSkills repo root, which is not where an installed skill folder sits. GameSkill ships those repo-root files unchanged in forgeskills/upstream-support/; this one added line says where they are (short, so every body stays within the author's 2,100-token cap)."
+  },
+  {
+    "file": "gamedev-orchestrator/SKILL.md",
+    "find": "| Unity project wiring | `gamedev-unity-pipeline` |",
+    "replace": "| Unity project wiring | gamedev-unity-pipeline (left out of GameSkill's copy: not run, no Unity on our test machine) |",
+    "why": "GameSkill hosts only skills it has run; gamedev-unity-pipeline needs Unity 6, which our test machine does not have, so it is not in this ZIP. The table row now says so instead of pointing at a folder that is not installed (the author's validator would also report the missing cross-reference)."
+  },
+  {
+    "file": "upstream-support/tools/refmatch/compare.py",
+    "find": "\"height_px\": [ha, hb],",
+    "replace": "\"height_px\": [int(ha), int(hb)],",
+    "why": "compare.py --out report.json (the command in docs/USAGE.md) and --json crashed with 'Object of type int64 is not JSON serializable': the two pixel heights are numpy integers. They are now plain ints; the values are the same."
+  }
+]

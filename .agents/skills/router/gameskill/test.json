@@ -1,0 +1,45 @@
+{
+  "engine": "agent skill (design docs), no engine",
+  "env": [
+    "Python 3.13 (no third-party packages; Pillow only for the screenshot)",
+    "no agent run: the checks cover the skill's rules as code on our own fixtures"
+  ],
+  "runs": [
+    {
+      "name": "rules as code",
+      "cwd": "examples",
+      "cmd": [
+        "python3",
+        "tests/run_rules.py"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "python3",
+      "tests/card.py",
+      "gamedev router: skill selection rules",
+      "../screenshot.png",
+      "--",
+      "python3",
+      "tests/run_rules.py"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "Which skill should I use to make a roguelike in Godot?",
+      "I want to add a shader and screen shake to my Unity project, which skills apply?",
+      "Start here: I'm making a platformer and don't know which gamedev skill to load."
+    ],
+    "negative": [
+      "Write a Python script to resize a batch of PNG files.",
+      "Set up a CI pipeline that runs pytest on every push."
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: pick the minimal set of hosted skills for a game project and hand off to sibling skills without loading them itself."
+  }
+}

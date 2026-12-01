@@ -1,0 +1,34 @@
+{
+  "engine": "Godot 4.7.2 (2D physics, headless playtests) + Python 3 standard library",
+  "env": [
+    "Godot 4.7.2-stable headless for the playtests; xvfb + OpenGL (gl_compatibility) for the screenshot",
+    "Python 3 standard library only for check_refs.py and check_project.py"
+  ],
+  "runs": [
+    {
+      "name": "refs and project rules, 14 Godot playtests in 3 groups, two broken mechanics caught",
+      "cwd": "../original",
+      "cmd": ["env", "GODOT={godot}", "python3", "test/run_tests.py", "--shot", "shots/glide.png"]
+    }
+  ],
+  "screenshot": {
+    "name": "grey box, glide across the gap",
+    "cwd": ".",
+    "file": "screenshot.png",
+    "cmd": ["cp", "../original/shots/glide.png", "screenshot.png"]
+  },
+  "triggers": {
+    "positive": [
+      "Help me start a Godot platformer with an agent without it turning into a mess",
+      "Adding a dash to my Godot game broke the jump, how should I add mechanics?",
+      "I have a folder of reference images, build a Godot world from it step by step"
+    ],
+    "negative": [
+      "Make a pixel art sprite sheet for a coin",
+      "Set up Steam achievements"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: the order of work for a Godot game with an agent (reference folder, grey box, one tested mechanic per prompt, regression re-runs). Specific mechanics, art production and engine tooling are left to the mechanic and art skills."
+  }
+}

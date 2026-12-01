@@ -1,0 +1,192 @@
+{
+  "slug": "game-monetization",
+  "skill": "game-monetization",
+  "upstream": "poorvith-mp/skills-gamedev@d661d370a67c4532034e3d1d87c4aec237077f34",
+  "upstreamSha": "d661d370a67c4532034e3d1d87c4aec237077f34",
+  "date": "2026-10-30",
+  "engine": "agent skill (design docs), no engine",
+  "env": [
+    "Node v22.23.4",
+    "Python 3.13 (no third-party packages; Pillow only for the screenshot)",
+    "no agent run: the checks cover the skill's rules as code on our own fixtures"
+  ],
+  "trigger": "static",
+  "passed": 32,
+  "total": 32,
+  "commands": [
+    "(cd examples && python3 tests/run_rules.py)",
+    "(cd examples && python3 tests/card.py monetization: ethics and economy rules ../screenshot.png -- python3 tests/run_rules.py)"
+  ],
+  "checks": [
+    {
+      "criterion": "trigger",
+      "name": "SKILL.md description says when to use it",
+      "pass": true,
+      "detail": "Design free-to-play economies, battle passes and cosmetic shops with anti-predatory guardrails. Use when designing battl"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Design a battle pass for my free-to-play shooter\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 4"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Design an in-game economy with IAPs and a cosmetic shop for my free-to-play game\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 6"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Review my cosmetic shop pricing for predatory mechanics\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 3"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Write the core game loop in pygame\"",
+      "pass": true,
+      "detail": "rank 23/117, overlap 0"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Make a Steam launch checklist for my game\"",
+      "pass": true,
+      "detail": "rank 5/117, overlap 0"
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: route_battle_pass_fires",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: route_saas_not_fire",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: spec_has_all_sections",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: spec_filename",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: spec_missing_section_detected",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: model_ethical",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: premium_price_band",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: odds_001_step",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: odds_bad_step",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: completion_hours_band",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: pass_recirculation",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: soft_currency_balanced",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: price_ladder_increasing",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: direct_purchase_all",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: gems_to_usd",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: revenue_estimate",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: good_plan_passes",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: bad_p2w_rejected",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: bad_odds_rejected",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: bad_grind_rejected",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "output",
+      "name": "screenshot screenshot.png rendered",
+      "pass": true
+    },
+    {
+      "criterion": "output",
+      "name": "self-check list has at least 3 items",
+      "pass": true,
+      "detail": "5 items"
+    },
+    {
+      "criterion": "single",
+      "name": "one job per skill (reviewed)",
+      "pass": true,
+      "detail": "One job: produce and check the monetization spec, then hand game design, launch checks, and CCGS launch items to sibling skills."
+    },
+    {
+      "criterion": "bilingual",
+      "name": "English SKILL.md from upstream",
+      "pass": true
+    },
+    {
+      "criterion": "bilingual",
+      "name": "Chinese guide written",
+      "pass": true,
+      "detail": "1145 chars"
+    }
+  ]
+}

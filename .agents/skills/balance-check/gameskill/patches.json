@@ -1,0 +1,8 @@
+[
+  {
+    "file": "SKILL.md",
+    "find": "description: \"Find balance outliers, broken progressions, degenerate strategies, economy imbalances in formulas and data. 'Check game balance'.\"",
+    "replace": "description: \"Use when checking game balance in formulas or data files. Find balance outliers, broken progressions, degenerate strategies, economy imbalances (faucets without sinks) in formulas and data. 'Check game balance'.\"",
+    "why": "The description did not say when to use the skill, which agents rely on to pick it. Added a leading 'Use when …' sentence taken from what the skill body already covers; the author's text follows unchanged."
+  }
+]

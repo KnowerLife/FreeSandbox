@@ -1,0 +1,5 @@
+Lantern Moth playtest — night garden run 2
+[defect] Game softlocks when the moth enters the pond area.
+[feel] The pond area is confusing — player did not know where to go.
+[balance] Predator moths are too aggressive on the third night.
+[design] Glow mechanic conflicts with the intended "gentle exploration" fantasy.

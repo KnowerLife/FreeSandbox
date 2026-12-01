@@ -1,0 +1,10 @@
+PASS  key-parity
+PASS  ru-plural-categories
+PASS  russian-text
+PASS  ru-plural-resolution
+PASS  placeholders
+PASS  detect-locale
+PASS  registry
+PASS  static-html-keys
+i18n-148a: 8/8 checks passed, 0 failed
+artifact: artifacts/i18n-148a.json

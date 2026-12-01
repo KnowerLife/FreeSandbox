@@ -1,0 +1,141 @@
+{
+  "tag": "147f",
+  "generatedAt": "2026-11-30T09:23:47.572Z",
+  "totals": {
+    "pass": 26,
+    "fail": 0,
+    "pending": 0
+  },
+  "checks": [
+    {
+      "name": "cache tag derived from sw.js",
+      "status": "pass",
+      "detail": "tag=147f (cubecraft-shell-v147[a-z])"
+    },
+    {
+      "name": "mob definition inventory",
+      "status": "pass",
+      "detail": "defs=16, new=13, bosses=2, resident=1, legacy=3"
+    },
+    {
+      "name": "all required v147 mob types present",
+      "status": "pass",
+      "detail": "required=15, found=15, missing=none"
+    },
+    {
+      "name": "new def field/biology completeness",
+      "status": "pass",
+      "detail": "defs=16, fields=13, bodyParts=114, bad=none"
+    },
+    {
+      "name": "boss phases deep_guardian",
+      "status": "pass",
+      "detail": "phases=3, at=1/0.66/0.33, telegraph=800..1000ms"
+    },
+    {
+      "name": "boss phases ruin_king",
+      "status": "pass",
+      "detail": "phases=2, at=1/0.5, telegraph=700..900ms"
+    },
+    {
+      "name": "hostile FSM alert→chase→attack",
+      "status": "pass",
+      "detail": "path=alert>chase>attack, attackIntent=true, cooldown=1.2s"
+    },
+    {
+      "name": "passive FSM flees when damaged",
+      "status": "pass",
+      "detail": "state=flee, vx=-2.40, hurtTimer=2.9s"
+    },
+    {
+      "name": "FSM determinism and valid aiState values",
+      "status": "pass",
+      "detail": "snapshots=4, identical=true, states=alert,chase,attack,flee,idle, invalid=0"
+    },
+    {
+      "name": "damageMob reduces hp and reports death",
+      "status": "pass",
+      "detail": "hp=14->10->0, died=false/true, alive=false"
+    },
+    {
+      "name": "boss phase advance deep_guardian",
+      "status": "pass",
+      "detail": "phase=1->2->3, phaseCount=3, changes=2"
+    },
+    {
+      "name": "boss phase advance ruin_king",
+      "status": "pass",
+      "detail": "phase=1->1->2, phaseCount=2, changes=1"
+    },
+    {
+      "name": "boss telegraph resolves deep_guardian",
+      "status": "pass",
+      "detail": "declared=800ms, attackAt=900ms, window=600..1000ms"
+    },
+    {
+      "name": "boss telegraph resolves ruin_king",
+      "status": "pass",
+      "detail": "declared=700ms, attackAt=800ms, window=600..1000ms"
+    },
+    {
+      "name": "bossDrops deep_guardian",
+      "status": "pass",
+      "detail": "items=4, ids=diamond:2,gold_ore:2,enchant_dust:2,diamond_armor:1, identical=true"
+    },
+    {
+      "name": "bossDrops ruin_king",
+      "status": "pass",
+      "detail": "items=3, ids=diamond:2,diamond_sword:2,enchant_dust:2, identical=true"
+    },
+    {
+      "name": "canSpawnMob rejects solid/water/band/time",
+      "status": "pass",
+      "detail": "baseline=true, solid=false, water=false, wrongBand=false, wrongTime=false"
+    },
+    {
+      "name": "canSpawnMob settlement interior gating",
+      "status": "pass",
+      "detail": "rabbit=false, resident=true, ruin_king=true"
+    },
+    {
+      "name": "chooseMobSpawn is deterministic",
+      "status": "pass",
+      "detail": "seed=1337, choice=wolf, identical=true"
+    },
+    {
+      "name": "spawnPlan deterministic and within bounds",
+      "status": "pass",
+      "detail": "len=8, cap64=64, known=5, plan=rabbit,wolf,horse,chicken,wolf,horse,horse,chicken"
+    },
+    {
+      "name": "game.js imports mob AI and boss phase steppers",
+      "status": "pass",
+      "detail": "imports=2/2 (stepMobAI,stepBossPhase)"
+    },
+    {
+      "name": "game.js applies damagePlayer on mob attack",
+      "status": "pass",
+      "detail": "mobAttackCalls=1, args=attackDamage, `${def.id}_mob_attack`"
+    },
+    {
+      "name": "game.js grants XP on mob kill",
+      "status": "pass",
+      "detail": "mobKillCalls=1, allCalls=2"
+    },
+    {
+      "name": "game.js entity packet/remote mob AI fields",
+      "status": "pass",
+      "detail": "makeEntityPacket=false, applyRemoteEntity.mobType=true, applyRemoteEntity.aiState=true"
+    },
+    {
+      "name": "AuthoritativeServer emits mob/boss fields in packets",
+      "status": "pass",
+      "detail": "fields=4/4 present=mobType,aiState,bossPhase,hp"
+    },
+    {
+      "name": "AuthoritativeServer exposes /metrics mob counters",
+      "status": "pass",
+      "detail": "route=true, counters=4/4 present=activeMobs,bosses,residents,undergroundSections"
+    }
+  ]
+}

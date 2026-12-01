@@ -1,0 +1,182 @@
+{
+  "slug": "card-game",
+  "skill": "card-game",
+  "upstream": "gamedev-skills/awesome-gamedev-agent-skills@19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9",
+  "upstreamSha": "19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9",
+  "date": "2026-10-30",
+  "engine": "Godot 4.7.2",
+  "env": [
+    "Node v22.23.4",
+    "Godot 4.7.2-stable (linux x86_64), headless, pure GDScript logic",
+    "xvfb + OpenGL 3 (gl_compatibility) for the screenshot"
+  ],
+  "trigger": "static",
+  "passed": 30,
+  "total": 30,
+  "commands": [
+    "(cd examples && {godot} --headless --path . -s tests/run_tests.gd)",
+    "(cd examples && xvfb-run -a -s -screen 0 1280x720x24 {godot} --path . --rendering-driver opengl3 --resolution 640x360 -s tests/screenshot.gd)"
+  ],
+  "checks": [
+    {
+      "criterion": "trigger",
+      "name": "SKILL.md description says when to use it",
+      "pass": true,
+      "detail": "Build a card game: card data, deck/hand/discard zones, draw/shuffle/reshuffle, a turn structure, costs, and effect resol"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Build a deckbuilder with draw, discard and reshuffle\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 4"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Make a card game turn structure with energy costs\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 4"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Resolve card effects in order for my TCG\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 3"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Add screen shake when the player is hit\"",
+      "pass": true,
+      "detail": "rank 17/117, overlap 0"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Set up a TileMapLayer with collision\"",
+      "pass": true,
+      "detail": "rank 15/117, overlap 0"
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: card_data_has_effects",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: conservation_after_draw",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: no_card_in_two_zones",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: seeded_shuffle_reproducible",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: different_seed_differs",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: reshuffle_from_discard",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: deck_out_returns_count",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: cost_rejection_atomic",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: play_moves_to_discard",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: energy_spent",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: lifo_effect_order",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: exhaust_zone",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: energy_refresh",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: hand_limit_end_turn",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: damage_applied",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: stack_empty_after_resolve",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: shuffle_allows_fixed_point",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: draw_returns_count",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "output",
+      "name": "screenshot screenshot.png rendered",
+      "pass": true
+    },
+    {
+      "criterion": "output",
+      "name": "self-check list has at least 3 items",
+      "pass": true,
+      "detail": "5 items"
+    },
+    {
+      "criterion": "single",
+      "name": "one job per skill (reviewed)",
+      "pass": true,
+      "detail": "One job: card-game rules (card data, zones, shuffle and draw, turns, costs, effect resolution). Card UI and balance passes are handed to sibling skills."
+    },
+    {
+      "criterion": "bilingual",
+      "name": "English SKILL.md from upstream",
+      "pass": true
+    },
+    {
+      "criterion": "bilingual",
+      "name": "Chinese guide written",
+      "pass": true,
+      "detail": "941 chars"
+    }
+  ]
+}

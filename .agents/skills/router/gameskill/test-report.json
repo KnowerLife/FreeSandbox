@@ -1,0 +1,197 @@
+{
+  "slug": "gamedev-router",
+  "skill": "router",
+  "upstream": "gamedev-skills/awesome-gamedev-agent-skills@19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9",
+  "upstreamSha": "19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9",
+  "date": "2026-10-30",
+  "engine": "agent skill (design docs), no engine",
+  "env": [
+    "Node v22.23.4",
+    "Python 3.13 (no third-party packages; Pillow only for the screenshot)",
+    "no agent run: the checks cover the skill's rules as code on our own fixtures"
+  ],
+  "trigger": "static",
+  "passed": 33,
+  "total": 33,
+  "commands": [
+    "(cd examples && python3 tests/run_rules.py)",
+    "(cd examples && python3 tests/card.py gamedev router: skill selection rules ../screenshot.png -- python3 tests/run_rules.py)"
+  ],
+  "checks": [
+    {
+      "criterion": "trigger",
+      "name": "SKILL.md description says when to use it",
+      "pass": true,
+      "detail": "Routes any game-development request to the right specialized skill(s): it detects the engine (Godot, Unity, Unreal, Ebit"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Which skill should I use to make a roguelike in Godot?\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 4"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"I want to add a shader and screen shake to my Unity project, which skills apply?\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 4"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Start here: I'm making a platformer and don't know which gamedev skill to load.\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 6"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Write a Python script to resize a batch of PNG files.\"",
+      "pass": true,
+      "detail": "rank 28/117, overlap 0"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Set up a CI pipeline that runs pytest on every push.\"",
+      "pass": true,
+      "detail": "rank 22/117, overlap 0"
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: detect_godot_project_godot",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: detect_unity_assets_and_version",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: unknown_engine_fallback",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: unknown_engine_gap_stated",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: precedence_godot_over_csproj",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: unity_needs_both_signals",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: detect_phaser_dep",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: defold_beats_love_main_lua",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: godot_shader_skill",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: unity_input_skill",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: shader_discipline_added",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: platformer_genre_added",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: at_most_one_genre",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: steam_appid_workflow",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: minimal_no_duplicates",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: all_skills_known",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: unity_skills_known",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: invented_engine_hint_ignored",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: engine_hint_fallback",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: roblox_ui_and_datastores",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: minimal_set_all_good",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "output",
+      "name": "screenshot screenshot.png rendered",
+      "pass": true
+    },
+    {
+      "criterion": "output",
+      "name": "self-check list has at least 3 items",
+      "pass": true,
+      "detail": "5 items"
+    },
+    {
+      "criterion": "single",
+      "name": "one job per skill (reviewed)",
+      "pass": true,
+      "detail": "One job: pick the minimal set of hosted skills for a game project and hand off to sibling skills without loading them itself."
+    },
+    {
+      "criterion": "bilingual",
+      "name": "English SKILL.md from upstream",
+      "pass": true
+    },
+    {
+      "criterion": "bilingual",
+      "name": "Chinese guide written",
+      "pass": true,
+      "detail": "1710 chars"
+    }
+  ]
+}

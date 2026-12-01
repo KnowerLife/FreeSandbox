@@ -1,0 +1,50 @@
+[
+  {
+    "file": "SKILL.md",
+    "find": "不用于实拍制作、写实人物生成或一般视频剪辑。\n",
+    "replace": "不用于实拍制作、写实人物生成或一般视频剪辑。 Use when the user wants a code-rendered motion-graphics video as an MP4: a logo sting or animated title card, UI or product animation, kinetic typography, a feature explainer or a narrated video up to 20 minutes, with music and sound effects synced to the picture. Not for live action, realistic people or editing existing footage.\n",
+    "why": "the description is Chinese only, so agents matching English requests never pick the skill; add one English sentence saying when to use it (the Chinese text is unchanged)"
+  },
+  {
+    "file": "scripts/package-lock.json",
+    "find": "\"resolved\": \"https://bnpm.byted.org/@babel/runtime/-/runtime-7.29.7.tgz\"",
+    "replace": "\"resolved\": \"https://registry.npmjs.org/@babel/runtime/-/runtime-7.29.7.tgz\"",
+    "why": "the author's lockfile resolves this package from a private mirror (bnpm.byted.org) that is unreachable from outside, so npm install / npm ci fails; point it at the public npm registry (same version and integrity hash)"
+  },
+  {
+    "file": "scripts/package-lock.json",
+    "find": "\"resolved\": \"https://bnpm.byted.org/automation-events/-/automation-events-7.1.19.tgz\"",
+    "replace": "\"resolved\": \"https://registry.npmjs.org/automation-events/-/automation-events-7.1.19.tgz\"",
+    "why": "the author's lockfile resolves this package from a private mirror (bnpm.byted.org) that is unreachable from outside, so npm install / npm ci fails; point it at the public npm registry (same version and integrity hash)"
+  },
+  {
+    "file": "scripts/package-lock.json",
+    "find": "\"resolved\": \"https://bnpm.byted.org/playwright/-/playwright-1.63.0.tgz\"",
+    "replace": "\"resolved\": \"https://registry.npmjs.org/playwright/-/playwright-1.63.0.tgz\"",
+    "why": "the author's lockfile resolves this package from a private mirror (bnpm.byted.org) that is unreachable from outside, so npm install / npm ci fails; point it at the public npm registry (same version and integrity hash)"
+  },
+  {
+    "file": "scripts/package-lock.json",
+    "find": "\"resolved\": \"https://bnpm.byted.org/playwright-core/-/playwright-core-1.63.0.tgz\"",
+    "replace": "\"resolved\": \"https://registry.npmjs.org/playwright-core/-/playwright-core-1.63.0.tgz\"",
+    "why": "the author's lockfile resolves this package from a private mirror (bnpm.byted.org) that is unreachable from outside, so npm install / npm ci fails; point it at the public npm registry (same version and integrity hash)"
+  },
+  {
+    "file": "scripts/package-lock.json",
+    "find": "\"resolved\": \"https://bnpm.byted.org/standardized-audio-context/-/standardized-audio-context-25.3.77.tgz\"",
+    "replace": "\"resolved\": \"https://registry.npmjs.org/standardized-audio-context/-/standardized-audio-context-25.3.77.tgz\"",
+    "why": "the author's lockfile resolves this package from a private mirror (bnpm.byted.org) that is unreachable from outside, so npm install / npm ci fails; point it at the public npm registry (same version and integrity hash)"
+  },
+  {
+    "file": "scripts/package-lock.json",
+    "find": "\"resolved\": \"https://bnpm.byted.org/tone/-/tone-15.1.22.tgz\"",
+    "replace": "\"resolved\": \"https://registry.npmjs.org/tone/-/tone-15.1.22.tgz\"",
+    "why": "the author's lockfile resolves this package from a private mirror (bnpm.byted.org) that is unreachable from outside, so npm install / npm ci fails; point it at the public npm registry (same version and integrity hash)"
+  },
+  {
+    "file": "scripts/package-lock.json",
+    "find": "\"resolved\": \"https://bnpm.byted.org/tslib/-/tslib-2.8.1.tgz\"",
+    "replace": "\"resolved\": \"https://registry.npmjs.org/tslib/-/tslib-2.8.1.tgz\"",
+    "why": "the author's lockfile resolves this package from a private mirror (bnpm.byted.org) that is unreachable from outside, so npm install / npm ci fails; point it at the public npm registry (same version and integrity hash)"
+  }
+]

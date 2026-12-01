@@ -1,0 +1,14 @@
+# Fictional playtest of Lantern Moth (our demo game). minutes_to_finish blank = did not finish.
+player,minutes_to_finish,total_minutes
+t01,38,45
+t02,41,41
+t03,44,60
+t04,47,47
+t05,52,70
+t06,55,55
+t07,58,90
+t08,61,61
+t09,,25
+t10,73,73
+t11,95,140
+t12,130,180

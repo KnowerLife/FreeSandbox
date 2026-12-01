@@ -1,0 +1,13 @@
+{
+  "name": "bad_missing_concept",
+  "workflow": "standard",
+  "review_mode": "lean",
+  "concept_exists": false,
+  "headings": ["Overview", "Systems Enumeration", "Dependency Map", "Recommended Design Order"],
+  "enum_columns": ["#", "Name", "Category", "Priority", "Status", "Design Doc", "Depends On"],
+  "systems": ["Light Core"],
+  "deps": {"Light Core": []},
+  "priority": {"Light Core": "MVP"},
+  "gate_verdict": "APPROVE",
+  "pr_scope_verdict": "REALISTIC"
+}

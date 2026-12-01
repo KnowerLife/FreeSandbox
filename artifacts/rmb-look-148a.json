@@ -1,0 +1,142 @@
+{
+  "version": "148a",
+  "gate": "tools/rmb_look_check.mjs",
+  "fixture": "tools/rmb-look.html",
+  "source": "src/input/controller.js?v=148a",
+  "passed": 17,
+  "total": 17,
+  "checks": [
+    {
+      "name": "fixture loads controller.js?v=148a and exposes the input probe",
+      "ok": true,
+      "detail": "url path tools/rmb-look.html"
+    },
+    {
+      "name": "quick RMB tap places exactly once",
+      "ok": true,
+      "detail": "place=1"
+    },
+    {
+      "name": "quick RMB tap causes zero yaw change",
+      "ok": true,
+      "detail": "yawDelta=0"
+    },
+    {
+      "name": "RMB hold + 100px drag places zero times",
+      "ok": true,
+      "detail": "place=0"
+    },
+    {
+      "name": "RMB hold + 100px drag rotates yaw > 0.1 rad",
+      "ok": true,
+      "detail": "yawDelta=0.44 rad"
+    },
+    {
+      "name": "RMB hold enters look mode after the time threshold",
+      "ok": true,
+      "detail": "mode=look"
+    },
+    {
+      "name": "120px drag under the hold threshold places zero times",
+      "ok": true,
+      "detail": "place=0"
+    },
+    {
+      "name": "120px drag under the hold threshold rotates yaw > 0.1 rad",
+      "ok": true,
+      "detail": "yawDelta=0.528 rad"
+    },
+    {
+      "name": "large movement promotes to look before 150 ms",
+      "ok": true,
+      "detail": "mode=look, heldMsBucket=<150"
+    },
+    {
+      "name": "contextmenu on canvas is default-prevented",
+      "ok": true,
+      "detail": "prevented=true"
+    },
+    {
+      "name": "contextmenu itself never fires place",
+      "ok": true,
+      "detail": "place 0 -> 0"
+    },
+    {
+      "name": "RMB look while pointer-locked places zero times",
+      "ok": true,
+      "detail": "place=0"
+    },
+    {
+      "name": "RMB look while pointer-locked rotates yaw > 0.1 rad",
+      "ok": true,
+      "detail": "yawDelta=0.264 rad"
+    },
+    {
+      "name": "existing debug/takePress/recordPress/dispose probe shape intact",
+      "ok": true,
+      "detail": "api=true, dispose=true, edge=[true,false]"
+    },
+    {
+      "name": "v148a RMB debug hooks are exposed",
+      "ok": true,
+      "detail": "hooks=true"
+    },
+    {
+      "name": "left click still breaks exactly once",
+      "ok": true,
+      "detail": "break=1"
+    },
+    {
+      "name": "no JavaScript errors in the fixture",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "measurements": {
+    "quickTap": {
+      "placeEvents": 1,
+      "yawDelta": 0,
+      "modeWhileHeld": "pending",
+      "heldMsBucket": "<150",
+      "distancePx": 0
+    },
+    "holdAndLook": {
+      "placeEvents": 0,
+      "yawDelta": 0.44,
+      "heldMsBucket": ">=150",
+      "modeBeforeMove": "look",
+      "movementPx": 100
+    },
+    "fastDrag": {
+      "placeEvents": 0,
+      "yawDelta": 0.528,
+      "heldMsBucket": "<150",
+      "distancePx": 120,
+      "modeAtMove": "look"
+    },
+    "contextmenu": {
+      "defaultPrevented": true,
+      "placeBefore": 0,
+      "placeAfter": 0
+    },
+    "pointerLockedLook": {
+      "placeEvents": 0,
+      "yawDelta": 0.264,
+      "modeAtMove": "look",
+      "distancePx": 120
+    },
+    "probe": {
+      "probeApi": true,
+      "returnedDispose": true,
+      "hooks": true,
+      "debugShape": true,
+      "first": true,
+      "second": false
+    },
+    "leftClick": {
+      "breakEvents": 1,
+      "placeEvents": 0
+    },
+    "consoleErrors": 0
+  }
+}

@@ -1,0 +1,218 @@
+{
+  "slug": "blender-asset-qa",
+  "skill": "blender-asset-qa",
+  "upstream": "EL4CTEO/blender-skills@71d031dab8bc6729504d11a78cbe91945401045f",
+  "upstreamSha": "71d031dab8bc6729504d11a78cbe91945401045f",
+  "date": "2026-10-30",
+  "engine": "Blender 5.2.3 LTS",
+  "env": [
+    "Node v24.22.1",
+    "Blender 5.2.3 LTS (linux x64), background mode",
+    "Python 3.13 test driver, no third-party packages"
+  ],
+  "trigger": "static",
+  "passed": 34,
+  "total": 34,
+  "commands": [
+    "(cd examples && env BLENDER={blender} python3 tests/run_tests.py)",
+    "(cd examples && {blender} -b --factory-startup -P tests/screenshot.py -- out ../screenshot.png)"
+  ],
+  "checks": [
+    {
+      "criterion": "trigger",
+      "name": "SKILL.md description says when to use it",
+      "pass": true,
+      "detail": "Mandatory review gate for any mesh or asset created or edited in Blender. Detects z-fighting (coplanar overlaps), floati"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Run the asset QA review gate on this Blender mesh before I export it\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 7"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Check this model for z-fighting, floating parts and inverted normals\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 6"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Render multi-angle review sheets and tell me if this asset passes the game profile\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 6"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Rig this character with an armature and skin weights\"",
+      "pass": true,
+      "detail": "rank 4/117, overlap 2"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Unwrap this model and lay out the UV islands\"",
+      "pass": true,
+      "detail": "rank 6/117, overlap 1"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: scene builds and saves",
+      "pass": true,
+      "detail": "/workspace/gs-adapt-b1/onsite/blender-asset-qa/gameskill/examples/tests/build_scene.py:28: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: Lantern is grounded at z=0 (ground_z rule)",
+      "pass": true,
+      "detail": "0.0"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: Lantern has UVs and materials (uv_maps rule)",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: Moth has armature + vertex groups (weights rule)",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: BadProp has unapplied scale (unapplied scale rule)",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: qa_check Lantern passes game profile",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: qa_check Stone passes game profile",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: qa_check Moth passes game profile (weights ok)",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: qa_check flags unapplied scale on BadProp",
+      "pass": true,
+      "detail": "BadProp: unapplied scale [1.5, 1.5, 1.5] BadProp: no UV map BadProp: 1 closed parts with normals pointing inward z-fighting: BadProp (2 overlapping coplanar tri pairs) floating/detached part in BadProp (5 verts at [0.011, 0.0, 0.825])"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: qa_check flags inward normals on BadProp",
+      "pass": true,
+      "detail": "BadProp: unapplied scale [1.5, 1.5, 1.5] BadProp: no UV map BadProp: 1 closed parts with normals pointing inward z-fighting: BadProp (2 overlapping coplanar tri pairs) floating/detached part in BadProp (5 verts at [0.011, 0.0, 0.825])"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: qa_check flags missing UV map on BadProp",
+      "pass": true,
+      "detail": "BadProp: unapplied scale [1.5, 1.5, 1.5] BadProp: no UV map BadProp: 1 closed parts with normals pointing inward z-fighting: BadProp (2 overlapping coplanar tri pairs) floating/detached part in BadProp (5 verts at [0.011, 0.0, 0.825])"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: qa_check flags n-gons on BadProp",
+      "pass": true,
+      "detail": "BadProp: unapplied scale [1.5, 1.5, 1.5] BadProp: no UV map BadProp: 1 closed parts with normals pointing inward z-fighting: BadProp (2 overlapping coplanar tri pairs) floating/detached part in BadProp (5 verts at [0.011, 0.0, 0.825])"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: qa_check flags floating island on BadProp",
+      "pass": true,
+      "detail": "BadProp: unapplied scale [1.5, 1.5, 1.5] BadProp: no UV map BadProp: 1 closed parts with normals pointing inward z-fighting: BadProp (2 overlapping coplanar tri pairs) floating/detached part in BadProp (5 verts at [0.011, 0.0, 0.825])"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: qa_check flags z-fighting on BadProp",
+      "pass": true,
+      "detail": "BadProp: unapplied scale [1.5, 1.5, 1.5] BadProp: no UV map BadProp: 1 closed parts with normals pointing inward z-fighting: BadProp (2 overlapping coplanar tri pairs) floating/detached part in BadProp (5 verts at [0.011, 0.0, 0.825])"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: qa_check returns pass=false for BadProp",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: open shade passes game profile (boundary skipped, n-gon only a warning)",
+      "pass": true,
+      "detail": "{'ok': True, 'pass': True, 'errors': [], 'warnings': ['Shade: 1 n-gons'], 'ground_z': 0.0, 'zfighting': [], 'floating': [], 'back_to_back': [], 'enclosed': [], 'objects': {'Shade': {'verts': 16, 'faces': 9, 'tris': 22, 'ngons': 1, 'boundary_edges': 8, 'nonmanifold_edges': 0, 'wire_edges': 0, 'loose_"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: print profile requires watertight (boundary rule)",
+      "pass": true,
+      "detail": "['Shade: 8 open boundary edges (not watertight)']"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: roblox profile rejects n-gons (ngons rule)",
+      "pass": true,
+      "detail": "['Shade: 1 n-gons']"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: review_shots random mode writes a sheet",
+      "pass": true,
+      "detail": "{'ok': True, 'sheet': '/workspace/gs-adapt-b1/onsite/blender-asset-qa/gameskill/examples/out/review.png', 'views': ['/workspace/gs-adapt-b1/onsite/blender-asset-qa/gameskill/examples/out/review_front.png', '/workspace/gs-adapt-b1/onsite/blender-asset-qa/gameskill/examples/out/review_three_quarter.pn"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: review_shots wire mode writes a sheet",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: fix script runs",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: fixed BadProp passes game profile (fix loop)",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "output",
+      "name": "screenshot screenshot.png rendered",
+      "pass": true
+    },
+    {
+      "criterion": "output",
+      "name": "self-check list has at least 3 items",
+      "pass": true,
+      "detail": "5 items"
+    },
+    {
+      "criterion": "single",
+      "name": "one job per skill (reviewed)",
+      "pass": true,
+      "detail": "One job: run the QA gate on a Blender asset and report findings, handing UV fixes to blender-retopology-uv and weight fixes to blender-character-rigging."
+    },
+    {
+      "criterion": "bilingual",
+      "name": "English SKILL.md from upstream",
+      "pass": true
+    },
+    {
+      "criterion": "bilingual",
+      "name": "Chinese guide written",
+      "pass": true,
+      "detail": "1400 chars"
+    }
+  ]
+}

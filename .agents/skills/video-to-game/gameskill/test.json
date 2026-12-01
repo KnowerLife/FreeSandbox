@@ -1,0 +1,35 @@
+{
+  "engine": "video-to-game scripts (Python 3, ffmpeg, Node 22) + three.js r160 in headless Chrome",
+  "env": [
+    "Our 12 s concept clip rendered in code (numpy + Pillow + ffmpeg), not a video model",
+    "three@0.160.0 and playwright-core 1.62.0 from npm, Google Chrome headless",
+    "No FAL_KEY: assets made in code, as the GameSkill note in SKILL.md says"
+  ],
+  "runs": [
+    {
+      "name": "Lantern Glide: study, build, contract, playtest, best window, side-by-side",
+      "cwd": "examples",
+      "cmd": ["python3", "tests/run_tests.py"]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": ["python3", "tests/screenshot.py", "../screenshot.png"]
+  },
+  "triggers": {
+    "positive": [
+      "Turn this AI gameplay video into a playable Three.js browser game",
+      "I generated a gameplay clip with a video model, make it a real playable WebGL game",
+      "Make my game concept video playable in the browser and prove it with a recorded playtest"
+    ],
+    "negative": [
+      "Set up Steam achievements for my Unity game",
+      "Write a level design document for my puzzle game"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: a short gameplay video becomes one playable Three.js game, matched to the video's look and proven with side-by-side pairs and a recorded keyboard playtest. Engine games (Unity, Unreal, Godot) and trailers are left to other skills."
+  }
+}

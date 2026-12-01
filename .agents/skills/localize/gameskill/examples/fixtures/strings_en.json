@@ -1,0 +1,17 @@
+{
+  "ui.hud.lantern_count": {
+    "text": "Lanterns: {count}",
+    "context": {"screen": "HUD", "max_length": 20, "placeholders": ["count"]},
+    "placeholders": ["count"]
+  },
+  "menu.main.play_button": {
+    "text": "Play",
+    "context": {"screen": "Main Menu", "max_length": 8, "placeholders": []},
+    "placeholders": []
+  },
+  "dialogue.moth.greeting": {
+    "text": "The night garden is quiet, {playerName}.",
+    "context": {"screen": "Intro", "max_length": 40, "placeholders": ["playerName"]},
+    "placeholders": ["playerName"]
+  }
+}

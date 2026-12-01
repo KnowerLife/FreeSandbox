@@ -1,0 +1,8 @@
+[
+  {
+    "file": "SKILL.md",
+    "find": "description: \"Localization pipeline — find hardcoded strings, extract string tables, cultural review, VO, RTL, enforce string freeze.\"",
+    "replace": "description: \"Use when preparing a game for translation or checking localization before release. Localization pipeline — find hardcoded strings, extract string tables, cultural review, VO, RTL, enforce string freeze.\"",
+    "why": "The description did not say when to use the skill, which agents rely on to pick it. Added a leading 'Use when …' sentence taken from what the skill body already covers; the author's text follows unchanged."
+  }
+]

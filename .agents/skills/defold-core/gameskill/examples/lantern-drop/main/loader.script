@@ -1,0 +1,21 @@
+-- Loads the orchard level through a collection proxy and unloads it when the level reports back.
+local PROXY_LOADED = hash("proxy_loaded")
+local PROXY_UNLOADED = hash("proxy_unloaded")
+local LEVEL_DONE = hash("level_done")
+
+function init(self)
+	msg.post(".", "acquire_input_focus") -- the proxied world only gets input through this object
+	msg.post("#levelproxy", "load")
+end
+
+function on_message(self, message_id, message, sender)
+	if message_id == PROXY_LOADED then
+		msg.post(sender, "init")
+		msg.post(sender, "enable")
+	elseif message_id == LEVEL_DONE then
+		print("LOADER level_done landed=" .. message.landed .. " max_drift=" .. message.max_drift)
+		msg.post("#levelproxy", "unload")
+	elseif message_id == PROXY_UNLOADED then
+		print("LOADER unloaded")
+	end
+end

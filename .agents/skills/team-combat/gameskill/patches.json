@@ -1,0 +1,8 @@
+[
+  {
+    "file": "SKILL.md",
+    "find": "description: \"Orchestrate the combat team — game-designer, gameplay-programmer, ai-programmer, technical-artist, sound-designer, qa-tester — design through implement and validate.\"",
+    "replace": "description: \"Use when a combat feature (a mechanic, weapon, enemy behaviour or ability) should go from design through implementation and validation with the CCGS combat team. Orchestrate the combat team — game-designer, gameplay-programmer, ai-programmer, technical-artist, sound-designer, qa-tester — design through implement and validate.\"",
+    "why": "The description did not say when to use the skill, which agents rely on to pick it. Added a leading 'Use when …' sentence taken from what the skill body already covers; the author's text follows unchanged."
+  }
+]

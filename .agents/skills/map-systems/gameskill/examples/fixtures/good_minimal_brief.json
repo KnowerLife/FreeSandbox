@@ -1,0 +1,13 @@
+{
+  "name": "good_minimal_brief",
+  "workflow": "minimal",
+  "review_mode": "solo",
+  "concept_exists": true,
+  "headings": ["Overview", "Systems Enumeration", "Dependency Map", "Recommended Design Order"],
+  "enum_columns": ["#", "Name", "Category", "Priority", "Status", "Design Doc", "Depends On"],
+  "systems": ["Light Core", "Moth Flight"],
+  "deps": {"Light Core": [], "Moth Flight": ["Light Core"]},
+  "priority": {"Light Core": "MVP", "Moth Flight": "MVP"},
+  "gate_verdict": "CONCERNS",
+  "pr_scope_verdict": "OPTIMISTIC"
+}

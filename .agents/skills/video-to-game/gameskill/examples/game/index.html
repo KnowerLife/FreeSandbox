@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Glide</title>
+<link rel="icon" href="data:,">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #191a35; }
+  #ui { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+        color: #ffe6b0; font: 600 28px/1.3 Georgia, serif; letter-spacing: .04em; pointer-events: none; text-shadow: 0 0 12px #ff9a3c; }
+  #ui small { font: 15px/1.4 system-ui, sans-serif; letter-spacing: 0; opacity: .8; margin-top: 10px; }
+  #ui.hide { display: none; }
+</style>
+<!-- GameSkill: three.js r160 served from ./vendor/three (npm i three@0.160.0), not a CDN -->
+<script type="importmap">
+{ "imports": {
+  "three": "./vendor/three/build/three.module.js",
+  "three/addons/": "./vendor/three/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="ui"><div id="title">Lantern Glide</div><small id="line">&larr; &rarr; steer onto the warm vents &middot; Enter to fly</small></div>
+<script type="module">
+// Lantern Glide, built from our 12 s concept clip with the video-to-game skill's template.
+// One mechanic: the lantern always sinks; warm air over the glowing vents lifts it. Steer from vent to vent
+// and reach the lantern gate at the end of the valley. Contract: ?autostart, ?seed=N, window.__game.state.
+// Every asset is made in code here (no fal key): geometry, emissive materials and the post stack.
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const Q = new URLSearchParams(location.search);
+const SEED = +(Q.get('seed') || 1);
+let seed = SEED;
+const rand = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+
+// sampled from the clip with study_video.py (study.json palette): night sky, violet haze, valley floor, hills;
+// the warm vent and lantern colours are the clip's two light sources
+const PALETTE = { sky: 0x191a35, haze: 0x322d44, ground: 0x172229, hill: 0x2b2842, vent: 0xff9a3c, lantern: 0xffb658 };
+const SPEED = 9, SINK = 1.3, LIFT = 2.7, VENT_R = 2.6, LENGTH = 110, START_ALT = 5, CEILING = 9;
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.5;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(PALETTE.sky);
+scene.fog = new THREE.Fog(PALETTE.haze, 8, 90);
+const camera = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 0.1, 600);
+scene.add(new THREE.HemisphereLight(0x5a4a78, PALETTE.ground, 1.3));
+const moon = new THREE.DirectionalLight(0x8c88c8, 0.5);
+moon.position.set(-20, 40, 10);
+scene.add(moon);
+
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.6, 0.6, 0.7));
+const grade = new ShaderPass({
+  uniforms: { tDiffuse: { value: null }, uTime: { value: 0 }, uLift: { value: new THREE.Vector3(0.01, 0.0, 0.02) },
+    uGain: { value: new THREE.Vector3(1.0, 0.97, 1.04) }, uVignette: { value: 0.4 }, uGrain: { value: 0.03 } },
+  vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }',
+  fragmentShader: `uniform sampler2D tDiffuse; uniform float uTime, uVignette, uGrain; uniform vec3 uLift, uGain; varying vec2 vUv;
+    float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+    void main(){ vec3 c = texture2D(tDiffuse, vUv).rgb; c = c * uGain + uLift;
+      c *= 1. - uVignette * smoothstep(.35, .95, length(vUv - .5) * 1.25);
+      c += (h(vUv * 999. + uTime) - .5) * uGrain; gl_FragColor = vec4(c, 1.); }`,
+});
+composer.addPass(grade);
+composer.addPass(new OutputPass());
+
+// world, all from code: the valley floor, two hill ranges, vents with their warm columns, motes, the gate
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.MeshStandardMaterial({ color: PALETTE.ground, roughness: 1 }));
+ground.rotation.x = -Math.PI / 2;
+ground.position.z = -150;
+scene.add(ground);
+const hillMat = new THREE.MeshStandardMaterial({ color: PALETTE.hill, roughness: 1, flatShading: true });
+for (let i = 0; i < 26; i++) {
+  const side = i % 2 ? 1 : -1;
+  const h = new THREE.Mesh(new THREE.ConeGeometry(14 + rand() * 10, 10 + rand() * 12, 6), hillMat);
+  h.position.set(side * (36 + rand() * 24), 3, 10 - i * 9 - rand() * 6);
+  scene.add(h);
+}
+const vents = [];
+const ventMat = new THREE.MeshBasicMaterial({ color: PALETTE.vent });
+const columnMat = new THREE.MeshBasicMaterial({ color: PALETTE.vent, transparent: true, opacity: 0.05, depthWrite: false, blending: THREE.AdditiveBlending });
+for (let z = -18; z > -LENGTH + 4; z -= 11 + rand() * 4) {
+  const x = (rand() - 0.5) * 9;
+  const disc = new THREE.Mesh(new THREE.CircleGeometry(VENT_R * 0.75, 28), ventMat);
+  disc.rotation.x = -Math.PI / 2;
+  disc.position.set(x, 0.02, z);
+  const column = new THREE.Mesh(new THREE.CylinderGeometry(VENT_R * 0.55, VENT_R * 0.8, 10, 20, 1, true), columnMat);
+  column.position.set(x, 5, z);
+  scene.add(disc, column);
+  vents.push({ x, z });
+}
+const motes = [];
+const moteGeo = new THREE.SphereGeometry(0.16, 8, 6), moteMat = new THREE.MeshBasicMaterial({ color: 0xffe6a8 });
+for (const v of vents) {           // a mote above each vent: the reward for catching the updraft
+  const m = new THREE.Mesh(moteGeo, moteMat);
+  m.position.set(v.x, 0, v.z);
+  m.userData.base = 4.5 + rand() * 2;
+  scene.add(m);
+  motes.push(m);
+}
+const gate = new THREE.Group();
+const postMat = new THREE.MeshStandardMaterial({ color: 0x3a2a2a, roughness: 0.8 });
+for (const sx of [-5, 5]) {
+  const post = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.45, 9, 10), postMat);
+  post.position.set(sx, 4.5, 0);
+  const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.7, 16, 12), new THREE.MeshBasicMaterial({ color: PALETTE.lantern }));
+  lamp.position.set(sx, 9.4, 0);
+  gate.add(post, lamp);
+}
+const beam = new THREE.Mesh(new THREE.BoxGeometry(11.5, 0.5, 0.5), postMat);
+beam.position.y = 8.6;
+gate.add(beam);
+gate.position.z = -LENGTH;
+scene.add(gate);
+
+// the hero: a paper lantern (lathe body, dark caps) with its own light
+const hero = new THREE.Group();
+const paper = new THREE.Mesh(new THREE.LatheGeometry([[0.25, -0.55], [0.5, -0.35], [0.56, 0], [0.5, 0.35], [0.25, 0.55]].map(([r, y]) => new THREE.Vector2(r, y)), 20),
+  new THREE.MeshStandardMaterial({ color: PALETTE.lantern, emissive: PALETTE.lantern, emissiveIntensity: 1.0 }));
+const capMat = new THREE.MeshStandardMaterial({ color: 0x3a2828 });
+const capTop = new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.27, 0.12, 14), capMat);
+capTop.position.y = 0.6;
+const capBot = capTop.clone();
+capBot.position.y = -0.6;
+const glow = new THREE.PointLight(PALETTE.lantern, 12, 12, 2);
+hero.add(paper, capTop, capBot, glow);
+scene.add(hero);
+
+// the key moment of the clip: a burst of sparks each time warm air catches the lantern
+const sparks = [];
+const sparkMat = new THREE.MeshBasicMaterial({ color: 0xffd682 }), sparkGeo = new THREE.SphereGeometry(0.06, 6, 4);
+for (let i = 0; i < 28; i++) {
+  const m = new THREE.Mesh(sparkGeo, sparkMat);
+  m.visible = false;
+  m.userData.dir = new THREE.Vector3(Math.cos(i * 2.4) * 2.2, 1.2 + (i % 5) * 0.5, Math.sin(i * 2.4) * 1.4);
+  scene.add(m);
+  sparks.push(m);
+}
+let burst = -1;
+const burstAt = new THREE.Vector3();
+
+const keys = new Set();
+let startTap = false;   // a tap of Enter can come and go between two frames: latch it
+addEventListener('keydown', e => { keys.add(e.code); if (e.code === 'Enter' || e.code === 'Space') { startTap = true; e.preventDefault(); } });
+addEventListener('keyup', e => keys.delete(e.code));
+function input() {
+  const pad = navigator.getGamepads?.()[0];
+  const ax = pad ? pad.axes[0] : 0;
+  return {
+    x: (keys.has('ArrowRight') || keys.has('KeyD') ? 1 : 0) - (keys.has('ArrowLeft') || keys.has('KeyA') ? 1 : 0) + (Math.abs(ax) > .2 ? ax : 0),
+    start: startTap || keys.has('Enter') || keys.has('Space') || !!pad?.buttons[0]?.pressed || !!pad?.buttons[9]?.pressed,
+  };
+}
+
+const ui = document.getElementById('ui'), title = document.getElementById('title'), line = document.getElementById('line');
+const S = { phase: 'title', pos: hero.position, vx: 0, vy: 0, t: 0, score: 0, lifts: 0, inVent: false };
+function reset() {
+  S.pos.set(0, START_ALT, 0); S.vx = 0; S.vy = 0; S.t = 0; S.score = 0; S.lifts = 0; S.inVent = false;
+  for (const m of motes) m.visible = true;
+  S.phase = 'play';
+  ui.classList.add('hide');
+}
+S.pos.set(0, START_ALT, 0);
+if (Q.has('autostart')) reset();
+const nextVent = () => vents.find(v => v.z < S.pos.z - 0.5) || { x: 0, z: -LENGTH };
+const layout = vents.map(v => v.x.toFixed(2) + '@' + v.z.toFixed(1)).join(' ');
+window.__game = { get state() {
+  const v = nextVent();
+  return { phase: S.phase, x: S.pos.x, y: S.pos.y, z: S.pos.z, alt: S.pos.y, speed: S.phase === 'play' ? Math.hypot(SPEED, S.vx, S.vy) : 0,
+    grounded: S.pos.y <= 0.45, t: S.t, score: S.score, lifts: S.lifts, inVent: S.inVent, nextVent: { x: v.x, z: v.z },
+    vents: vents.length, seed: SEED, layout };
+} };
+
+function end(won) {
+  S.phase = won ? 'won' : 'landed';
+  title.textContent = won ? 'Through the gate' : 'The lantern came down';
+  line.textContent = (won ? `${S.score} of ${motes.length} lights` : 'catch the warm air') + ' \u00b7 Enter to fly again';
+  ui.classList.remove('hide');
+}
+
+const clock = new THREE.Clock();
+let hold = 0;
+function frame() {
+  const dt = Math.min(clock.getDelta(), 1 / 20);
+  const i = input();
+  startTap = false;
+  hold = Math.max(0, hold - dt);
+  if (S.phase !== 'play' && i.start && hold === 0) { reset(); hold = 0.4; }
+  if (S.phase === 'play') {
+    S.t += dt;
+    S.vx = THREE.MathUtils.damp(S.vx, i.x * 7, 8, dt);
+    S.pos.x = THREE.MathUtils.clamp(S.pos.x + S.vx * dt, -12, 12);
+    S.pos.z -= SPEED * dt;
+    const over = vents.some(v => Math.hypot(S.pos.x - v.x, S.pos.z - v.z) < VENT_R);
+    if (over && !S.inVent) { S.lifts++; burst = 0; burstAt.copy(S.pos); }
+    S.inVent = over;
+    S.vy = THREE.MathUtils.damp(S.vy, over ? LIFT : -SINK, over ? 6 : 4, dt);
+    S.pos.y = Math.min(S.pos.y + S.vy * dt, CEILING);
+    for (const m of motes) {
+      if (m.visible && m.position.distanceTo(S.pos) < 1.8) { m.visible = false; S.score++; }
+    }
+    if (S.pos.y <= 0.45) end(false);
+    else if (S.pos.z <= -LENGTH) end(true);
+  }
+  for (const m of motes) m.position.y = m.userData.base + Math.sin(clock.elapsedTime * 1.6 + m.position.z) * 0.4;
+  if (burst >= 0) {
+    burst += dt;
+    for (const m of sparks) {
+      m.visible = burst < 1.1;
+      m.position.copy(burstAt).addScaledVector(m.userData.dir, burst);
+      m.position.y -= 0.6 + 1.5 * burst * burst;
+      m.position.z -= SPEED * burst * 0.8;
+    }
+    if (burst >= 1.1) burst = -1;
+  }
+  hero.rotation.z = -S.vx * 0.05;
+  paper.material.emissiveIntensity = 0.95 + Math.sin(clock.elapsedTime * 9) * 0.08 + (S.inVent ? 0.4 : 0);
+  // follow camera, the clip's framing: behind, above, looking down the valley
+  const want = new THREE.Vector3(S.pos.x * 0.6, S.pos.y + 4, S.pos.z + 9);
+  camera.position.lerp(want, 1 - Math.exp(-5 * dt));
+  camera.lookAt(S.pos.x * 0.8, S.pos.y + 0.5, S.pos.z - 12);
+  grade.uniforms.uTime.value += dt;
+  composer.render();
+  requestAnimationFrame(frame);
+}
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight); composer.setSize(innerWidth, innerHeight);
+});
+camera.position.set(0, START_ALT + 4, 9);
+frame();
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+[
+  {
+    "file": "SKILL.md",
+    "find": "`prompts/gameplay-video-prompts.md` (repo root) has the recipe and 31 prompts that worked.",
+    "replace": "`prompts/gameplay-video-prompts.md` (repo root; in the GameSkill ZIP: `upstream-support/prompts/gameplay-video-prompts.md`) has the recipe and 31 prompts that worked.",
+    "why": "The prompt file lives at the repository root, outside the skill folder. GameSkill ships it unchanged in upstream-support/; this says where it is."
+  },
+  {
+    "file": "SKILL.md",
+    "find": "   Nothing drawn by hand, nothing downloaded elsewhere. See `references/fal-assets.md`.\n",
+    "replace": "   Nothing drawn by hand, nothing downloaded elsewhere. See `references/fal-assets.md`.\n   GameSkill note: fal is a paid service. Without a `FAL_KEY` (or if the user does not want to pay), make the assets in\n   code instead (three.js geometry and materials, canvas textures, Web Audio sound), say so in README.md and in\n   your report, and never call them fal assets.\n",
+    "why": "The author's asset step needs a paid fal account. GameSkill tested the rest of the loop without one; this added note tells the agent what to do without a key and to say so. The author's rule that assets come from fal is otherwise unchanged."
+  }
+]

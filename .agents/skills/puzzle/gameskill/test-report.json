@@ -1,0 +1,212 @@
+{
+  "slug": "puzzle",
+  "skill": "puzzle",
+  "upstream": "gamedev-skills/awesome-gamedev-agent-skills@184b72be02884f782a0058f2eeae2ce4277453e4",
+  "upstreamSha": "184b72be02884f782a0058f2eeae2ce4277453e4",
+  "date": "2026-10-28",
+  "engine": "Godot 4.7.2",
+  "env": [
+    "Node v20.19.2",
+    "Godot 4.7.2-stable (linux x86_64)",
+    "xvfb + OpenGL 3 (gl_compatibility) for the screenshot"
+  ],
+  "trigger": "static",
+  "passed": 36,
+  "total": 36,
+  "commands": [
+    "(cd examples && {godot} --headless --path . -s tests/run_tests.gd)",
+    "(cd examples && xvfb-run -a -s -screen 0 1280x720x24 {godot} --path . --rendering-driver opengl3 --resolution 640x360 -s tests/screenshot.gd)"
+  ],
+  "checks": [
+    {
+      "criterion": "trigger",
+      "name": "SKILL.md description says when to use it",
+      "pass": true,
+      "detail": "Build a puzzle game: grid/board state, move input, rule-based resolution (match-3 cascades, sokoban pushes, tile logic),"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Build a match-3 with cascades and a seeded refill\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 2"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Make a sokoban level with push rules and undo\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 3"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"How do I check if a sliding tile puzzle shuffle is solvable?\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 2"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Add screen shake when the enemy is hit\"",
+      "pass": true,
+      "detail": "rank 13/117, overlap 0"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Export my Godot game for the web\"",
+      "pass": true,
+      "detail": "rank 31/117, overlap 0"
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: horizontal run ending at the right edge and vertical run ending at the bottom",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: vertical run starting at the top",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: gravity drops pieces and leaves empties on top",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: generator makes a match-free 8x8 board even with only 3 colours",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: resolve loops to a stable board (no matches left)",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: cascade scoring grows with chain depth",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: same seed gives the same starting board",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: starting board has no matches and at least one move",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: found a legal move on the seeded board",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: a move scores and spends a move",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: undo restores the exact state hash",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: redoing the same move refills the same pieces (RNG restored)",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: a swap that makes no match is rejected and changes nothing",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: input is locked while the board resolves",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: a board with no possible match is detected as deadlocked",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: push moves the block",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: level is solved when every block is on a target",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: pushing into a wall is refused",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: undo puts the block and player back",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: two blocks in a row can't be pushed",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: block in a non-target corner is a dead state",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: parity rule matches BFS on every 3x2 board",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: parity rule matches BFS on every 4x2 board",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: parity rule matches BFS on 2000 sampled 3x3 boards",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "output",
+      "name": "screenshot screenshot.png rendered",
+      "pass": true
+    },
+    {
+      "criterion": "output",
+      "name": "self-check list has at least 3 items",
+      "pass": true,
+      "detail": "5 items"
+    },
+    {
+      "criterion": "single",
+      "name": "one job per skill (reviewed)",
+      "pass": true,
+      "detail": "One job: discrete board puzzles (board model, move legality, resolve-to-stable, scoring, undo, solvable generation). Tile rendering, juice and saving are handed to sibling skills."
+    },
+    {
+      "criterion": "bilingual",
+      "name": "English SKILL.md from upstream",
+      "pass": true
+    },
+    {
+      "criterion": "bilingual",
+      "name": "Chinese guide written",
+      "pass": true,
+      "detail": "797 chars"
+    }
+  ]
+}

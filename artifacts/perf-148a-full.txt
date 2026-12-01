@@ -1,0 +1,97 @@
+PASS game booted with spawn chunks and idle mesh queue - chunks=9
+{
+  "samples": 228,
+  "p50Ms": 16.7,
+  "p95Ms": 66.7,
+  "maxMs": 316.6,
+  "fpsFromP50": 59.9,
+  "fpsFromP95": 15,
+  "p50WorkMs": 2.5,
+  "p95WorkMs": 7,
+  "maxWorkMs": 300.4,
+  "drawCalls": 77.8,
+  "triangles": 5754,
+  "visibleSections": 50.5,
+  "totalSections": 228.5,
+  "visibleGroups": 50.5,
+  "totalGroups": 228.5,
+  "cull": {
+    "frustum": 173,
+    "distance": 0,
+    "visible": 58
+  },
+  "perfAvailable": true,
+  "oldGateSkips": 0,
+  "stages": {
+    "idle": {
+      "count": 286,
+      "avgMs": 0.1,
+      "p50Ms": 0,
+      "p95Ms": 0.5,
+      "maxMs": 3
+    },
+    "frameClock": {
+      "count": 286,
+      "avgMs": 0.05,
+      "p50Ms": 0,
+      "p95Ms": 0.6,
+      "maxMs": 0.9
+    },
+    "meshRetry": {
+      "count": 286,
+      "avgMs": 0,
+      "p50Ms": 0,
+      "p95Ms": 0,
+      "maxMs": 0.6
+    },
+    "yRemesh": {
+      "count": 286,
+      "avgMs": 1.49,
+      "p50Ms": 0,
+      "p95Ms": 0.4,
+      "maxMs": 291.4
+    },
+    "chunks": {
+      "count": 286,
+      "avgMs": 0.01,
+      "p50Ms": 0,
+      "p95Ms": 0,
+      "maxMs": 0.7
+    },
+    "world": {
+      "count": 286,
+      "avgMs": 0.3,
+      "p50Ms": 0.1,
+      "p95Ms": 0.8,
+      "maxMs": 2.6
+    },
+    "gameplay": {
+      "count": 286,
+      "avgMs": 3.76,
+      "p50Ms": 2.1,
+      "p95Ms": 6.5,
+      "maxMs": 322.8
+    },
+    "render": {
+      "count": 286,
+      "avgMs": 0,
+      "p50Ms": 0,
+      "p95Ms": 0,
+      "maxMs": 0.6
+    },
+    "betweenFrames": {
+      "count": 285,
+      "avgMs": 27.61,
+      "p50Ms": 16.1,
+      "p95Ms": 76.5,
+      "maxMs": 324.2
+    }
+  }
+}
+Headless rAF interval: p50 16.7 ms, p95 66.7 ms (compositor-paced, not a CPU budget gate)
+PASS collected enough measured frames - 228/240
+PASS p95 main-thread frame work <= 33.3 ms - 7 ms
+PASS median main-thread frame work <= 25 ms - 2.5 ms
+PASS culling measurably reduces visible sections - 50.5/228.5
+PASS no JS errors
+Wrote /Users/gladyshev/Downloads/CubeCraftWorld/artifacts/perf-148a-full.json

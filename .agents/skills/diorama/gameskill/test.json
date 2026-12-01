@@ -1,0 +1,35 @@
+{
+  "engine": "three.js r180 + headless Chrome",
+  "env": [
+    "Node 22 + npm: three 0.180.0, esbuild 0.25.10, playwright-core 1.55.0 (pinned so reruns match)",
+    "Google Chrome headless (CHROME_PATH), SwiftShader WebGL on Linux",
+    "Python 3 + Pillow for tile.py, probe.py and the page image"
+  ],
+  "runs": [
+    {
+      "name": "our scene through the diorama templates and QA harness",
+      "cwd": "examples",
+      "cmd": ["python3", "tests/run_tests.py"]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": ["python3", "tests/screenshot.py", "../screenshot.png"]
+  },
+  "triggers": {
+    "positive": [
+      "Build an animated pixel diorama of a tiny harbour scene in Three.js",
+      "Make a looping isometric pixel-art Three.js miniature with little people walking around",
+      "Add a dithered 64-colour pixel look and an inked outline to my Three.js diorama"
+    ],
+    "negative": [
+      "Write a Steam store page description for my game",
+      "Set up a Godot 4 state machine for my player"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: build small staged pixel-art Three.js dioramas in one locked look, from copy-in templates, and prove them with the QA harness."
+  }
+}

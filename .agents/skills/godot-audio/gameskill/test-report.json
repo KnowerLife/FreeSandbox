@@ -1,0 +1,162 @@
+{
+  "slug": "godot-audio",
+  "skill": "godot-audio",
+  "upstream": "gamedev-skills/awesome-gamedev-agent-skills@184b72be02884f782a0058f2eeae2ce4277453e4",
+  "upstreamSha": "184b72be02884f782a0058f2eeae2ce4277453e4",
+  "date": "2026-10-28",
+  "engine": "Godot 4.7.2",
+  "env": [
+    "Node v20.19.2",
+    "Godot 4.7.2-stable (linux x86_64), dummy audio driver (mixes, so bus peak meters are real)",
+    "xvfb + OpenGL 3 (gl_compatibility) for the screenshot"
+  ],
+  "trigger": "static",
+  "passed": 26,
+  "total": 26,
+  "commands": [
+    "(cd examples && {godot} --headless --path . -s tests/run_tests.gd)",
+    "(cd examples && xvfb-run -a -s -screen 0 1280x720x24 {godot} --path . --rendering-driver opengl3 --resolution 640x360 -s tests/screenshot.gd)"
+  ],
+  "checks": [
+    {
+      "criterion": "trigger",
+      "name": "SKILL.md description says when to use it",
+      "pass": true,
+      "detail": "Play and mix audio in Godot 4.7: AudioStreamPlayer (2D/3D variants), audio buses with volume/mute and effects, music vs "
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Set up Godot audio buses with a music volume slider\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 5"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Crossfade between two music tracks in Godot\"",
+      "pass": true,
+      "detail": "rank 2/117, overlap 2"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"My jump sound cuts off when retriggered in Godot\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 2"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Make a match-3 board with cascades\"",
+      "pass": true,
+      "detail": "rank 5/117, overlap 0"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Fix bullets tunneling through walls\"",
+      "pass": true,
+      "detail": "rank 20/117, overlap 0"
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: bus layout has Music, SFX and Voice",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: a bus name typo returns -1",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: linear_to_db(0) is -inf (the pitfall)",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: slider 0 clamps to a finite -80 dB",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: slider 0.5 is about -6 dB",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: measured music level drops about 6 dB at slider 0.5",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: muted SFX bus is silent",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: unmuted SFX bus plays",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: jump pitch stays within +/-5%",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: max_polyphony defaults to 1 (retrigger cuts the sound)",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: looping WAV is still playing after 0.8 s of a 3 s loop",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: latency-compensated playback time advances",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: crossfade stops the old track",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: crossfade brings the new track to 0 dB and swaps roles",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "output",
+      "name": "screenshot screenshot.png rendered",
+      "pass": true
+    },
+    {
+      "criterion": "output",
+      "name": "self-check list has at least 3 items",
+      "pass": true,
+      "detail": "5 items"
+    },
+    {
+      "criterion": "single",
+      "name": "one job per skill (reviewed)",
+      "pass": true,
+      "detail": "One job: Godot audio APIs (players, buses, volume in dB, crossfades, latency-compensated timing). Mixing strategy is left to audio-design."
+    },
+    {
+      "criterion": "bilingual",
+      "name": "English SKILL.md from upstream",
+      "pass": true
+    },
+    {
+      "criterion": "bilingual",
+      "name": "Chinese guide written",
+      "pass": true,
+      "detail": "790 chars"
+    }
+  ]
+}

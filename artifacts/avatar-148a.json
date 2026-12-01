@@ -1,0 +1,318 @@
+{
+  "gate": "avatar-148a",
+  "ok": true,
+  "checks": [
+    {
+      "ok": true,
+      "name": "rig file exists",
+      "detail": "/Users/gladyshev/Downloads/CubeCraftWorld/src/features/avatar/rig.js"
+    },
+    {
+      "ok": true,
+      "name": "rig module imports",
+      "detail": "createPlayerRig exported"
+    },
+    {
+      "ok": true,
+      "name": "createPlayerRig returns",
+      "detail": "object"
+    },
+    {
+      "ok": true,
+      "name": "group name is playerRig",
+      "detail": "playerRig"
+    },
+    {
+      "ok": true,
+      "name": "setEquipment is function",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "update is function",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "dispose is function",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "sockets object exists",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "socket exists: head",
+      "detail": "socket:head"
+    },
+    {
+      "ok": true,
+      "name": "socket name: head",
+      "detail": "socket:head"
+    },
+    {
+      "ok": true,
+      "name": "socket exists: chest",
+      "detail": "socket:chest"
+    },
+    {
+      "ok": true,
+      "name": "socket name: chest",
+      "detail": "socket:chest"
+    },
+    {
+      "ok": true,
+      "name": "socket exists: legs",
+      "detail": "socket:legs"
+    },
+    {
+      "ok": true,
+      "name": "socket name: legs",
+      "detail": "socket:legs"
+    },
+    {
+      "ok": true,
+      "name": "socket exists: feet",
+      "detail": "socket:feet"
+    },
+    {
+      "ok": true,
+      "name": "socket name: feet",
+      "detail": "socket:feet"
+    },
+    {
+      "ok": true,
+      "name": "socket exists: weapon",
+      "detail": "socket:weapon"
+    },
+    {
+      "ok": true,
+      "name": "socket name: weapon",
+      "detail": "socket:weapon"
+    },
+    {
+      "ok": true,
+      "name": "socket exists: tool",
+      "detail": "socket:tool"
+    },
+    {
+      "ok": true,
+      "name": "socket name: tool",
+      "detail": "socket:tool"
+    },
+    {
+      "ok": true,
+      "name": "hierarchy contains playerRig",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "hierarchy contains hips",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "hierarchy contains torso",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "hierarchy contains head",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "hierarchy contains armL",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "hierarchy contains armR",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "hierarchy contains legL",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "hierarchy contains legR",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "userData.isPlayerRig",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "userData.sockets references sockets",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "userData.pixelated is true",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "userData.pixelPalette is array",
+      "detail": "12"
+    },
+    {
+      "ok": true,
+      "name": "userData.pixelCount > 0",
+      "detail": "24"
+    },
+    {
+      "ok": true,
+      "name": "pixel accent mesh count >= 12",
+      "detail": "24"
+    },
+    {
+      "ok": true,
+      "name": "all pixel accents use MeshBasicMaterial",
+      "detail": "24/24"
+    },
+    {
+      "ok": true,
+      "name": "pixelCount matches pixel meshes",
+      "detail": "24 vs 24"
+    },
+    {
+      "ok": true,
+      "name": "pixelPalette has hex colors",
+      "detail": "12"
+    },
+    {
+      "ok": true,
+      "name": "textures use NearestFilter/no mipmaps when present",
+      "detail": "no textures"
+    },
+    {
+      "ok": true,
+      "name": "bbox width reasonable",
+      "detail": "1.12"
+    },
+    {
+      "ok": true,
+      "name": "bbox height reasonable",
+      "detail": "2.1"
+    },
+    {
+      "ok": true,
+      "name": "bbox depth reasonable",
+      "detail": "0.55"
+    },
+    {
+      "ok": true,
+      "name": "update accepts movement/idle/crouch poses",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "setEquipment adds attachment meshes",
+      "detail": "38->60"
+    },
+    {
+      "ok": true,
+      "name": "setEquipment clears removed slots",
+      "detail": "60->42"
+    },
+    {
+      "ok": true,
+      "name": "setEquipment(null) restores base mesh count",
+      "detail": "38==38"
+    },
+    {
+      "ok": true,
+      "name": "equipment attachment behavior",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "dispose clears group children",
+      "detail": "0"
+    },
+    {
+      "ok": true,
+      "name": "dispose disposes geometries",
+      "detail": "60"
+    },
+    {
+      "ok": true,
+      "name": "dispose disposes materials",
+      "detail": "60"
+    },
+    {
+      "ok": true,
+      "name": "base geometries disposed",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "base materials disposed",
+      "detail": ""
+    }
+  ],
+  "measured": {
+    "meshCount": 38,
+    "geometryCount": 38,
+    "materialCount": 38,
+    "pixelAccentCount": 24,
+    "pixelated": true,
+    "pixelPalette": [
+      "#15151a",
+      "#f2efe8",
+      "#d07a6a",
+      "#3b2a22",
+      "#6a4a3a",
+      "#4f7bd8",
+      "#3558a8",
+      "#3f4654",
+      "#2b313d",
+      "#5b3a29",
+      "#7a523b",
+      "#d6dde5"
+    ],
+    "pixelCount": 24,
+    "bbox": {
+      "min": [
+        -0.56,
+        -0.03,
+        -0.27
+      ],
+      "max": [
+        0.56,
+        2.07,
+        0.28
+      ],
+      "size": [
+        1.12,
+        2.1,
+        0.55
+      ]
+    },
+    "sockets": [
+      "head",
+      "chest",
+      "legs",
+      "feet",
+      "weapon",
+      "tool"
+    ],
+    "hierarchy": [
+      "playerRig",
+      "hips",
+      "torso",
+      "head",
+      "armL",
+      "armR",
+      "legL",
+      "legR"
+    ]
+  }
+}

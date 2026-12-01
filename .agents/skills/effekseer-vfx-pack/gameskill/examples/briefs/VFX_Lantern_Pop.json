@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "effect_id": "VFX_Lantern_Pop",
+  "role": "light hit on a target (a paper lantern popping)",
+  "style": "stylized warm festival",
+  "dominant_shape": "A slow warm swell, one short white flash, a gold burst that burns away through noise, a tilted ring of air, short radial sparks, then paper embers that drift down, cool to red and fade with a little soot.",
+  "palette": {
+    "core": [
+      255,
+      245,
+      220
+    ],
+    "body": [
+      255,
+      214,
+      120
+    ],
+    "dark": [
+      28,
+      16,
+      10
+    ],
+    "matter": [
+      120,
+      100,
+      90
+    ]
+  },
+  "delivery": {
+    "kind": "melee"
+  },
+  "anchor": "impact",
+  "beats": [
+    {
+      "frame": 2,
+      "name": "swell",
+      "expect": "A small warm glow grows at the lantern"
+    },
+    {
+      "frame": 7,
+      "name": "pop",
+      "expect": "One short white flash: the brightest frame of the effect"
+    },
+    {
+      "frame": 11,
+      "name": "burst",
+      "expect": "Gold burst larger than the flash, already burning away at its edges"
+    },
+    {
+      "frame": 15,
+      "name": "ring",
+      "expect": "A tilted ring of air spreads while sparks fly out"
+    },
+    {
+      "frame": 22,
+      "name": "drift",
+      "expect": "Paper embers drift down and cool from amber to red; soot spreads"
+    },
+    {
+      "frame": 33,
+      "name": "exit",
+      "expect": "A few red embers and thin soot remain, then nothing"
+    }
+  ],
+  "layer_plan": [
+    {
+      "name": "0:Dark backing",
+      "role": "contrast",
+      "primitive": "Sprite soft circle (Blend)",
+      "exit": "fades out by absolute frame 22"
+    },
+    {
+      "name": "1:Swell",
+      "role": "anticipation",
+      "primitive": "Sprite T_Glow01",
+      "exit": "gone by absolute frame 7"
+    },
+    {
+      "name": "2:Pop flash",
+      "role": "contact",
+      "primitive": "Sprite T_Flare01",
+      "exit": "fades out by absolute frame 10"
+    },
+    {
+      "name": "3:Gold burst",
+      "role": "body",
+      "primitive": "Sprite T_Impact01 with dissolve cutoff",
+      "exit": "erodes through T_NoiseTile01 by absolute frame 17"
+    },
+    {
+      "name": "4:Warm bloom",
+      "role": "light",
+      "primitive": "Sprite T_Glow01",
+      "exit": "fades out by absolute frame 21"
+    },
+    {
+      "name": "5:Air ring",
+      "role": "body",
+      "primitive": "Ring tilted_ring",
+      "exit": "fades out by absolute frame 19"
+    },
+    {
+      "name": "6:Sparks",
+      "role": "secondary",
+      "primitive": "Sprite T_Spark01 radial_sparks",
+      "exit": "gone by absolute frame 23"
+    },
+    {
+      "name": "7:Paper embers",
+      "role": "residue",
+      "primitive": "Sprite T_Glow01 motes",
+      "exit": "cool to red and fade by absolute frame 35"
+    },
+    {
+      "name": "8:Soot",
+      "role": "residue",
+      "primitive": "Sprite T_SmokeSheet01 smoke",
+      "exit": "thins out by absolute frame 35"
+    }
+  ],
+  "acceptance": [
+    "The pop flash is the brightest moment and lasts at most 4 frames",
+    "The burst burns away (dissolves) instead of only scaling",
+    "Embers fall and cool, and the screen is empty by the end"
+  ],
+  "avoid": [
+    "A second flash",
+    "Embers that rise like fire instead of drifting down",
+    "Any logo, character or effect taken from an existing game"
+  ]
+}

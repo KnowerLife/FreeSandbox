@@ -1,0 +1,6 @@
+{
+  "name": "bad_multi_genre",
+  "files": ["project.godot"],
+  "task_tags": ["platformer", "roguelike"],
+  "engine_hint": null
+}

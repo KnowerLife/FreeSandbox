@@ -1,0 +1,34 @@
+{
+  "engine": "Codixel core/pixel.js on Node 22",
+  "env": [
+    "core/pixel.js as shipped (no dependencies)",
+    "Our own painted reference image (reference/lantern-moth.png)"
+  ],
+  "runs": [
+    {
+      "name": "reference to pixel wing-beat",
+      "cwd": "examples",
+      "cmd": ["node", "tests/run_tests.mjs"]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": ["node", "tests/screenshot.mjs", "../screenshot.png"]
+  },
+  "triggers": {
+    "positive": [
+      "Turn this reference image of my character into a pixel art sprite and animate it",
+      "Make pixel art of a dragon creature for my game from a reference picture",
+      "Pixelate a reference drawing, rig it with bones and export a sprite sheet"
+    ],
+    "negative": [
+      "Balance the damage numbers in my card game",
+      "Write a Steam store page launch checklist"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: pixel art made in code, starting from a reference (cut, pixelate, rig, animate, pack), with scene and effect helpers for the same look. Ready-made effect libraries and AI sprite generation are left to pixelfx and sprite-gen."
+  }
+}

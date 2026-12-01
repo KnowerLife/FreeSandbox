@@ -1,0 +1,37 @@
+{
+  "verification": {
+    "schemaVersion": 3,
+    "status": "PASS",
+    "verify": {"command": "python verify.py", "exitCode": 0},
+    "completeRun": {
+      "id": "main-path",
+      "cleanContext": true,
+      "terminal": "lantern-lit",
+      "restart": "initial-state",
+      "evidence": "qa/evidence/run.json"
+    },
+    "checks": {
+      "launch": "PASS", "render": "PASS", "input": "PASS",
+      "coreLoop": "PASS", "outcome": "PASS"
+    },
+    "limitations": []
+  },
+  "evidence": {
+    "schemaVersion": 1,
+    "runId": "main-path",
+    "environment": "linux-x86_64 python3.13",
+    "inputTrace": ["start", "move-right"],
+    "observations": {
+      "launch": {"id": "o-launch", "inputs": [], "state": "garden-loaded"},
+      "render": {"id": "o-render", "inputs": [], "state": "frame-visible", "visual": "qa/evidence/frame.png"},
+      "input": {"id": "o-input", "inputs": ["move-right"], "state": "moth-moved"},
+      "coreLoop": {"id": "o-loop", "inputs": ["collect-dew"], "state": "light-gained"},
+      "outcome": {"id": "o-outcome", "inputs": ["light-lantern"], "state": "lantern-lit"},
+      "restart": {"id": "o-restart", "inputs": ["restart"], "state": "initial-state"}
+    }
+  },
+  "files": {
+    "qa/evidence/run.json": "{\"note\":\"observation manifest\"}",
+    "qa/evidence/frame.png": "PNGDATA-nonempty"
+  }
+}

@@ -1,0 +1,13 @@
+PASS server health endpoint responds - {"ok":true,"uptime":4876.168,"uptimeMs":4876168,"players":0,"clients":0,"tickRate":20,"tick":93704,"pvp":false,"maxClients":32,"degradedClients":0}
+PASS all clients received WELCOME - 8/8
+PASS server tick advanced under load - 93704 -> 93755
+PASS reconnect received a resume WELCOME - {"clientId":"stress-session-0","serverClientId":"ws-5eddf2c4-9c5f-44c3-968c-48bbfe5006a2","ackInputSeq":101,"chunks":5}
+PASS resume WELCOME carries the live connection id separately from the saved player id
+PASS server still healthy after load - {"ok":true,"uptime":4881.574,"uptimeMs":4881574,"players":8,"clients":8,"tickRate":20,"tick":93811,"pvp":false,"maxClients":32,"degradedClients":0}
+PASS snapshots and acks flowed - 845 snapshots, 845 acks
+PASS chunk interest payloads flowed - 47 chunk packets
+PASS entity replication flowed - 106 spawn, 4261 update, 58 despawn
+PASS no socket errors
+PASS no protocol/auth/rate-limit errors - 0 hard, 105 expected validation rejections {"cmd_rejected":12,"too_far":93}
+PASS at least one input sequence was acked - max=101
+{"clients":8,"durationMs":5000,"sent":1010,"received":5317,"opened":9,"welcomed":9,"welcomes":27,"snapshots":845,"acks":845,"events":0,"hardErrors":0,"validationErrors":105,"reasons":{"cmd_rejected":12,"too_far":93},"chunks":47,"entitySpawn":106,"entityUpdate":4261,"entityDespawn":58,"resume":{"v":2,"type":"welcome","seq":0,"t":1796060190066,"clientId":"stress-session-0","serverClientId":"ws-5eddf2c4-9c5f-44c3-968c-48bbfe5006a2","resume":true,"tick":93758,"seed":1337,"ackInputSeq":101,"player":{"x":0.03361713086871688,"y":16.04,"z":0.25781754888322783,"vx":0,"vy":-13.2,"vz":0,"yaw":4.056650467148572,"pitch":0},"chunks":["0,1","-1,0","0,-1","1,0","0,0"]}}

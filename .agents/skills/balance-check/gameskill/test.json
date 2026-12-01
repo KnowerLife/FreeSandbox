@@ -1,0 +1,55 @@
+{
+  "engine": "Claude Code skill (CCGS), no engine",
+  "env": [
+    "bash 5.2, Python 3.13 (no third-party packages; Pillow only for the screenshot)",
+    "install simulated in a scratch git project, as .claude/skills/<name>/",
+    "no agent run: the checks cover install, the helper call and the skill's decision rules"
+  ],
+  "runs": [
+    {
+      "name": "install alone vs with upstream-support",
+      "cwd": "examples",
+      "cmd": [
+        "python3",
+        "tests/check_install.py",
+        "tests/config.json"
+      ]
+    },
+    {
+      "name": "verdict rules as code (balance.py)",
+      "cwd": "examples",
+      "cmd": [
+        "python3",
+        "tests/run_balance.py"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "python3",
+      "tests/card.py",
+      "ccgs balance-check: verdict rules on sample data",
+      "../screenshot.png",
+      "--",
+      "python3",
+      "tests/run_balance.py"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "Check game balance: find outliers and dominant weapons in my data",
+      "Is my in-game economy balanced? Look for faucets without sinks",
+      "Find dead zones and power spikes in my XP progression curve"
+    ],
+    "negative": [
+      "Write a sokoban push rule",
+      "Add a crossfade between music tracks"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: judge balance data against stated targets and report outliers, degenerate strategies and curve problems with a single verdict. Designing the system is handed to /design-system."
+  }
+}

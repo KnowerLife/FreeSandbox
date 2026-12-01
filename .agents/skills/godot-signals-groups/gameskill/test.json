@@ -1,0 +1,55 @@
+{
+  "engine": "Godot 4.7.2",
+  "env": [
+    "Godot 4.7.2-stable (linux x86_64), headless, signals and groups in a SceneTree",
+    "xvfb + OpenGL 3 (gl_compatibility) for the screenshot"
+  ],
+  "runs": [
+    {
+      "name": "headless checks",
+      "cwd": "examples",
+      "cmd": [
+        "{godot}",
+        "--headless",
+        "--path",
+        ".",
+        "-s",
+        "tests/run_tests.gd"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "xvfb-run",
+      "-a",
+      "-s",
+      "-screen 0 1280x720x24",
+      "{godot}",
+      "--path",
+      ".",
+      "--rendering-driver",
+      "opengl3",
+      "--resolution",
+      "640x360",
+      "-s",
+      "tests/screenshot.gd"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "How do I connect a custom signal in Godot 4.7 with a Callable?",
+      "I want to pause all enemies at once using node groups and call_group",
+      "Port this Godot 3.x connect(\"died\", self, \"_on_died\") code to 4.x"
+    ],
+    "negative": [
+      "How do I set up a TileMap collision layer in Godot?",
+      "Write a shader for a water surface in Godot"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: wire node communication with signals, connect flags and groups, and hand off raw signal syntax to godot-gdscript and scene structure to godot-nodes-scenes."
+  }
+}

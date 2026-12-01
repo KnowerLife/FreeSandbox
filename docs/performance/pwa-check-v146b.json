@@ -1,0 +1,40 @@
+{
+  "url": "http://localhost:4173/index.html?autostart=1&seed=1337",
+  "results": [
+    {
+      "ok": true,
+      "name": "service worker controls the page",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "controlled page finished booting",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "active service worker is /sw.js",
+      "detail": "http://localhost:4173/sw.js"
+    },
+    {
+      "ok": true,
+      "name": "only cubecraft-shell-v146b remains",
+      "detail": "cubecraft-shell-v146b"
+    },
+    {
+      "ok": true,
+      "name": "cache is fully versioned for v146b",
+      "detail": "57 entries, 56 versioned"
+    },
+    {
+      "ok": true,
+      "name": "index, game module and vendored Three.js are precached",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "PWA manifest is installable",
+      "detail": "{\"status\":200,\"name\":\"CubeCraft World\",\"start\":\"./index.html\",\"display\":\"standalone\"}"
+    }
+  ]
+}

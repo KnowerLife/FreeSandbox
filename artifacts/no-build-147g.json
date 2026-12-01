@@ -1,0 +1,9 @@
+{
+  "tag": "147g",
+  "packageDependencies": {},
+  "packageDevDependencies": {},
+  "nodeModulesPresent": false,
+  "indexHtmlModuleScripts": 1,
+  "runtimeServer": "python3 -m http.server 4173 (no build step)",
+  "vendoredThree": "/Users/gladyshev/Downloads/CubeCraftWorld/vendor"
+}

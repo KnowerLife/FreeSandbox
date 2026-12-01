@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>v148a RMB look fixture</title>
+  <style>
+    html, body { margin: 0; padding: 0; width: 800px; height: 600px; overflow: hidden; background: #20242a; }
+    canvas { display: block; width: 800px; height: 600px; outline: none; background: #2d323a; }
+  </style>
+  <script>
+    // Deterministic desktop-only environment for the mouse gate. This fixture
+    // never ships in the game; it only removes touch-emulation ambiguity.
+    (() => {
+      const native = window.matchMedia?.bind(window);
+      const stub = (query) => ({ matches: false, media: query, onchange: null,
+        addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {}, dispatchEvent() { return false; } });
+      window.matchMedia = (query) => /pointer:\s*coarse/.test(query) ? stub(query) : (native ? native(query) : stub(query));
+      try { delete window.ontouchstart; } catch { Object.defineProperty(window, 'ontouchstart', { value: undefined, configurable: true }); }
+    })();
+  </script>
+</head>
+<body>
+  <canvas id="game" width="800" height="600" tabindex="0"></canvas>
+  <script type="module">
+    import { attachInput } from '../src/input/controller.js?v=148a';
+
+    const canvas = document.getElementById('game');
+    const actions = [];
+    const state = {
+      controls: {}, mouse: { x: 0, y: 0 }, hasMouse: false,
+      yaw: 0, pitch: 0, joy: { x: 0, y: 0 }, touchTap: null,
+      pointerLocked: false, paused: false, settings: { sensitivity: 1 },
+      unlockAudio() {},
+    };
+    const input = attachInput({ canvas, onAction: (name, arg) => actions.push({ name, arg: arg ?? null }), state });
+
+    const counts = () => {
+      const out = {};
+      for (const { name } of actions) out[name] = (out[name] || 0) + 1;
+      return out;
+    };
+    window.__rmbFixture = {
+      state,
+      input,
+      counts,
+      actions: () => actions.map((a) => ({ ...a })),
+      reset() {
+        actions.length = 0;
+        state.yaw = 0;
+        state.pitch = 0;
+        state.pointerLocked = false;
+        state.paused = false;
+        state.hasMouse = false;
+        state.mouse = { x: 0, y: 0 };
+        state.touchTap = null;
+        return true;
+      },
+      snapshot() {
+        return {
+          yaw: state.yaw,
+          pitch: state.pitch,
+          counts: counts(),
+          rmb: window.__gameInput.rmbDebug(),
+          mode: window.__gameInput.rightButtonMode(),
+        };
+      },
+    };
+  </script>
+</body>
+</html>

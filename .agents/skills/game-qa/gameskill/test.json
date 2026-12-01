@@ -1,0 +1,45 @@
+{
+  "engine": "agent skill (design docs), no engine",
+  "env": [
+    "Python 3.13 (no third-party packages; Pillow only for the screenshot)",
+    "no agent run: the checks cover the skill's rules as code on our own fixtures"
+  ],
+  "runs": [
+    {
+      "name": "rules as code",
+      "cwd": "examples",
+      "cmd": [
+        "python3",
+        "tests/run_rules.py"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "python3",
+      "tests/card.py",
+      "novel-to-game qa: report schema rules",
+      "../screenshot.png",
+      "--",
+      "python3",
+      "tests/run_rules.py"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "Test a generated game and check whether it is fully playable",
+      "QA a game build on its selected target runtime",
+      "Verify the build with real rendering and input evidence"
+    ],
+    "negative": [
+      "Design the game world and level layout",
+      "Write a playtest report for a card game"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: verify the candidate build with real run evidence and hand world design, playtesting, and playtest reporting to sibling skills."
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "engine": "Canvas 2D in headless Chrome + Node 22",
+  "env": [
+    "Node 22 standard library only (zlib for the PNG sheet, built-in WebSocket for the DevTools protocol), no npm packages",
+    "Google Chrome headless=new, driven over the DevTools protocol"
+  ],
+  "runs": [
+    {
+      "name": "checker on Seed Courier and on planted errors, library in Node, palette-only frames and gameplay in headless Chrome",
+      "cwd": "../original",
+      "cmd": ["node", "test/run_tests.mjs"]
+    }
+  ],
+  "screenshot": {
+    "name": "Seed Courier, our 16-colour code-drawn platformer, at 3x in headless Chrome",
+    "cwd": ".",
+    "file": "screenshot.png",
+    "cmd": ["node", "../original/test/run_tests.mjs", "--shot", "screenshot.png"]
+  },
+  "triggers": {
+    "positive": [
+      "Make a pixel art browser game where all the sprites are drawn in code with a 16 colour palette, no image files",
+      "My code-drawn sprites have ragged rows and blurry scaling, check them and fix the drawing",
+      "Write the sprites for my canvas platformer as text with a fixed palette and test that only palette colours are on screen"
+    ],
+    "negative": [
+      "Balance the economy of my idle game",
+      "Write the save system for my Godot RPG"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: keep a browser game's sprites as checked 16-colour code data and draw them crisp; cleaning up AI-generated pixel images stays with pixel-snap-cleanup and 3D-to-pixel rendering with pixel-render-3d."
+  }
+}

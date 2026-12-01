@@ -1,0 +1,42 @@
+{
+  "engine": "Canvas 2D in Chrome 156 headless",
+  "env": [
+    "No runtime dependencies (plain ES modules + Canvas 2D)",
+    "puppeteer-core 24 from package-lock.json",
+    "Google Chrome 156 headless, touch emulation on"
+  ],
+  "runs": [
+    {
+      "name": "drift-boost rules tests (tiers, windows, cut, ramps, max-not-sum, walls, track, reference driver)",
+      "cwd": "../original",
+      "format": "tap",
+      "cmd": ["sh", "-c", "npm ci --silent --no-audit --no-fund && node --test --test-reporter=tap test/logic.test.mjs"]
+    },
+    {
+      "name": "demo in headless Chrome",
+      "cwd": "../original",
+      "format": "tap",
+      "cmd": ["node", "test/browser.test.mjs"]
+    }
+  ],
+  "screenshot": {
+    "name": "demo screenshot",
+    "cwd": ".",
+    "file": "screenshot.png",
+    "cmd": ["cp", "../original/shots/kart.png", "screenshot.png"]
+  },
+  "triggers": {
+    "positive": [
+      "Add Mario Kart style drift boost and mini turbo to my kart racing game",
+      "My kart racer drift boosts stack forever, how should drift charge tiers and boost windows work",
+      "Kart ramp air boost and landing boost rules for an arcade racer"
+    ],
+    "negative": [
+      "Export my Godot game for the web",
+      "Make pixel art sprites with Aseprite"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: the drift and boost rules of an arcade kart (charge tiers, timed windows, cut bonus, ramp air/landing boosts, stacking, wall cancel). The kart model, track and driver exist only to exercise those rules."
+  }
+}

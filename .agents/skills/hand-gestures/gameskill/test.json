@@ -1,0 +1,35 @@
+{
+  "engine": "Node 22 + Vitest 5 + Vite 8 + Playwright driving Chrome headless (fake camera)",
+  "env": [
+    "@mediapipe/tasks-vision 1.1.0, three, Vite, Vitest and Playwright from the starter game's lockfile (npm ci, registry.npmjs.org), browser download skipped",
+    "Google Chrome headless through CHROME_PATH, SwiftShader WebGL, --use-fake-device-for-media-stream",
+    "MediaPipe hand model and wasm served from the game's own folder (bundled copy, no Google download)"
+  ],
+  "runs": [
+    {
+      "name": "SKILL.md installs from bundled files, model sha256, kit copies match; starter game from upstream-support: npm ci, author tests + our Signal Lamps puzzle driven by synthetic hands through GestureEngine, build without download, ?bot=1 round catches, fake camera loads the local model, no outside requests",
+      "cwd": "examples",
+      "cmd": ["node", "tests/run_tests.mjs"]
+    }
+  ],
+  "screenshot": {
+    "name": "Starter game mid-round, played by the ?bot=1 synthetic hand through the real gesture engine",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": ["node", "tests/run_tests.mjs", "../screenshot.png"]
+  },
+  "triggers": {
+    "positive": [
+      "Make a browser game I control with hand gestures through my webcam",
+      "Add hand tracking gesture controls like fist and swipe to my web page",
+      "Recognize thumbs up and pinch gestures from the webcam in my browser game"
+    ],
+    "negative": [
+      "Add gamepad support to my Godot platformer",
+      "Make a pixel art sprite sheet for my hero"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: webcam hand-gesture input for browser games and apps (MediaPipe tracking, pose/motion events, synthetic-hand tests). Not general input mapping, not body or face tracking."
+  }
+}

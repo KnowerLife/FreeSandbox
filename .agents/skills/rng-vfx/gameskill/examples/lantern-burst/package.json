@@ -1,0 +1,6 @@
+{
+  "name": "lantern-burst",
+  "private": true,
+  "description": "rng-vfx example: the Lantern Moth strikes a lantern. Stylized style, three.js, gameplay camera 7 m away.",
+  "dependencies": { "three": "0.186.1" }
+}

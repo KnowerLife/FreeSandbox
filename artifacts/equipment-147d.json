@@ -1,0 +1,140 @@
+{
+  "tag": "147d",
+  "generatedAt": "2026-11-30T09:12:03.432Z",
+  "totals": {
+    "pass": 26,
+    "fail": 0
+  },
+  "checks": [
+    {
+      "name": "cache tag derived from sw.js",
+      "status": "PASS",
+      "detail": "147d — sw.js VERSION interpolated into cubecraft-shell-v${VERSION}; artifact artifacts/equipment-147d.json"
+    },
+    {
+      "name": "items: 6 slots x 5 tiers produce valid items",
+      "status": "PASS",
+      "detail": "30/30 templates valid; id=tier_slot, levelReq/durability match TIERS, enchants within tier.enchantSlots"
+    },
+    {
+      "name": "equip/unequip round-trip and diamond level gate",
+      "status": "PASS",
+      "detail": "equip wood_head then iron_head returned previous wood_head; unequip returned iron_head; diamond below level 8 rejected (requires level 8)"
+    },
+    {
+      "name": "applyDurability, unbreaking rng and item break",
+      "status": "PASS",
+      "detail": "iron 150->149; unbreaking rng=0 saved 150, rng=0.99 gave 149; wood 1->0 broke (slot null)"
+    },
+    {
+      "name": "repairCost shape and repair policy",
+      "status": "PASS",
+      "detail": "gold cost {resource:diamond, amount:10}; full rejected; 3/0 durability -> 100 with 10 diamond, denied without"
+    },
+    {
+      "name": "enchantCost shape and enchant gates",
+      "status": "PASS",
+      "detail": "cost {xp:120, resources:{iron_ore:6}} with hidden ok/reason/level; denied slot/name/cap/xp/resources; sharpness 0->1->2"
+    },
+    {
+      "name": "totalStats: set bonuses, weight and enchantments",
+      "status": "PASS",
+      "detail": "2-piece set x1.1 (raw speedMult 1.089 after weight 0.99); 4-piece reduction 0.15; weight 9 -> 0.955; enchants defense 8/damage 8/mining 3.25"
+    },
+    {
+      "name": "XP thresholds and negative clamping",
+      "status": "PASS",
+      "detail": "100->2, 400->3, 900->4, 2500->6, 4900->8; -5000 after 900 clamps to xp 0 / level 1"
+    },
+    {
+      "name": "serialize/deserialize round-trip and corrupt input",
+      "status": "PASS",
+      "detail": "iron_weapon durability 42 + sharpness 1 + xp 900 preserved; 4/4 corrupt inputs produced no invalid items or throws"
+    },
+    {
+      "name": "itemIconPixels: 30 valid deterministic 16x16 grids",
+      "status": "PASS",
+      "detail": "30/30 icons: 16 rows x 16 lowercase #rrggbb colors, identical on repeat call"
+    },
+    {
+      "name": "game.js: 15 runtime methods defined",
+      "status": "PASS",
+      "detail": "15/15 methods defined (getEyePosition ... refreshEquipmentVisuals)"
+    },
+    {
+      "name": "game.js: breakBlock wears tool and grants XP",
+      "status": "PASS",
+      "detail": "breakBlock(): this.wearEquipment('tool', 1); this.grantXp(1, 'mining')"
+    },
+    {
+      "name": "game.js: editCooldown scales with miningMultiplier()",
+      "status": "PASS",
+      "detail": "breakBlock(): this.editCooldown = 0.12 / this.miningMultiplier()"
+    },
+    {
+      "name": "game.js: player speed uses equipmentStats?.speedMult",
+      "status": "PASS",
+      "detail": "simTick(): speedMult = Math.max(0.5, Math.min(1.5, this.equipmentStats?.speedMult || 1)); applied to playerCfg.speed"
+    },
+    {
+      "name": "game.js: loop() updates cameraRig",
+      "status": "PASS",
+      "detail": "loop(): this.cameraRig?.update(dtReal, { position: this.getEyePosition(), ya..."
+    },
+    {
+      "name": "game.js: getSnapshot persists equipment fields and eye position",
+      "status": "PASS",
+      "detail": "getSnapshot() writes equipment, equipmentItems, cameraMode, xp, level; player = { ...this.getEyePosition(), yaw, pitch }"
+    },
+    {
+      "name": "game.js: sendNetInput gates equipment on signature change",
+      "status": "PASS",
+      "detail": "equipment attached only when signature !== _lastEquipmentSignature, via equipmentNetMap()"
+    },
+    {
+      "name": "main.js: inventory UI receives equipment state and callbacks",
+      "status": "PASS",
+      "detail": "8/8 props/callbacks passed into createInventoryUI"
+    },
+    {
+      "name": "main.js: viewBtn toggles camera mode",
+      "status": "PASS",
+      "detail": "onclick('viewBtn', () => game?.toggleCameraMode?.());"
+    },
+    {
+      "name": "dom.js: costText handles repair {resource, amount}",
+      "status": "PASS",
+      "detail": "if (cost.resource) return `${cost.amount} ${cost.resource}`;"
+    },
+    {
+      "name": "dom.js: setHud accepts level, xp and equipment",
+      "status": "PASS",
+      "detail": "setHud({ ..., level, xp, equipment, health, hunger, oxygen, maxHealth, maxHunger, maxOxygen })"
+    },
+    {
+      "name": "dom.js: equipment panel and inventory callbacks",
+      "status": "PASS",
+      "detail": "invPanelEquipment found; 5/5 equipment callbacks wired in createInventoryUI"
+    },
+    {
+      "name": "index.html: equipment HUD and controls present",
+      "status": "PASS",
+      "detail": "7/7 tokens present (HUD, equipment tab/panel, view buttons)"
+    },
+    {
+      "name": "storage.js: buildSavePayload writes equipment fields",
+      "status": "PASS",
+      "detail": "buildSavePayload() writes equipment, equipmentItems, cameraMode, xp, level"
+    },
+    {
+      "name": "storage.js: normalizeSave normalizes equipment fields",
+      "status": "PASS",
+      "detail": "normalizeSave() normalizes data.equipment, data.equipmentItems, data.cameraMode, data.xp, data.level"
+    },
+    {
+      "name": "input/controller.js: KeyV bound to camera",
+      "status": "PASS",
+      "detail": "KeyV: 'camera' mapping plus keydown -> onAction('camera')"
+    }
+  ]
+}

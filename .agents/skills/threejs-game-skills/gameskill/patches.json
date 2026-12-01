@@ -1,0 +1,26 @@
+[
+  {
+    "file": "threejs-audio-generator/SKILL.md",
+    "find": "description: \"Generate, convert, clean, ",
+    "replace": "description: \"Use when a Three.js browser game needs sound effects, music, voice or audio wiring. Generate, convert, clean, ",
+    "why": "The description did not say when to use the skill, which agents rely on to pick it. Added a leading 'Use when …' sentence taken from what the skill body already covers; the author's text follows unchanged."
+  },
+  {
+    "file": "threejs-debug-profiler/SKILL.md",
+    "find": "description: \"Debug and profile Three.js",
+    "replace": "description: \"Use when a Three.js browser game shows a bug, a blank canvas or runs slowly. Debug and profile Three.js",
+    "why": "The description did not say when to use the skill, which agents rely on to pick it. Added a leading 'Use when …' sentence taken from what the skill body already covers; the author's text follows unchanged."
+  },
+  {
+    "file": "threejs-game-ui-designer/SKILL.md",
+    "find": "description: \"Design premium Three.js ga",
+    "replace": "description: \"Use when designing the HUD, menus or other screens of a Three.js browser game. Design premium Three.js ga",
+    "why": "The description did not say when to use the skill, which agents rely on to pick it. Added a leading 'Use when …' sentence taken from what the skill body already covers; the author's text follows unchanged."
+  },
+  {
+    "file": "threejs-qa-release/SKILL.md",
+    "find": "description: \"Verify and release Three.j",
+    "replace": "description: \"Use when testing a Three.js browser game or preparing it for release. Verify and release Three.j",
+    "why": "The description did not say when to use the skill, which agents rely on to pick it. Added a leading 'Use when …' sentence taken from what the skill body already covers; the author's text follows unchanged."
+  }
+]

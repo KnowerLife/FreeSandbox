@@ -1,0 +1,178 @@
+{
+  "slug": "save-systems",
+  "skill": "save-systems",
+  "upstream": "gamedev-skills/awesome-gamedev-agent-skills@184b72be02884f782a0058f2eeae2ce4277453e4",
+  "upstreamSha": "184b72be02884f782a0058f2eeae2ce4277453e4",
+  "date": "2026-10-28",
+  "engine": "Godot 4.7.2",
+  "env": [
+    "Node v20.19.2",
+    "Godot 4.7.2-stable (linux x86_64)",
+    "xvfb + OpenGL 3 (gl_compatibility) for the screenshot"
+  ],
+  "trigger": "static",
+  "passed": 29,
+  "total": 29,
+  "commands": [
+    "(cd examples && {godot} --headless --path . -s tests/run_tests.gd)",
+    "(cd examples && xvfb-run -a -s -screen 0 1280x720x24 {godot} --path . --rendering-driver opengl3 --resolution 640x360 -s tests/screenshot.gd)"
+  ],
+  "checks": [
+    {
+      "criterion": "trigger",
+      "name": "SKILL.md description says when to use it",
+      "pass": true,
+      "detail": "Design save/load for game state — choosing what to serialize, file formats, save slots, atomic crash-safe writes, schema"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Build a save system with save slots and autosave\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 4"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Players lose progress when the game crashes during save, fix save file corruption\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 4"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Migrate old save files to the new version after I changed the data format\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 5"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Make my character jump higher in Godot\"",
+      "pass": true,
+      "detail": "rank 43/117, overlap 0"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Create pixel art sprite sheets for a walk cycle\"",
+      "pass": true,
+      "detail": "rank 33/117, overlap 0"
+    },
+    {
+      "criterion": "runs",
+      "name": "headless save/load checks: captured state is plain JSON data",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless save/load checks: save is stamped with the schema version",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless save/load checks: save_atomic returns OK",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless save/load checks: no .tmp left behind",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless save/load checks: version loads as int, not float",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless save/load checks: round trip restores hp, position and flags",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless save/load checks: inventory stays ids + counts",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless save/load checks: second save keeps the previous one as .bak",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless save/load checks: corrupt main save falls back to .bak",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless save/load checks: crash between renames",
+      "pass": true,
+      "detail": ".bak still loads"
+    },
+    {
+      "criterion": "runs",
+      "name": "headless save/load checks: v1 save migrates to v3",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless save/load checks: 1->2 turns completed_quests into flags",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless save/load checks: 2->3 adds the default difficulty",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless save/load checks: save from a newer build is refused",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless save/load checks: missing save loads as empty",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless save/load checks: autosave is throttled to once a minute",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless save/load checks: autosave uses its own file, not a slot",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless save/load checks: exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "output",
+      "name": "screenshot screenshot.png rendered",
+      "pass": true
+    },
+    {
+      "criterion": "output",
+      "name": "self-check list has at least 3 items",
+      "pass": true,
+      "detail": "5 items"
+    },
+    {
+      "criterion": "single",
+      "name": "one job per skill (reviewed)",
+      "pass": true,
+      "detail": "One job: persisting game state (format, slots, atomic writes, versioning, autosave). Input bindings and scene structure are referenced, not covered."
+    },
+    {
+      "criterion": "bilingual",
+      "name": "English SKILL.md from upstream",
+      "pass": true
+    },
+    {
+      "criterion": "bilingual",
+      "name": "Chinese guide written",
+      "pass": true,
+      "detail": "687 chars"
+    }
+  ]
+}

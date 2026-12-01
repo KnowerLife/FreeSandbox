@@ -1,0 +1,5 @@
+{"skill": "prototype",
+ "expect_config": {"review_mode": "solo", "automation": "collaborative", "workflow": "minimal"},
+ "solo_skip": [["solo review skips the creative-director gate (no CCGS agents needed)", "`solo` → skip. Note: \"CD-PLAYTEST skipped — Solo mode.\""]],
+ "template_checks": [{"file": ".claude/docs/templates/prototype-report.md", "headings": ["Hypothesis", "Riskiest Assumption Tested", "Result", "Recommendation: [PROCEED / PIVOT / KILL / NOT ASSESSED"]}],
+ "sample_checks": [{"file": "sample-prototype-report.md", "headings": ["Hypothesis", "Riskiest Assumption Tested", "Approach", "Result", "Metrics", "Recommendation:", "Lessons Learned"], "verdict_regex": "^## Recommendation: (PROCEED|PIVOT|KILL|NOT ASSESSED)\\b"}]}

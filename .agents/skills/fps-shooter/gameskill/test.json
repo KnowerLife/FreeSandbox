@@ -1,0 +1,55 @@
+{
+  "engine": "Godot 4.7.2",
+  "env": [
+    "Godot 4.7.2-stable (linux x86_64), headless, PhysicsServer3D raycasts",
+    "xvfb + OpenGL 3 (gl_compatibility) for the screenshot"
+  ],
+  "runs": [
+    {
+      "name": "headless checks",
+      "cwd": "examples",
+      "cmd": [
+        "{godot}",
+        "--headless",
+        "--path",
+        ".",
+        "-s",
+        "tests/run_tests.gd"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "xvfb-run",
+      "-a",
+      "-s",
+      "-screen 0 1280x720x24",
+      "{godot}",
+      "--path",
+      ".",
+      "--rendering-driver",
+      "opengl3",
+      "--resolution",
+      "640x360",
+      "-s",
+      "tests/screenshot.gd"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "Build a first-person shooter with hitscan weapons",
+      "Tune FPS recoil, spread and time-to-kill",
+      "Add enemy AI and health to my FPS"
+    ],
+    "negative": [
+      "Make a match-3 puzzle board",
+      "Plan the pacing of a 2D level"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: the FPS core (look, hitscan, spread and recoil, damage and TTK, a simple enemy loop). Rendering and level design are handed to sibling skills."
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "engine": "Godot 4.7.2",
+  "env": ["Godot 4.7.2-stable (linux x86_64), GodotPhysics2D, 60 Hz", "xvfb + OpenGL 3 (gl_compatibility) for the screenshot"],
+  "runs": [
+    {
+      "name": "headless physics checks",
+      "cwd": "examples",
+      "cmd": ["{godot}", "--headless", "--fixed-fps", "60", "--path", ".", "-s", "tests/run_tests.gd"]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": ["xvfb-run", "-a", "-s", "-screen 0 1280x720x24", "{godot}", "--fixed-fps", "60", "--path", ".", "--rendering-driver", "opengl3", "--resolution", "640x360", "-s", "tests/screenshot.gd"]
+  },
+  "triggers": {
+    "positive": [
+      "My fast bullets go through thin walls, how do I stop the tunneling?",
+      "Physics jitter: should movement go in FixedUpdate with interpolation?",
+      "Tune mass, drag and gravity so the rigidbody stops feeling floaty"
+    ],
+    "negative": [
+      "Add screen shake and hit stop when the sword lands",
+      "Write a save system with versioned migrations"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: engine-neutral physics stability and feel (timestep, interpolation, body tuning, CCD, layers). Engine APIs and jump feel are handed to godot-physics, unity-physics and input-systems."
+  }
+}

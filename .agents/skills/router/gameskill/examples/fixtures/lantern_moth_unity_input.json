@@ -1,0 +1,6 @@
+{
+  "name": "lantern_moth_unity_input",
+  "files": ["Assets/Player.cs", "ProjectSettings/ProjectVersion.txt", "Assets/Input.inputactions"],
+  "task_tags": ["input"],
+  "engine_hint": null
+}

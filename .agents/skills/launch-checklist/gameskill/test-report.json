@@ -1,0 +1,242 @@
+{
+  "slug": "ccgs-launch-checklist",
+  "skill": "launch-checklist",
+  "upstream": "Donchitos/Claude-Code-Game-Studios@05ad7c8a5b8aa2aa86bbd3439ae7cf7295cac418",
+  "upstreamSha": "05ad7c8a5b8aa2aa86bbd3439ae7cf7295cac418",
+  "patches": {
+    "count": 1,
+    "sha256": "04a1db04ccf498efb2c2ad4c7f27e10a9da0a3f8ffa5c1ed25f76e7012743221"
+  },
+  "date": "2026-10-28",
+  "engine": "Claude Code skill (CCGS), no engine",
+  "env": [
+    "Node v22.11.0",
+    "bash 5.2, Python 3.13 (no third-party packages; Pillow only for the screenshot)",
+    "install simulated in a scratch git project, as .claude/skills/<name>/",
+    "no agent run: the checks cover install, the helper call and the skill's decision rules"
+  ],
+  "trigger": "static",
+  "passed": 37,
+  "total": 37,
+  "commands": [
+    "(cd examples && python3 tests/check_install.py tests/config.json)",
+    "(cd examples && python3 tests/run_launch.py)",
+    "(cd examples && python3 tests/card.py ccgs launch-checklist: scan and go/no-go ../screenshot.png -- python3 tests/run_launch.py)"
+  ],
+  "checks": [
+    {
+      "criterion": "trigger",
+      "name": "SKILL.md description says when to use it",
+      "pass": true,
+      "detail": "\"Use when deciding whether a game is ready to launch. Launch readiness across every department: code, content, store, ma"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Is my game ready to launch? Run a launch readiness checklist\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 3"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Go / no-go review across code, store, marketing and legal before release\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 5"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Make a launch checklist with sign-offs for our release date\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 3"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Build a behavior tree for enemies\"",
+      "pass": true,
+      "detail": "rank 12/117, overlap 0"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Write an art bible for our game\"",
+      "pass": true,
+      "detail": "rank 27/117, overlap 0"
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: frontmatter name matches the folder",
+      "pass": true,
+      "detail": "launch-checklist"
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: description is set and under 1024 characters",
+      "pass": true,
+      "detail": "181"
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: allowed-tools lists the helper call",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: the allowed-tools path pattern names the install folder",
+      "pass": true,
+      "detail": "install as .claude/skills/launch-checklist/"
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: every references/*.md that SKILL.md points to is in the folder",
+      "pass": true,
+      "detail": "0 referenced, missing []"
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: SKILL.md has one dynamic-context command",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: installed alone, the context command fails (helper missing)",
+      "pass": true,
+      "detail": "exit 127"
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: with upstream-support merged, the context command exits 0",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: with no project.yaml it falls back to the documented defaults",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: default automation resolves to collaborative",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: default workflow resolves to minimal",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: every .claude/docs and hooks file the skill reads is present",
+      "pass": true,
+      "detail": "4 files, missing []"
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "runs",
+      "name": "scan and go/no-go rules as code (launch.py): TODO/FIXME found with locations",
+      "pass": true,
+      "detail": "scanned 2 files, 2 hits"
+    },
+    {
+      "criterion": "runs",
+      "name": "scan and go/no-go rules as code (launch.py): print() debug output found",
+      "pass": true,
+      "detail": "scanned 2 files, 1 hits"
+    },
+    {
+      "criterion": "runs",
+      "name": "scan and go/no-go rules as code (launch.py): hardcoded localhost found",
+      "pass": true,
+      "detail": "scanned 2 files, 1 hits"
+    },
+    {
+      "criterion": "runs",
+      "name": "scan and go/no-go rules as code (launch.py): temp_ and placeholder assets found",
+      "pass": true,
+      "detail": "scanned 3 files, 2 hits"
+    },
+    {
+      "criterion": "runs",
+      "name": "scan and go/no-go rules as code (launch.py): every scan reports its denominator",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "scan and go/no-go rules as code (launch.py): clean project",
+      "pass": true,
+      "detail": "scanned with 0 hits, not NOT ASSESSED: scanned 1 files, 0 hits"
+    },
+    {
+      "criterion": "runs",
+      "name": "scan and go/no-go rules as code (launch.py): empty project",
+      "pass": true,
+      "detail": "every scan is NOT ASSESSED, never a green zero: code root unresolved"
+    },
+    {
+      "criterion": "runs",
+      "name": "scan and go/no-go rules as code (launch.py): ready.md decides READY",
+      "pass": true,
+      "detail": "READY"
+    },
+    {
+      "criterion": "runs",
+      "name": "scan and go/no-go rules as code (launch.py): conditional.md decides CONDITIONAL",
+      "pass": true,
+      "detail": "CONDITIONAL"
+    },
+    {
+      "criterion": "runs",
+      "name": "scan and go/no-go rules as code (launch.py): blocked.md decides NOT READY",
+      "pass": true,
+      "detail": "NOT READY"
+    },
+    {
+      "criterion": "runs",
+      "name": "scan and go/no-go rules as code (launch.py): unknown.md decides NOT ASSESSED",
+      "pass": true,
+      "detail": "NOT ASSESSED"
+    },
+    {
+      "criterion": "runs",
+      "name": "scan and go/no-go rules as code (launch.py): unconfirmed.md decides NOT ASSESSED",
+      "pass": true,
+      "detail": "NOT ASSESSED"
+    },
+    {
+      "criterion": "runs",
+      "name": "scan and go/no-go rules as code (launch.py): exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "output",
+      "name": "screenshot screenshot.png rendered",
+      "pass": true
+    },
+    {
+      "criterion": "output",
+      "name": "self-check list has at least 3 items",
+      "pass": true,
+      "detail": "6 items"
+    },
+    {
+      "criterion": "single",
+      "name": "one job per skill (reviewed)",
+      "pass": true,
+      "detail": "One job: a launch-readiness checklist across departments with one go/no-go status. Exporting builds is handed to engine export skills."
+    },
+    {
+      "criterion": "bilingual",
+      "name": "English SKILL.md from upstream",
+      "pass": true
+    },
+    {
+      "criterion": "bilingual",
+      "name": "Chinese guide written",
+      "pass": true,
+      "detail": "1373 chars"
+    }
+  ]
+}

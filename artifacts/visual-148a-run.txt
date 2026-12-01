@@ -1,0 +1,40 @@
+PASS Chrome binary exists - /Applications/Yandex.app/Contents/MacOS/Yandex
+PASS page loaded
+PASS game booted
+PASS surface scene has loaded chunks - {"seed":1337,"cameraMode":"first","player":[0.5,14,0.5],"chunks":21,"drawCalls":60}
+PASS v148-surface screenshot written - docs/screenshots/v148-surface-148a.png
+PASS third-person camera toggled - {"mode":"third","avatarVisible":true,"worldReticle":true,"cameraDistance":4.2}
+PASS v148-third-person screenshot written - docs/screenshots/v148-third-person-148a.png
+PASS avatar is visibly pixelated with discrete palette accents - {"visible":true,"pixelated":true,"declared":24,"accents":24,"meshes":38,"palette":12}
+PASS v148-pixel-avatar screenshot written - docs/screenshots/v148-pixel-avatar-148a.png
+PASS RMB hold looks around without placing a block - {"before":{"yaw":0,"changes":0},"after":{"yaw":-0.704,"changes":0},"mode":"look","debug":{"mode":"look","pressed":true,"heldMs":549.6,"distancePx":160,"tapSlopPx":8,"pointerId":1},"yawDelta":0.704}
+PASS v148-rmb-look screenshot written - docs/screenshots/v148-rmb-look-148a.png
+PASS inventory search narrows slots and detail remains usable - {"debug":{"open":true,"tab":"inventory","sort":"default","search":"glass","ownedOnly":false,"displayedIds":["glass"],"selectedId":"glass","selected":"grass","inventory":{"grass":24,"dirt":24,"stone":24,"wood":24,"planks":24,"leaves":24,"glass":24,"sand":24,"brick":24,"water":24,"snow":24,"ice":24,"clay":24,"cobble":24,"thatch":24,"mud":24,"coal_ore":24,"iron_ore":24,"gold_ore":24,"respawn_anchor":24,"apple":24,"bread":24,"deepstone":24,"stone_bricks":24,"lava":24,"torch":24,"ladder":24,"diamond_ore":24}},"slots":1,"detailName":"Glass","expectedName":"Glass","sticky":"static"}
+PASS v148-inventory-filter screenshot written - docs/screenshots/v148-inventory-filter-148a.png
+PASS owned-only filter excludes items not carried - {"debug":{"open":true,"tab":"inventory","sort":"default","search":"respawn","ownedOnly":true,"displayedIds":[],"selectedId":"glass","selected":"grass","inventory":{"grass":24,"dirt":24,"stone":24,"wood":24,"planks":24,"leaves":24,"glass":24,"sand":24,"brick":24,"water":24,"snow":24,"ice":24,"clay":24,"cobble":24,"thatch":24,"mud":24,"coal_ore":24,"iron_ore":24,"gold_ore":24,"respawn_anchor":0,"apple":24,"bread":24,"deepstone":24,"stone_bricks":24,"lava":24,"torch":24,"ladder":24,"diamond_ore":24}},"count":"Showing 0 of 28","expectedCount":"Showing 0 of 28"}
+PASS crafting recipes split into can-craft and need-materials groups - [{"key":"can","title":"Can craft (9)Ready with the materials you carry","recipes":9},{"key":"need","title":"Need materials (2)Craftable once you gather what is missing","recipes":2}]
+PASS v148-crafting-groups screenshot written - docs/screenshots/v148-crafting-groups-148a.png
+PASS equipment tab shows paper doll, durability bars and enchantments - {"gear":{"crafted":["wood_chest","wood_weapon"],"equipped":["wood_chest","wood_weapon"],"enchanted":["chest","weapon"],"slots":["head","chest","legs","feet","weapon","tool"]},"equip":{"visible":true,"slots":6,"itemCards":38,"durabilityBars":2,"enchantChips":2,"level":4,"xp":919,"text":"Level 4 XP 919 Defense 3 Damage 3 Mining 0× Weight 2 Speed ×1.09 Empty Head slot Craft or equip gear to fill this slot. Wood Chest 40/40 durability · Protection 1 Protection 1 Unequip Repair (4 Wood) Enchant Protection 2 (80 XP + 4 Wood) Empty Legs slot Craft or equip gear to fill this slot. Empty Feet slot Craft or eq"}}
+PASS v148-equipment screenshot written - docs/screenshots/v148-equipment-148a.png
+PASS inventory card and controls fit a 844x390 landscape viewport - {"open":true,"viewport":[844,390],"card":{"x":12,"y":6,"r":832,"b":384,"w":820,"h":378},"fits":true,"controls":8,"small":[],"scroll":false}
+PASS v148-landscape-inventory screenshot written - docs/screenshots/v148-landscape-inventory-148a.png
+PASS toast stack keeps three readable messages and lets gameplay touches pass - {"requested":4,"visible":3,"kinds":["info","warn","error"],"texts":["Block placed","Not enough resources","Save failed"],"newest":"Save failed","expectedNewest":"Save failed","stackPosition":"fixed","stackPointer":"none","toastPointer":"none","dismissPointer":"auto","animation":"toast-in","transform":"none","dismiss":{"w":null,"h":null}}
+PASS v148-toast-stack screenshot written - docs/screenshots/v148-toast-stack-148a.png
+PASS underground scene is below surface - {"player":[14.5,-14.28,16.5],"chunks":11,"around":["deepstone",null,null,null,null],"band":"deep"}
+PASS v148-underground screenshot written - docs/screenshots/v148-underground-148a.png
+PASS settlement scene loaded at city centre - {"player":[-93.5,12,-30.5],"chunks":12,"centerBlock":"cobble","drawCalls":35}
+PASS v148-settlement screenshot written - docs/screenshots/v148-settlement-148a.png
+PASS v148-mobs-a screenshot written - docs/screenshots/v148-mobs-a-148a.png
+PASS v148-mobs-b screenshot written - docs/screenshots/v148-mobs-b-148a.png
+PASS v148-bosses screenshot written - docs/screenshots/v148-bosses-148a.png
+PASS all 16 v148 mob types rendered - rabbit,chicken,horse,wolf,bear,fox,zombie,skeleton,spider,bat,cave_slime,cave_spider,wraith,resident,deep_guardian,ruin_king
+PASS both bosses rendered
+PASS home en loaded
+PASS home uses en catalog and manifest - {"requested":"en","locale":"en","select":"en","documentLang":"en","documentDir":"ltr","title":"CubeCraft World","expectedTitle":"CubeCraft World","play":"Play World","expectedPlay":"Play World","manifest":"./manifest.en.webmanifest"}
+PASS v148-home-en screenshot written - docs/screenshots/v148-home-en-148a.png
+PASS home ru loaded
+PASS home uses ru catalog and manifest - {"requested":"ru","locale":"ru","select":"ru","documentLang":"ru","documentDir":"ltr","title":"CubeCraft World","expectedTitle":"CubeCraft World","play":"Играть","expectedPlay":"Играть","manifest":"./manifest.ru.webmanifest"}
+PASS v148-home-ru screenshot written - docs/screenshots/v148-home-ru-148a.png
+PASS no browser JS errors
+ARTIFACT artifacts/visual-148a.json
+ARTIFACT docs/screenshots/v148-visual-evidence-148a.html

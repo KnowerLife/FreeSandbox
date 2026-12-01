@@ -1,0 +1,35 @@
+{
+  "engine": "Node 22 + Playwright 1.63 driving Chrome 156 headless + ffmpeg 7.1",
+  "env": [
+    "Playwright 1.63 and Tone.js 15.1.22 from the skill's lockfile (npm ci, registry.npmjs.org), browser download skipped",
+    "Google Chrome 156 headless through CHROME_PATH",
+    "ffmpeg 7.1 and ffprobe from the system"
+  ],
+  "runs": [
+    {
+      "name": "lockfile on the public registry and npm ci, check-env, the author's 105 tool tests, scaffold + our Lantern Moth title sting built with build.sh (determinism, render, text check, QA), MP4 spec, sound, flare, wrong spec FAILs",
+      "cwd": "examples",
+      "cmd": ["node", "tests/run_tests.mjs"]
+    }
+  ],
+  "screenshot": {
+    "name": "Lantern Moth title sting (our own game), poster frame at 5.6 s",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": ["node", "tests/run_tests.mjs", "../screenshot.png"]
+  },
+  "triggers": {
+    "positive": [
+      "Make a 6-second animated logo sting for my indie game with music, as an MP4",
+      "Create a motion-graphics feature explainer video for my game's store page with code",
+      "Animate my game's title card and UI for a trailer insert, 1920x1080 30 fps"
+    ],
+    "negative": [
+      "Record gameplay footage of my browser game into a Steam trailer",
+      "Fix the jump physics in my platformer"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: code-rendered motion-graphics video (render(t) pages to MP4 with a timeline-synced score and technical acceptance). Gameplay-capture trailers and Steam rules stay with game-trailer-from-code; in-engine cutscenes with cutscene-script."
+  }
+}

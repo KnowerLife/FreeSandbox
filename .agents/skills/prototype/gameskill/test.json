@@ -1,0 +1,48 @@
+{
+  "engine": "Claude Code skill (CCGS), no engine",
+  "env": [
+    "bash 5.2, Python 3.13 (no third-party packages; Pillow only for the screenshot)",
+    "install simulated in a scratch git project, as .claude/skills/<name>/",
+    "no agent run: the checks cover install, the helper call and the skill's decision rules"
+  ],
+  "runs": [
+    {
+      "name": "install alone vs with upstream-support",
+      "cwd": "examples",
+      "cmd": [
+        "python3",
+        "tests/check_install.py",
+        "tests/config.json"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "python3",
+      "tests/card.py",
+      "ccgs prototype: install checks",
+      "../screenshot.png",
+      "--",
+      "python3",
+      "tests/check_install.py",
+      "tests/config.json"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "Build a quick throwaway prototype to test if my core mechanic is fun",
+      "Should I PROCEED, PIVOT or KILL this game concept? Prototype it first",
+      "Make a one-day concept prototype before writing the GDD"
+    ],
+    "negative": [
+      "Export my Godot game to the web",
+      "Tune the mass and damping of my rigid bodies"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: a time-boxed concept prototype that ends in a PROCEED / PIVOT / KILL / NOT ASSESSED verdict. Full-loop validation is handed to /vertical-slice."
+  }
+}

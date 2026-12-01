@@ -1,0 +1,18 @@
+{
+  "id": "flat-vector-2d",
+  "name": "Flat vector 2D",
+  "kind": "image",
+  "use_for": "Casual and mobile games, UI illustrations",
+  "limits": {
+    "canvas_multiple": 1,
+    "max_colours": 12,
+    "alpha": "any",
+    "coverage": 0.97
+  },
+  "prompt": "Flat vector shapes, at most 12 fill colours, no gradients, no textures, no outlines thicker than 2% of the height. Edges may be anti-aliased.",
+  "avoid": [
+    "gradients",
+    "noise or paper texture",
+    "photographic lighting"
+  ]
+}

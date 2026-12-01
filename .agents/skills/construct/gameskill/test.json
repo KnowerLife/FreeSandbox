@@ -1,0 +1,35 @@
+{
+  "engine": "Construct scripts/cli.py on Python 3 + Godot 4.7.2 (glTF import and physics)",
+  "env": [
+    "Python 3 standard library only (the skill installs nothing)",
+    "Godot 4.7.2-stable headless: import, AnimationPlayer, RigidBody3D, HingeJoint3D",
+    "xvfb + OpenGL 3 (gl_compatibility) for the screenshot"
+  ],
+  "runs": [
+    {
+      "name": "lantern chest: check, build, export, Godot acceptance",
+      "cwd": "examples",
+      "cmd": ["env", "GODOT={godot}", "python3", "tests/run_tests.py"]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": ["env", "GODOT={godot}", "python3", "tests/screenshot.py", "../screenshot.png"]
+  },
+  "triggers": {
+    "positive": [
+      "Make a treasure chest prop with a lid that opens and export it as a glb for Godot",
+      "Build a 3D blockout of a door with a working hinge and colliders for my game engine",
+      "Describe a prop in metres with named parts and export a gltf model with joints"
+    ],
+    "negative": [
+      "Write dialogue for my visual novel",
+      "Tune the jump buffer in my platformer"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: a prop described as data (parts in metres, joints, assembly order), checked until clean, then built as a hologram page or exported as a glTF prop with joints and colliders. Sculpting, texturing and rigged characters stay with the Blender skills."
+  }
+}

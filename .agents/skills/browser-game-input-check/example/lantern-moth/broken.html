@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Lantern Moth (broken input)</title>
+<!-- Lantern Moth: a GameSkill original example (MIT), not based on any existing game -->
+<style>
+  body { margin: 0; display: flex; flex-direction: column; align-items: center; background: #0a0a12; }
+  #name { margin: 12px 0; padding: 6px 10px; font-size: 14px; background: #1a1a2a; color: #ddd; border: 1px solid #444; border-radius: 4px; }
+  canvas { display: block; background: #0d0d18; border: 1px solid #2a2a3a; border-radius: 6px; outline: none; }
+  #notes { height: 1500px; color: #556; font-family: sans-serif; font-size: 14px; padding-top: 20px; }
+</style>
+</head>
+<body>
+<input id="name" placeholder="your name">
+<canvas id="game" width="480" height="320" tabindex="0"></canvas>
+<div id="notes">Garden notes...<br>The lantern moth drifts among the fireflies.</div>
+<script type="module">
+import { createInput } from './naive-input.js';   // BROKEN on purpose: see naive-input.js
+const input = createInput(window, undefined, { expose: true });
+const canvas = document.getElementById('game');
+const ctx = canvas.getContext('2d');
+
+function mulberry32(seed) {
+  return function() {
+    seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+    let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+const rng = mulberry32(7);
+
+const W = 480, H = 320;
+const SPEED = 140;
+const MAX_CHARGES = 3;
+const CHARGE_TIME = 2;
+const FLARE_RADIUS = 55;
+const FLARE_DURATION = 0.35;
+
+let x = W/2, y = H/2;
+let charges = MAX_CHARGES;
+let chargeTimer = 0;
+let score = 0;
+let flares = 0;
+let paused = false;
+let frame = 0;
+let flareActive = false;
+let flareTimer = 0;
+
+let fireflies = [];
+for (let i = 0; i < 3; i++) {
+  fireflies.push({ x: 40 + rng() * (W-80), y: 40 + rng() * (H-80), vx: (rng()-0.5)*30, vy: (rng()-0.5)*30, phase: rng()*Math.PI*2 });
+}
+
+function respawnFirefly(f) {
+  f.x = 40 + rng() * (W-80);
+  f.y = 40 + rng() * (H-80);
+  f.vx = (rng()-0.5)*30;
+  f.vy = (rng()-0.5)*30;
+  f.phase = rng()*Math.PI*2;
+}
+
+function update(dt) {
+  if (input.pressed('pause')) paused = !paused;
+  if (paused) return;
+  frame++;
+  
+  let ax = input.axis('left','right');
+  let ay = input.axis('up','down');
+  let len = Math.hypot(ax, ay);
+  if (len > 1) { ax /= len; ay /= len; }
+  x += ax * SPEED * dt;
+  y += ay * SPEED * dt;
+  x = Math.max(10, Math.min(W-10, x));
+  y = Math.max(10, Math.min(H-10, y));
+
+  if (input.pressed('action') && charges > 0) {
+    charges--;
+    flares++;
+    flareActive = true;
+    flareTimer = FLARE_DURATION;
+  }
+
+  if (flareActive) {
+    flareTimer -= dt;
+    if (flareTimer <= 0) flareActive = false;
+  }
+
+  if (charges < MAX_CHARGES) {
+    chargeTimer += dt;
+    if (chargeTimer >= CHARGE_TIME) {
+      chargeTimer -= CHARGE_TIME;
+      charges++;
+    }
+  } else {
+    chargeTimer = 0;
+  }
+
+  for (let f of fireflies) {
+    f.x += f.vx * dt;
+    f.y += f.vy * dt;
+    if (f.x < 15 || f.x > W-15) f.vx *= -1;
+    if (f.y < 15 || f.y > H-15) f.vy *= -1;
+    f.x = Math.max(15, Math.min(W-15, f.x));
+    f.y = Math.max(15, Math.min(H-15, f.y));
+    f.phase += dt * 2;
+    
+    if (flareActive) {
+      let d = Math.hypot(f.x - x, f.y - y);
+      if (d < FLARE_RADIUS) {
+        score++;
+        respawnFirefly(f);
+      }
+    }
+  }
+
+}
+
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+  
+  // background stars
+  ctx.fillStyle = '#1a1a2e';
+  ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = '#2a2a3e';
+  for (let i = 0; i < 40; i++) {
+    let sx = (i * 137.5) % W;
+    let sy = (i * 97.3) % H;
+    ctx.fillRect(sx, sy, 1.5, 1.5);
+  }
+
+  // fireflies
+  for (let f of fireflies) {
+    let glow = 0.5 + 0.5 * Math.sin(f.phase);
+    ctx.fillStyle = `rgba(255, 240, 150, ${0.4 + glow*0.6})`;
+    ctx.beginPath();
+    ctx.arc(f.x, f.y, 3 + glow*2, 0, Math.PI*2);
+    ctx.fill();
+    ctx.fillStyle = `rgba(255, 255, 200, ${0.3 + glow*0.5})`;
+    ctx.beginPath();
+    ctx.arc(f.x, f.y, 6 + glow*4, 0, Math.PI*2);
+    ctx.fill();
+  }
+
+  // flare ring
+  if (flareActive) {
+    let progress = 1 - (flareTimer / FLARE_DURATION);
+    let radius = FLARE_RADIUS * (0.5 + progress * 0.5);
+    let alpha = 1 - progress;
+    ctx.strokeStyle = `rgba(255, 220, 120, ${alpha})`;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, Math.PI*2);
+    ctx.stroke();
+    ctx.strokeStyle = `rgba(255, 180, 80, ${alpha*0.5})`;
+    ctx.lineWidth = 8;
+    ctx.beginPath();
+    ctx.arc(x, y, radius*0.8, 0, Math.PI*2);
+    ctx.stroke();
+  }
+
+  // moth wings
+  let wingAngle = Math.sin(frame * 0.15) * 0.4;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.fillStyle = 'rgba(200, 180, 220, 0.7)';
+  ctx.beginPath();
+  ctx.ellipse(-7, -3, 10, 5, -0.5 + wingAngle, 0, Math.PI*2);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.ellipse(7, -3, 10, 5, 0.5 - wingAngle, 0, Math.PI*2);
+  ctx.fill();
+  ctx.fillStyle = 'rgba(220, 200, 240, 0.5)';
+  ctx.beginPath();
+  ctx.ellipse(-6, 2, 8, 4, 0.3 - wingAngle, 0, Math.PI*2);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.ellipse(6, 2, 8, 4, -0.3 + wingAngle, 0, Math.PI*2);
+  ctx.fill();
+  
+  // moth body glow
+  ctx.fillStyle = '#ffe8b0';
+  ctx.beginPath();
+  ctx.arc(0, 0, 5, 0, Math.PI*2);
+  ctx.fill();
+  ctx.fillStyle = 'rgba(255, 240, 200, 0.6)';
+  ctx.beginPath();
+  ctx.arc(0, 0, 9, 0, Math.PI*2);
+  ctx.fill();
+  ctx.restore();
+
+  // HUD
+  ctx.fillStyle = '#ddd';
+  ctx.font = '14px monospace';
+  ctx.fillText('Score: ' + score, 12, 22);
+  let chargeStr = '';
+  for (let i = 0; i < MAX_CHARGES; i++) chargeStr += i < charges ? '●' : '○';
+  ctx.fillText('Charges: ' + chargeStr, 12, 42);
+
+  if (paused) {
+    ctx.fillStyle = 'rgba(0,0,0,0.6)';
+    ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#fff';
+    ctx.font = 'bold 28px monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText('PAUSED', W/2, H/2);
+    ctx.textAlign = 'left';
+  }
+}
+
+let lastTime = performance.now();
+let accumulator = 0;
+const STEP = 1/60;
+
+function loop(now) {
+  let dt = (now - lastTime) / 1000;
+  lastTime = now;
+  if (dt > 0.25) dt = 0.25;
+  accumulator += dt;
+  input.update();                       // BROKEN: once per display frame, but update() may run 0 or 2+ times
+  while (accumulator >= STEP) {
+    update(STEP);
+    accumulator -= STEP;
+  }
+  draw();
+  requestAnimationFrame(loop);
+}
+
+window.__game = {
+  state() {
+    return { x, y, flares, charges, score, paused, frame };
+  }
+};
+
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

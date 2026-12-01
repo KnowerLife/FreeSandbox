@@ -1,0 +1,19 @@
+{
+  "feature": "night-garden-boss-ai",
+  "team_size": "studio",
+  "ai_involved": true,
+  "engine_name": "unreal",
+  "automation": "collaborative",
+  "workflow": "full",
+  "has_numeric_rules": true,
+  "design_doc": {
+    "sections": ["Summary", "Overview", "Player Fantasy", "Detailed Design",
+                 "Formulas", "Edge Cases", "Dependencies", "Tuning Knobs",
+                 "Acceptance Criteria"]
+  },
+  "phase_results": [
+    {"id": 1, "blocked": false},
+    {"id": 2, "blocked": false},
+    {"id": 5, "blocked": false}
+  ]
+}

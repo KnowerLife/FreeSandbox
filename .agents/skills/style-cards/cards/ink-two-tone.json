@@ -1,0 +1,18 @@
+{
+  "id": "ink-two-tone",
+  "name": "Ink and one accent",
+  "kind": "image",
+  "use_for": "Noir, horror or comic-style scenes",
+  "limits": {
+    "canvas_multiple": 1,
+    "max_colours": 3,
+    "alpha": "none",
+    "coverage": 0.97
+  },
+  "prompt": "Black ink on off-white paper with one accent colour. Three colours in total. Shapes are solid fills; no grey wash.",
+  "avoid": [
+    "grey tones",
+    "a second accent",
+    "full colour"
+  ]
+}

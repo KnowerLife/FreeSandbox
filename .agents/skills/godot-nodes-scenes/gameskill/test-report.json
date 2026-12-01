@@ -1,0 +1,160 @@
+{
+  "slug": "godot-nodes-scenes",
+  "skill": "godot-nodes-scenes",
+  "upstream": "gamedev-skills/awesome-gamedev-agent-skills@184b72be02884f782a0058f2eeae2ce4277453e4",
+  "upstreamSha": "184b72be02884f782a0058f2eeae2ce4277453e4",
+  "date": "2026-10-28",
+  "engine": "Godot 4.7.2",
+  "env": [
+    "Node v20.19.2",
+    "Godot 4.7.2-stable (linux x86_64)",
+    "Python 3 (skill's check_godot_project.py)",
+    "xvfb + OpenGL 3 (gl_compatibility) for the screenshot"
+  ],
+  "trigger": "static",
+  "passed": 25,
+  "total": 25,
+  "commands": [
+    "(cd examples && {godot} --headless --path . -s tests/run_tests.gd)",
+    "(cd examples && python3 ../../upstream/scripts/check_godot_project.py .)",
+    "(cd examples && xvfb-run -a -s -screen 0 1280x720x24 {godot} --path . --rendering-driver opengl3 --resolution 640x360 -s tests/screenshot.gd)"
+  ],
+  "checks": [
+    {
+      "criterion": "trigger",
+      "name": "SKILL.md description says when to use it",
+      "pass": true,
+      "detail": "Structure a Godot 4.7 project with the scene tree and node composition: build reusable scenes, instance PackedScenes at "
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"How should I split my Godot game into reusable .tscn scenes and instance them at runtime?\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 7"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"get_node returns null and I get attempt to call on a previously freed instance in Godot\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 4"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Set up an autoload singleton for global game state in Godot 4\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 3"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Tune screen shake and hit-stop so attacks feel punchy\"",
+      "pass": true,
+      "detail": "rank 17/117, overlap 0"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Add gamepad rebinding with deadzones\"",
+      "pass": true,
+      "detail": "rank 4/117, overlap 0"
+    },
+    {
+      "criterion": "runs",
+      "name": "headless scene-tree checks: autoload GameState is in the tree before the main scene",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless scene-tree checks: @onready $UI/Label resolves",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless scene-tree checks: %ScoreLabel unique name resolves",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless scene-tree checks: instantiate() + add_child() spawns 5 bullets",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless scene-tree checks: each instance is its own node",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless scene-tree checks: autoload signal updates the UI",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless scene-tree checks: get_node_or_null returns null for a missing path",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless scene-tree checks: queue_free() keeps the node valid until the frame ends",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless scene-tree checks: is_instance_valid() is false after the frame",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless scene-tree checks: bullets free themselves off screen",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless scene-tree checks: change_scene_to_file swaps in level 2",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless scene-tree checks: autoload state survives the scene change",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless scene-tree checks: exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill's own reference checker on the example project: exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "output",
+      "name": "screenshot screenshot.png rendered",
+      "pass": true
+    },
+    {
+      "criterion": "output",
+      "name": "self-check list has at least 3 items",
+      "pass": true,
+      "detail": "5 items"
+    },
+    {
+      "criterion": "single",
+      "name": "one job per skill (reviewed)",
+      "pass": true,
+      "detail": "One job: structuring a Godot project as scenes and nodes (instancing, safe node access, autoloads, scene changes). Language syntax, signals and physics are separate sibling skills."
+    },
+    {
+      "criterion": "bilingual",
+      "name": "English SKILL.md from upstream",
+      "pass": true
+    },
+    {
+      "criterion": "bilingual",
+      "name": "Chinese guide written",
+      "pass": true,
+      "detail": "840 chars"
+    }
+  ]
+}

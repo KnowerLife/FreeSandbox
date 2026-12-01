@@ -1,0 +1,116 @@
+{
+  "url": "ws://127.0.0.1:8788",
+  "clients": 32,
+  "durationMs": 3000,
+  "checks": [
+    {
+      "name": "all simulated clients connected",
+      "pass": true,
+      "detail": "32/32"
+    },
+    {
+      "name": "server healthy after load",
+      "pass": true,
+      "detail": "{\"ok\":true,\"uptime\":255.819,\"uptimeMs\":255819,\"players\":32,\"clients\":32,\"tickRate\":20,\"tick\":4933,\"pvp\":true,\"maxClients\":32,\"degradedClients\":0}"
+    },
+    {
+      "name": "/metrics responds",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "player count within capacity",
+      "pass": true,
+      "detail": "32/32"
+    },
+    {
+      "name": "all clients counted on server",
+      "pass": true,
+      "detail": "32 vs 32"
+    },
+    {
+      "name": "server tick advanced under load",
+      "pass": true,
+      "detail": "4875 -> 4933"
+    },
+    {
+      "name": "inbound snapshot rate within capacity target",
+      "pass": true,
+      "detail": "18.3 Hz avg"
+    },
+    {
+      "name": "snapshots flowed",
+      "pass": true,
+      "detail": "1760 total"
+    },
+    {
+      "name": "no hard socket/protocol errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "server tick p95 <= 20 ms",
+      "pass": true,
+      "detail": "7.457709000009345 ms"
+    }
+  ],
+  "snapshots": 1760,
+  "hardErrors": [],
+  "healthBefore": {
+    "ok": true,
+    "uptime": 252.64,
+    "uptimeMs": 252640,
+    "players": 0,
+    "clients": 0,
+    "tickRate": 20,
+    "tick": 4875,
+    "pvp": true,
+    "maxClients": 32,
+    "degradedClients": 0
+  },
+  "healthAfter": {
+    "ok": true,
+    "uptime": 255.819,
+    "uptimeMs": 255819,
+    "players": 32,
+    "clients": 32,
+    "tickRate": 20,
+    "tick": 4933,
+    "pvp": true,
+    "maxClients": 32,
+    "degradedClients": 0
+  },
+  "metrics": {
+    "ok": true,
+    "uptime": 255.823,
+    "uptimeMs": 255823,
+    "players": 32,
+    "clients": 32,
+    "tickRate": 20,
+    "tick": 4934,
+    "pvp": true,
+    "maxClients": 32,
+    "degradedClients": 0,
+    "ticks": 4934,
+    "tickMsP50": 0.12829199997941032,
+    "tickMsP95": 7.457709000009345,
+    "tickP50Ms": 0.12829199997941032,
+    "tickP95Ms": 7.457709000009345,
+    "entityUpdates": 2649,
+    "snapshotsSent": 1830,
+    "attacks": 0,
+    "hits": 0,
+    "kills": 0,
+    "errors": 0,
+    "maxBufferedBytes": 0,
+    "maxSubs": 64,
+    "maxEntityUpdates": 4,
+    "snapshotHz": 20,
+    "degradedHz": 10
+  },
+  "rates": {
+    "min": 18.3,
+    "max": 18.3,
+    "avg": 18.3
+  }
+}

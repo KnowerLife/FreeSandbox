@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lantern Menu (clone)</title>
+<link rel="icon" href="data:,">
+<style>
+  /* Clone: same layout, different markup, motion in clone.js. */
+  html, body { margin: 0; height: 100%; background: #14121f; font-family: sans-serif; }
+  #menu { position: relative; width: 480px; height: 320px; overflow: hidden; background: #1d1a2e; }
+  #menu > * { position: absolute; }
+  [data-role=title] { left: 90px; top: 40px; width: 300px; height: 56px; border-radius: 10px; background: #f2b544; }
+  [data-role=button] { left: 150px; width: 180px; height: 36px; border-radius: 8px; background: #6fb3d2; opacity: 0; }
+  [data-role=glow] { left: 40px; top: 230px; width: 50px; height: 50px; border-radius: 50%; background: #ffcf6e; }
+</style>
+</head>
+<body>
+<div id="menu">
+  <header data-role="title" class="title"></header>
+  <button data-role="button" style="top:140px;border:0" class="b1"></button>
+  <button data-role="button" style="top:190px;border:0" class="b2"></button>
+  <button data-role="button" style="top:240px;border:0" class="b3"></button>
+  <span data-role="glow" class="glow"></span>
+</div>
+<script src="clone.js"></script>
+</body>
+</html>

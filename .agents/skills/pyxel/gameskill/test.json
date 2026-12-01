@@ -1,0 +1,55 @@
+{
+  "engine": "Pyxel 2.9 via pyxel-mcp 1.3",
+  "env": [
+    "pyxel-mcp >= 1.3.1 started with uvx as SKILL.md says (SDL dummy video and audio)",
+    "Python MCP client (mcp) and Pillow through uv run"
+  ],
+  "runs": [
+    {
+      "name": "our game through pyxel-mcp",
+      "cwd": "examples",
+      "cmd": [
+        "uv",
+        "run",
+        "-q",
+        "--no-project",
+        "--with",
+        "mcp",
+        "--with",
+        "Pillow",
+        "python",
+        "tests/run_tests.py"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "uv",
+      "run",
+      "-q",
+      "--no-project",
+      "--with",
+      "Pillow",
+      "python",
+      "tests/screenshot.py",
+      "../screenshot.png"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "Make a retro Pyxel game in Python with sound and verify it headlessly",
+      "Debug and verify my Pyxel retro game headlessly",
+      "Build a small Pyxel arcade game with scheduled input tests"
+    ],
+    "negative": [
+      "Write a Godot 4 platformer in GDScript",
+      "Make a pygame-ce game loop with sprites"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: build, change and verify Pyxel games through pyxel-mcp; other engines and general Python work are out of scope."
+  }
+}

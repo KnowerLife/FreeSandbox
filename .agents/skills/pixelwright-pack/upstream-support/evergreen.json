@@ -1,0 +1,60 @@
+{
+  "evergreen": "1.0",
+  "name": "pixelwright",
+  "kind": "plugin",
+  "main": "README.md",
+  "files": {
+    "research": "RESEARCH.md",
+    "changelog": "CHANGELOG.md",
+    "learnings": "LEARNINGS.md",
+    "tests": "TESTS.md"
+  },
+  "protocol": "plugin",
+  "source": null,
+  "topic": "Making real pixel art from AI renders and drawings (true-grid snap, palette lock, background, outlines, crop, tiles, gates) and animating existing 2D game sprites with code-made effects inside region masks (palette-locked frames, exact gates, sheets, previews, click review); PixelLab and other AI tools as sources and fallbacks",
+  "tier": "moderate",
+  "interval_days": 30,
+  "last_checked": "2026-10-23",
+  "next_due": "2026-11-22",
+  "verify_at_use": false,
+  "volatile_claims": [],
+  "contradiction": null,
+  "events": [
+    {
+      "date": "2026-10-24",
+      "note": "renamed from spritewright; pixel creation added (R-20261024-1)"
+    }
+  ],
+  "streak": {
+    "quiet": 0,
+    "pinned_min": 0,
+    "pinned_max": 0,
+    "vau_quiet": 0
+  },
+  "history": [
+    {
+      "date": "2026-10-23",
+      "m": null,
+      "interval_after": 30,
+      "note": "created"
+    }
+  ],
+  "counts": {
+    "learnings": 0,
+    "changes": 0,
+    "research": 0,
+    "tests": 0
+  },
+  "consolidate_every": 25,
+  "tests": {
+    "last_run": "2026-10-24T17:30",
+    "harness": "evergreen worth --ab (claude -p), Opus, with-arm results; unittest for outcome-make-3; trigger cases not yet run by a harness",
+    "env": "windows",
+    "cases": 13,
+    "passed": 5,
+    "failed": 1,
+    "failing": ["action-1 (2/3, evidence regex missed one sheet build, T-20261023-2)"],
+    "last_failure": "2026-10-23",
+    "research_after_days": null
+  }
+}

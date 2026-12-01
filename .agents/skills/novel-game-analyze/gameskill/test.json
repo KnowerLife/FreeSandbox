@@ -1,0 +1,45 @@
+{
+  "engine": "agent skill (design docs), no engine",
+  "env": [
+    "Python 3.13 (no third-party packages; Pillow only for the screenshot)",
+    "no agent run: the checks cover the skill's rules as code on our own fixtures"
+  ],
+  "runs": [
+    {
+      "name": "rules as code",
+      "cwd": "examples",
+      "cmd": [
+        "python3",
+        "tests/run_rules.py"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "python3",
+      "tests/card.py",
+      "novel-to-game analyze: bible rules",
+      "../screenshot.png",
+      "--",
+      "python3",
+      "tests/run_rules.py"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "Analyze this novel for game adaptation and build a SOURCE_BIBLE with cited evidence",
+      "Deconstruct this book into world rules, player verbs, and spaces without picking a genre",
+      "Extract game systems from this novel and mark design gaps"
+    ],
+    "negative": [
+      "Write the GAME_DESIGN doc and scene_id structure for this game",
+      "Brainstorm a new game concept from scratch with no source novel"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: turn a novel into an evidence-cited SOURCE_BIBLE of facts, and hand concept selection and design to sibling skills."
+  }
+}

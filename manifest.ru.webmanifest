@@ -1,0 +1,13 @@
+{
+  "name": "CubeCraft World — песочница",
+  "short_name": "CubeCraft",
+  "description": "Лёгкая пиксельно-блочная песочница: добывай ресурсы, строй и исследуй бесконечный мир.",
+  "lang": "ru",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#120a24",
+  "theme_color": "#7C3AED",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

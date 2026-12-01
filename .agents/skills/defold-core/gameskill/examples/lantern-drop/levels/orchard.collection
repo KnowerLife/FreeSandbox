@@ -1,0 +1,14 @@
+name: "orchard"
+instances {
+  id: "spawner"
+  prototype: "/levels/spawner.go"
+  position {
+    x: 240.0
+    y: 300.0
+  }
+  component_properties {
+    id: "spawner"
+    properties { id: "count" value: "6.0" type: PROPERTY_TYPE_NUMBER }
+  }
+}
+scale_along_z: 0

@@ -1,0 +1,5 @@
+PASS Firefox binary exists - /Applications/Tor Browser.app/Contents/MacOS/firefox
+PASS geckodriver exists - /opt/homebrew/bin/geckodriver
+PASS geckodriver is ready - http://127.0.0.1:62950
+FAIL Firefox session created - Failed to read marionette port
+ERROR session failed: Failed to read marionette port

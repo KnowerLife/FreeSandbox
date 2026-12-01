@@ -1,0 +1,48 @@
+{
+  "engine": "Bevy 0.20.1 (Rust 1.99.1)",
+  "env": [
+    "Rust 1.99.1 stable, cargo; bevy 0.20.1 with default-features = false (headless ECS core)",
+    "MinimalPlugins + TimeUpdateStrategy::ManualDuration, no window or GPU",
+    "the screenshot is a card of the check output, not a game frame"
+  ],
+  "runs": [
+    {
+      "name": "cargo run --bin checks",
+      "cwd": "examples",
+      "cmd": [
+        "bash",
+        "-c",
+        "CARGO_TARGET_DIR=/home/box/tools/cargo-target/bevy-ecs $HOME/.cargo/bin/cargo run -q --locked --bin checks"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "python3",
+      "tests/card.py",
+      "bevy-ecs: headless ECS checks (Bevy 0.20.1)",
+      "../screenshot.png",
+      "--",
+      "bash",
+      "-c",
+      "CARGO_TARGET_DIR=/home/box/tools/cargo-target/bevy-ecs $HOME/.cargo/bin/cargo run -q --locked --bin checks"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "Set up a Bevy App with add_systems and a Startup setup system",
+      "My Bevy system panics with a query conflict on Transform, how do I fix it?",
+      "Write a Bevy system that moves entities using the Time resource"
+    ],
+    "negative": [
+      "Design a pathfinding algorithm for enemy AI",
+      "Write a custom WGSL shader for a water effect"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: the Bevy App, components, resources, systems, and scheduling; rendering, UI, audio, AI, and procedural algorithms go to sibling skills."
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "pixel-4-tone",
+  "name": "Four-tone handheld pixel art",
+  "kind": "image",
+  "use_for": "A retro look with exactly four shades of one hue",
+  "limits": {
+    "canvas_multiple": 8,
+    "max_colours": 4,
+    "palette": [
+      "#1f2b1c",
+      "#46603a",
+      "#90a85a",
+      "#d2dc9a"
+    ],
+    "alpha": "none",
+    "coverage": 1.0
+  },
+  "prompt": "Pixel art in exactly four shades: #1f2b1c, #46603a, #90a85a, #d2dc9a. Tiles on an 8 px grid. Fully opaque. No other colours, no anti-aliasing.",
+  "avoid": [
+    "a fifth colour",
+    "transparency",
+    "smooth gradients"
+  ]
+}

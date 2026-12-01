@@ -1,0 +1,247 @@
+{
+  "label": "diag-no-mesh-enqueue",
+  "url": "http://127.0.0.1:4173/index.html?autostart=1&seed=1337",
+  "cpuRate": 4,
+  "frames": 240,
+  "errors": [],
+  "checks": [
+    {
+      "ok": true,
+      "name": "game booted with spawn chunks and idle mesh queue",
+      "detail": "chunks=9",
+      "fix": ""
+    },
+    {
+      "ok": true,
+      "name": "applied CDP perf patch",
+      "detail": "const gg = window.__game; gg.enqueueGreedyMesh = () => {}; gg.noteMeshRetry = () => {}; gg._meshRetry?.clear?.(); true",
+      "fix": "check --patch expression"
+    },
+    {
+      "ok": true,
+      "name": "collected enough measured frames",
+      "detail": "228/240",
+      "fix": "increase warmup or reduce scenario frame count"
+    },
+    {
+      "ok": true,
+      "name": "p95 main-thread frame work <= 33.3 ms",
+      "detail": "8 ms",
+      "fix": "profile __perf.stages; reduce per-frame work"
+    },
+    {
+      "ok": true,
+      "name": "median main-thread frame work <= 25 ms",
+      "detail": "3.3 ms",
+      "fix": "profile hot loop; reduce per-frame work"
+    },
+    {
+      "ok": false,
+      "name": "culling measurably reduces visible sections",
+      "detail": "0/0",
+      "fix": "verify SectionVisibility uses the final camera pose"
+    },
+    {
+      "ok": true,
+      "name": "no JS errors",
+      "detail": "",
+      "fix": "fix runtime errors before claiming a perf pass"
+    }
+  ],
+  "summary": {
+    "samples": 228,
+    "p50Ms": 16.7,
+    "p95Ms": 100,
+    "maxMs": 316.6,
+    "fpsFromP50": 59.9,
+    "fpsFromP95": 10,
+    "p50WorkMs": 3.3,
+    "p95WorkMs": 8,
+    "maxWorkMs": 313.1,
+    "drawCalls": 4.1,
+    "triangles": 39,
+    "visibleSections": 0,
+    "totalSections": 0,
+    "visibleGroups": 0,
+    "totalGroups": 0,
+    "cull": {
+      "frustum": 0,
+      "distance": 0,
+      "visible": 0
+    },
+    "perfAvailable": true,
+    "oldGateSkips": 20,
+    "stages": {
+      "idle": {
+        "count": 286,
+        "avgMs": 6.69,
+        "p50Ms": 0,
+        "p95Ms": 2.3,
+        "maxMs": 308.6
+      },
+      "chunks": {
+        "count": 286,
+        "avgMs": 0.02,
+        "p50Ms": 0,
+        "p95Ms": 0,
+        "maxMs": 0.9
+      },
+      "world": {
+        "count": 286,
+        "avgMs": 1.4,
+        "p50Ms": 1.4,
+        "p95Ms": 2.5,
+        "maxMs": 3.3
+      },
+      "gameplay": {
+        "count": 286,
+        "avgMs": 1.01,
+        "p50Ms": 0.8,
+        "p95Ms": 3.1,
+        "maxMs": 7.5
+      },
+      "visibility": {
+        "count": 286,
+        "avgMs": 0.74,
+        "p50Ms": 0,
+        "p95Ms": 2.4,
+        "maxMs": 3.3
+      },
+      "pick": {
+        "count": 286,
+        "avgMs": 0.9,
+        "p50Ms": 0,
+        "p95Ms": 1.1,
+        "maxMs": 97.6
+      },
+      "render": {
+        "count": 286,
+        "avgMs": 0,
+        "p50Ms": 0,
+        "p95Ms": 0,
+        "maxMs": 0.1
+      },
+      "betweenFrames": {
+        "count": 285,
+        "avgMs": 27.92,
+        "p50Ms": 15.2,
+        "p95Ms": 75.2,
+        "maxMs": 243.9
+      }
+    }
+  },
+  "slowFrames": [
+    {
+      "intervalMs": 50,
+      "workMs": 313.1,
+      "stages": {
+        "idle": 308.60000002384186,
+        "chunks": 0,
+        "world": 0.8999999761581421,
+        "gameplay": 1.600000023841858,
+        "visibility": 1.899999976158142,
+        "pick": 0.10000002384185791,
+        "render": 0,
+        "betweenFrames": 48.60000002384186
+      }
+    },
+    {
+      "intervalMs": 66.7,
+      "workMs": 310.4,
+      "stages": {
+        "idle": 305.2000000476837,
+        "chunks": 0.10000002384185791,
+        "world": 1.7999999523162842,
+        "gameplay": 1.2999999523162842,
+        "visibility": 1.8000000715255737,
+        "pick": 0.19999992847442627,
+        "render": 0,
+        "betweenFrames": 56.60000002384186
+      }
+    },
+    {
+      "intervalMs": 50.1,
+      "workMs": 309.8,
+      "stages": {
+        "idle": 304.39999997615814,
+        "chunks": 0,
+        "world": 1.7000000476837158,
+        "gameplay": 1.1999999284744263,
+        "visibility": 2.3000000715255737,
+        "pick": 0.19999992847442627,
+        "render": 0,
+        "betweenFrames": 60.200000047683716
+      }
+    },
+    {
+      "intervalMs": 16.7,
+      "workMs": 284,
+      "stages": {
+        "idle": 281.60000002384186,
+        "chunks": 0,
+        "world": 1.899999976158142,
+        "gameplay": 0.30000007152557373,
+        "visibility": 0,
+        "pick": 0.19999992847442627,
+        "render": 0,
+        "betweenFrames": 1.399999976158142
+      }
+    },
+    {
+      "intervalMs": 100,
+      "workMs": 214.3,
+      "stages": {
+        "idle": 112.30000007152557,
+        "chunks": 0,
+        "world": 0.2999999523162842,
+        "gameplay": 2.3000000715255737,
+        "visibility": 1.7999999523162842,
+        "pick": 97.60000002384186,
+        "render": 0,
+        "betweenFrames": 3
+      }
+    },
+    {
+      "intervalMs": 99.9,
+      "workMs": 126.2,
+      "stages": {
+        "idle": 120,
+        "chunks": 0,
+        "world": 1.899999976158142,
+        "gameplay": 1.3000000715255737,
+        "visibility": 1.899999976158142,
+        "pick": 1.100000023841858,
+        "render": 0,
+        "betweenFrames": 92.29999995231628
+      }
+    },
+    {
+      "intervalMs": 83.3,
+      "workMs": 124.7,
+      "stages": {
+        "idle": 117.10000002384186,
+        "chunks": 0,
+        "world": 1,
+        "gameplay": 3.899999976158142,
+        "visibility": 1.2999999523162842,
+        "pick": 1.399999976158142,
+        "render": 0,
+        "betweenFrames": 80.39999997615814
+      }
+    },
+    {
+      "intervalMs": 50,
+      "workMs": 115,
+      "stages": {
+        "idle": 111.30000007152557,
+        "chunks": 0,
+        "world": 2.399999976158142,
+        "gameplay": 0.7000000476837158,
+        "visibility": 0,
+        "pick": 0.5999999046325684,
+        "render": 0,
+        "betweenFrames": 52.699999928474426
+      }
+    }
+  ]
+}

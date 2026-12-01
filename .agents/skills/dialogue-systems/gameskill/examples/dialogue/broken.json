@@ -1,0 +1,26 @@
+{
+  "start": "greet",
+  "vars": {
+    "gold": 10
+  },
+  "nodes": {
+    "greet": {
+      "speaker": "Oren",
+      "line": "DLG_OREN_GREET",
+      "choices": [
+        {
+          "text": "OPT_PAY",
+          "to": "nowhere",
+          "if": "keys > 0"
+        }
+      ]
+    },
+    "stuck": {
+      "speaker": "Oren",
+      "line": "DLG_OREN_HELP"
+    },
+    "orphan": {
+      "end": true
+    }
+  }
+}

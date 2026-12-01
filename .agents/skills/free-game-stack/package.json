@@ -1,0 +1,17 @@
+{
+  "name": "free-game-stack-example",
+  "private": true,
+  "type": "module",
+  "description": "Test harness for the free-game-stack skill (GameSkill original)",
+  "license": "MIT",
+  "dependencies": {
+    "@colyseus/core": "0.18.25",
+    "@colyseus/schema": "5.0.43",
+    "@colyseus/sdk": "0.18.9",
+    "@colyseus/ws-transport": "0.18.4",
+    "inkjs": "2.4.0",
+    "kaplay": "3001.0.19",
+    "matter-js": "0.20.0",
+    "puppeteer-core": "25.16.0"
+  }
+}

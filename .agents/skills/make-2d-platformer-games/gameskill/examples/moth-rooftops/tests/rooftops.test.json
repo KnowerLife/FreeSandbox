@@ -1,0 +1,63 @@
+{
+  "tests": [
+    {
+      "name": "the moth rests on the roof",
+      "duration": "1s",
+      "assert": [
+        "player.grounded == true",
+        "player.y == 482",
+        "deaths == 0"
+      ]
+    },
+    {
+      "name": "a jump from the roof lands on the chimney ledge and takes the first ember",
+      "inputs": "right:0.8s, right+jump:0.45s, right:0.2s",
+      "assert": [
+        "ember-1.exists == false",
+        "score == 1",
+        "player.y < 400 at end",
+        "deaths == 0"
+      ]
+    },
+    {
+      "name": "walking into the gap is a fall",
+      "inputs": "right:2.4s",
+      "duration": "3s",
+      "assert": [
+        "deaths >= 1",
+        "events.die >= 1"
+      ]
+    },
+    {
+      "name": "the lamp post is a checkpoint",
+      "inputs": "right:0.8s, right+jump:0.45s, right:0.85s, right+jump:0.45s, right:0.4s",
+      "assert": [
+        "events.checkpoint == 1",
+        "deaths == 0"
+      ]
+    },
+    {
+      "name": "running into the crow kills, the moth respawns at the lamp post",
+      "inputs": "right:0.8s, right+jump:0.45s, right:0.85s, right+jump:0.45s, right:2s",
+      "duration": "4.6s",
+      "assert": [
+        "deaths == 1",
+        "player.x < 900",
+        "lives == 2"
+      ]
+    },
+    {
+      "name": "Moth Rooftops can be completed without dying",
+      "inputs": "right:0.8s, right+jump:0.45s, right:0.85s, right+jump:0.45s, right:1.2s, right+jump:0.45s, right:0.8s, right+jump:0.45s, right:1.5s",
+      "assert": [
+        "won == true",
+        "deaths == 0",
+        "score == 4",
+        "events.stomp == 1",
+        "crow.exists == false",
+        "ember-3.exists == false",
+        "events.checkpoint == 1"
+      ]
+    }
+  ]
+}

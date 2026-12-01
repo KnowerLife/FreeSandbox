@@ -1,0 +1,48 @@
+{
+  "engine": "Blender 5.2.3 LTS",
+  "env": [
+    "Blender 5.2.3 LTS (linux x64), background mode",
+    "Python 3.13 test driver, no third-party packages"
+  ],
+  "runs": [
+    {
+      "name": "skill scripts on our scene",
+      "cwd": "examples",
+      "cmd": [
+        "env",
+        "BLENDER={blender}",
+        "python3",
+        "tests/run_tests.py"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "{blender}",
+      "-b",
+      "--factory-startup",
+      "-P",
+      "tests/screenshot.py",
+      "--",
+      "out",
+      "../screenshot.png"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "Run the asset QA review gate on this Blender mesh before I export it",
+      "Check this model for z-fighting, floating parts and inverted normals",
+      "Render multi-angle review sheets and tell me if this asset passes the game profile"
+    ],
+    "negative": [
+      "Rig this character with an armature and skin weights",
+      "Unwrap this model and lay out the UV islands"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: run the QA gate on a Blender asset and report findings, handing UV fixes to blender-retopology-uv and weight fixes to blender-character-rigging."
+  }
+}

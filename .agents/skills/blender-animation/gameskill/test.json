@@ -1,0 +1,48 @@
+{
+  "engine": "Blender 5.2.3 LTS",
+  "env": [
+    "Blender 5.2.3 LTS (linux x64), background mode",
+    "Python 3.13 test driver, no third-party packages"
+  ],
+  "runs": [
+    {
+      "name": "skill scripts on our scene",
+      "cwd": "examples",
+      "cmd": [
+        "env",
+        "BLENDER={blender}",
+        "python3",
+        "tests/run_tests.py"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "{blender}",
+      "-b",
+      "--factory-startup",
+      "-P",
+      "tests/screenshot.py",
+      "--",
+      "out",
+      "../screenshot.png"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "Bake my control rig to the export skeleton and give me one action per clip",
+      "Set up a looping walk cycle action with a fake user in Blender 5.2",
+      "Retarget this BVH mocap onto my game rig using constraints"
+    ],
+    "negative": [
+      "Render a turntable preview of this model with Workbench",
+      "Set up the armature bones and IK for this character"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: keyframe, action, NLA, mocap retargeting and baking animation; rigging and export settings go to sibling skills."
+  }
+}

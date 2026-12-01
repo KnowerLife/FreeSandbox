@@ -1,0 +1,22 @@
+{
+  "headings": ["Core Loop", "Mechanics", "Economy", "Success Metrics", "Assumptions", "Open Questions"],
+  "mechanics": [
+    {
+      "name": "Glow Pulse",
+      "purpose": "Reveal hidden paths briefly.",
+      "player_experience_goal": "Feel discovery.",
+      "inputs": ["pulse button"],
+      "outputs": ["revealed tiles"],
+      "edge_cases": ["pulse while empty"],
+      "failure_states": ["pulse drains all light"],
+      "playtested": false
+    }
+  ],
+  "economy": {
+    "start": 10,
+    "variables": [
+      {"name": "pulse_cost", "value": 3, "rationale": "Feels right.", "playtested": false}
+    ],
+    "paths": [[{"delta": -1}]]
+  }
+}

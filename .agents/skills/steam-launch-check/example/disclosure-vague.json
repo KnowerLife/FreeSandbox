@@ -1,0 +1,7 @@
+{
+  "game": { "en": "Lantern Moth", "zh": "灯蛾" },
+  "items": [
+    { "kind": "pre", "what": { "en": "some art", "zh": "一些美术" }, "where": { "en": "in game", "zh": "游戏内" }, "tool": "AI", "human": { "en": "AI tools were used", "zh": "用了 AI" } },
+    { "kind": "live", "what": { "en": "all hints", "zh": "全部提示" }, "where": { "en": "in game", "zh": "游戏内" }, "tool": "a language model", "human": { "en": "we wrote the prompt", "zh": "我们写了提示词" } }
+  ]
+}

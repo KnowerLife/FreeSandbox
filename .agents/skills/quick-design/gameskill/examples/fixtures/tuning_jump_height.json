@@ -1,0 +1,13 @@
+{
+  "name": "tuning_jump_height",
+  "expect_valid": true,
+  "change": {
+    "kind": "Tuning",
+    "behavioral_change": false,
+    "estimated_hours": 2
+  },
+  "title": "Moth Hop Height Tuning",
+  "date": "2026-03-10",
+  "mapping": {"new": 6, "min": 3, "max": 8, "extension_explained": false},
+  "spec": "# Quick Design Spec: Moth Hop Height Tuning\n\n**Type**: Tuning\n**System**: Lantern Moth hop\n**GDD Reference**: `design/gdd/lantern-moth.md` — Tuning Knobs section\n**Date**: 2026-03-10\n\n## Change\n\n| Parameter | Old Value | New Value | Rationale |\n|-----------|-----------|-----------|-----------|\n| hop_height | 5 | 6 | clears the low hedge |\n\n## Tuning Knob Mapping\n\nMaps to GDD Tuning Knob: hop_height (3-8).\nNew value is within the documented range.\n\n## Acceptance Criteria\n\n- [ ] hop_height reads 6 from `assets/data/moth.json`\n- [ ] Behavior difference is observable in the hedge garden\n- [ ] No regression in ground hop\n"
+}

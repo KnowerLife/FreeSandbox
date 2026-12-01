@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Embers (canvas)</title><link rel="icon" href="data:,">
+<style>html,body{margin:0;background:#14121f}canvas{display:block}</style></head>
+<body>
+<canvas id="embers" width="320" height="200"></canvas>
+<script>
+// Random embers drifting up from a lantern: Math.random and rAF time, so only a virtual clock makes two captures match.
+const c = document.getElementById("embers"), g = c.getContext("2d");
+const probe = [Math.random(), Math.random(), Math.random()].map((v) => v.toFixed(6)).join(",");
+document.title = "embers " + probe; // the first seeded numbers, read back from inspect.json
+const embers = Array.from({ length: 60 }, () => ({ x: 140 + Math.random() * 40, y: 190, vx: (Math.random() - 0.5) * 30, vy: -40 - Math.random() * 60, born: Math.random() * 2000 }));
+function frame(t) {
+  g.fillStyle = "#14121f"; g.fillRect(0, 0, c.width, c.height);
+  g.fillStyle = "#f2b544"; g.fillRect(145, 180, 30, 20);
+  for (const e of embers) {
+    const age = ((t - e.born) % 2000 + 2000) % 2000 / 1000;
+    g.globalAlpha = Math.max(0, 1 - age / 2);
+    g.fillStyle = "#ffcf6e";
+    g.fillRect(e.x + e.vx * age, e.y + e.vy * age, 3, 3);
+  }
+  g.globalAlpha = 1;
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

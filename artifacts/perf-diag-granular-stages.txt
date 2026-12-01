@@ -1,0 +1,200 @@
+PASS game booted with spawn chunks and idle mesh queue - chunks=9
+{
+  "samples": 219,
+  "p50Ms": 33.3,
+  "p95Ms": 233.2,
+  "maxMs": 416.6,
+  "fpsFromP50": 30,
+  "fpsFromP95": 4.3,
+  "p50WorkMs": 8.5,
+  "p95WorkMs": 265.3,
+  "maxWorkMs": 1041.1,
+  "drawCalls": 28.7,
+  "triangles": 3022,
+  "visibleSections": 24.1,
+  "totalSections": 144.8,
+  "visibleGroups": 24.1,
+  "totalGroups": 144.8,
+  "cull": {
+    "frustum": 152,
+    "distance": 4,
+    "visible": 47
+  },
+  "perfAvailable": true,
+  "oldGateSkips": 136,
+  "stages": {
+    "idle": {
+      "count": 286,
+      "avgMs": 8.1,
+      "p50Ms": 0,
+      "p95Ms": 4.5,
+      "maxMs": 403.3
+    },
+    "frameClock": {
+      "count": 286,
+      "avgMs": 0.13,
+      "p50Ms": 0,
+      "p95Ms": 0.9,
+      "maxMs": 1.5
+    },
+    "meshRetry": {
+      "count": 286,
+      "avgMs": 0,
+      "p50Ms": 0,
+      "p95Ms": 0,
+      "maxMs": 0.6
+    },
+    "yRemesh": {
+      "count": 286,
+      "avgMs": 18.48,
+      "p50Ms": 0,
+      "p95Ms": 1.6,
+      "maxMs": 799.1
+    },
+    "chunks": {
+      "count": 286,
+      "avgMs": 0.01,
+      "p50Ms": 0,
+      "p95Ms": 0,
+      "maxMs": 1.4
+    },
+    "world": {
+      "count": 286,
+      "avgMs": 2.72,
+      "p50Ms": 2.7,
+      "p95Ms": 5.3,
+      "maxMs": 48.4
+    },
+    "gameplay": {
+      "count": 286,
+      "avgMs": 2.26,
+      "p50Ms": 2.2,
+      "p95Ms": 6,
+      "maxMs": 12
+    },
+    "visibility": {
+      "count": 286,
+      "avgMs": 1.95,
+      "p50Ms": 0,
+      "p95Ms": 5.8,
+      "maxMs": 12
+    },
+    "pick": {
+      "count": 286,
+      "avgMs": 5.54,
+      "p50Ms": 1,
+      "p95Ms": 4.7,
+      "maxMs": 628.5
+    },
+    "render": {
+      "count": 286,
+      "avgMs": 0.01,
+      "p50Ms": 0,
+      "p95Ms": 0,
+      "maxMs": 2
+    },
+    "betweenFrames": {
+      "count": 285,
+      "avgMs": 59.09,
+      "p50Ms": 13.9,
+      "p95Ms": 180.8,
+      "maxMs": 1064.5
+    }
+  }
+}
+Headless rAF interval: p50 33.3 ms, p95 233.2 ms (compositor-paced, not a CPU budget gate)
+Slow frames: [
+  {
+    "intervalMs": 133.4,
+    "workMs": 1041.1,
+    "stages": {
+      "idle": 328.6999999284744,
+      "frameClock": 0.8000000715255737,
+      "meshRetry": 0,
+      "yRemesh": 694.6999999284744,
+      "chunks": 0,
+      "world": 3.9000000953674316,
+      "gameplay": 3.6999999284744263,
+      "visibility": 4.100000023841858,
+      "pick": 5.200000047683716,
+      "render": 0,
+      "betweenFrames": 130
+    }
+  },
+  {
+    "intervalMs": 83.4,
+    "workMs": 813.3,
+    "stages": {
+      "idle": 0,
+      "frameClock": 0,
+      "meshRetry": 0,
+      "yRemesh": 799.1000000238419,
+      "chunks": 0,
+      "world": 3.899999976158142,
+      "gameplay": 2.799999952316284,
+      "visibility": 5.5,
+      "pick": 2,
+      "render": 0,
+      "betweenFrames": 68.60000002384186
+    }
+  },
+  {
+    "intervalMs": 16.8,
+    "workMs": 767.8,
+    "stages": {
+      "idle": 0,
+      "frameClock": 0.5999999046325684,
+      "meshRetry": 0,
+      "yRemesh": 759.6000000238419,
+      "chunks": 0,
+      "world": 3.100000023841858,
+      "gameplay": 0.10000002384185791,
+      "visibility": 0,
+      "pick": 4.299999952316284,
+      "render": 0,
+      "betweenFrames": 7.200000047683716
+    }
+  },
+  {
+    "intervalMs": 66.6,
+    "workMs": 747.8,
+    "stages": {
+      "idle": 0,
+      "frameClock": 0,
+      "meshRetry": 0,
+      "yRemesh": 735.2999999523163,
+      "chunks": 0,
+      "world": 2.700000047683716,
+      "gameplay": 2.899999976158142,
+      "visibility": 4.799999952316284,
+      "pick": 2.100000023841858,
+      "render": 0,
+      "betweenFrames": 60.800000071525574
+    }
+  },
+  {
+    "intervalMs": 133.3,
+    "workMs": 746.2,
+    "stages": {
+      "idle": 0,
+      "frameClock": 1.100000023841858,
+      "meshRetry": 0,
+      "yRemesh": 740.1000000238419,
+      "chunks": 0,
+      "world": 0.5,
+      "gameplay": 2.399999976158142,
+      "visibility": 0,
+      "pick": 2.100000023841858,
+      "render": 0,
+      "betweenFrames": 115.39999997615814
+    }
+  }
+]
+FAIL collected enough measured frames - 219/240
+     fix: increase warmup or reduce scenario frame count
+FAIL p95 main-thread frame work <= 33.3 ms - 265.3 ms
+     fix: profile __perf.stages; reduce per-frame work
+PASS median main-thread frame work <= 25 ms - 8.5 ms
+PASS culling measurably reduces visible sections - 24.1/144.8
+PASS no JS errors
+Wrote /Users/gladyshev/Downloads/CubeCraftWorld/artifacts/perf-diag-granular-stages.json

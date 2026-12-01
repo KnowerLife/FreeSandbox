@@ -1,0 +1,132 @@
+{
+  "ok": true,
+  "seed": 1337,
+  "world": {
+    "minY": -32,
+    "maxY": 23,
+    "chunkSize": 16,
+    "sectionHeight": 8
+  },
+  "blocks": {
+    "total": 10920,
+    "negative": 8180,
+    "outOfRange": 0,
+    "unknown": 0,
+    "compactDeepBlocks": 8180
+  },
+  "entrance": {
+    "x": -44,
+    "z": 20,
+    "y": null,
+    "type": "shaft",
+    "depth": 15,
+    "surfaceY": 7,
+    "openDepth": 12
+  },
+  "floating": {
+    "chunksChecked": 5,
+    "count": 0,
+    "first": null
+  },
+  "sections": [
+    -4,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    2
+  ],
+  "meshReport": [
+    {
+      "sy": -4,
+      "meshSy": 0,
+      "vertices": 1088,
+      "minY": -32,
+      "maxY": -24
+    },
+    {
+      "sy": -3,
+      "meshSy": 1,
+      "vertices": 56,
+      "minY": -24,
+      "maxY": -16
+    },
+    {
+      "sy": -2,
+      "meshSy": 2,
+      "vertices": 84,
+      "minY": -16,
+      "maxY": -8
+    },
+    {
+      "sy": -1,
+      "meshSy": 3,
+      "vertices": 192,
+      "minY": -8,
+      "maxY": 0
+    }
+  ],
+  "results": [
+    {
+      "ok": true,
+      "name": "underground generation is deterministic for the seed",
+      "detail": "10920 blocks"
+    },
+    {
+      "ok": true,
+      "name": "a different seed changes the underground",
+      "detail": "10355 blocks"
+    },
+    {
+      "ok": true,
+      "name": "generated voxels stay inside -32..23 and use known block ids",
+      "detail": "outOfRange=0, unknown=0"
+    },
+    {
+      "ok": true,
+      "name": "the chunk contains real negative-y data",
+      "detail": "8180 blocks below y=0"
+    },
+    {
+      "ok": true,
+      "name": "compact chunk payload round-trips negative-y blocks",
+      "detail": "minY=-32, decoded=8180"
+    },
+    {
+      "ok": true,
+      "name": "a reachable surface entrance reaches at least y=-12",
+      "detail": "(-44,20) type=shaft, surfaceY=7, open=12"
+    },
+    {
+      "ok": true,
+      "name": "only the exact entrance column is open",
+      "detail": "neighbour=null"
+    },
+    {
+      "ok": true,
+      "name": "entrance query remains worker-safe",
+      "detail": "block=deepstone"
+    },
+    {
+      "ok": true,
+      "name": "no floating solid blocks in the sampled underground",
+      "detail": "5 chunks, floating=0"
+    },
+    {
+      "ok": true,
+      "name": "world sections cover the full -32..23 range",
+      "detail": "-4,-3,-2,-1,0,1,2"
+    },
+    {
+      "ok": true,
+      "name": "mesh bands translate without colliding with the full-chunk id",
+      "detail": "u0..u6"
+    },
+    {
+      "ok": true,
+      "name": "all four negative-y sections produce in-band greedy-mesh geometry (boundary faces included)",
+      "detail": "s-4/u0:1088v@y-32..-24 s-3/u1:56v@y-24..-16 s-2/u2:84v@y-16..-8 s-1/u3:192v@y-8..0"
+    }
+  ]
+}

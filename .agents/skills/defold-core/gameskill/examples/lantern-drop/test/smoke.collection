@@ -1,0 +1,16 @@
+name: "smoke"
+embedded_instances {
+  id: "smoke"
+  data: "components {\n"
+  "  id: \"smoke\"\n"
+  "  component: \"/test/smoke.script\"\n"
+  "}\n"
+  "embedded_components {\n"
+  "  id: \"game\"\n"
+  "  type: \"collectionproxy\"\n"
+  "  data: \"collection: \\\"/main/main.collection\\\"\\n\"\n"
+  "  \"\"\n"
+  "}\n"
+  ""
+}
+scale_along_z: 0

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Low-poly building kit · views and checks</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #e9eef2; overflow: hidden; font-family: system-ui, sans-serif; color: #223; }
+  #wrap { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+  canvas { max-width: 100%; max-height: 100%; }
+  #bar { position: fixed; left: 12px; top: 10px; display: flex; gap: 6px; }
+  #bar button { height: 34px; padding: 0 12px; border-radius: 8px; border: 1px solid #0003; background: #fff; font: 600 13px system-ui; }
+  #bar button.on { background: #223; color: #fff; }
+  body.sheet #bar { display: none; }
+</style>
+</head>
+<body>
+<div id="wrap"><canvas id="c" width="960" height="540"></canvas></div>
+<div id="bar"></div>
+<script type="module">
+import * as THREE from './vendor/three/three.module.min.js';
+import { BUILDINGS, PALETTE } from './src/buildings.js';
+import { merge } from './src/kit.js';
+import { validate, silhouette, iou, BUDGET } from './src/validate.js';
+
+const Q = new URLSearchParams(location.search), SHEET = Q.has('sheet');
+if (SHEET) document.body.classList.add('sheet');
+const cv = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(960, 540, false); renderer.setScissorTest(true);
+const specs = BUILDINGS.map((f) => f());
+
+// ---- turn a spec into a three.js group: one mesh per material (merged), flat shaded ----
+const mats = {};
+const matFor = (name) => (mats[name] ||= new THREE.MeshStandardMaterial({ color: PALETTE[name], roughness: 0.85, flatShading: true }));
+function toGeometry(m) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(m.positions, 3)); g.setIndex(m.indices); g.computeVertexNormals(); return g; }
+function buildGroup(spec, { massesOnly = false, material } = {}) {
+  const grp = new THREE.Group(), byMat = new Map();
+  for (const p of spec.parts) { if (massesOnly && p.kind !== 'mass') continue; if (!byMat.has(p.material)) byMat.set(p.material, []); byMat.get(p.material).push(p.mesh); }
+  for (const [name, list] of byMat) grp.add(new THREE.Mesh(toGeometry(merge(...list)), material || matFor(name)));
+  return grp;
+}
+function makeScene(spec) {
+  const scene = new THREE.Scene();
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x8a9a7a, 1.6));
+  const sun = new THREE.DirectionalLight(0xfff1dc, 2.2); sun.position.set(8, 14, 10); scene.add(sun);
+  const plot = new THREE.Mesh(new THREE.BoxGeometry(spec.plot.w, 0.2, spec.plot.d), new THREE.MeshStandardMaterial({ color: 0x9cc58a, roughness: 1 }));
+  plot.position.y = -0.1; scene.add(plot);
+  const edge = new THREE.LineSegments(new THREE.EdgesGeometry(plot.geometry), new THREE.LineBasicMaterial({ color: 0x5b7f4c })); edge.position.y = -0.1; scene.add(edge);
+  scene.add(buildGroup(spec));
+  return scene;
+}
+const scenes = specs.map(makeScene);
+
+// ---- cameras ----
+function ortho(spec, view, pad = 1.12) {
+  const H = spec.maxHeight, half = Math.max(spec.plot.w, spec.plot.d, H) / 2 * pad;
+  const cam = new THREE.OrthographicCamera(-half, half, half, -half, 0.1, 200);
+  if (view === 'front') cam.position.set(0, half * 0.9, 100);
+  if (view === 'side') cam.position.set(-100, half * 0.9, 0);          // from -x, so +z is to the right (matches validate.js)
+  if (view === 'top') { cam.position.set(0, 100, 0); cam.up.set(0, 0, -1); }
+  cam.lookAt(view === 'top' ? new THREE.Vector3(0, 0, 0) : new THREE.Vector3(cam.position.x === -100 ? 0 : 0, half * 0.9, 0));
+  if (view === 'side') cam.lookAt(0, half * 0.9, 0);
+  return cam;
+}
+function perspective(spec, angle) {
+  const cam = new THREE.PerspectiveCamera(32, 1, 0.1, 300), H = spec.maxHeight, r = Math.max(spec.plot.w * 1.9, H * 2.2);
+  cam.position.set(Math.sin(angle) * r, H * 0.7 + 4, Math.cos(angle) * r); cam.lookAt(0, H * 0.45, 0); return cam;
+}
+
+// ---- silhouette cross-check: render masses as a white mask with a camera fitted to validate.js's extent ----
+const maskMat = new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide });
+const target = new THREE.WebGLRenderTarget(64, 64);
+function maskGrid(spec, view, ex) {
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(0); scene.add(buildGroup(spec, { massesOnly: true, material: maskMat }));
+  const cu = (ex.u0 + ex.u1) / 2, cvv = (ex.v0 + ex.v1) / 2, hu = (ex.u1 - ex.u0) / 2, hv = (ex.v1 - ex.v0) / 2;
+  const cam = new THREE.OrthographicCamera(-hu, hu, hv, -hv, 0.1, 300);
+  if (view === 'front') { cam.position.set(cu, cvv, 100); cam.lookAt(cu, cvv, 0); } else { cam.position.set(-100, cvv, cu); cam.lookAt(0, cvv, cu); }
+  renderer.setRenderTarget(target); renderer.setScissorTest(false); renderer.setViewport(0, 0, 64, 64); renderer.render(scene, cam);
+  const px = new Uint8Array(64 * 64 * 4); renderer.readRenderTargetPixels(target, 0, 0, 64, 64, px);
+  renderer.setRenderTarget(null); renderer.setScissorTest(true);
+  const grid = Array.from({ length: 64 }, (_, r) => Uint8Array.from({ length: 64 }, (_, c) => (px[(r * 64 + c) * 4] > 127 ? 1 : 0)));
+  return { grid, rows: 64, cols: 64 };
+}
+const results = specs.map((spec) => {
+  const v = validate(spec), masses = spec.parts.filter((p) => p.kind === 'mass').map((p) => p.mesh);
+  const out = { id: spec.id, tier: spec.tier, ok: v.ok, errors: v.errors, stats: v.stats };
+  for (const view of ['front', 'side']) { const s = silhouette(masses, view); out[`iou_${view}`] = iou(s, maskGrid(spec, view, s.extent)); }
+  return out;
+});
+window.__bld = { results, frames: 0, selected: 0 };
+
+// ---- drawing ----
+const label = document.createElement('canvas'); label.width = 960; label.height = 540; const lctx = label.getContext('2d');
+const hudScene = new THREE.Scene(), hudTex = new THREE.CanvasTexture(label); hudTex.colorSpace = THREE.SRGBColorSpace;
+const hud = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.MeshBasicMaterial({ map: hudTex, transparent: true, depthTest: false })); hudScene.add(hud);
+const hudCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+function view(scene, cam, x, y, w, h, bg) {
+  const Y = 540 - y - h; renderer.setViewport(x, Y, w, h); renderer.setScissor(x, Y, w, h);
+  if (cam.isPerspectiveCamera) { cam.aspect = w / h; cam.updateProjectionMatrix(); }
+  else { const a = w / h, half = cam.top; cam.left = -half * a; cam.right = half * a; cam.updateProjectionMatrix(); }
+  scene.background = new THREE.Color(bg); renderer.render(scene, cam);
+}
+const ok = (r) => (r.ok && r.iou_front > 0.9 && r.iou_side > 0.9);
+function drawLabels(time) {
+  lctx.clearRect(0, 0, 960, 540); lctx.font = '600 13px system-ui'; lctx.fillStyle = '#223';
+  if (SHEET) {
+    ['3/4 view', 'front', 'side', 'top'].forEach((t, i) => lctx.fillText(t, 8 + i * 240, 16));
+    specs.forEach((s, i) => { const r = results[i]; lctx.fillStyle = ok(r) ? '#1f7a4a' : '#b3261e'; lctx.fillText(`${s.name} · tier ${s.tier} · ${r.stats.triangles} tris · ${ok(r) ? 'PASS' : 'FAIL'}`, 8, 34 + i * 176); lctx.fillStyle = '#223'; });
+  } else {
+    const r = results[window.__bld.selected], s = specs[window.__bld.selected];
+    lctx.fillStyle = '#ffffffd0'; lctx.fillRect(560, 372, 392, 160); lctx.fillStyle = '#223';
+    const lines = [`${s.name} · tier ${s.tier}`, `${r.stats.triangles} / ${BUDGET[s.tier]} triangles · ${r.stats.parts} parts`, `height ${r.stats.height.toFixed(1)} m (max ${s.maxHeight}) · plot ${s.plot.w}x${s.plot.d} m`,
+      `silhouette match: front ${(r.iou_front * 100).toFixed(1)}% · side ${(r.iou_side * 100).toFixed(1)}%`, `front/side ratio top vs mid: ${r.stats.frontRatio?.toFixed(2)} / ${r.stats.sideRatio?.toFixed(2)}`,
+      r.ok ? 'all checks PASS (plot, budget, mesh, support, intent)' : `FAIL: ${r.errors[0]}`];
+    lines.forEach((t, i) => { lctx.fillStyle = i === 5 ? (r.ok ? '#1f7a4a' : '#b3261e') : '#223'; lctx.fillText(t, 572, 396 + i * 22); });
+    ['front', 'side', 'top'].forEach((t, i) => lctx.fillText(t, 568 + i * 132, 66));
+  }
+  hudTex.needsUpdate = true;
+}
+const bar = document.getElementById('bar');
+specs.forEach((s, i) => { const b = document.createElement('button'); b.textContent = s.name; b.onclick = () => { window.__bld.selected = i; [...bar.children].forEach((c, k) => c.classList.toggle('on', k === i)); }; bar.append(b); });
+bar.children[0].classList.add('on');
+
+function frame(now) {
+  const t = now / 1000; window.__bld.frames++;
+  renderer.setViewport(0, 0, 960, 540); renderer.setScissor(0, 0, 960, 540); renderer.setClearColor(0xe9eef2); renderer.clear();
+  if (SHEET) {
+    specs.forEach((s, i) => {
+      const y = 22 + i * 176, h = 168;
+      view(scenes[i], perspective(s, 0.7), 0, y, 236, h, 0xdfe8ee);
+      ['front', 'side', 'top'].forEach((v, k) => view(scenes[i], ortho(s, v), 240 * (k + 1), y, 236, h, 0xf4f6f8));
+    });
+  } else {
+    const i = window.__bld.selected, s = specs[i];
+    view(scenes[i], perspective(s, t * 0.5), 0, 0, 552, 540, 0xdfe8ee);
+    ['front', 'side', 'top'].forEach((v, k) => view(scenes[i], ortho(s, v), 560 + k * 132, 72, 128, 290, 0xf4f6f8));
+  }
+  drawLabels(t);
+  renderer.setViewport(0, 0, 960, 540); renderer.setScissor(0, 0, 960, 540); renderer.autoClear = false; renderer.render(hudScene, hudCam); renderer.autoClear = true;
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

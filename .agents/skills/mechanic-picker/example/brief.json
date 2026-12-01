@@ -1,0 +1,15 @@
+{
+  "title": "Lantern Ferry",
+  "pitch": "A small ferry carries lanterns from three piers to the harbour before the evening tide shuts the harbour gate.",
+  "input": "keys",
+  "days": 2,
+  "minutes": 3,
+  "want": [
+    "risk",
+    "pressure"
+  ],
+  "count": 2,
+  "keep": [
+    "carry-weight"
+  ]
+}

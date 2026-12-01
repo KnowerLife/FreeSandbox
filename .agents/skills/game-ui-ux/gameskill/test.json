@@ -1,0 +1,64 @@
+{
+  "engine": "Godot 4.7.2",
+  "env": [
+    "Godot 4.7.2-stable (linux x86_64)",
+    "xvfb + OpenGL 3 (gl_compatibility): a real window, so stretch and window sizes apply"
+  ],
+  "runs": [
+    {
+      "name": "layout checks (xvfb window)",
+      "cwd": "examples",
+      "cmd": [
+        "xvfb-run",
+        "-a",
+        "-s",
+        "-screen 0 2600x1400x24",
+        "{godot}",
+        "--path",
+        ".",
+        "--rendering-driver",
+        "opengl3",
+        "--audio-driver",
+        "Dummy",
+        "-s",
+        "tests/run_tests.gd"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "xvfb-run",
+      "-a",
+      "-s",
+      "-screen 0 1280x720x24",
+      "{godot}",
+      "--path",
+      ".",
+      "--rendering-driver",
+      "opengl3",
+      "--audio-driver",
+      "Dummy",
+      "--resolution",
+      "960x540",
+      "-s",
+      "tests/screenshot.gd"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "Make my game HUD scale to any resolution and aspect ratio",
+      "My menu does nothing on a gamepad, fix focus navigation",
+      "Keep the HUD out of the phone notch safe area"
+    ],
+    "negative": [
+      "Write a noise dissolve shader",
+      "Tune rigidbody mass and drag"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: game UI layout and UX (anchors, containers, reference-resolution scaling, safe area, focus navigation, event-driven HUD, readable text). Engine widget APIs are left to godot-ui-control and Unity UI skills."
+  }
+}

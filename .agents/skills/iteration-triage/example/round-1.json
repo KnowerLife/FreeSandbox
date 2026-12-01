@@ -1,0 +1,65 @@
+{
+  "game": "tidepool-hop/metrics.js",
+  "playtest": "3 players on build v1, 2026-11-09; G1 added after the draft round showed a regression",
+  "items": [
+    {
+      "id": "F1",
+      "said": "Jumping feels floaty, like the crab is on the moon.",
+      "class": "feel",
+      "why": "The arc takes 0.5 s to peak; snappy platformers peak in about 0.3 s. Faster run keeps the jump covering ground.",
+      "change": {
+        "feel.gravity": 1400,
+        "feel.jumpVel": 440,
+        "feel.runSpeed": 150
+      },
+      "check": {
+        "metric": "feel.apexTime",
+        "between": [
+          0.28,
+          0.4
+        ]
+      }
+    },
+    {
+      "id": "F2",
+      "said": "I pressed jump right at the edge and nothing happened.",
+      "class": "feel",
+      "why": "No coyote time or jump buffer: a press a few frames late or early is dropped.",
+      "change": {
+        "feel.coyote": 0.1,
+        "feel.buffer": 0.1
+      },
+      "check": {
+        "metric": "feel.edgeJump",
+        "is": true
+      }
+    },
+    {
+      "id": "U1",
+      "said": "I didn't know which way to go at first.",
+      "class": "ui",
+      "why": "The shell is off screen at the start and nothing points to it.",
+      "change": {
+        "hud.goalArrow": true
+      },
+      "check": {
+        "metric": "ui.goalGuided",
+        "is": true
+      }
+    },
+    {
+      "id": "G1",
+      "from": "regression after F1: gameplay.gapMargin 14 -> -13, the last gap (104 px) is now too wide to clear",
+      "class": "gameplay",
+      "why": "The snappier jump covers 91 px, so the last rock moves 24 px closer (gap 80 px) and grows to keep its right edge.",
+      "change": {
+        "level.rocks.3.x": 688,
+        "level.rocks.3.w": 284
+      },
+      "check": {
+        "metric": "gameplay.gapMargin",
+        ">=": 8
+      }
+    }
+  ]
+}

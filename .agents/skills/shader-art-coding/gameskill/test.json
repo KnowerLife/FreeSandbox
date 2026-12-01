@@ -1,0 +1,36 @@
+{
+  "engine": "WebGL2 (GLSL ES 3.00) in Chrome headless + glslang 16.6.0",
+  "env": [
+    "Python 3 standard library for scripts/glsl_tools.py (the skill installs nothing)",
+    "glslangValidator 16.6.0 (Khronos release build) on PATH for compile checks",
+    "puppeteer-core 24 from package-lock.json (test only)",
+    "Google Chrome headless, WebGL2 through SwiftShader"
+  ],
+  "runs": [
+    {
+      "name": "self-check, our Crystal Ring bundled and checked, planted mistakes, 11 templates and our shader rendered in WebGL2",
+      "cwd": "examples",
+      "cmd": ["sh", "-c", "npm ci --silent --no-audit --no-fund && GLSLANG_BIN=${GLSLANG_BIN:-/home/box/tools/glslang/bin} node tests/run_tests.mjs"]
+    }
+  ],
+  "screenshot": {
+    "name": "Crystal Ring, our title-screen backdrop, rendered in headless Chrome WebGL2",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": ["sh", "-c", "GLSLANG_BIN=${GLSLANG_BIN:-/home/box/tools/glslang/bin} node tests/run_tests.mjs ../screenshot.png > /dev/null"]
+  },
+  "triggers": {
+    "positive": [
+      "Write a GLSL shader for an animated title screen background in my web game, Shadertoy style",
+      "My raymarching SDF shader works on my GPU but is black on others, fix it",
+      "Make a procedural fBm noise and domain warping fragment shader for a portal effect in WebGL2"
+    ],
+    "negative": [
+      "Write the save system for my Godot RPG",
+      "Balance the economy of my idle game"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: write, debug and art-direct procedural GLSL fragment shaders (Shadertoy mainImage / WebGL2) from a tested function library, bundled and checked. Engine shading languages (Godot, Unity), pixel sprite effects and compute work are left to other skills."
+  }
+}

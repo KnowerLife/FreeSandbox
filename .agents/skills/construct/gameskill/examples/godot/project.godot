@@ -1,0 +1,15 @@
+; GameSkill acceptance project for the Construct skill (Godot 4.7): imports the exported chest like a game would.
+config_version=5
+
+[application]
+
+config/name="construct lantern chest check"
+
+[display]
+
+window/size/viewport_width=640
+window/size/viewport_height=400
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"

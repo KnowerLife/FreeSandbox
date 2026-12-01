@@ -1,0 +1,48 @@
+{
+  "engine": "Blender 5.2.3 LTS",
+  "env": [
+    "Blender 5.2.3 LTS (linux x64), background mode",
+    "Python 3.13 test driver, no third-party packages"
+  ],
+  "runs": [
+    {
+      "name": "skill scripts on our scene",
+      "cwd": "examples",
+      "cmd": [
+        "env",
+        "BLENDER={blender}",
+        "python3",
+        "tests/run_tests.py"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "{blender}",
+      "-b",
+      "--factory-startup",
+      "-P",
+      "tests/screenshot.py",
+      "--",
+      "out",
+      "../screenshot.png"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "Run bpy headless on this .blend and print the scene object counts",
+      "Set up a Blender 5.2 session and check the API changes before writing code",
+      "Run a bpy script headless with context overrides in Blender 5.2"
+    ],
+    "negative": [
+      "Export this character to glTF for Unity",
+      "Reduce the poly budget and make LODs for this prop"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: run bpy (live or headless), handle context, enums and 5.x API, and verify output, then hand the actual task to the specialized blender-* skills."
+  }
+}

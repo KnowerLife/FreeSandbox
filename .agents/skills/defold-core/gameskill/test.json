@@ -1,0 +1,36 @@
+{
+  "engine": "Defold 1.14.0 (Bob 1.14.0 on OpenJDK 25, headless engine)",
+  "env": [
+    "OpenJDK 25.0.5 (Temurin) and bob.jar 1.14.0, sha1 d295ed4e, the version the skill names",
+    "Python 3 for the skill's checker and the test driver; Pillow for the result card",
+    "headless x86_64-linux bundle run under a 30 s timeout; no keyboard, so input was not exercised",
+    "the screenshot is a card of the check output, not a game frame (the headless engine draws nothing)"
+  ],
+  "runs": [
+    {
+      "name": "checker on Lantern Drop and planted mistakes, Bob builds, headless smoke runs",
+      "cwd": "examples",
+      "cmd": ["sh", "-c", "JAVA=${JAVA:-/home/box/tools/jdk-25.0.5+8/bin/java} BOB=${BOB:-/home/box/tools/defold/bob.jar} python3 tests/run_tests.py"]
+    }
+  ],
+  "screenshot": {
+    "name": "check card",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": ["sh", "-c", "JAVA=${JAVA:-/home/box/tools/jdk-25.0.5+8/bin/java} BOB=${BOB:-/home/box/tools/defold/bob.jar} python3 tests/card.py 'defold-core checks (Defold 1.14.0, Lantern Drop)' ../screenshot.png -- python3 tests/run_tests.py"]
+  },
+  "triggers": {
+    "positive": [
+      "Bob says my Defold main collection can't be found",
+      "Spawn enemies with a factory in my Defold game and send messages back with msg.post",
+      "My collection proxy never sends proxy_loaded in Defold"
+    ],
+    "negative": [
+      "Balance the upgrade costs of my Roblox simulator",
+      "Make a LÖVE platformer in plain Lua"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: the core of a Defold project (files, scripts, messages, spawning, loading) and proving it builds and runs. GUI, sprites, tilemaps and physics depth go to the official manuals and related skills."
+  }
+}

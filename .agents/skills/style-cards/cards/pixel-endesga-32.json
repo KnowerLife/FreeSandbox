@@ -1,0 +1,52 @@
+{
+  "id": "pixel-endesga-32",
+  "name": "Endesga 32 pixel art",
+  "kind": "image",
+  "use_for": "Richer 32-colour sprites and tilesets with warm and cool ramps",
+  "limits": {
+    "canvas_multiple": 16,
+    "max_colours": 32,
+    "palette": [
+      "#be4a2f",
+      "#d77643",
+      "#ead4aa",
+      "#e4a672",
+      "#b86f50",
+      "#733e39",
+      "#3e2731",
+      "#a22633",
+      "#e43b44",
+      "#f77622",
+      "#feae34",
+      "#fee761",
+      "#63c74d",
+      "#3e8948",
+      "#265c42",
+      "#193c3e",
+      "#124e89",
+      "#0099db",
+      "#2ce8f5",
+      "#ffffff",
+      "#c0cbdc",
+      "#8b9bb4",
+      "#5a6988",
+      "#3a4466",
+      "#262b44",
+      "#181425",
+      "#ff0044",
+      "#68386c",
+      "#b55088",
+      "#f6757a",
+      "#e8b796",
+      "#c28569"
+    ],
+    "alpha": "binary",
+    "coverage": 1.0
+  },
+  "prompt": "Pixel art using only the 32 Endesga 32 colours: #be4a2f, #d77643, #ead4aa, #e4a672, #b86f50, #733e39, #3e2731, #a22633, #e43b44, #f77622, #feae34, #fee761, #63c74d, #3e8948, #265c42, #193c3e, #124e89, #0099db, #2ce8f5, #ffffff, #c0cbdc, #8b9bb4, #5a6988, #3a4466, #262b44, #181425, #ff0044, #68386c, #b55088, #f6757a, #e8b796, #c28569. 16 px grid. Shade with the palette's ramps, one colour per pixel, no anti-aliasing, fully clear or fully opaque pixels only.",
+  "avoid": [
+    "colours outside the 32",
+    "blurred edges",
+    "semi-transparent pixels"
+  ]
+}

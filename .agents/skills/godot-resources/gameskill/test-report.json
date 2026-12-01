@@ -1,0 +1,197 @@
+{
+  "slug": "godot-resources",
+  "skill": "godot-resources",
+  "upstream": "gamedev-skills/awesome-gamedev-agent-skills@19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9",
+  "upstreamSha": "19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9",
+  "date": "2026-10-30",
+  "engine": "Godot 4.7.2",
+  "env": [
+    "Node v22.23.4",
+    "Godot 4.7.2-stable (linux x86_64), headless, ResourceSaver/ResourceLoader to user://",
+    "xvfb + OpenGL 3 (gl_compatibility) for the screenshot"
+  ],
+  "trigger": "static",
+  "passed": 33,
+  "total": 33,
+  "commands": [
+    "(cd examples && {godot} --headless --path . -s tests/run_tests.gd)",
+    "(cd examples && xvfb-run -a -s -screen 0 1280x720x24 {godot} --path . --rendering-driver opengl3 --resolution 640x360 -s tests/screenshot.gd)"
+  ],
+  "checks": [
+    {
+      "criterion": "trigger",
+      "name": "SKILL.md description says when to use it",
+      "pass": true,
+      "detail": "Design data-driven Godot 4.7 games with custom Resource classes: define typed data with class_name + @export, save/load "
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Model items and enemy configs as custom Resource classes with @export fields in Godot\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 8"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Create .tres resource files for stats and load them with ResourceLoader at runtime\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 6"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Duplicate a shared resource before changing it so other nodes don't change too\"",
+      "pass": true,
+      "detail": "rank 2/117, overlap 2"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Set up the node tree and scene instancing for my Godot level\"",
+      "pass": true,
+      "detail": "rank 35/117, overlap 1"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Tune the screen shake when the player lands a hit\"",
+      "pass": true,
+      "detail": "rank 19/117, overlap 0"
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: item_defaults",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: save_ok",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: load_roundtrip",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: cache_reuse",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: cache_ignore_fresh",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: cache_ignore_values",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: duplicate_isolated",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: duplicate_template_untouched",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: shared_reference_pitfall",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: deep_copy_embedded",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: creature_save",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: typed_array_size",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: typed_array_elem",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: local_to_scene_flag",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: exists_missing",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: load_missing_null",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: resource_path",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: shallow_shares_array",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: stringname_id",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: stats_defaults",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: creature_type",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "output",
+      "name": "screenshot screenshot.png rendered",
+      "pass": true
+    },
+    {
+      "criterion": "output",
+      "name": "self-check list has at least 3 items",
+      "pass": true,
+      "detail": "5 items"
+    },
+    {
+      "criterion": "single",
+      "name": "one job per skill (reviewed)",
+      "pass": true,
+      "detail": "One job: define and load custom Resource data; node/scene structure goes to godot-nodes-scenes and runtime progress saving goes to save-systems."
+    },
+    {
+      "criterion": "bilingual",
+      "name": "English SKILL.md from upstream",
+      "pass": true
+    },
+    {
+      "criterion": "bilingual",
+      "name": "Chinese guide written",
+      "pass": true,
+      "detail": "2130 chars"
+    }
+  ]
+}

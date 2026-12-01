@@ -1,0 +1,36 @@
+{
+  "engine": "reanimate scripts on Bun with Playwright Chromium (headless shell, SwiftShader)",
+  "env": [
+    "Bun 1.4.2 with the skill's bun.lock: playwright 1.64.1, pixelmatch 8, pngjs 7, ffmpeg-static 5 (ffmpeg 7.0.2)",
+    "Playwright Chromium headless shell, software GL (SwiftShader), virtual clock",
+    "Python 3 test driver, stdlib only",
+    "WebGL tracing (--gl) and gl.ts were not exercised; the screenshot is the skill's own compare sheet for the wrong attempt"
+  ],
+  "runs": [
+    {
+      "name": "Lantern Menu: capture, inspect, easing fits, good and bad clone compares, sheets, video frames, seeded canvas",
+      "cwd": "examples",
+      "cmd": ["python3", "tests/run_tests.py"]
+    }
+  ],
+  "screenshot": {
+    "name": "compare sheet: reference | wrong first attempt | diff",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": ["python3", "tests/run_tests.py", "--sheet", "../screenshot.png"]
+  },
+  "triggers": {
+    "positive": [
+      "Clone the hero animation from this website into my menu and verify it frame by frame",
+      "Make my title screen move like this gif: same easing and stagger",
+      "Recreate this loader animation from a screen recording and match it exactly"
+    ],
+    "negative": [
+      "Rig and animate my 3D character in Blender",
+      "Balance the upgrade costs in my idle game"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: rebuild a reference animation and prove by recording and comparison that the copy moves the same. Art, fonts and brand are left to the user."
+  }
+}

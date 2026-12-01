@@ -1,0 +1,7 @@
+PASS service worker controls the page
+PASS controlled page finished booting
+PASS active service worker is /sw.js - http://localhost:4173/sw.js
+PASS only cubecraft-shell-v147h remains - cubecraft-shell-v147h
+PASS cache is fully versioned for v147h - 74 entries, 68 versioned
+PASS index, game module and vendored Three.js are precached
+PASS PWA manifest is installable - {"status":200,"name":"CubeCraft World","start":"./index.html","display":"standalone"}

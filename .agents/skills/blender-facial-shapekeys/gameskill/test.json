@@ -1,0 +1,48 @@
+{
+  "engine": "Blender 5.2.3 LTS",
+  "env": [
+    "Blender 5.2.3 LTS (linux x64), background mode",
+    "Python 3.13 test driver, no third-party packages"
+  ],
+  "runs": [
+    {
+      "name": "skill scripts on our scene",
+      "cwd": "examples",
+      "cmd": [
+        "env",
+        "BLENDER={blender}",
+        "python3",
+        "tests/run_tests.py"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "{blender}",
+      "-b",
+      "--factory-startup",
+      "-P",
+      "tests/screenshot.py",
+      "--",
+      "out",
+      "../screenshot.png"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "Create the 52 ARKit blendshapes on this head mesh in Blender",
+      "Add visemes for lip-sync and split eyeBlink into Left/Right",
+      "Set up drivers and corrective combination shapes for the face"
+    ],
+    "negative": [
+      "Retopologize the head mesh and lay out UVs",
+      "Export the character to glTF with textures"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: build and edit facial shape keys and their drivers, handing body rigging, animation, and export to sibling skills."
+  }
+}

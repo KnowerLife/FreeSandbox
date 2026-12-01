@@ -1,0 +1,36 @@
+{
+  "engine": "Canvas 2D software renderer (Pixel Plays engine.js) in Chrome headless",
+  "env": [
+    "No runtime dependencies: one HTML page plus kit/engine.js and kit/ambience.js",
+    "puppeteer-core 24 from package-lock.json",
+    "Google Chrome headless"
+  ],
+  "runs": [
+    {
+      "name": "ambience loop and the Skip Stone diorama game in headless Chrome",
+      "cwd": "../original",
+      "format": "tap",
+      "cmd": ["sh", "-c", "npm ci --silent --no-audit --no-fund && node test/browser.test.mjs"]
+    }
+  ],
+  "screenshot": {
+    "name": "Skip Stone screenshot",
+    "cwd": ".",
+    "file": "screenshot.png",
+    "cmd": ["cp", "../original/shots/skip-stone.png", "screenshot.png"]
+  },
+  "triggers": {
+    "positive": [
+      "Make a tiny isometric pixel art diorama browser game with one action",
+      "Add rain, smoke and a flickering lamp to my pixel scene as a seamless loop, no sprite sheets",
+      "My pixel art canvas game looks blurry and muddy, how do I get crisp isometric pixel dioramas?"
+    ],
+    "negative": [
+      "Export my Blender model to GLB for Godot",
+      "Write a dialogue system for my RPG"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: small browser games drawn as isometric pixel dioramas by code, with seamless pure-code ambience. Pixel-art effects as sprite sheets, Three.js dioramas and character sprites are left to pixelfx, diorama and codixel."
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "engine": "Canvas 2D in Chrome 156 headless",
+  "env": [
+    "No runtime dependencies (plain ES modules + Canvas 2D)",
+    "puppeteer-core 24 from package-lock.json",
+    "Google Chrome 156 headless, touch emulation on"
+  ],
+  "runs": [
+    {
+      "name": "rules tests (flap, gravity, fixed step, hitbox, fair gap generator, autopilot)",
+      "cwd": "../original",
+      "format": "tap",
+      "cmd": ["sh", "-c", "npm ci --silent --no-audit --no-fund && node --test --test-reporter=tap test/logic.test.mjs"]
+    },
+    {
+      "name": "demo in headless Chrome",
+      "cwd": "../original",
+      "format": "tap",
+      "cmd": ["node", "test/browser.test.mjs"]
+    }
+  ],
+  "screenshot": {
+    "name": "demo screenshot",
+    "cwd": ".",
+    "file": "screenshot.png",
+    "cmd": ["cp", "../original/shots/flight.png", "screenshot.png"]
+  },
+  "triggers": {
+    "positive": [
+      "Make a flappy style one button tap to fly game where gaps are never impossible",
+      "My tap to flap flight game feels floaty and some gaps are impossible",
+      "One tap endless flight game with gravity and a fair gap generator"
+    ],
+    "negative": [
+      "Export my Godot game for the web",
+      "Compress a glb model with Draco for three.js"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: the rules of a one-button flight game (flap, gravity, fixed step, hitbox, fair gap generation, states). Drawing, sound and juice are left to the page and to other skills."
+  }
+}

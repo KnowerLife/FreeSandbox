@@ -1,0 +1,4 @@
+{"targets": {"player_damage_base": [90, 110]},
+ "values": {"player_damage_base": 140},
+ "combat": [{"name": "sword", "damage": 30, "rate": 1.2, "range": 1.5, "cost": 0},
+            {"name": "bow", "damage": 18, "rate": 1.5, "range": 12, "cost": 1}]}

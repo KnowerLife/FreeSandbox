@@ -1,0 +1,9 @@
+{
+  "name": "pixijs-skills-gameskill-tests",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "pixi.js": "8.22.0",
+    "typescript": "5.9.3"
+  }
+}

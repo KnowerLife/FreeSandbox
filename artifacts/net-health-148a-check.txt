@@ -1,0 +1,1 @@
+{"ok":true,"uptime":4560.126,"uptimeMs":4560126,"players":0,"clients":0,"tickRate":20,"tick":87644,"pvp":false,"maxClients":32,"degradedClients":0}

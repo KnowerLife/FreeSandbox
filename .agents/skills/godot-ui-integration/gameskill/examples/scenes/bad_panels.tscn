@@ -1,0 +1,29 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/banner_panel.png" id="1_banner"]
+[ext_resource type="Texture2D" path="res://assets/card.png" id="2_card"]
+
+[node name="BadPanels" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="BannerPanel" type="TextureRect" parent="."]
+offset_left = 100.0
+offset_top = 100.0
+offset_right = 1000.0
+offset_bottom = 500.0
+texture = ExtResource("1_banner")
+expand_mode = 1
+
+[node name="DialogPanel" type="NinePatchRect" parent="."]
+offset_left = 1100.0
+offset_top = 100.0
+offset_right = 1600.0
+offset_bottom = 500.0
+texture = ExtResource("2_card")
+patch_margin_left = 40
+patch_margin_top = 12
+patch_margin_right = 40
+patch_margin_bottom = 12

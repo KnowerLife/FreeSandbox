@@ -1,0 +1,18 @@
+{
+  "id": "low-poly-gradient",
+  "name": "Low-poly with one gradient atlas",
+  "kind": "mesh",
+  "use_for": "Many props sharing one material, mobile-friendly",
+  "limits": {
+    "max_tris": 3000,
+    "shading": "flat",
+    "max_materials": 1,
+    "textures": 1
+  },
+  "prompt": "Low-poly 3D, at most 3,000 triangles, flat shaded. One material whose only texture is a small colour-gradient atlas; colour comes from UVs placed on the atlas.",
+  "avoid": [
+    "more than one material",
+    "painted detail textures",
+    "normal maps"
+  ]
+}

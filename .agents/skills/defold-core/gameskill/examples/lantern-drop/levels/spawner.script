@@ -1,0 +1,55 @@
+-- Drops `count` lanterns from a factory, one every `interval` seconds, and waits for each to land.
+local drop = require "modules.drop_math"
+
+go.property("count", 3)
+go.property("interval", 0.25)
+
+local LANTERN_LANDED = hash("lantern_landed")
+local DROP = hash("drop")
+
+function init(self)
+	self.spawned = 0
+	self.landed = 0
+	self.max_drift = 0
+	self.timer = 0
+	print("level init", msg.url())
+end
+
+local function spawn(self)
+	self.spawned = self.spawned + 1
+	local pos = vmath.vector3(drop.column_x(self.spawned, 480, 6), go.get_position().y, 0)
+	factory.create("#lanternfactory", pos, nil, {
+		fall_speed = drop.fall_speed(self.spawned),
+		spawner = msg.url(),
+		column = pos.x,
+	})
+end
+
+function update(self, dt)
+	if self.spawned >= self.count then
+		return
+	end
+	self.timer = self.timer + dt
+	if self.timer >= self.interval then
+		self.timer = self.timer - self.interval
+		spawn(self)
+	end
+end
+
+function on_input(self, action_id, action)
+	if action_id == DROP and action.pressed and self.spawned < self.count then
+		spawn(self)
+		return true
+	end
+end
+
+function on_message(self, message_id, message, sender)
+	if message_id == LANTERN_LANDED then
+		self.landed = self.landed + 1
+		self.max_drift = math.max(self.max_drift, math.abs(message.x - message.column))
+		print("SPAWNER landed " .. self.landed .. "/" .. self.count)
+		if self.landed == self.count then
+			msg.post("main:/loader#loader", "level_done", { landed = self.landed, max_drift = self.max_drift })
+		end
+	end
+end

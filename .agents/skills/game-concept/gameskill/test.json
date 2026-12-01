@@ -1,0 +1,45 @@
+{
+  "engine": "agent skill (design docs), no engine",
+  "env": [
+    "Python 3.13 (no third-party packages; Pillow only for the screenshot)",
+    "no agent run: the checks cover the skill's rules as code on our own fixtures"
+  ],
+  "runs": [
+    {
+      "name": "rules as code",
+      "cwd": "examples",
+      "cmd": [
+        "python3",
+        "tests/run_rules.py"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "python3",
+      "tests/card.py",
+      "novel-to-game concept: gate rules",
+      "../screenshot.png",
+      "--",
+      "python3",
+      "tests/run_rules.py"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "What game should this novel become? Compare a few game concepts for it.",
+      "Help me choose a game direction for this book using the source bible and product brief.",
+      "Should this novel become an interactive story, or something else?"
+    ],
+    "negative": [
+      "Write the Godot scene and player movement script for my platformer.",
+      "Balance the damage numbers and enemy stats in my RPG."
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: produce `concepts/CONCEPT.md` with compared candidates, veto results, trade-offs and a selected playable direction, then hand world, narrative and systems detail to sibling skills."
+  }
+}

@@ -1,0 +1,147 @@
+# Changes
+
+GameSkill edited 1 file from Leonxlnx/earshot@591fa3e02803 (7 edits). Apart from the "Update check" section listed last, every other file is unchanged. The exact old and new text of each edit is in gameskill/patches.json; the original files are in the source repository at the commit above.
+
+- SKILL.md: Agents and GameSkill's trigger check look for a 'use this skill when/before' phrase; same meaning, two words changed.
+- SKILL.md: GameSkill ships the earshot package in upstream-support/ instead of a repo checkout; a plain install keeps the ~1.1 GB model cache in ~/.cache/earshot, not inside the skills folder
+- SKILL.md: point at the venv from Setup
+- SKILL.md: point at the venv from Setup (absolute path, as MCP clients need)
+- SKILL.md: real-sound is a separate skill that is not in GameSkill's ZIP
+- SKILL.md: docs/ is not in the ZIP; link the pinned file
+- SKILL.md: eval/ is not in the ZIP; link the pinned file
+- SKILL.md: added a short bilingual "Update check / 检查更新" section right after the frontmatter. It names this copy's GameSkill version (1.0.0) and asks the agent to read https://gameskill.dev/skills/earshot/version.json once per session and, if there is a newer version, tell you what changed and how to reinstall. It never downloads, overwrites or deletes files. The author's text is not changed.
+
+Copied unchanged from elsewhere in the same repository because the skill calls or reads them (same path under upstream-support/):
+
+- upstream-support/pyproject.toml
+- upstream-support/README.md
+- upstream-support/earshot/__init__.py
+- upstream-support/earshot/__main__.py
+- upstream-support/earshot/_callable.py
+- upstream-support/earshot/api.py
+- upstream-support/earshot/audio.py
+- upstream-support/earshot/cli.py
+- upstream-support/earshot/compare.py
+- upstream-support/earshot/config.py
+- upstream-support/earshot/critique.py
+- upstream-support/earshot/data/launch_profile.json
+- upstream-support/earshot/data/realness_model.json
+- upstream-support/earshot/data/vocab.json
+- upstream-support/earshot/data/vocab_stats.json
+- upstream-support/earshot/describe.py
+- upstream-support/earshot/doctor.py
+- upstream-support/earshot/features.py
+- upstream-support/earshot/forge/__init__.py
+- upstream-support/earshot/forge/bank.py
+- upstream-support/earshot/forge/bank/fit.json
+- upstream-support/earshot/forge/bank/forge04.json
+- upstream-support/earshot/forge/bank/forge_v2.json
+- upstream-support/earshot/forge/bank/pluck.json
+- upstream-support/earshot/forge/critic.py
+- upstream-support/earshot/forge/dsp.py
+- upstream-support/earshot/forge/fit/__init__.py
+- upstream-support/earshot/forge/fit/auto.py
+- upstream-support/earshot/forge/fit/codegen.py
+- upstream-support/earshot/forge/fit/gesture.py
+- upstream-support/earshot/forge/fit/modal.py
+- upstream-support/earshot/forge/fit/quality.py
+- upstream-support/earshot/forge/fit/sines.py
+- upstream-support/earshot/forge/fit/space.py
+- upstream-support/earshot/forge/fit/spectral.py
+- upstream-support/earshot/forge/fx.py
+- upstream-support/earshot/forge/kit.py
+- upstream-support/earshot/forge/kits/calm.json
+- upstream-support/earshot/forge/kits/crisp.json
+- upstream-support/earshot/forge/kits/launch.json
+- upstream-support/earshot/forge/kits/minimal.json
+- upstream-support/earshot/forge/knobs.py
+- upstream-support/earshot/forge/polish.py
+- upstream-support/earshot/forge/recipes/__init__.py
+- upstream-support/earshot/forge/recipes/_tonal.py
+- upstream-support/earshot/forge/recipes/brightswish.py
+- upstream-support/earshot/forge/recipes/burstglitch.py
+- upstream-support/earshot/forge/recipes/click.py
+- upstream-support/earshot/forge/recipes/cuthit.py
+- upstream-support/earshot/forge/recipes/darkriser.py
+- upstream-support/earshot/forge/recipes/downlifter.py
+- upstream-support/earshot/forge/recipes/drip.py
+- upstream-support/earshot/forge/recipes/glitch.py
+- upstream-support/earshot/forge/recipes/hover.py
+- upstream-support/earshot/forge/recipes/impact.py
+- upstream-support/earshot/forge/recipes/keypress.py
+- upstream-support/earshot/forge/recipes/knock.py
+- upstream-support/earshot/forge/recipes/mallet.py
+- upstream-support/earshot/forge/recipes/notify.py
+- upstream-support/earshot/forge/recipes/pluck.py
+- upstream-support/earshot/forge/recipes/pop.py
+- upstream-support/earshot/forge/recipes/popin.py
+- upstream-support/earshot/forge/recipes/revcymbal.py
+- upstream-support/earshot/forge/recipes/riser.py
+- upstream-support/earshot/forge/recipes/shimmer.py
+- upstream-support/earshot/forge/recipes/shutter.py
+- upstream-support/earshot/forge/recipes/sting.py
+- upstream-support/earshot/forge/recipes/subdrop.py
+- upstream-support/earshot/forge/recipes/swipe.py
+- upstream-support/earshot/forge/recipes/swish.py
+- upstream-support/earshot/forge/recipes/thump.py
+- upstream-support/earshot/forge/recipes/toggle.py
+- upstream-support/earshot/forge/recipes/typing.py
+- upstream-support/earshot/forge/recipes/ui_pop.py
+- upstream-support/earshot/forge/recipes/whoosh.py
+- upstream-support/earshot/forge/recipes/zip.py
+- upstream-support/earshot/forge/refsets.py
+- upstream-support/earshot/forge/schema.py
+- upstream-support/earshot/forge/search.py
+- upstream-support/earshot/forge/seeds/click.json
+- upstream-support/earshot/forge/seeds/downlifter.json
+- upstream-support/earshot/forge/seeds/glitch.json
+- upstream-support/earshot/forge/seeds/hover.json
+- upstream-support/earshot/forge/seeds/impact.json
+- upstream-support/earshot/forge/seeds/keypress.json
+- upstream-support/earshot/forge/seeds/notify.json
+- upstream-support/earshot/forge/seeds/pop.json
+- upstream-support/earshot/forge/seeds/popin.json
+- upstream-support/earshot/forge/seeds/riser.json
+- upstream-support/earshot/forge/seeds/shimmer.json
+- upstream-support/earshot/forge/seeds/sting.json
+- upstream-support/earshot/forge/seeds/subdrop.json
+- upstream-support/earshot/forge/seeds/swipe.json
+- upstream-support/earshot/forge/seeds/swish.json
+- upstream-support/earshot/forge/seeds/toggle.json
+- upstream-support/earshot/forge/seeds/typing.json
+- upstream-support/earshot/forge/seeds/whoosh.json
+- upstream-support/earshot/forge/seeds/zip.json
+- upstream-support/earshot/forge/sfx.py
+- upstream-support/earshot/forge/tone.py
+- upstream-support/earshot/forge/viz.py
+- upstream-support/earshot/gallery.py
+- upstream-support/earshot/llm.py
+- upstream-support/earshot/match.py
+- upstream-support/earshot/mcp_server.py
+- upstream-support/earshot/models/__init__.py
+- upstream-support/earshot/models/ast.py
+- upstream-support/earshot/models/clap.py
+- upstream-support/earshot/models/hub.py
+- upstream-support/earshot/profile.py
+- upstream-support/earshot/realness.py
+- upstream-support/earshot/report.py
+- upstream-support/earshot/search.py
+- upstream-support/earshot/sheet.py
+- upstream-support/earshot/timeline.py
+- upstream-support/earshot/video.py
+- upstream-support/earshot/vocab.py
+
+Example code under gameskill/examples/ follows the patterns in SKILL.md and is released under the same license.
+
+Files added by GameSkill:
+
+- ATTRIBUTION.md
+- CHANGES.md
+- gameskill/README.zh.md
+- gameskill/CHECKLIST.md
+- gameskill/patches.json
+- gameskill/examples/README.md
+- gameskill/examples/tests/run_tests.py
+- gameskill/screenshot.png
+- gameskill/test-report.json
+- gameskill/test.json

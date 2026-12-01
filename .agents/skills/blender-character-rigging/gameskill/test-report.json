@@ -1,0 +1,241 @@
+{
+  "slug": "blender-character-rigging",
+  "skill": "blender-character-rigging",
+  "upstream": "EL4CTEO/blender-skills@71d031dab8bc6729504d11a78cbe91945401045f",
+  "upstreamSha": "71d031dab8bc6729504d11a78cbe91945401045f",
+  "patches": {
+    "count": 1,
+    "sha256": "d8246532c91f85c7d31f7666f48d3ce292de658884ceddffd0553329e4e5a44d"
+  },
+  "date": "2026-10-30",
+  "engine": "Blender 5.2.3 LTS",
+  "env": [
+    "Node v24.22.1",
+    "Blender 5.2.3 LTS (linux x64), background mode",
+    "Python 3.13 test driver, no third-party packages",
+    "Rigify (bundled with Blender)"
+  ],
+  "trigger": "static",
+  "passed": 36,
+  "total": 36,
+  "commands": [
+    "(cd examples && env BLENDER={blender} python3 tests/run_tests.py)",
+    "(cd examples && {blender} -b --factory-startup -P tests/screenshot.py -- out ../screenshot.png)"
+  ],
+  "checks": [
+    {
+      "criterion": "trigger",
+      "name": "SKILL.md description says when to use it",
+      "pass": true,
+      "detail": "Character rigging in Blender 5.2 - Rigify metarig fit/generate, bone naming/roll/collections, DEF/MCH/control layers, IK"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Rig this character in Blender with Rigify and skin the mesh\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 4"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"My bone heat weighting failed, set up skinning and weights for this armature\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 5"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Build a Unity game skeleton from my Rigify rig and validate it\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 4"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Export this Blender model to GLB for Godot\"",
+      "pass": true,
+      "detail": "rank 17/117, overlap 1"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Export the rigged character to glTF for the web\"",
+      "pass": true,
+      "detail": "rank 5/117, overlap 2"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: build_scene.py builds the Lantern Moth scene",
+      "pass": true,
+      "detail": "/tmp/onsite-blender-character-rigging-xX62x8/blender-character-rigging/gameskill/examples/tests/build_scene.py:19: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: rigify_build --add basic_human --fit Body returns ok",
+      "pass": true,
+      "detail": "{'ok': True, 'metarig': 'META_Body', 'fit_scale': 0.7931, 'saved': '/tmp/onsite-blender-character-rigging-xX62x8/blender-character-rigging/gameskill/examples/out/test.blend'}"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: rigify_build --fit scales metarig to mesh height (fit_scale > 0)",
+      "pass": true,
+      "detail": "0.7931"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: rigify_build names the metarig META_Body",
+      "pass": true,
+      "detail": "META_Body"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: rigify_build --generate produces RIG_Body",
+      "pass": true,
+      "detail": "{'ok': True, 'fit_scale': 1.0, 'rig': 'RIG_Body', 'bones': 222, 'deform_bones': 35, 'saved': '/tmp/onsite-blender-character-rigging-xX62x8/blender-character-rigging/gameskill/examples/out/test.blend'}"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: generated rig has DEF deform bones",
+      "pass": true,
+      "detail": "35"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: bind_mesh returns ok for Body",
+      "pass": true,
+      "detail": "{'ok': True, 'armature': 'RIG_Body', 'meshes': {'Body': {'method': 'auto', 'groups': 35, 'unweighted_verts': 0, 'max_influences': 4}}, 'saved': '/tmp/onsite-blender-character-rigging-xX62x8/blender-character-rigging/gameskill/examples/out/test.blend'}"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: bind_mesh leaves no unweighted verts on Body",
+      "pass": true,
+      "detail": "{'method': 'auto', 'groups': 35, 'unweighted_verts': 0, 'max_influences': 4}"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: bind_mesh limits influences to <= 4",
+      "pass": true,
+      "detail": "4"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: rig_check reports pass on skinned Body",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: rig_check sees 0 unweighted verts on Body",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: rig_check sees 0 verts over 4 influences",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: rigify_build --game-skeleton builds GAME_RIG_Body",
+      "pass": true,
+      "detail": "{'ok': True, 'game_skeleton': {'name': 'GAME_RIG_Body', 'bones': 36, 'retargeted_meshes': ['Body']}, 'saved': '/tmp/onsite-blender-character-rigging-xX62x8/blender-character-rigging/gameskill/examples/out/test.blend'}"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: game skeleton re-targets the skinned Body mesh",
+      "pass": true,
+      "detail": "{'name': 'GAME_RIG_Body', 'bones': 36, 'retargeted_meshes': ['Body']}"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: GAME_RIG_Body has a single root bone named 'root'",
+      "pass": true,
+      "detail": "['root']"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: GAME_RIG_Body DEF bones have no DEF- prefix",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: GAME_RIG_Body armature object scale is 1",
+      "pass": true,
+      "detail": "[1.0, 1.0, 1.0]"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: Body armature modifier points at GAME_RIG_Body",
+      "pass": true,
+      "detail": "[{'type': 'ARMATURE', 'object': 'GAME_RIG_Body'}]"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: rig_check --profile unity returns ok on GAME_RIG_Body",
+      "pass": true,
+      "detail": "{'ok': True, 'pass': True, 'errors': [], 'warnings': ['35 deform bones have constraints - bake animation before export', 'Body: ~6 sampled verts with asymmetric L/R weights (mirror weights?)'], 'bones': 36, 'deform_bones': 35, 'profile': {'humanoid_map': {'Hips': 'spine', 'Spine': 'spine', 'Head': 'spine.006', 'LeftUpperLeg': 'thigh.L', 'LeftLowerLeg': 'shin.L', 'LeftFoot': 'foot.L', 'RightUpperLeg': 'thigh.R', 'RightLowerLeg': 'shin.R', 'RightFoot': 'foot.R', 'LeftUpperArm': 'upper_arm.L', 'LeftLowerArm': 'forearm.L', 'LeftHand': 'hand.L', 'RightUpperArm': 'upper_arm.R', 'RightLowerArm': 'forearm.R', 'RightHand': 'hand.R'}}, 'skin': {'Body': {'verts': 96, 'unweighted': 0, 'over_4': 0, 'not_normalized': 0, 'weights_on_root': 0, 'weights_on_nondeform': 0, 'groups_without_bone': [], 'asymmetric_verts_sampled': 6, 'deform_bones_without_group': 0}}, 'fixed': False}"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: rig_check unity maps Hips and Head humanoid bones",
+      "pass": true,
+      "detail": "{'Hips': 'spine', 'Spine': 'spine', 'Head': 'spine.006', 'LeftUpperLeg': 'thigh.L', 'LeftLowerLeg': 'shin.L', 'LeftFoot': 'foot.L', 'RightUpperLeg': 'thigh.R', 'RightLowerLeg': 'shin.R', 'RightFoot': 'foot.R', 'LeftUpperArm': 'upper_arm.L', 'LeftLowerArm': 'forearm.L', 'LeftHand': 'hand.L', 'RightUpperArm': 'upper_arm.R', 'RightLowerArm': 'forearm.R', 'RightHand': 'hand.R'}"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: stress_poses creates QA_Stress action",
+      "pass": true,
+      "detail": "{'ok': True, 'action': 'QA_Stress', 'frames': [1, 10, 20, 30, 40, 50], 'bones_used': {'upper_arm.L': 'upper_arm_fk.L', 'upper_arm.R': 'upper_arm_fk.R', 'forearm.L': 'forearm_fk.L', 'forearm.R': 'forearm_fk.R', 'thigh.L': 'thigh_fk.L', 'shin.L': 'shin_fk.L', 'thigh.R': 'thigh_fk.R', 'shin.R': 'shin_fk.R', 'spine': 'spine_fk.001', 'head': 'head'}, 'missing_roles': [], 'saved': '/tmp/onsite-blender-character-rigging-xX62x8/blender-character-rigging/gameskill/examples/out/test.blend'}"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: stress_poses covers frames 1..50",
+      "pass": true,
+      "detail": "[1, 10, 20, 30, 40, 50]"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: QA_Stress action is saved in the .blend",
+      "pass": true,
+      "detail": "['QA_Stress']"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: stress_poses --clear removes QA_Stress",
+      "pass": true,
+      "detail": "{'ok': True, 'cleared': True, 'saved': '/tmp/onsite-blender-character-rigging-xX62x8/blender-character-rigging/gameskill/examples/out/test.blend'}"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "output",
+      "name": "screenshot screenshot.png rendered",
+      "pass": true
+    },
+    {
+      "criterion": "output",
+      "name": "self-check list has at least 3 items",
+      "pass": true,
+      "detail": "5 items"
+    },
+    {
+      "criterion": "single",
+      "name": "one job per skill (reviewed)",
+      "pass": true,
+      "detail": "One job: build the Rigify rig, skin the mesh, validate it and stress-test the deformation, handing animation to blender-animation and export to blender-export-pipelines."
+    },
+    {
+      "criterion": "bilingual",
+      "name": "English SKILL.md from upstream",
+      "pass": true
+    },
+    {
+      "criterion": "bilingual",
+      "name": "Chinese guide written",
+      "pass": true,
+      "detail": "1833 chars"
+    }
+  ]
+}

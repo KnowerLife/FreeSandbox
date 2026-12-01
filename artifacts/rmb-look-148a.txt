@@ -1,0 +1,19 @@
+PASS fixture loads controller.js?v=148a and exposes the input probe - url path tools/rmb-look.html
+PASS quick RMB tap places exactly once - place=1
+PASS quick RMB tap causes zero yaw change - yawDelta=0
+PASS RMB hold + 100px drag places zero times - place=0
+PASS RMB hold + 100px drag rotates yaw > 0.1 rad - yawDelta=0.44 rad
+PASS RMB hold enters look mode after the time threshold - mode=look
+PASS 120px drag under the hold threshold places zero times - place=0
+PASS 120px drag under the hold threshold rotates yaw > 0.1 rad - yawDelta=0.528 rad
+PASS large movement promotes to look before 150 ms - mode=look, heldMsBucket=<150
+PASS contextmenu on canvas is default-prevented - prevented=true
+PASS contextmenu itself never fires place - place 0 -> 0
+PASS RMB look while pointer-locked places zero times - place=0
+PASS RMB look while pointer-locked rotates yaw > 0.1 rad - yawDelta=0.264 rad
+PASS existing debug/takePress/recordPress/dispose probe shape intact - api=true, dispose=true, edge=[true,false]
+PASS v148a RMB debug hooks are exposed - hooks=true
+PASS left click still breaks exactly once - break=1
+PASS no JavaScript errors in the fixture
+17/17 passed
+wrote artifacts/rmb-look-148a.json

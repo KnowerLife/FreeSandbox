@@ -1,0 +1,8 @@
+[
+  {
+    "file": "SKILL.md",
+    "find": "description: \"Generates images and game sprites",
+    "replace": "description: \"Use when making 2D game sprites, such as a character walk or run cycle as a sprite atlas, or cleaning, recoloring or exporting existing sprite frames. Generates images and game sprites",
+    "why": "The description did not say when to use the skill, which agents rely on to pick it. Added a leading 'Use when …' sentence taken from what the skill body already covers; the author's text follows unchanged."
+  }
+]

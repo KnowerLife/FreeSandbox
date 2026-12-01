@@ -1,0 +1,51 @@
+{
+  "name": "bad_locked_conflict",
+  "brief": {
+    "platform": "pc",
+    "input": "mouse+keyboard",
+    "audience": "adult",
+    "rating": "teen",
+    "duration": "short",
+    "target_market": "global",
+    "non_goals": "no combat",
+    "language": "en",
+    "duration_cap_min": "30"
+  },
+  "concept": {
+    "locked": {"platform": "mobile", "input": "mouse+keyboard", "audience": "adult"},
+    "locked_and_open": "locked: platform/input/audience; open: rating, duration",
+    "experience_promise": {
+      "promise": "carry light through a dark garden",
+      "observable": "moths follow your lantern",
+      "failure": "light dies"
+    },
+    "precedents": "borrow stealth; reject combat",
+    "candidate_cards": [
+      {
+        "id": "carrier",
+        "main_genre": "stealth-puzzle",
+        "experienceProfile": "hybrid",
+        "borrowed_precedents": ["line-of-sight stealth"],
+        "rejected_precedents": ["combat"],
+        "core_action_loop": "choose a path, spend light, watch garden respond",
+        "pressure": "light budget shrinks",
+        "failure": "light out before gate",
+        "world_response": "flowers open where you passed",
+        "player_identity": "the moth who decides what stays lit",
+        "signature_command": {"id": "shelter", "label": "Shelter", "intents": ["hide", "share"]},
+        "source_tension_via_action": "who gets the light is a choice each step",
+        "signature_image": "a single moth holding a lantern over a sleeping pond",
+        "minimal_slice": {"duration_min": 20, "needs_unavailable_tools": false},
+        "max_risk": "light budget feels arbitrary",
+        "veto_observation": "if players never feel the budget, veto loop_not_closed",
+        "vetoes": {},
+        "evidence": 3,
+        "branch_structure": "hub-and-spoke",
+        "content_budget": "6 reusable garden rooms"
+      }
+    ],
+    "veto_and_choice": "no hard vetoes fire; trade-off: light budget vs. path freedom; recommended: carrier; state: selected",
+    "agency_contract": "player chooses who gets light each step; non-negotiable: every spend is visible in the garden",
+    "validation_questions": "does the light budget read as a choice? open: is hub-and-spoke enough variety?"
+  }
+}

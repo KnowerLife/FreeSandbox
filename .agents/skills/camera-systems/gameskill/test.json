@@ -1,0 +1,55 @@
+{
+  "engine": "Godot 4.7.2",
+  "env": [
+    "Godot 4.7.2-stable (linux x86_64), headless, pure camera math",
+    "xvfb + OpenGL 3 (gl_compatibility) for the screenshot"
+  ],
+  "runs": [
+    {
+      "name": "headless checks",
+      "cwd": "examples",
+      "cmd": [
+        "{godot}",
+        "--headless",
+        "--path",
+        ".",
+        "-s",
+        "tests/run_tests.gd"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "xvfb-run",
+      "-a",
+      "-s",
+      "-screen 0 1280x720x24",
+      "{godot}",
+      "--path",
+      ".",
+      "--rendering-driver",
+      "opengl3",
+      "--resolution",
+      "640x360",
+      "-s",
+      "tests/screenshot.gd"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "Make a 2D camera follow with a deadzone and look-ahead",
+      "Build a third-person orbit camera with collision",
+      "Frame multiple targets with camera zoom and add camera shake"
+    ],
+    "negative": [
+      "Build a deckbuilder card game",
+      "Make footsteps vary in pitch"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: game cameras (2D follow, deadzone, look-ahead, smoothing, bounds, 3D orbit, first-person look, framing, shake). Player movement is handed to controller skills."
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "materials": [
+    {"parts": ["body", "lid"], "color": "#8a5a32", "finish": "wood", "name": "chest-wood"},
+    {"parts": ["plinth"], "color": "#5b3a22", "finish": "wood", "name": "plinth-wood"},
+    {"parts": ["hinge", "latch", "handle-*", "lantern-base", "lantern-cap", "lantern-ring"], "color": "#3a3d42", "finish": "brushed", "name": "iron"},
+    {"parts": ["lantern-glass"], "color": "#ffc46b", "finish": "light", "name": "lantern-light"}
+  ]
+}

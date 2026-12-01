@@ -1,0 +1,59 @@
+{
+  "engine": "Godot 4.7.2",
+  "env": [
+    "Godot 4.7.2-stable (linux x86_64), CharacterBody2D at 60 Hz",
+    "xvfb + OpenGL 3 (gl_compatibility) for the screenshot"
+  ],
+  "runs": [
+    {
+      "name": "headless checks",
+      "cwd": "examples",
+      "cmd": [
+        "{godot}",
+        "--headless",
+        "--fixed-fps",
+        "60",
+        "--path",
+        ".",
+        "-s",
+        "tests/run_tests.gd"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "xvfb-run",
+      "-a",
+      "-s",
+      "-screen 0 1280x720x24",
+      "{godot}",
+      "--fixed-fps",
+      "60",
+      "--path",
+      ".",
+      "--rendering-driver",
+      "opengl3",
+      "--resolution",
+      "640x360",
+      "-s",
+      "tests/screenshot.gd"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "Lay out my level's platform gaps from the player metrics",
+      "Plan the pacing and tension curve of a level",
+      "Check my level graph for soft-locks with keys and gates"
+    ],
+    "negative": [
+      "Export my Godot game to the web",
+      "Make footsteps vary in pitch"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: level layout, metrics, pacing and gating. Genre rules, procedural generation and tile rendering are handed to sibling skills."
+  }
+}

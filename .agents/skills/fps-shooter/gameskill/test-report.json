@@ -1,0 +1,197 @@
+{
+  "slug": "fps-shooter",
+  "skill": "fps-shooter",
+  "upstream": "gamedev-skills/awesome-gamedev-agent-skills@19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9",
+  "upstreamSha": "19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9",
+  "date": "2026-10-30",
+  "engine": "Godot 4.7.2",
+  "env": [
+    "Node v22.23.4",
+    "Godot 4.7.2-stable (linux x86_64), headless, PhysicsServer3D raycasts",
+    "xvfb + OpenGL 3 (gl_compatibility) for the screenshot"
+  ],
+  "trigger": "static",
+  "passed": 33,
+  "total": 33,
+  "commands": [
+    "(cd examples && {godot} --headless --path . -s tests/run_tests.gd)",
+    "(cd examples && xvfb-run -a -s -screen 0 1280x720x24 {godot} --path . --rendering-driver opengl3 --resolution 640x360 -s tests/screenshot.gd)"
+  ],
+  "checks": [
+    {
+      "criterion": "trigger",
+      "name": "SKILL.md description says when to use it",
+      "pass": true,
+      "detail": "Build a first-person shooter: move+mouse-look controller, hitscan or projectile shooting, weapons, health, and enemy AI."
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Build a first-person shooter with hitscan weapons\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 5"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Tune FPS recoil, spread and time-to-kill\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 5"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Add enemy AI and health to my FPS\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 3"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Make a match-3 puzzle board\"",
+      "pass": true,
+      "detail": "rank 6/117, overlap 0"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Plan the pacing of a 2D level\"",
+      "pass": true,
+      "detail": "rank 17/117, overlap 0"
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: falloff_full_near",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: falloff_floor_far",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: falloff_mid_lerp",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: headshot_double",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: ttk_shots",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: ttk_seconds",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: first_shot_accurate",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: spread_grows",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: spread_recovers",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: recoil_pattern_fixed",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: recoil_recovers",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: pattern_resets",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: health_damage",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: health_clamp_dead",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: ai_alert_on_sight",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: ai_attack_after_delay",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: ai_search_on_lost_los",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: raycast_hits_target",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: raycast_excludes_player",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: raycast_hit_has_health",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: ray_inside_not_reported",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "output",
+      "name": "screenshot screenshot.png rendered",
+      "pass": true
+    },
+    {
+      "criterion": "output",
+      "name": "self-check list has at least 3 items",
+      "pass": true,
+      "detail": "5 items"
+    },
+    {
+      "criterion": "single",
+      "name": "one job per skill (reviewed)",
+      "pass": true,
+      "detail": "One job: the FPS core (look, hitscan, spread and recoil, damage and TTK, a simple enemy loop). Rendering and level design are handed to sibling skills."
+    },
+    {
+      "criterion": "bilingual",
+      "name": "English SKILL.md from upstream",
+      "pass": true
+    },
+    {
+      "criterion": "bilingual",
+      "name": "Chinese guide written",
+      "pass": true,
+      "detail": "1030 chars"
+    }
+  ]
+}

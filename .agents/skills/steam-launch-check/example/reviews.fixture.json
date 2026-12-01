@@ -1,0 +1,289 @@
+{
+ "success": 1,
+ "_note": "Fictional reviews for our demo game Lantern Moth, in the shape of Steam appreviews JSON. Not real players.",
+ "query_summary": {
+  "num_reviews": 20
+ },
+ "reviews": [
+  {
+   "recommendationid": "900000",
+   "author": {
+    "steamid": "fictional-00",
+    "playtime_forever": 330,
+    "playtime_at_review": 310
+   },
+   "language": "english",
+   "review": "Lovely one-button flyer, the lantern light is gorgeous.",
+   "timestamp_created": 1804852800,
+   "voted_up": true,
+   "primarily_steam_deck": false,
+   "written_during_early_access": false
+  },
+  {
+   "recommendationid": "900001",
+   "author": {
+    "steamid": "fictional-01",
+    "playtime_forever": 68,
+    "playtime_at_review": 48
+   },
+   "language": "english",
+   "review": "Fun but finished in 45 minutes, refunded. Too short for the price.",
+   "timestamp_created": 1804852800,
+   "voted_up": false,
+   "primarily_steam_deck": false,
+   "written_during_early_access": false
+  },
+  {
+   "recommendationid": "900002",
+   "author": {
+    "steamid": "fictional-02",
+    "playtime_forever": 72,
+    "playtime_at_review": 52
+   },
+   "language": "english",
+   "review": "Beat it in under an hour. Wish there was more to do after.",
+   "timestamp_created": 1804939200,
+   "voted_up": false,
+   "primarily_steam_deck": false,
+   "written_during_early_access": false
+  },
+  {
+   "recommendationid": "900003",
+   "author": {
+    "steamid": "fictional-03",
+    "playtime_forever": 115,
+    "playtime_at_review": 95
+   },
+   "language": "english",
+   "review": "Short but sweet. Worth it on sale.",
+   "timestamp_created": 1804939200,
+   "voted_up": true,
+   "primarily_steam_deck": false,
+   "written_during_early_access": false
+  },
+  {
+   "recommendationid": "900004",
+   "author": {
+    "steamid": "fictional-04",
+    "playtime_forever": 60,
+    "playtime_at_review": 40
+   },
+   "language": "schinese",
+   "review": "太短了，40 分钟就通关了，已退款。",
+   "timestamp_created": 1804852800,
+   "voted_up": false,
+   "primarily_steam_deck": false,
+   "written_during_early_access": false
+  },
+  {
+   "recommendationid": "900005",
+   "author": {
+    "steamid": "fictional-05",
+    "playtime_forever": 240,
+    "playtime_at_review": 220
+   },
+   "language": "schinese",
+   "review": "画面很舒服，操作简单但有挑战。",
+   "timestamp_created": 1805025600,
+   "voted_up": true,
+   "primarily_steam_deck": false,
+   "written_during_early_access": false
+  },
+  {
+   "recommendationid": "900006",
+   "author": {
+    "steamid": "fictional-06",
+    "playtime_forever": 50,
+    "playtime_at_review": 30
+   },
+   "language": "english",
+   "review": "Stutter and frame drops on my laptop, fps dips below 30.",
+   "timestamp_created": 1805025600,
+   "voted_up": false,
+   "primarily_steam_deck": false,
+   "written_during_early_access": false
+  },
+  {
+   "recommendationid": "900007",
+   "author": {
+    "steamid": "fictional-07",
+    "playtime_forever": 45,
+    "playtime_at_review": 25
+   },
+   "language": "english",
+   "review": "Crash on launch, black screen every time.",
+   "timestamp_created": 1805112000,
+   "voted_up": false,
+   "primarily_steam_deck": true,
+   "written_during_early_access": false
+  },
+  {
+   "recommendationid": "900008",
+   "author": {
+    "steamid": "fictional-08",
+    "playtime_forever": 200,
+    "playtime_at_review": 180
+   },
+   "language": "english",
+   "review": "Runs great on Steam Deck, perfect couch game.",
+   "timestamp_created": 1805112000,
+   "voted_up": true,
+   "primarily_steam_deck": true,
+   "written_during_early_access": false
+  },
+  {
+   "recommendationid": "900009",
+   "author": {
+    "steamid": "fictional-09",
+    "playtime_forever": 80,
+    "playtime_at_review": 60
+   },
+   "language": "english",
+   "review": "Controls feel floaty with a controller.",
+   "timestamp_created": 1805198400,
+   "voted_up": false,
+   "primarily_steam_deck": true,
+   "written_during_early_access": false
+  },
+  {
+   "recommendationid": "900010",
+   "author": {
+    "steamid": "fictional-10",
+    "playtime_forever": 160,
+    "playtime_at_review": 140
+   },
+   "language": "english",
+   "review": "Hard but fair. The retry hints are cute.",
+   "timestamp_created": 1805284800,
+   "voted_up": true,
+   "primarily_steam_deck": false,
+   "written_during_early_access": false
+  },
+  {
+   "recommendationid": "900011",
+   "author": {
+    "steamid": "fictional-11",
+    "playtime_forever": 55,
+    "playtime_at_review": 35
+   },
+   "language": "english",
+   "review": "Is the art AI generated? Some props look odd.",
+   "timestamp_created": 1805371200,
+   "voted_up": false,
+   "primarily_steam_deck": false,
+   "written_during_early_access": false
+  },
+  {
+   "recommendationid": "900012",
+   "author": {
+    "steamid": "fictional-12",
+    "playtime_forever": 180,
+    "playtime_at_review": 160
+   },
+   "language": "schinese",
+   "review": "很好玩，希望出更多关卡。",
+   "timestamp_created": 1805544000,
+   "voted_up": true,
+   "primarily_steam_deck": false,
+   "written_during_early_access": false
+  },
+  {
+   "recommendationid": "900013",
+   "author": {
+    "steamid": "fictional-13",
+    "playtime_forever": 75,
+    "playtime_at_review": 55
+   },
+   "language": "english",
+   "review": "Got stuck on the last gate, felt like a bug.",
+   "timestamp_created": 1805630400,
+   "voted_up": false,
+   "primarily_steam_deck": false,
+   "written_during_early_access": false
+  },
+  {
+   "recommendationid": "900014",
+   "author": {
+    "steamid": "fictional-14",
+    "playtime_forever": 420,
+    "playtime_at_review": 400
+   },
+   "language": "english",
+   "review": "The free DLC adds a lot, now I have hours of play.",
+   "timestamp_created": 1806062400,
+   "voted_up": true,
+   "primarily_steam_deck": false,
+   "written_during_early_access": false
+  },
+  {
+   "recommendationid": "900015",
+   "author": {
+    "steamid": "fictional-15",
+    "playtime_forever": 280,
+    "playtime_at_review": 260
+   },
+   "language": "english",
+   "review": "New night mode is great, replaying for the best score.",
+   "timestamp_created": 1806148800,
+   "voted_up": true,
+   "primarily_steam_deck": true,
+   "written_during_early_access": false
+  },
+  {
+   "recommendationid": "900016",
+   "author": {
+    "steamid": "fictional-16",
+    "playtime_forever": 320,
+    "playtime_at_review": 300
+   },
+   "language": "schinese",
+   "review": "免费 DLC 加了新模式，耐玩多了。",
+   "timestamp_created": 1806235200,
+   "voted_up": true,
+   "primarily_steam_deck": false,
+   "written_during_early_access": false
+  },
+  {
+   "recommendationid": "900017",
+   "author": {
+    "steamid": "fictional-17",
+    "playtime_forever": 170,
+    "playtime_at_review": 150
+   },
+   "language": "english",
+   "review": "Still a bit expensive for what it is.",
+   "timestamp_created": 1806321600,
+   "voted_up": false,
+   "primarily_steam_deck": false,
+   "written_during_early_access": false
+  },
+  {
+   "recommendationid": "900018",
+   "author": {
+    "steamid": "fictional-18",
+    "playtime_forever": 520,
+    "playtime_at_review": 500
+   },
+   "language": "english",
+   "review": "Leaderboards keep me coming back.",
+   "timestamp_created": 1806408000,
+   "voted_up": true,
+   "primarily_steam_deck": false,
+   "written_during_early_access": false
+  },
+  {
+   "recommendationid": "900019",
+   "author": {
+    "steamid": "fictional-19",
+    "playtime_forever": 90,
+    "playtime_at_review": 70
+   },
+   "language": "english",
+   "review": "Some stutter when many lanterns are on screen.",
+   "timestamp_created": 1806580800,
+   "voted_up": false,
+   "primarily_steam_deck": true,
+   "written_during_early_access": false
+  }
+ ]
+}

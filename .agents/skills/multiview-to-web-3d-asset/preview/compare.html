@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="icon" href="data:,">
+<title>Before / after: glb optimisation (gameskill.dev)</title>
+<style>body{margin:0;background:#1b1f24;color:#e8eef4;font:13px system-ui,sans-serif}#v{display:flex;height:100vh}
+.p{flex:1;position:relative}.p canvas{width:100%;height:100%;display:block}.t{position:absolute;left:10px;top:8px;background:#0009;padding:6px 10px;border-radius:6px;white-space:pre}</style>
+<!-- Serve this folder over http (python3 -m http.server) and open
+     preview/compare.html?a=../samples/WaterBottle.glb&b=../examples/WaterBottle.mobile-prop.glb -->
+<script type="importmap">{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.min.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/" } }</script>
+</head><body><div id="v"><div class="p" id="A"><div class="t">loading…</div></div><div class="p" id="B"><div class="t">loading…</div></div></div>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const q = new URLSearchParams(location.search);
+const loader = new GLTFLoader().setDRACOLoader(new DRACOLoader().setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/libs/draco/gltf/'));
+window.__done = 0;
+async function view(el, url, wire) {
+  const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(el.clientWidth, el.clientHeight); r.toneMapping = THREE.ACESFilmicToneMapping; el.prepend(r.domElement);
+  const s = new THREE.Scene(); s.background = new THREE.Color('#2a3038'); s.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment()).texture;
+  const res = await fetch(url); const bytes = +(res.headers.get('content-length') || 0);
+  const g = await loader.parseAsync(await res.arrayBuffer(), url.replace(/[^/]*$/, ''));
+  const box = new THREE.Box3().setFromObject(g.scene), size = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3());
+  g.scene.position.sub(c); s.add(g.scene); let tris = 0;
+  const meshes = []; g.scene.traverse((o) => o.isMesh && meshes.push(o)); // collect first: adding children while traversing recurses
+  for (const o of meshes) { tris += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3;
+    if (wire) o.add(new THREE.Mesh(o.geometry, new THREE.MeshBasicMaterial({ color: '#7fe0ff', wireframe: true, transparent: true, opacity: 0.25 }))); }
+  const cam = new THREE.PerspectiveCamera(35, el.clientWidth / el.clientHeight, 0.001, 1000); const d = Math.max(size.x, size.y, size.z) * 2.2;
+  cam.position.set(d * 0.5, d * 0.25, d); cam.lookAt(0, 0, 0);
+  el.querySelector('.t').textContent = `${url.split('/').pop()}\n${Math.round(tris)} triangles · ${(bytes / 1e6).toFixed(2)} MB`;
+  r.setAnimationLoop(() => { g.scene.rotation.y += 0.01; r.render(s, cam); }); window.__done++;
+}
+const wire = q.has('wire');
+await Promise.all([view(document.getElementById('A'), q.get('a') || '../samples/WaterBottle.glb', wire), view(document.getElementById('B'), q.get('b') || '../examples/WaterBottle.mobile-prop.glb', wire)]);
+</script></body></html>

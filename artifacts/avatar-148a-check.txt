@@ -1,0 +1,52 @@
+PASS rig file exists - /Users/gladyshev/Downloads/CubeCraftWorld/src/features/avatar/rig.js
+PASS rig module imports - createPlayerRig exported
+PASS createPlayerRig returns - object
+PASS group name is playerRig - playerRig
+PASS setEquipment is function
+PASS update is function
+PASS dispose is function
+PASS sockets object exists
+PASS socket exists: head - socket:head
+PASS socket name: head - socket:head
+PASS socket exists: chest - socket:chest
+PASS socket name: chest - socket:chest
+PASS socket exists: legs - socket:legs
+PASS socket name: legs - socket:legs
+PASS socket exists: feet - socket:feet
+PASS socket name: feet - socket:feet
+PASS socket exists: weapon - socket:weapon
+PASS socket name: weapon - socket:weapon
+PASS socket exists: tool - socket:tool
+PASS socket name: tool - socket:tool
+PASS hierarchy contains playerRig
+PASS hierarchy contains hips
+PASS hierarchy contains torso
+PASS hierarchy contains head
+PASS hierarchy contains armL
+PASS hierarchy contains armR
+PASS hierarchy contains legL
+PASS hierarchy contains legR
+PASS userData.isPlayerRig
+PASS userData.sockets references sockets
+PASS userData.pixelated is true
+PASS userData.pixelPalette is array - 12
+PASS userData.pixelCount > 0 - 24
+PASS pixel accent mesh count >= 12 - 24
+PASS all pixel accents use MeshBasicMaterial - 24/24
+PASS pixelCount matches pixel meshes - 24 vs 24
+PASS pixelPalette has hex colors - 12
+PASS textures use NearestFilter/no mipmaps when present - no textures
+PASS bbox width reasonable - 1.12
+PASS bbox height reasonable - 2.1
+PASS bbox depth reasonable - 0.55
+PASS update accepts movement/idle/crouch poses
+PASS setEquipment adds attachment meshes - 38->60
+PASS setEquipment clears removed slots - 60->42
+PASS setEquipment(null) restores base mesh count - 38==38
+PASS equipment attachment behavior
+PASS dispose clears group children - 0
+PASS dispose disposes geometries - 60
+PASS dispose disposes materials - 60
+PASS base geometries disposed
+PASS base materials disposed
+ARTIFACT artifacts/avatar-148a.json

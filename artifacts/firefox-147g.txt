@@ -1,0 +1,12 @@
+PASS Firefox binary exists - /Applications/Tor Browser.app/Contents/MacOS/firefox
+PASS geckodriver exists - /opt/homebrew/bin/geckodriver
+PASS geckodriver is ready - http://127.0.0.1:53315
+PASS Firefox session created - c96b60e2-ea61-448f-94fd-9f06e53c2187
+PASS Firefox booted with visible world - {"chunks":9,"fps":56,"greedy":true,"meshes":100,"netMode":"loopback","seed":1337,"title":"CubeCraft World v147"}
+PASS title reports v147 - CubeCraft World v147
+PASS expected mesher mode - greedy=true, studs=off
+PASS no browser-level errors during boot
+PASS found an exposed support block - {"type":"grass","x":-3,"y":8,"z":-3}
+PASS place creates the selected voxel - {"greedy":6,"hits":[{"face":"x","id":"-1,-1:s1:grass","type":"grass"},{"face":"x","id":"-1,-1:s1:grass","type":"grass"},{"face":"y","id":"-1,-1:s1:grass","type":"grass"},{"face":"y","id":"-1,-1:s1:grass","type":"grass"},{"face":"z","id":"-1,-1:s1:grass","type":"grass"},{"face":"z","id":"-1,-1:s1:grass","type":"grass"}],"instances":0,"worldType":"grass"}
+PASS break removes voxel and all mesh references - {"greedy":0,"hits":[],"instances":0,"worldType":null}
+PASS no JS console errors after edits

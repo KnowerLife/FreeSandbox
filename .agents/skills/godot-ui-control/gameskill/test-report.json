@@ -1,0 +1,162 @@
+{
+  "slug": "godot-ui-control",
+  "skill": "godot-ui-control",
+  "upstream": "gamedev-skills/awesome-gamedev-agent-skills@184b72be02884f782a0058f2eeae2ce4277453e4",
+  "upstreamSha": "184b72be02884f782a0058f2eeae2ce4277453e4",
+  "date": "2026-10-28",
+  "engine": "Godot 4.7.2",
+  "env": [
+    "Node v22.11.0",
+    "Godot 4.7.2-stable (linux x86_64)",
+    "xvfb + OpenGL 3 (gl_compatibility) for the screenshot"
+  ],
+  "trigger": "static",
+  "passed": 26,
+  "total": 26,
+  "commands": [
+    "(cd examples && {godot} --headless --path . -s tests/run_tests.gd)",
+    "(cd examples && xvfb-run -a -s -screen 0 1280x720x24 {godot} --path . --rendering-driver opengl3 --resolution 640x360 -s tests/screenshot.gd)"
+  ],
+  "checks": [
+    {
+      "criterion": "trigger",
+      "name": "SKILL.md description says when to use it",
+      "pass": true,
+      "detail": "Build Godot 4.7 user interfaces with Control nodes: anchors and offsets for responsive layout, Container nodes (VBox/HBo"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Lay out a pause menu in Godot 4 with VBoxContainer and make it work with a gamepad\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 6"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"My Godot UI does not scale with the window, how do anchors and offsets work\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 4"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Apply a Theme to all my Godot buttons and set up focus navigation\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 4"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Export my Godot game to Android\"",
+      "pass": true,
+      "detail": "rank 12/117, overlap 1"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Add online multiplayer with ENet\"",
+      "pass": true,
+      "detail": "rank 3/117, overlap 0"
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: root full rect",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: panel centered",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: items stacked",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: margin 16",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: size flags",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: theme inherited",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: initial focus",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: focus navigation",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: resize responsive",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: button signal",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: slider signal",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: focus pop",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: background ignores mouse",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: no godot3 names",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "output",
+      "name": "screenshot screenshot.png rendered",
+      "pass": true
+    },
+    {
+      "criterion": "output",
+      "name": "self-check list has at least 3 items",
+      "pass": true,
+      "detail": "3 items"
+    },
+    {
+      "criterion": "single",
+      "name": "one job per skill (reviewed)",
+      "pass": true,
+      "detail": "One job: Godot Control-node UI (anchors, containers, Theme, focus). UI animation, genre UIs and input rebinding are handed to sibling skills, so no split or merge is needed."
+    },
+    {
+      "criterion": "bilingual",
+      "name": "English SKILL.md from upstream",
+      "pass": true
+    },
+    {
+      "criterion": "bilingual",
+      "name": "Chinese guide written",
+      "pass": true,
+      "detail": "243 chars"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "ok": false,
+  "status": "setup",
+  "reason": "no TLS certificate: certs/cert.pem or certs/fullchain.pem is missing",
+  "url": "https://localhost:8443/index.html",
+  "checks": [],
+  "generatedAt": "2026-11-30T11:00:11.912Z"
+}

@@ -1,0 +1,48 @@
+{
+  "engine": "Blender 5.2.3 LTS",
+  "env": [
+    "Blender 5.2.3 LTS (linux x64), background mode",
+    "Python 3.13 test driver, no third-party packages"
+  ],
+  "runs": [
+    {
+      "name": "skill scripts on our scene",
+      "cwd": "examples",
+      "cmd": [
+        "env",
+        "BLENDER={blender}",
+        "python3",
+        "tests/run_tests.py"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "{blender}",
+      "-b",
+      "--factory-startup",
+      "-P",
+      "tests/screenshot.py",
+      "--",
+      "out",
+      "../screenshot.png"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "Write a Blender add-on with a blender_manifest.toml and an operator with undo.",
+      "Fix my Blender extension: it still uses bl_info and fails validate.",
+      "Add a panel and a property group to my Blender tool, then test it headless."
+    ],
+    "negative": [
+      "Write a Godot 4 GDScript player controller with coyote time.",
+      "Set up a pygame main loop with sprites and collision."
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: write and test the Blender add-on package itself, handing scene execution to blender-core, asset checks to blender-asset-qa, and export to blender-export-pipelines."
+  }
+}

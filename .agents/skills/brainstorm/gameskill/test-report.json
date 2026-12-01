@@ -1,0 +1,321 @@
+{
+  "slug": "ccgs-brainstorm",
+  "skill": "brainstorm",
+  "upstream": "Donchitos/Claude-Code-Game-Studios@05ad7c8a5b8aa2aa86bbd3439ae7cf7295cac418",
+  "upstreamSha": "05ad7c8a5b8aa2aa86bbd3439ae7cf7295cac418",
+  "date": "2026-10-30",
+  "engine": "Claude Code skill (CCGS), no engine",
+  "env": [
+    "Node v22.23.4",
+    "bash 5.2, Python 3.13 (no third-party packages; Pillow only for the screenshot)",
+    "install simulated in a scratch git project, as .claude/skills/<name>/",
+    "no agent run: the checks cover install, the helper call and the skill's rules as code"
+  ],
+  "trigger": "static",
+  "passed": 52,
+  "total": 52,
+  "commands": [
+    "(cd examples && python3 tests/check_install.py tests/config.json)",
+    "(cd examples && python3 tests/run_rules.py)",
+    "(cd examples && python3 tests/card.py ccgs brainstorm: lean brief rules ../screenshot.png -- python3 tests/run_rules.py)"
+  ],
+  "checks": [
+    {
+      "criterion": "trigger",
+      "name": "SKILL.md description says when to use it",
+      "pass": true,
+      "detail": "\"Guides the user through finding and choosing a game concept. Use when the user wants game ideas, a new concept, a game "
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Brainstorm game ideas and pick a new concept\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 3"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Help me find a game jam idea and write a one-page brief\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 3"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Explore other directions for my game concept\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 4"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Run my GDScript tests headless in CI\"",
+      "pass": true,
+      "detail": "rank 20/117, overlap 0"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Make towers auto-target enemies\"",
+      "pass": true,
+      "detail": "rank 13/117, overlap 0"
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: frontmatter name matches the folder",
+      "pass": true,
+      "detail": "brainstorm"
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: description is set and under 1024 characters",
+      "pass": true,
+      "detail": "215"
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: allowed-tools lists the helper call",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: the allowed-tools path pattern names the install folder",
+      "pass": true,
+      "detail": "install as .claude/skills/brainstorm/"
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: every references/*.md that SKILL.md points to is in the folder",
+      "pass": true,
+      "detail": "1 referenced, missing []"
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: SKILL.md has one dynamic-context command",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: installed alone, the context command fails (helper missing)",
+      "pass": true,
+      "detail": "exit 127"
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: with upstream-support merged, the context command exits 0",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: with no project.yaml it falls back to the documented defaults",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: default automation resolves to collaborative",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: every .claude/docs and hooks file the skill reads is present",
+      "pass": true,
+      "detail": "5 files, missing []"
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code (brainstorm.py): no settings block",
+      "pass": true,
+      "detail": "documented defaults (minimal, solo, collaborative, terse)"
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code (brainstorm.py): no settings block",
+      "pass": true,
+      "detail": "says the settings were not read"
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code (brainstorm.py): --review typed after the skill name overrides review_mode",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code (brainstorm.py): minimal",
+      "pass": true,
+      "detail": "Lean Brief flow writes design/game-brief.md"
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code (brainstorm.py): minimal",
+      "pass": true,
+      "detail": "no director gates and references/full-concept.md not loaded"
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code (brainstorm.py): minimal",
+      "pass": true,
+      "detail": "never writes design/gdd/game-concept.md"
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code (brainstorm.py): standard",
+      "pass": true,
+      "detail": "follows references/full-concept.md and writes design/gdd/game-concept.md"
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code (brainstorm.py): standard",
+      "pass": true,
+      "detail": "gate files are the lower-case gate ids"
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code (brainstorm.py): every gate file the full flow hands to a director ships in upstream-support",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code (brainstorm.py): step 1",
+      "pass": true,
+      "detail": "2 or 3 one-line concepts pass"
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code (brainstorm.py): step 1",
+      "pass": true,
+      "detail": "1 or 4 concepts are rejected"
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code (brainstorm.py): filled brief",
+      "pass": true,
+      "detail": "working title and all six required fields present"
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code (brainstorm.py): filled brief",
+      "pass": true,
+      "detail": "core loop is 2 to 4 steps"
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code (brainstorm.py): filled brief",
+      "pass": true,
+      "detail": "the three recommended one-liners are read"
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code (brainstorm.py): filled brief",
+      "pass": true,
+      "detail": "6 MVP items needs no push-back"
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code (brainstorm.py): incomplete brief",
+      "pass": true,
+      "detail": "missing required fields are listed"
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code (brainstorm.py): incomplete brief",
+      "pass": true,
+      "detail": "a 1-step core loop is flagged"
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code (brainstorm.py): more than 7 MVP items",
+      "pass": true,
+      "detail": "push back"
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code (brainstorm.py): push-back keeps the MVP to 7 or fewer",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code (brainstorm.py): the cut items go to Out of scope",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code (brainstorm.py): write only on the explicit yes",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code (brainstorm.py): 'go on' or agreeing to a cut is not a yes to the write",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code (brainstorm.py): next steps",
+      "pass": true,
+      "detail": "/setup-engine only when engine.name is empty"
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code (brainstorm.py): next steps",
+      "pass": true,
+      "detail": "engine set -> /create-stories then /dev-story"
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code (brainstorm.py): the write creates design/ as needed",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code (brainstorm.py): ends with the exact verdict line",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code (brainstorm.py): summary line has the pitch, the MVP count and the path",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code (brainstorm.py): stopped before the write",
+      "pass": true,
+      "detail": "says it was not written"
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code (brainstorm.py): exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "output",
+      "name": "screenshot screenshot.png rendered",
+      "pass": true
+    },
+    {
+      "criterion": "output",
+      "name": "self-check list has at least 3 items",
+      "pass": true,
+      "detail": "5 items"
+    },
+    {
+      "criterion": "single",
+      "name": "one job per skill (reviewed)",
+      "pass": true,
+      "detail": "One job: finding and choosing a game concept and writing it down (a one-page brief at minimal, the full concept doc at standard/full). Building it is handed to /create-stories and /dev-story."
+    },
+    {
+      "criterion": "bilingual",
+      "name": "English SKILL.md from upstream",
+      "pass": true
+    },
+    {
+      "criterion": "bilingual",
+      "name": "Chinese guide written",
+      "pass": true,
+      "detail": "1540 chars"
+    }
+  ]
+}

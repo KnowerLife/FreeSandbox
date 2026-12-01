@@ -1,0 +1,41 @@
+{
+  "engine": ".NET 8 (C#)",
+  "env": [
+    ".NET SDK 8.0.427 (linux x86_64)",
+    "the C# blocks from the skill references, copied unchanged by extract.py",
+    "Pillow to plot the screenshot"
+  ],
+  "runs": [
+    {
+      "name": "compile and run the reference C#",
+      "cwd": "examples",
+      "cmd": [
+        "bash",
+        "tests/run.sh"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "guard trace plot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "bash",
+      "tests/screenshot.sh"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "Build a behavior tree with a blackboard, selector and sequence",
+      "Score NPC actions with utility AI response curves",
+      "Add a cooldown decorator to my enemy behavior tree"
+    ],
+    "negative": [
+      "Export my Godot game for Linux",
+      "Make a level gap ladder from jump metrics"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: the runtime for behavior trees and utility AI (nodes, composites, decorators, blackboard, curves, evaluators, hybrids). Choosing between FSM, BT and steering is handed to game-ai."
+  }
+}

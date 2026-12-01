@@ -1,0 +1,107 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>pixijs-skills runtime checks</title>
+<script type="importmap">{ "imports": { "pixi.js": "../node_modules/pixi.js/dist/pixi.mjs" } }</script>
+<style>body{margin:0;background:#1b1f27} #out{display:none}</style></head>
+<body><pre id="out"></pre>
+<script type="module">
+// Runs code the skills show (quoted from SKILL.md files, see comments) in headless Chrome.
+import * as PIXI from "pixi.js";
+const { Application, Assets, Color, Container, Filter, Graphics, Sprite, Text, Texture } = PIXI;
+const out = document.getElementById("out");
+const say = (ok, name, detail = "") => { out.textContent += `${ok ? "PASS" : "FAIL"} ${name}${detail ? ": " + detail : ""}\n`; };
+const info = (s) => { out.textContent += `INFO ${s}\n`; };
+const tryRun = async (fn) => { try { return { ok: true, value: await fn() }; } catch (e) { return { ok: false, error: String(e && e.message || e) }; } };
+try {
+  // pixijs-application / pixijs-create: new Application() then await app.init({...}); app.canvas
+  const app = new Application();
+  await app.init({ width: 1280, height: 720, background: "#1b1f27", antialias: true, preference: "webgl" });
+  document.body.appendChild(app.canvas);
+  say(app.renderer.name === "webgl" && app.canvas instanceof HTMLCanvasElement, "new Application() + await app.init() gives a WebGL renderer and app.canvas", app.renderer.name);
+  info(`pixi.js ${PIXI.VERSION}, ${navigator.userAgent.match(/Chrome\/[\d.]+/)?.[0]}`);
+
+  // pixijs-scene-graphics: v8 chain shape then fill/stroke
+  const g = new Graphics().rect(80, 80, 300, 200).fill({ color: 0x4f8cff }).stroke({ width: 6, color: 0xffffff });
+  g.circle(560, 180, 100).fill(0xffc83d);
+  app.stage.addChild(g);
+  say(g.bounds.width > 500, "Graphics v8 chain rect().fill().stroke() and circle().fill() draw", `bounds ${Math.round(g.bounds.width)}x${Math.round(g.bounds.height)}`);
+
+  // pixijs-scene-text: new Text({ text, style })
+  const t = new Text({ text: "pixijs-skills checked in Chrome", style: { fontFamily: "sans-serif", fontSize: 40, fill: 0xffffff, stroke: { color: 0x000000, width: 4 } } });
+  t.position.set(80, 330); app.stage.addChild(t);
+  say(t.width > 300, "new Text({ text, style }) renders with a stroke object", `width ${Math.round(t.width)}`);
+
+  // pixijs-blend-modes: blend modes are strings in v8; BLEND_MODES is a type only
+  const s = new Sprite(Texture.WHITE); s.width = 200; s.height = 200; s.position.set(760, 80); s.tint = 0xff4d6d; s.blendMode = "add"; app.stage.addChild(s);
+  say(s.blendMode === "add", "sprite.blendMode = \"add\" (string) is accepted");
+  say(PIXI.BLEND_MODES === undefined, "BLEND_MODES is not a runtime export (SKILL says: runtime error, BLEND_MODES is undefined)");
+
+  // pixijs-filters / pixijs-custom-rendering: Filter.from({ gl: { vertex: defaultFilterVert, fragment }, resources })
+  const fragment = `in vec2 vTextureCoord; out vec4 finalColor; uniform sampler2D uTexture; uniform float uAmount;
+    void main(){ vec4 c = texture(uTexture, vTextureCoord); finalColor = vec4(c.rgb * vec3(uAmount, 1.0, 1.0), c.a); }`;
+  const r1 = await tryRun(() => Filter.from({ gl: { fragment }, resources: { u: { uAmount: { value: 0.2, type: "f32" } } } }));
+  info(`Filter.from with a fragment shader only: ${r1.ok ? "builds" : "throws: " + r1.error}`);
+  say(typeof PIXI.defaultFilterVert === "string" && PIXI.defaultFilterVert.includes("filterVertexPosition"), "pixi.js exports defaultFilterVert");
+  const r2 = await tryRun(() => Filter.from({ gl: { vertex: PIXI.defaultFilterVert, fragment }, resources: { u: { uAmount: { value: 0.2, type: "f32" } } } }));
+  if (r2.ok) { const box = new Graphics().rect(1000, 80, 200, 200).fill(0xffffff); box.filters = [r2.value]; app.stage.addChild(box); }
+  say(r2.ok, "pixijs-filters / pixijs-custom-rendering: Filter.from({ gl: { vertex: defaultFilterVert, fragment } }) builds", r2.error ?? "");
+
+  // pixijs-assets Quick Start: const textures = await Assets.load(["hero.png", "enemy.png"]); const hero = textures["hero.png"]; const enemy = textures["enemy.png"];
+  Assets.setPreferences({ preferWorkers: false }); // headless Chrome: image workers stall under --virtual-time-budget
+  const textures = await Assets.load(["hero.png", "enemy.png"]);
+  const hero = textures["hero.png"];
+  const enemy = textures["enemy.png"];
+  info(`Assets.load([urls]) returns ${Array.isArray(textures) ? "an array" : "an object keyed by url"} (${Object.keys(textures).length} keys)`);
+  say(hero instanceof Texture && enemy instanceof Texture && hero !== enemy, "pixijs-assets Quick Start: textures[\"hero.png\"] / textures[\"enemy.png\"] from Assets.load([...]) are Textures", `${hero?.width}x${hero?.height}`);
+
+  // pixijs-color: Color.shared.setValue(sprite.tint).toArray(rgba); Color.shared.toRgbArray(rgb);
+  const colorSprite = new Sprite(Texture.WHITE);
+  colorSprite.tint = 0xff8800;
+  const rgba = new Float32Array(4), rgb = new Float32Array(3);
+  const color = await tryRun(() => {
+    Color.shared.setValue(colorSprite.tint).toArray(rgba);
+    Color.shared.toRgbArray(rgb);
+  });
+  const rgbText = [...rgb].map((v) => v.toFixed(3)).join(",");
+  say(color.ok && rgbText === "1.000,0.533,0.000" && rgba[3] === 1, "pixijs-color: setValue(tint).toArray(rgba) then Color.shared.toRgbArray(rgb) fill reused buffers", color.ok ? `rgb ${rgbText}, alpha ${rgba[3]}` : color.error);
+
+  // pixijs-assets/references/gif.md: import { GifSprite } from "pixi.js/gif";
+  info(`"pixi.js" main bundle exports GifSprite: ${"GifSprite" in PIXI} (the skill imports it from "pixi.js/gif", covered by the type check)`);
+
+  // pixijs-ticker: app.ticker.add((ticker) => ...) with ticker.deltaTime
+  let ticks = 0, dt = 0;
+  const fn = (ticker) => { ticks++; dt = ticker.deltaTime; };
+  app.ticker.add(fn);
+  const t0 = performance.now();
+  for (let i = 1; i <= 10; i++) app.ticker.update(t0 + i * (1000 / 60)); // drive it by hand: headless virtual time has no frames
+  app.ticker.remove(fn);
+  say(ticks > 5 && dt > 0, "app.ticker.add((ticker) => ...) passes the Ticker with deltaTime", `${ticks} ticks, deltaTime ${dt.toFixed(2)}`);
+
+  // pixijs-scene-core-concepts: v8 Container children / label lookup
+  const root = new Container({ label: "root" }); const child = new Container({ label: "hero" }); root.addChild(child);
+  say(root.getChildByLabel("hero") === child, "Container({ label }) and getChildByLabel()");
+
+  // pixijs-ticker: class MySprite extends Sprite { constructor() { super(Texture.WHITE); this.onRender = this.spin.bind(this); } spin() { this.rotation += 0.01; } }
+  class MySprite extends Sprite {
+    constructor() {
+      super(Texture.WHITE);
+      this.onRender = this.spin.bind(this);
+    }
+    spin() { this.rotation += 0.01; }
+  }
+  const ms = new MySprite();
+  app.stage.addChild(ms);
+  app.render();
+  app.render();
+  say(ms.rotation > 0.015, "pixijs-ticker: onRender = this.spin.bind(this) runs every render", ms.rotation.toFixed(3));
+  app.stage.removeChild(ms);
+
+  app.render();
+  const px = app.renderer.extract.pixels({ target: app.stage, frame: new PIXI.Rectangle(1090, 170, 1, 1) }).pixels;
+  info(`filtered box pixel ${[...px].slice(0, 4).join(",")}`);
+  say(r2.ok && px[0] < 120 && px[1] > 200, "the custom filter with defaultFilterVert runs (red scaled to 0.2 on a white box)", `rgba ${[...px].slice(0, 4).join(",")}`);
+} catch (e) {
+  say(false, "runtime page finished without an exception", String(e && e.stack || e));
+}
+out.textContent += "DONE\n";
+document.title = "done";
+</script></body></html>

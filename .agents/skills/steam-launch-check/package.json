@@ -1,0 +1,10 @@
+{
+  "name": "steam-launch-check",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "report": "node tools/launch-check.mjs report example",
+    "test": "node --test test/logic.test.mjs",
+    "test:cli": "node test/cli.test.mjs"
+  }
+}

@@ -1,0 +1,237 @@
+{
+  "slug": "game-trailer-from-code",
+  "skill": "game-trailer-from-code",
+  "upstream": "GameSkill original (onsite/<slug>/original)",
+  "sourceHash": "33964437af7d09c9635981ee71077af8f7c80f65cc449197ea4d079945326b8c",
+  "date": "2026-11-09",
+  "engine": "Node 22 + Chrome 156 headless + ffmpeg 7.1 (libx264, AAC)",
+  "env": [
+    "Node v22.23.4",
+    "puppeteer-core 24 from package-lock.json",
+    "Google Chrome 156 headless",
+    "ffmpeg 7.1 and ffprobe from the system"
+  ],
+  "trigger": "static",
+  "passed": 40,
+  "total": 40,
+  "commands": [
+    "(cd ../original && sh -c npm ci --silent --no-audit --no-fund && node --test --test-reporter=tap test/logic.test.mjs)",
+    "(cd ../original && node test/browser.test.mjs)",
+    "(cd . && cp ../original/shots/contact-sheet.png screenshot.png)"
+  ],
+  "checks": [
+    {
+      "criterion": "trigger",
+      "name": "SKILL.md description says when to use it",
+      "pass": true,
+      "detail": "Make a Steam-ready gameplay trailer and the store images from your own running game with code, not a video editor. A vir"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Make a Steam trailer for my browser game from gameplay footage\"",
+      "pass": true,
+      "detail": "rank 1/129, overlap 4"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"My Steam trailer upload failed, what resolution fps and bitrate does Steam want\"",
+      "pass": true,
+      "detail": "rank 1/129, overlap 6"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Generate Steam capsule images, store screenshots and a GIF for my game page\"",
+      "pass": true,
+      "detail": "rank 1/129, overlap 6"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"The cuts in my game trailer feel off the music, line them up with the beat\"",
+      "pass": true,
+      "detail": "rank 1/129, overlap 7"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Add sound effects to my HTML5 game\"",
+      "pass": true,
+      "detail": "rank 19/129, overlap 0"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Tune the recoil of my FPS weapon\"",
+      "pass": true,
+      "detail": "rank 4/129, overlap 1"
+    },
+    {
+      "criterion": "runs",
+      "name": "rule and logic tests (Steam spec, loudness, cut list, time mapping, SRT, microtrailer windows, store sizes, soundtrack, cut and still detection, beat plan): Steam trailer spec: a 1080p30 H.264/AAC 48 kHz file passes",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rule and logic tests (Steam spec, loudness, cut list, time mapping, SRT, microtrailer windows, store sizes, soundtrack, cut and still detection, beat plan): Steam trailer spec: each broken rule is reported by id",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rule and logic tests (Steam spec, loudness, cut list, time mapping, SRT, microtrailer windows, store sizes, soundtrack, cut and still detection, beat plan): loudness window and true peak",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rule and logic tests (Steam spec, loudness, cut list, time mapping, SRT, microtrailer windows, store sizes, soundtrack, cut and still detection, beat plan): example cut list: 15 s, shots 1.2-4 s, gameplay first, bilingual captions",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rule and logic tests (Steam spec, loudness, cut list, time mapping, SRT, microtrailer windows, store sizes, soundtrack, cut and still detection, beat plan): cut list mistakes are caught",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rule and logic tests (Steam spec, loudness, cut list, time mapping, SRT, microtrailer windows, store sizes, soundtrack, cut and still detection, beat plan): time mapping: raw capture time -> trailer time, cut frames give null",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rule and logic tests (Steam spec, loudness, cut list, time mapping, SRT, microtrailer windows, store sizes, soundtrack, cut and still detection, beat plan): SRT: zh and en files with the same timings, parse back",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rule and logic tests (Steam spec, loudness, cut list, time mapping, SRT, microtrailer windows, store sizes, soundtrack, cut and still detection, beat plan): microtrailer windows: black and still seconds are found",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rule and logic tests (Steam spec, loudness, cut list, time mapping, SRT, microtrailer windows, store sizes, soundtrack, cut and still detection, beat plan): PNG size and store asset sizes",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rule and logic tests (Steam spec, loudness, cut list, time mapping, SRT, microtrailer windows, store sizes, soundtrack, cut and still detection, beat plan): soundtrack: cues from game state, no clipping, quiet end, valid WAV",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rule and logic tests (Steam spec, loudness, cut list, time mapping, SRT, microtrailer windows, store sizes, soundtrack, cut and still detection, beat plan): rhythm: cut and still detection on frame differences, planned vs found cuts",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rule and logic tests (Steam spec, loudness, cut list, time mapping, SRT, microtrailer windows, store sizes, soundtrack, cut and still detection, beat plan): rhythm: beat plan moves every cut onto the 112 BPM beat and keeps a valid 15 s cut list",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rule and logic tests (Steam spec, loudness, cut list, time mapping, SRT, microtrailer windows, store sizes, soundtrack, cut and still detection, beat plan): exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "runs",
+      "name": "build the Lantern Moth trailer end to end and check it (good file PASS, rhythm finds the planned cuts and the in-game restart, bad, silent and flashed files FAIL): make-trailer builds the 15 s example from the running game (no game errors) (61s)",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "build the Lantern Moth trailer end to end and check it (good file PASS, rhythm finds the planned cuts and the in-game restart, bad, silent and flashed files FAIL): English trailer passes every Steam check (spec, loudness, microtrailer, SRT, store images) (1920x1080 30fps 11958kbps 48000Hz, 28 checks)",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "build the Lantern Moth trailer end to end and check it (good file PASS, rhythm finds the planned cuts and the in-game restart, bad, silent and flashed files FAIL): Chinese trailer passes the same checks",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "build the Lantern Moth trailer end to end and check it (good file PASS, rhythm finds the planned cuts and the in-game restart, bad, silent and flashed files FAIL): zh and en SRT: same cue times, Chinese text in the zh file",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "build the Lantern Moth trailer end to end and check it (good file PASS, rhythm finds the planned cuts and the in-game restart, bad, silent and flashed files FAIL): the two language versions differ only where captions are (card and captions burned in) (caption 1.16, uncaptioned 0.01)",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "build the Lantern Moth trailer end to end and check it (good file PASS, rhythm finds the planned cuts and the in-game restart, bad, silent and flashed files FAIL): soundtrack follows the game: flaps, gate scores and one crash inside the 15 s (20 flaps, 8 scores, 1 crash)",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "build the Lantern Moth trailer end to end and check it (good file PASS, rhythm finds the planned cuts and the in-game restart, bad, silent and flashed files FAIL): capture is frame-exact: frame 200 is byte-identical on a second run",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "build the Lantern Moth trailer end to end and check it (good file PASS, rhythm finds the planned cuts and the in-game restart, bad, silent and flashed files FAIL): store images: 5 screenshots, 9 capsule sizes, transparent logo, loop GIF under 3 MB (gif 1.33 MB)",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "build the Lantern Moth trailer end to end and check it (good file PASS, rhythm finds the planned cuts and the in-game restart, bad, silent and flashed files FAIL): a bad export FAILS with the right reasons (25 fps, 1500 kbps, 1024x576, 22 kHz, 1.5 s black open) (common-size, fps, bitrate, sample-rate, microtrailer, opening, freeze)",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "build the Lantern Moth trailer end to end and check it (good file PASS, rhythm finds the planned cuts and the in-game restart, bad, silent and flashed files FAIL): a silent export FAILS (no audio track) and the CLI exits 1",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "build the Lantern Moth trailer end to end and check it (good file PASS, rhythm finds the planned cuts and the in-game restart, bad, silent and flashed files FAIL): rhythm: every planned cut found, the in-game restart at 5.77 s reported, no still or black stretch; cuts measured against the 112 BPM bed (4/4 cuts, restart at 5.7667 s, 1/5 on the beat)",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "build the Lantern Moth trailer end to end and check it (good file PASS, rhythm finds the planned cuts and the in-game restart, bad, silent and flashed files FAIL): rhythm --strict-cuts: a white flash at 4.5-5.5 s shows up as unplanned cuts and the CLI exits 1 (unplanned 4.5, 5.5333, 5.7667)",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "build the Lantern Moth trailer end to end and check it (good file PASS, rhythm finds the planned cuts and the in-game restart, bad, silent and flashed files FAIL): page images written (contact sheet, preview GIF, store montage)",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "build the Lantern Moth trailer end to end and check it (good file PASS, rhythm finds the planned cuts and the in-game restart, bad, silent and flashed files FAIL): exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "output",
+      "name": "screenshot screenshot.png rendered",
+      "pass": true
+    },
+    {
+      "criterion": "output",
+      "name": "self-check list has at least 3 items",
+      "pass": true,
+      "detail": "9 items"
+    },
+    {
+      "criterion": "single",
+      "name": "one job per skill (reviewed)",
+      "pass": true,
+      "detail": "One job: a gameplay trailer and store images for Steam made from the user's own running game with code (deterministic capture, cut list, captions, synced sound, encode, Steam checks). Launch timing, reviews and sales retros are left to steam-launch-check; platform certification to ccgs-launch-checklist."
+    },
+    {
+      "criterion": "bilingual",
+      "name": "English SKILL.md",
+      "pass": true
+    },
+    {
+      "criterion": "bilingual",
+      "name": "Chinese SKILL.zh.md shipped next to SKILL.md",
+      "pass": true,
+      "detail": "4513 chars"
+    },
+    {
+      "criterion": "bilingual",
+      "name": "Chinese guide written",
+      "pass": true,
+      "detail": "1951 chars"
+    }
+  ]
+}

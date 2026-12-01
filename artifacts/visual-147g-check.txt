@@ -1,0 +1,21 @@
+PASS true - /Applications/Yandex.app/Contents/MacOS/Yandex
+PASS true
+PASS true
+PASS true - {"seed":1337,"cameraMode":"first","player":[0.5,14,0.5],"chunks":22,"drawCalls":100}
+PASS true - docs/screenshots/v147-surface-147g.png
+PASS true - {"mode":"third","avatarVisible":true,"worldReticle":true,"cameraDistance":1.65}
+PASS true - docs/screenshots/v147-third-person-147g.png
+PASS true - {"visible":true,"slots":6,"itemCards":38,"level":1,"xp":null,"text":"Level 1 XP 0 Defense 0 Damage 0 Mining +0 Weight 0 Speed ×1 head: empty Equip an item to gain its stats. chest: empty Equip an item to gain its stats. legs: empty Equip an item to gain its stats. feet: empty Equip an item to gain its stats. weapon: empty Equip"}
+PASS true - docs/screenshots/v147-equipment-147g.png
+PASS true - {"player":[14.5,-14.28,16.5],"chunks":15,"around":["deepstone",null,null,null,null],"band":"deep"}
+PASS true - docs/screenshots/v147-underground-147g.png
+PASS true - {"player":[-93.5,14.7,-30.5],"chunks":22,"centerBlock":"cobble","drawCalls":72}
+PASS true - docs/screenshots/v147-settlement-147g.png
+PASS true - docs/screenshots/v147-mobs-a-147g.png
+PASS true - docs/screenshots/v147-mobs-b-147g.png
+PASS true - docs/screenshots/v147-bosses-147g.png
+PASS true - rabbit,chicken,horse,wolf,bear,fox,zombie,skeleton,spider,bat,cave_slime,cave_spider,wraith,resident,deep_guardian,ruin_king
+PASS true
+PASS true
+ARTIFACT artifacts/visual-147g.json
+ARTIFACT docs/screenshots/v147-visual-evidence-147g.html

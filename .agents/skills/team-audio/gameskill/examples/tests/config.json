@@ -1,0 +1,3 @@
+{"skill": "team-audio",
+ "expect_config": {"review_mode": "solo", "automation": "collaborative", "team.size": "individual"},
+ "template_checks": [{"file": ".claude/docs/templates/sound-bible.md", "headings": ["Audio Vision", "Sonic Identity", "Music Direction", "Adaptive Music System", "Sound Effects"]}]}

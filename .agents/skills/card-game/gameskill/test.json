@@ -1,0 +1,55 @@
+{
+  "engine": "Godot 4.7.2",
+  "env": [
+    "Godot 4.7.2-stable (linux x86_64), headless, pure GDScript logic",
+    "xvfb + OpenGL 3 (gl_compatibility) for the screenshot"
+  ],
+  "runs": [
+    {
+      "name": "headless checks",
+      "cwd": "examples",
+      "cmd": [
+        "{godot}",
+        "--headless",
+        "--path",
+        ".",
+        "-s",
+        "tests/run_tests.gd"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "xvfb-run",
+      "-a",
+      "-s",
+      "-screen 0 1280x720x24",
+      "{godot}",
+      "--path",
+      ".",
+      "--rendering-driver",
+      "opengl3",
+      "--resolution",
+      "640x360",
+      "-s",
+      "tests/screenshot.gd"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "Build a deckbuilder with draw, discard and reshuffle",
+      "Make a card game turn structure with energy costs",
+      "Resolve card effects in order for my TCG"
+    ],
+    "negative": [
+      "Add screen shake when the player is hit",
+      "Set up a TileMapLayer with collision"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: card-game rules (card data, zones, shuffle and draw, turns, costs, effect resolution). Card UI and balance passes are handed to sibling skills."
+  }
+}

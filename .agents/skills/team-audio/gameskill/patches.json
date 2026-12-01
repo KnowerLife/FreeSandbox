@@ -1,0 +1,8 @@
+[
+  {
+    "file": "SKILL.md",
+    "find": "description: \"Orchestrate the audio team — audio-director, sound-designer, technical-artist, gameplay-programmer — direction through implementation.\"",
+    "replace": "description: \"Use when a game feature or area needs its audio designed, from sonic direction through SFX specs, accessibility and integration. Orchestrate the audio team — audio-director, sound-designer, technical-artist, gameplay-programmer — direction through implementation.\"",
+    "why": "The description did not say when to use the skill, which agents rely on to pick it. Added a leading 'Use when …' sentence taken from what the skill body already covers; the author's text follows unchanged."
+  }
+]

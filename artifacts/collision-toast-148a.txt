@@ -1,0 +1,26 @@
+collision-toast-148a: PASS
+PASS old_y_plus_2_support_scan_absent {"occurrences":0}
+PASS perf_hud_never_writes_status {"statusWrites":0}
+PASS all_status_writers_route_through_notify {"setHudStatusCalls":2,"simTickStatusCalls":0}
+PASS i18n_import_contract {"exactImport":true}
+PASS feet_based_support_scan {"feetBased":true}
+PASS full_player_aabb_sample {"radiusUsed":true,"heightUsed":true,"axes":3,"solidOracle":true,"emptyIds":["air","water"]}
+PASS toast_constants {"limit":3,"ttlMs":{"info":3500,"success":3500,"warn":6000,"error":6000}}
+PASS exact_toast_markup {"dismissLabel":"Dismiss","glyph":"×"}
+PASS statuses_use_localized_content_names {"contentNameCalls":10,"rawStatusNameCalls":0}
+PASS equipment_and_server_reason_mapping {"equipmentPrefix":true,"serverKeys":2}
+PASS ground_correction_clamped_and_ceiling_safe {"maxLiftVoxels":1,"ceilingSafe":true,"simUsesSafeLift":true}
+PASS collision_samples_full_radius {"radius":0.3,"radiusVoxelHit":true,"centerOnlyHit":false}
+PASS collision_samples_head_volume {"height":1.7,"headVoxelHit":true,"belowFeetVoxelHit":false}
+PASS air_water_and_non_solid_are_empty {"waterEmpty":true,"nonSolidEmpty":true}
+PASS support_scan_never_uses_block_above_feet {"aboveFeetResult":0,"belowFeetResult":1,"feetVoxel":0}
+PASS floor_embedding_resolves_without_embedding {"embeddedBefore":true,"steps":2,"embeddedAfter":false,"y":12.2,"xUnchanged":true,"zUnchanged":true}
+PASS ceiling_blocks_upward_teleport {"steps":0,"y":10.2,"startingY":10.2,"ceilingTopVoxel":11}
+PASS ground_lift_is_ceiling_safe {"openCeilingY":11.2,"blockedCeilingY":10.2,"supportY":10,"maxLift":1}
+PASS notify_renders_localized_hud_and_dom_toast {"hudKey":"status.blockPlaced","outerHTML":"<div class=\"toast\" data-kind=\"success\"><span class=\"toast-text\">Block placed</span><button class=\"toast-dismiss\" aria-label=\"Dismiss\">×</button></div>"}
+PASS toast_cap_removes_oldest {"descriptors":3,"domToasts":3,"toastTexts":["Block broken","Not hungry","Save failed"]}
+PASS toast_ttls_match_kind_policy {"timers":[3500,3500,6000,6000],"info":3500,"warn":6000}
+PASS toast_dismiss_removes_immediately {"domToasts":2,"descriptors":2}
+PASS locale_rerender_updates_hud_and_toast_descriptors {"beforeRu":"Not hungry","afterRu":"Вы не голодны","hudRu":"Ошибка сохранения","appleRu":"Яблоко"}
+PASS dynamic_checks_completed {"completed":true}
+artifact: artifacts/collision-toast-148a.json

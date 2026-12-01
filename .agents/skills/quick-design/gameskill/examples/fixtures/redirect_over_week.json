@@ -1,0 +1,11 @@
+{
+  "name": "redirect_over_week",
+  "expect_valid": false,
+  "change": {
+    "kind": "New Small System",
+    "estimated_hours": 200
+  },
+  "title": "Full Moth Combat Overhaul",
+  "date": "2026-03-15",
+  "spec": "# Quick Design Spec: Full Moth Combat Overhaul\n\n**Type**: New Small System\n**Scope**: Rebuilds combat.\n**Date**: 2026-03-15\n**Estimated Implementation**: 200 hours\n\n## Overview\n\nA large combat rebuild.\n\n## Core Rules\n\n1. New combat loop.\n\n## Tuning Knobs\n\n| Knob | Default | Range | Category | Rationale |\n|------|---------|-------|----------|-----------|\n| damage | 1 | 0-5 | curve | pacing |\n\nAll values must live in `assets/data/combat.json`, not hardcoded.\n\n## Acceptance Criteria\n\n- [ ] Combat works\n- [ ] Handles edge case\n- [ ] Feels good\n- [ ] No regression\n\n## Systems Index\n\nThis system is below systems-index tracking threshold — quick spec is sufficient.\n"
+}

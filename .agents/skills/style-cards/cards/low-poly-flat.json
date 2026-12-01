@@ -1,0 +1,18 @@
+{
+  "id": "low-poly-flat",
+  "name": "Low-poly, flat shaded",
+  "kind": "mesh",
+  "use_for": "3D props and scenery for a light, readable 3D game",
+  "limits": {
+    "max_tris": 1500,
+    "shading": "flat",
+    "max_materials": 6,
+    "textures": 0
+  },
+  "prompt": "Low-poly 3D, at most 1,500 triangles per prop. Every face flat shaded with a plain colour material (6 at most), no textures, no bevels, no subdivision.",
+  "avoid": [
+    "smooth shading",
+    "image textures",
+    "bevels and subdivision"
+  ]
+}

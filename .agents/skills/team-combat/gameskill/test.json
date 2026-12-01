@@ -1,0 +1,55 @@
+{
+  "engine": "Claude Code skill (CCGS), no engine",
+  "env": [
+    "bash 5.2, Python 3.13 (no third-party packages; Pillow only for the screenshot)",
+    "install simulated in a scratch git project, as .claude/skills/<name>/",
+    "no agent run: the checks cover install, the helper call and the skill's rules as code"
+  ],
+  "runs": [
+    {
+      "name": "install alone vs with upstream-support",
+      "cwd": "examples",
+      "cmd": [
+        "python3",
+        "tests/check_install.py",
+        "tests/config.json"
+      ]
+    },
+    {
+      "name": "rules as code",
+      "cwd": "examples",
+      "cmd": [
+        "python3",
+        "tests/run_rules.py"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "python3",
+      "tests/card.py",
+      "ccgs team-combat: pipeline rules",
+      "../screenshot.png",
+      "--",
+      "python3",
+      "tests/run_rules.py"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "Design and implement a melee parry system with the combat team",
+      "Orchestrate the combat team to build a ranged weapon spread feature",
+      "Run the team-combat pipeline for a new combat mechanic, review solo"
+    ],
+    "negative": [
+      "Check the balance numbers of my weapon damage table",
+      "Write a playtest report from these session notes"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: orchestrate the combat team through design, implement and validate, handing balance, feel and playtest work to sibling skills."
+  }
+}

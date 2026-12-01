@@ -1,0 +1,178 @@
+{
+  "slug": "create-game-assets",
+  "skill": "create-game-assets",
+  "upstream": "gamedev-skills/awesome-gamedev-agent-skills@19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9",
+  "upstreamSha": "19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9",
+  "date": "2026-10-30",
+  "engine": "Python 3.13 + Pillow 12.3 (no image generator)",
+  "env": [
+    "Node v22.23.4",
+    "Python 3.13.5",
+    "Pillow 12.3.0",
+    "the skill's scripts/asset_report.py and scripts/build_preview_sheet.py run as shipped"
+  ],
+  "trigger": "static",
+  "passed": 29,
+  "total": 29,
+  "commands": [
+    "(cd examples && python3 tests/run_tests.py)",
+    "(cd examples && python3 tests/screenshot.py ../screenshot.png)"
+  ],
+  "checks": [
+    {
+      "criterion": "trigger",
+      "name": "SKILL.md description says when to use it",
+      "pass": true,
+      "detail": "Plan, generate, source, normalize, and validate cohesive visual game assets. Use for art direction, style bibles, sprite"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Plan an art direction and asset manifest for my game sprites\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 5"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Write a style bible so my sprites and tilesets look cohesive\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 4"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Validate and normalize my visual game assets before import\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 4"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Tune my platformer jump with coyote time\"",
+      "pass": true,
+      "detail": "rank 18/117, overlap 0"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Run GDScript tests headless in CI\"",
+      "pass": true,
+      "detail": "rank 20/117, overlap 0"
+    },
+    {
+      "criterion": "runs",
+      "name": "asset pipeline checks: make_assets_runs",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "asset pipeline checks: asset_report_walk_frames",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "asset pipeline checks: baked_bg_rejected",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "asset pipeline checks: wrong_size_rejected",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "asset pipeline checks: moss_tile_budget_fail",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "asset pipeline checks: moss_tile_budget_pass",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "asset pipeline checks: preview_sheet_size",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "asset pipeline checks: shared_palette",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "asset pipeline checks: feet_on_row_63",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "asset pipeline checks: tile_seam",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "asset pipeline checks: tile_seam_control_fails",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "asset pipeline checks: moss_3x3_written",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "asset pipeline checks: manifest_schema",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "asset pipeline checks: manifest_approved_clean",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "asset pipeline checks: rejected_marked",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "asset pipeline checks: naming",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "asset pipeline checks: brief_written",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "asset pipeline checks: exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "output",
+      "name": "screenshot screenshot.png rendered",
+      "pass": true
+    },
+    {
+      "criterion": "output",
+      "name": "self-check list has at least 3 items",
+      "pass": true,
+      "detail": "5 items"
+    },
+    {
+      "criterion": "single",
+      "name": "one job per skill (reviewed)",
+      "pass": true,
+      "detail": "One job: producing a cohesive, checked visual asset set (brief, manifest, QA, preview, provenance). Engine import and UI layout go to sibling skills."
+    },
+    {
+      "criterion": "bilingual",
+      "name": "English SKILL.md from upstream",
+      "pass": true
+    },
+    {
+      "criterion": "bilingual",
+      "name": "Chinese guide written",
+      "pass": true,
+      "detail": "1117 chars"
+    }
+  ]
+}

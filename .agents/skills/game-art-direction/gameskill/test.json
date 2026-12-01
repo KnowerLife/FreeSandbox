@@ -1,0 +1,45 @@
+{
+  "engine": "agent skill (design docs), no engine",
+  "env": [
+    "Python 3.13 (no third-party packages; Pillow only for the screenshot)",
+    "no agent run: the checks cover the skill's rules as code on our own fixtures"
+  ],
+  "runs": [
+    {
+      "name": "rules as code",
+      "cwd": "examples",
+      "cmd": [
+        "python3",
+        "tests/run_rules.py"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "python3",
+      "tests/card.py",
+      "novel-to-game art direction rules",
+      "../screenshot.png",
+      "--",
+      "python3",
+      "tests/run_rules.py"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "What should the game look like? Set the art direction from GAME_DESIGN.",
+      "Define the visual style and a recognizable visual identity for this game.",
+      "Turn GAME_DESIGN into ART_DIRECTION with functional visual and audio feedback."
+    ],
+    "negative": [
+      "Write the pygame main loop with event, update and draw.",
+      "Design the sound effects and music layers for the game."
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: turn GAME_DESIGN into design/ART_DIRECTION.md, handing world grammar to novel-to-game-world-design, the art bible to ccgs-art-bible, and asset production to create-game-assets."
+  }
+}

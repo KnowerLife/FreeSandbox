@@ -1,0 +1,28 @@
+PASS cache tag derived from sw.js — tag=147g (cubecraft-shell-v147[a-z])
+PASS mob definition inventory — defs=16, new=13, bosses=2, resident=1, legacy=3
+PASS all required v147 mob types present — required=15, found=15, missing=none
+PASS new def field/biology completeness — defs=16, fields=13, bodyParts=114, bad=none
+PASS boss phases deep_guardian — phases=3, at=1/0.66/0.33, telegraph=800..1000ms
+PASS boss phases ruin_king — phases=2, at=1/0.5, telegraph=700..900ms
+PASS hostile FSM alert→chase→attack — path=alert>chase>attack, attackIntent=true, cooldown=1.2s
+PASS passive FSM flees when damaged — state=flee, vx=-2.40, hurtTimer=2.9s
+PASS FSM determinism and valid aiState values — snapshots=4, identical=true, states=alert,chase,attack,flee,idle, invalid=0
+PASS damageMob reduces hp and reports death — hp=14->10->0, died=false/true, alive=false
+PASS boss phase advance deep_guardian — phase=1->2->3, phaseCount=3, changes=2
+PASS boss phase advance ruin_king — phase=1->1->2, phaseCount=2, changes=1
+PASS boss telegraph resolves deep_guardian — declared=800ms, attackAt=900ms, window=600..1000ms
+PASS boss telegraph resolves ruin_king — declared=700ms, attackAt=800ms, window=600..1000ms
+PASS bossDrops deep_guardian — items=4, ids=diamond:2,gold_ore:2,enchant_dust:2,diamond_armor:1, identical=true
+PASS bossDrops ruin_king — items=3, ids=diamond:2,diamond_sword:2,enchant_dust:2, identical=true
+PASS canSpawnMob rejects solid/water/band/time — baseline=true, solid=false, water=false, wrongBand=false, wrongTime=false
+PASS canSpawnMob settlement interior gating — rabbit=false, resident=true, ruin_king=true
+PASS chooseMobSpawn is deterministic — seed=1337, choice=wolf, identical=true
+PASS spawnPlan deterministic and within bounds — len=8, cap64=64, known=5, plan=rabbit,wolf,horse,chicken,wolf,horse,horse,chicken
+PASS game.js imports mob AI and boss phase steppers — imports=2/2 (stepMobAI,stepBossPhase)
+PASS game.js applies damagePlayer on mob attack — mobAttackCalls=1, args=attackDamage, `${def.id}_mob_attack`
+PASS game.js grants XP on mob kill — mobKillCalls=1, allCalls=2
+PASS game.js entity packet/remote mob AI fields — makeEntityPacket=false, applyRemoteEntity.mobType=true, applyRemoteEntity.aiState=true
+PASS AuthoritativeServer emits mob/boss fields in packets — fields=4/4 present=mobType,aiState,bossPhase,hp
+PASS AuthoritativeServer exposes /metrics mob counters — route=true, counters=4/4 present=activeMobs,bosses,residents,undergroundSections
+Wrote /Users/gladyshev/Downloads/CubeCraftWorld/artifacts/mob-ai-147g.json
+PASS 26/26 — pending=0

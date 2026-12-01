@@ -1,0 +1,44 @@
+[
+  {
+    "file": "SKILL.md",
+    "find": "Its `AGENTS.md` is the full guide.\nRead it before you design anything:\nhttps://raw.githubusercontent.com/abouchedidxcode/open-source-hands/main/AGENTS.md\n",
+    "replace": "Its `AGENTS.md` is the full guide.\nRead it before you design anything (GameSkill bundles it next to this file):\n`upstream-support/AGENTS.md`\n\nBelow, `$SKILL` is this skill's folder (for example `.claude/skills/hand-gestures`). Everything the steps copy\nships inside it under `upstream-support/`, so nothing is fetched from GitHub or Google.\n",
+    "why": "Read the bundled AGENTS.md instead of fetching it from raw.githubusercontent.com"
+  },
+  {
+    "file": "SKILL.md",
+    "find": "npx degit abouchedidxcode/open-source-hands/templates/game my-game\ncd my-game && npm install && npm run dev\n",
+    "replace": "cp -R \"$SKILL/upstream-support/templates/game\" my-game\nmkdir -p my-game/public/models\ncp \"$SKILL/upstream-support/public/models/hand_landmarker.task\" my-game/public/models/\ncd my-game && npm install && npm run dev\n",
+    "why": "Copy the bundled starter game and Google's hand model instead of npx degit from GitHub; with the model in place scripts/assets.mjs skips its download"
+  },
+  {
+    "file": "SKILL.md",
+    "find": "Then follow the playbook:\nhttps://raw.githubusercontent.com/abouchedidxcode/open-source-hands/main/docs/MAKING-A-GAME.md\n",
+    "replace": "Then follow the playbook, bundled as `upstream-support/docs/MAKING-A-GAME.md`.\n",
+    "why": "Point at the bundled playbook instead of raw.githubusercontent.com"
+  },
+  {
+    "file": "SKILL.md",
+    "find": "   npx degit abouchedidxcode/open-source-hands/src/kit src/hand-gesture-kit\n   npm install @mediapipe/tasks-vision@1.1.0\n   mkdir -p public/models public/wasm\n   curl -L -o public/models/hand_landmarker.task https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task\n",
+    "replace": "   cp -R \"$SKILL/upstream-support/src/kit\" src/hand-gesture-kit\n   npm install @mediapipe/tasks-vision@1.1.0\n   mkdir -p public/models public/wasm\n   cp \"$SKILL/upstream-support/public/models/hand_landmarker.task\" public/models/\n",
+    "why": "Copy the bundled kit and model instead of npx degit and a curl download from Google storage"
+  },
+  {
+    "file": "upstream-support/AGENTS.md",
+    "find": "   npx degit abouchedidxcode/open-source-hands/templates/game my-game\n   cd my-game && npm install && npm run dev\n",
+    "replace": "   # GameSkill copy: run from the skill folder's upstream-support/ (the model ships there too)\n   cp -R templates/game my-game && mkdir -p my-game/public/models\n   cp public/models/hand_landmarker.task my-game/public/models/\n   cd my-game && npm install && npm run dev\n",
+    "why": "Same install from the bundled files in AGENTS.md"
+  },
+  {
+    "file": "upstream-support/AGENTS.md",
+    "find": "Copy it with degit; it is self-contained.",
+    "replace": "Copy the folder (GameSkill bundles it); it is self-contained.",
+    "why": "No degit in the GameSkill copy"
+  },
+  {
+    "file": "upstream-support/docs/MAKING-A-GAME.md",
+    "find": "npx degit abouchedidxcode/open-source-hands/templates/game my-game\ncd my-game && npm install && npm run dev\n",
+    "replace": "# GameSkill copy: run from the skill folder's upstream-support/ (the model ships there too)\ncp -R templates/game my-game && mkdir -p my-game/public/models\ncp public/models/hand_landmarker.task my-game/public/models/\ncd my-game && npm install && npm run dev\n",
+    "why": "Same install from the bundled files in the playbook"
+  }
+]

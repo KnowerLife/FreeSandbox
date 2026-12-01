@@ -1,0 +1,53 @@
+{
+  "engine": "Node 20 + Chrome 156 headless (any model writes the game)",
+  "env": [
+    "tools/check-core.mjs: node:zlib only",
+    "puppeteer-core 24 from package-lock.json",
+    "Google Chrome 156 headless"
+  ],
+  "runs": [
+    {
+      "name": "checker core tests (PNG decode with all filters, blank detection, frame diff, key script, verdict)",
+      "cwd": "../original",
+      "format": "tap",
+      "cmd": [
+        "sh",
+        "-c",
+        "npm ci --silent --no-audit --no-fund && node --test --test-reporter=tap test/logic.test.mjs"
+      ]
+    },
+    {
+      "name": "check-game.mjs against good, broken and frozen fixtures in headless Chrome",
+      "cwd": "../original",
+      "format": "tap",
+      "cmd": [
+        "node",
+        "test/browser.test.mjs"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "good fixture after the key presses",
+    "cwd": ".",
+    "file": "screenshot.png",
+    "cmd": [
+      "cp",
+      "../original/shots/check-good.png",
+      "screenshot.png"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "Make me a browser game about a moth collecting lanterns from one sentence",
+      "I want to one-shot a game with GPT, what prompt should I use and how do I check it works",
+      "My AI-generated game breaks more every time I ask for a fix, how should I iterate"
+    ],
+    "negative": [
+      "Tune recoil for my FPS",
+      "Model a low poly building in Blender"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: getting from a one-sentence idea to a small working browser game with any model, and iterating safely (prompt templates, one change per round, creation log, reusable spec) with a headless checker that says PASS or FAIL."
+  }
+}

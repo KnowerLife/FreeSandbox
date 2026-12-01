@@ -1,0 +1,42 @@
+{
+  "engine": "OpenGL 3.3 core (Mesa llvmpipe, EGL) + glslang 16.6.0",
+  "env": [
+    "Python 3.13 venv: moderngl 5, numpy, Pillow (offscreen EGL rendering)",
+    "Mesa llvmpipe OpenGL 4.5 core, shaders compiled as #version 330",
+    "glslangValidator 16.6.0 (Khronos release)"
+  ],
+  "runs": [
+    {
+      "name": "snippets validated and rendered, pixels checked",
+      "cwd": "examples",
+      "cmd": [
+        "bash",
+        "tests/run.sh"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "bash",
+      "-c",
+      "\"${PYTHON:-python3}\" tests/save_sheet.py ../screenshot.png"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "Write a dissolve shader with a glowing edge in GLSL",
+      "My fresnel rim light shader looks wrong, check my coordinate spaces",
+      "Convert this GLSL fragment shader to HLSL"
+    ],
+    "negative": [
+      "Set up ENet multiplayer in Godot",
+      "Write branching NPC dialogue with Ink"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: portable shader fundamentals (pipeline, spaces, UVs) and the common 2D/3D effects in GLSL with HLSL equivalents. Engine shader dialects go to godot-shaders and engine docs, so no split or merge is needed."
+  }
+}

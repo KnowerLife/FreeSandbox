@@ -1,0 +1,31 @@
+{
+  "engine": "Godot 4.7.2",
+  "env": ["Godot 4.7.2-stable (linux x86_64)", "xvfb + OpenGL 3 (gl_compatibility) for the screenshot"],
+  "runs": [
+    {
+      "name": "headless input checks",
+      "cwd": "examples",
+      "cmd": ["{godot}", "--headless", "--path", ".", "--fixed-fps", "60", "-s", "tests/run_tests.gd"]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": ["xvfb-run", "-a", "-s", "-screen 0 1280x720x24", "{godot}", "--path", ".", "--rendering-driver", "opengl3", "--resolution", "640x360", "--fixed-fps", "60", "-s", "tests/screenshot.gd"]
+  },
+  "triggers": {
+    "positive": [
+      "Let players rebind controls and detect conflicts, saved between sessions",
+      "My gamepad stick drifts, add an analog deadzone",
+      "Add input buffering so a jump pressed just before landing still works"
+    ],
+    "negative": [
+      "Bake lighting for my Blender scene",
+      "Write a Godot shader that dissolves a sprite"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: the input layer (actions, deadzones, buffering, rebinding, persistence). Movement physics and save formats are only referenced and live in sibling skills."
+  }
+}

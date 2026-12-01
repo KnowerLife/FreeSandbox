@@ -1,0 +1,4 @@
+PASS game booted for texture inspection
+PASS world atlas matches generated 16x16 pixel icons with nearest filtering - 28 blocks; 0 issues
+PASS atlas row repeats per block inside a greedy quad - samples 87/161/63 128/83/39 68/134/51 128/83/39
+PASS hotbar and inventory swatches use pixel icons, not flat colours/gradients - 79/79 pixel swatches (28 in hotbar), 0 gradients

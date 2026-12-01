@@ -1,0 +1,216 @@
+{
+  "slug": "level-design-encounters",
+  "skill": "level-design-encounters",
+  "upstream": "poorvith-mp/skills-gamedev@d661d370a67c4532034e3d1d87c4aec237077f34",
+  "upstreamSha": "d661d370a67c4532034e3d1d87c4aec237077f34",
+  "patches": {
+    "count": 1,
+    "sha256": "9733db38f98845928f1a6392b616442bdbc8034f722779374f836f6beabd7c3e"
+  },
+  "date": "2026-10-30",
+  "engine": "agent skill (design docs), no engine",
+  "env": [
+    "Node v22.23.4",
+    "Python 3.13 (no third-party packages; Pillow only for the screenshot)",
+    "no agent run: the checks cover the skill's rules as code on our own fixtures"
+  ],
+  "trigger": "static",
+  "passed": 36,
+  "total": 36,
+  "commands": [
+    "(cd examples && python3 tests/run_rules.py)",
+    "(cd examples && python3 tests/card.py level design: encounter rules ../screenshot.png -- python3 tests/run_rules.py)"
+  ],
+  "checks": [
+    {
+      "criterion": "trigger",
+      "name": "SKILL.md description says when to use it",
+      "pass": true,
+      "detail": "Design layout, pacing, encounter placement and environmental narrative. Use when designing encounter spaces, level layou"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Design the encounter spaces and pacing curve for this level\"",
+      "pass": true,
+      "detail": "rank 1/118, overlap 5"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Lay out a level with encounter placement and a greybox sign-off gate\"",
+      "pass": true,
+      "detail": "rank 2/118, overlap 3"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Design the encounter placement and level layout with fallback positions\"",
+      "pass": true,
+      "detail": "rank 1/118, overlap 5"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Write the GDD for this game\"",
+      "pass": true,
+      "detail": "rank 14/118, overlap 0"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Balance the damage numbers of these weapons\"",
+      "pass": true,
+      "detail": "rank 5/118, overlap 0"
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: sections_required",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: sections_missing_detected",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: encounter_fields_required",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: combat_needs_fallback",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: combat_min_two_approaches",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: combat_min_read_time",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: non_combat_exempt",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: greybox_gate_blocks_art",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: greybox_gate_allows_signed",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: pacing_within_20pct",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: pacing_drift_rejected",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: pacing_boundary_ok",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: pacing_missing_timing",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: observed_two_approaches",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: observed_one_rejected",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: critical_path_reachable",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: dead_end_unmarked_rejected",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: unreachable_node_rejected",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: edge_to_unknown_rejected",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: good_plan_ok",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: bad_fallback_plan_rejected",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: bad_art_plan_rejected",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: bad_pacing_plan_rejected",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: bad_dead_end_plan_rejected",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "output",
+      "name": "screenshot screenshot.png rendered",
+      "pass": true
+    },
+    {
+      "criterion": "output",
+      "name": "self-check list has at least 3 items",
+      "pass": true,
+      "detail": "5 items"
+    },
+    {
+      "criterion": "single",
+      "name": "one job per skill (reviewed)",
+      "pass": true,
+      "detail": "One job: produce the encounter plan and pacing check, then hand layout craft to `level-design`, team level work to `ccgs-team-level`, and document writing to `game-design-gdd`."
+    },
+    {
+      "criterion": "bilingual",
+      "name": "English SKILL.md from upstream",
+      "pass": true
+    },
+    {
+      "criterion": "bilingual",
+      "name": "Chinese guide written",
+      "pass": true,
+      "detail": "1254 chars"
+    }
+  ]
+}

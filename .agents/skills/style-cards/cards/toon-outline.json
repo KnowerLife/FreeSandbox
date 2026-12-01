@@ -1,0 +1,17 @@
+{
+  "id": "toon-outline",
+  "name": "Toon shaded with outlines",
+  "kind": "mesh",
+  "use_for": "Characters and props for a cel-shaded 3D game",
+  "limits": {
+    "max_tris": 8000,
+    "shading": "any",
+    "max_materials": 4,
+    "textures": 1
+  },
+  "prompt": "Stylised 3D for cel shading: at most 8,000 triangles, 4 materials, one small colour texture at most. Shapes read from their silhouette; outlines come from the shader, not the mesh.",
+  "avoid": [
+    "realistic textures",
+    "fine surface detail the 2-tone shading cannot show"
+  ]
+}

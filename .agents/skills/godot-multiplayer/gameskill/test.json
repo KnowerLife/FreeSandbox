@@ -1,0 +1,50 @@
+{
+  "engine": "Godot 4.7.2",
+  "env": [
+    "Godot 4.7.2-stable (linux x86_64), headless server + 4 headless clients over real ENet on 127.0.0.1",
+    "Python 3 test harness (tests/run_net.py)",
+    "xvfb + OpenGL 3 (gl_compatibility) for the screenshot client"
+  ],
+  "runs": [
+    {
+      "name": "ENet loopback: auth, spawn, authority, RPC validation, sync, despawn",
+      "cwd": "examples",
+      "cmd": [
+        "env",
+        "GODOT={godot}",
+        "python3",
+        "tests/run_net.py"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "xvfb-run",
+      "-a",
+      "-s",
+      "-screen 0 1280x720x24",
+      "env",
+      "GODOT={godot}",
+      "python3",
+      "tests/run_net.py",
+      "../screenshot.png"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "Add online multiplayer to my Godot 4 game with an ENet server and clients",
+      "How do I use @rpc and rpc_id in Godot so only the server can award points",
+      "Sync player positions with MultiplayerSynchronizer and spawn players with MultiplayerSpawner"
+    ],
+    "negative": [
+      "Export my Godot game to the web",
+      "Write a dialogue tree with branching choices"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: Godot high-level multiplayer (ENet peers, @rpc, authority, spawner/synchronizer). Lobby UI, matchmaking services and save data are left to other skills, so no split or merge is needed."
+  }
+}

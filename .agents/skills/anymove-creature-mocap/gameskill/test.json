@@ -1,0 +1,36 @@
+{
+  "engine": "Blender 5.2.3",
+  "env": [
+    "Python 3.11 venv with the CPU build of torch 2.11.0 and numpy 2.4.6 (set AM_PY to its python); no NVIDIA GPU",
+    "Blender 5.2.3 (set BLENDER); Pillow from the system Python for the page image",
+    "No fal key, no downloads: the release's Tripo meshes, MiniMax clips, trained readers and LoRA are not used",
+    "Not run: rigging a new mesh, filming, training a reader, reading a clip, the LoRA (they need CUDA or fal)"
+  ],
+  "runs": [
+    {
+      "name": "hands-on: CPU fit of the bundled dragon roar, the repo's apply_motion.py on a stand-in rig, GLB checks",
+      "cwd": "examples",
+      "cmd": ["sh", "-c", "python3 tests/run_anymove_hands_on.py"]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": ["sh", "-c", "python3 tests/run_anymove_hands_on.py"]
+  },
+  "triggers": {
+    "positive": [
+      "Animate my dragon creature from an AI video and export the animation as a GLB",
+      "Motion capture a non-human monster from one generated clip onto its rig",
+      "Train a joint reader for my spider creature so I can capture its moves"
+    ],
+    "negative": [
+      "Slice this sprite sheet into transparent frames",
+      "Write a Steam launch checklist for release day"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job split into steps: creature motion capture from an AI video. The router hands each step (rig, film, reader, capture, LoRA) to its own skill."
+  }
+}

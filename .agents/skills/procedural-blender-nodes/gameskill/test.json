@@ -1,0 +1,49 @@
+{
+  "engine": "Blender 5.2.3 LTS",
+  "env": [
+    "Blender 5.2.3 LTS (linux x64), background mode",
+    "Python 3.13 test driver, no third-party packages",
+    "ffmpeg for video.py assemble"
+  ],
+  "runs": [
+    {
+      "name": "skill scripts on our scene",
+      "cwd": "examples",
+      "cmd": [
+        "env",
+        "BLENDER={blender}",
+        "python3",
+        "tests/run_tests.py"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "{blender}",
+      "-b",
+      "--factory-startup",
+      "-P",
+      "tests/screenshot.py",
+      "--",
+      "out",
+      "../screenshot.png"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "Build a Geometry Nodes generator in Blender from a bpy script",
+      "Make a procedural asset with node-based materials and artist controls",
+      "Recreate this reference clip as an editable Blender node system"
+    ],
+    "negative": [
+      "Model a low-poly chair by hand in Blender edit mode",
+      "Make a pixel art sprite sheet for a platformer"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: build and validate the Blender node system, handing plain mesh modelling to blender-core and export setup to blender-export-pipelines."
+  }
+}

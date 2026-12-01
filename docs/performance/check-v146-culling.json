@@ -1,0 +1,58 @@
+{
+  "label": "v146-culling",
+  "url": "http://127.0.0.1:4173/index.html?autostart=1&seed=1337",
+  "cpuRate": 4,
+  "frames": 240,
+  "errors": [],
+  "checks": [
+    {
+      "ok": true,
+      "name": "game booted with spawn chunks and idle mesh queue",
+      "detail": "chunks=10",
+      "fix": ""
+    },
+    {
+      "ok": true,
+      "name": "collected enough measured frames",
+      "detail": "228/240",
+      "fix": "increase warmup or reduce scenario frame count"
+    },
+    {
+      "ok": false,
+      "name": "p95 frame time <= 33.3 ms",
+      "detail": "83.4 ms",
+      "fix": "reduce section count/draw calls; verify culling is active under throttle"
+    },
+    {
+      "ok": false,
+      "name": "median frame time <= 25 ms",
+      "detail": "33.3 ms",
+      "fix": "profile hot loop; reduce per-frame work"
+    },
+    {
+      "ok": true,
+      "name": "no JS errors",
+      "detail": "",
+      "fix": "fix runtime errors before claiming a perf pass"
+    }
+  ],
+  "summary": {
+    "samples": 228,
+    "p50Ms": 33.3,
+    "p95Ms": 83.4,
+    "maxMs": 200,
+    "fpsFromP50": 30,
+    "fpsFromP95": 12,
+    "drawCalls": 100.6,
+    "triangles": 4098,
+    "visibleSections": 18.2,
+    "totalSections": 97.9,
+    "cull": {
+      "frustum": 51,
+      "distance": 4,
+      "visible": 28
+    },
+    "perfAvailable": true,
+    "oldGateSkips": 91
+  }
+}

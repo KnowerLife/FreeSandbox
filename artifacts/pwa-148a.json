@@ -1,0 +1,50 @@
+{
+  "url": "http://localhost:4173/index.html?autostart=1&seed=1337",
+  "results": [
+    {
+      "ok": true,
+      "name": "service worker controls the page",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "controlled page finished booting",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "active service worker is /sw.js",
+      "detail": "http://localhost:4173/sw.js"
+    },
+    {
+      "ok": true,
+      "name": "only cubecraft-shell-v148a remains",
+      "detail": "cubecraft-shell-v148a"
+    },
+    {
+      "ok": true,
+      "name": "cache is fully versioned for v148a",
+      "detail": "99 entries, 97 versioned"
+    },
+    {
+      "ok": true,
+      "name": "index, game module and vendored Three.js are precached",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "i18n modules, locale catalogs and localized manifests are precached",
+      "detail": "i18n=true locales=true manifests=true"
+    },
+    {
+      "ok": true,
+      "name": "manifest link follows the active locale",
+      "detail": "{\"lang\":\"ru\",\"href\":\"./manifest.ru.webmanifest\"}"
+    },
+    {
+      "ok": true,
+      "name": "localized PWA manifests are installable",
+      "detail": "[{\"code\":\"en\",\"status\":200,\"name\":\"CubeCraft World\",\"lang\":\"en\",\"start\":\"./index.html\",\"display\":\"standalone\"},{\"code\":\"ru\",\"status\":200,\"name\":\"CubeCraft World — песочница\",\"lang\":\"ru\",\"start\":\"./index.html\",\"display\":\"standalone\"}]"
+    }
+  ]
+}

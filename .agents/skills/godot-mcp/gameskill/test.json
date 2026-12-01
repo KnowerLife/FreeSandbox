@@ -1,0 +1,36 @@
+{
+  "engine": "Godot 4.7.2 (headless tools, run_project under xvfb) + Node 22, bundled godot-mcp 0.1.1",
+  "env": [
+    "Godot 4.7.2 stable (linux x64); run_project and the screenshot under xvfb-run with software OpenGL (Compatibility renderer)",
+    "Node 18+ runs server/godot-mcp.mjs; no npm install, nothing downloaded",
+    "MCP spoken over stdio (newline-delimited JSON-RPC) by test/client.mjs, as an agent's client does"
+  ],
+  "runs": [
+    {
+      "name": "bundled godot-mcp over MCP stdio on Firefly Jar: handshake, 14 tools, scene edits, sprite, MeshLibrary, UIDs, run + debug output + stop, path checks",
+      "cwd": "../original",
+      "format": "tap",
+      "cmd": ["env", "GODOT={godot}", "xvfb-run", "-a", "node", "--test", "--test-reporter=tap", "test/mcp.test.mjs"]
+    }
+  ],
+  "screenshot": {
+    "name": "an agent session over MCP: the scene it built and the debug lines it read",
+    "cwd": ".",
+    "file": "screenshot.png",
+    "cmd": ["cp", "../original/shots/sheet.png", "screenshot.png"]
+  },
+  "triggers": {
+    "positive": [
+      "Connect my coding agent to Godot over MCP so it can run the game and read the errors",
+      "Set up the Godot MCP server for Claude Code without npx",
+      "Run my Godot project through MCP, read the debug output and fix the first error"
+    ],
+    "negative": [
+      "Write a water shader for my Godot 2D game",
+      "Balance the loot drop rates in my roguelike"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: connect an agent to Godot 4 through the bundled godot-mcp server (register it, then run/read/stop the game and make simple scene edits over MCP), with the gotchas we measured. GDScript testing frameworks stay in godot-gdscript-headless-testing; a larger live-editor tool set is Godot AI (link only)."
+  }
+}

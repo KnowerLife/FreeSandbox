@@ -1,0 +1,37 @@
+{
+  "id": "pixel-32",
+  "name": "Pixel art, 32 px, 16-colour palette",
+  "kind": "image",
+  "use_for": "Characters, props and tiles for a 2D game that reads well at 3x-6x zoom",
+  "limits": {
+    "canvas_multiple": 32,
+    "max_colours": 16,
+    "palette": [
+      "#1b1a24",
+      "#3a2f4a",
+      "#6b3d4f",
+      "#a8504a",
+      "#d98a52",
+      "#f2c879",
+      "#f4ecd6",
+      "#9cc77a",
+      "#4f9a5e",
+      "#2f6656",
+      "#2b4766",
+      "#3f78a8",
+      "#7fb6d6",
+      "#c4d3dc",
+      "#8a8f9e",
+      "#55586b"
+    ],
+    "alpha": "binary",
+    "coverage": 1.0
+  },
+  "prompt": "Pixel art on a 32x32 canvas. Only the 16 colours of the card palette, no others. Hard edges: no anti-aliasing, no blur, no gradients, no semi-transparent pixels. Readable silhouette at 1x. Light from the top left.",
+  "avoid": [
+    "anti-aliased edges",
+    "soft shadows or glow",
+    "colours outside the palette",
+    "sub-pixel detail that vanishes at 1x"
+  ]
+}

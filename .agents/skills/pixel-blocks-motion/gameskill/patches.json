@@ -1,0 +1,164 @@
+[
+  {
+    "file": "scripts/pixel.mjs",
+    "find": "  // the hero: 一颗西红柿番茄's pixel tomato, sampled from its 32×32 avatar (one eye, looking right, no limbs)\n  tomato: [\n    '.............GGB.........',\n    '.............GG..........',\n    '.............GK..........',\n    '........KGGGKGKBBGK......',\n    '......EEEGGBKBKGGKB......',\n    '....ESSKGGGGGKGGGGGE.....',\n    '...ESRSSREGGBBGGEEBSRE...',\n    '..DSRRRRRKBSSRDBBRRRRRE..',\n    '.ESRRRRRRLRRRRRRRRRRORRE.',\n    '.DSRRRRLPPLRRRRRRRRRRRRS.',\n    'ESSRRRRLOPLLLRRRRRRRRRRR.',\n    'DSSRRRRRLRRRRRRRRRRRRRRRS',\n    'ESSSRRRRRRRRRRRRRRRRRRRRS',\n    'DSSSRRRRRRRRRRRRRRRKWPRRS',\n    'DDSSSRRRRRRRRRRRRRRKKKKRL',\n    'EDSSSRRRRRRRRRRRRRRKKKERL',\n    'DDSSSSRRRRRRRRRRRRRRKKRRS',\n    'EDDSSSSRRRRRRRRRRRRRRRERB',\n    '.DDDSSSSRRRRRRRRRRRRRRRK.',\n    '.EDDSSSSSSSRRRRRRRRRRRSE.',\n    '..EDDDSSSSSSSSRRRRRRSSE..',\n    '...EDDDDSSSSSSSSSSSSDE...',\n    '.....EDDDDDDSDSSEDDD.....',\n  ],\n};\n\n/** The tomato keeps its own brand reds and olive leaf: the one exception to the four inks. */\nexport const TOMATO_INKS = {\n  R: hex('#e94117'), L: hex('#e95428'), S: hex('#d43112'), D: hex('#b72816'), E: hex('#9e2710'),\n  G: hex('#554e2f'), B: hex('#533228'), K: hex('#1e1b19'), W: hex('#f1e2d5'), P: hex('#d4af9d'), O: hex('#d69166'),\n};\nexport const HERO = { width: 25, height: 23 };\n\n/** Draw the hero centred on x with its base on footY, raised by lift (hops, the walk bob). */\nexport function drawHero(frame, x, footY, lift = 0) {\n  frame.sprite(SPRITES.tomato, Math.round(x - HERO.width / 2), footY - HERO.height - lift, { inks: TOMATO_INKS });\n}",
+    "replace": "  // the hero: GameSkill's pixel lantern, drawn in the sprite inks (lemon body, gold shading, cyan cap and base)\n  lantern: [\n    '........KKKKK........',\n    '.......K.....K.......',\n    '......KKKKKKKKK......',\n    '.....KCCCCCCCCCK.....',\n    '....KYYYYYYYYYYYK....',\n    '...KYYYYYYYYYYYYYK...',\n    '..KYYWYYYYYYYYYYYYK..',\n    '..KYWWYYYYYYYYYYYYK..',\n    '.KYYWYYYYYYYYYYYYYYK.',\n    '.KYYYYYKKYYYYKKYYYYK.',\n    '.KYYYYYKKYYYYKKYYYYK.',\n    '.KOYYYYYYYYYYYYYYYOK.',\n    '.KOYYYPPYYYYYYPPYYOK.',\n    '.KOYYYYYYYKKYYYYYYOK.',\n    '.KOOYYYYYYYYYYYYYOOK.',\n    '..KOOYYYYYYYYYYYOOK..',\n    '..KOOOYYYYYYYYYOOOK..',\n    '...KOOOOOOOOOOOOOK...',\n    '....KKKKKKKKKKKKK....',\n    '.....KCCCCCCCCCK.....',\n    '......KKKKKKKKK......',\n    '.......K.....K.......',\n    '......KK.....KK......',\n  ],\n};\n\nexport const HERO = { width: 21, height: 23 };\n\n/** Draw the hero centred on x with its base on footY, raised by lift (hops, the walk bob). */\nexport function drawHero(frame, x, footY, lift = 0) {\n  frame.sprite(SPRITES.lantern, Math.round(x - HERO.width / 2), footY - HERO.height - lift);\n}",
+    "why": "The tomato mascot is the author's brand character and not under the MIT licence (THIRD_PARTY.md); replaced with GameSkill's own pixel lantern hero in the standard sprite inks, so TOMATO_INKS is gone and HERO is 21×23."
+  },
+  {
+    "file": "examples/launch-intro.mjs",
+    "find": "new URL(`./${name}.json`, import.meta.url)",
+    "replace": "new URL(`../gameskill/glyphs/${name}.json`, import.meta.url)",
+    "why": "The author's CJK glyph tables were rasterised from Hiragino Sans GB and are not under the MIT licence; the examples now load GameSkill's tables baked from Noto Sans CJK (SIL OFL 1.1) in gameskill/glyphs/."
+  },
+  {
+    "file": "examples/data-story.mjs",
+    "find": "new URL(`./${name}.json`, import.meta.url)",
+    "replace": "new URL(`../gameskill/glyphs/${name}.json`, import.meta.url)",
+    "why": "The author's CJK glyph tables were rasterised from Hiragino Sans GB and are not under the MIT licence; the examples now load GameSkill's tables baked from Noto Sans CJK (SIL OFL 1.1) in gameskill/glyphs/."
+  },
+  {
+    "file": "examples/level-up.mjs",
+    "find": "new URL(`./${name}.json`, import.meta.url)",
+    "replace": "new URL(`../gameskill/glyphs/${name}.json`, import.meta.url)",
+    "why": "The author's CJK glyph tables were rasterised from Hiragino Sans GB and are not under the MIT licence; the examples now load GameSkill's tables baked from Noto Sans CJK (SIL OFL 1.1) in gameskill/glyphs/."
+  },
+  {
+    "file": "examples/launch-intro.mjs",
+    "find": "music: { file: '../assets/chiptune-120bpm.mp3', from: 18.012 }",
+    "replace": "music: { file: '../gameskill/assets/lantern-chiptune-120bpm.mp3', from: 0 }",
+    "why": "The author's chiptune track is not under the MIT licence and is not shipped; the examples now use GameSkill's own synthesised 24 s loop (gameskill/assets, made by gameskill/tools/make-chiptune.mjs), starting on its downbeats."
+  },
+  {
+    "file": "examples/data-story.mjs",
+    "find": "music: { file: '../assets/chiptune-120bpm.mp3', from: 26.012 }",
+    "replace": "music: { file: '../gameskill/assets/lantern-chiptune-120bpm.mp3', from: 8 }",
+    "why": "The author's chiptune track is not under the MIT licence and is not shipped; the examples now use GameSkill's own synthesised 24 s loop (gameskill/assets, made by gameskill/tools/make-chiptune.mjs), starting on its downbeats."
+  },
+  {
+    "file": "examples/level-up.mjs",
+    "find": "music: { file: '../assets/chiptune-120bpm.mp3', from: 44.012 }",
+    "replace": "music: { file: '../gameskill/assets/lantern-chiptune-120bpm.mp3', from: 16 }",
+    "why": "The author's chiptune track is not under the MIT licence and is not shipped; the examples now use GameSkill's own synthesised 24 s loop (gameskill/assets, made by gameskill/tools/make-chiptune.mjs), starting on its downbeats."
+  },
+  {
+    "file": "examples/launch-intro.mjs",
+    "find": "番茄一蹦一蹦地过来",
+    "replace": "灯笼一蹦一蹦地过来",
+    "why": "Comment named the author's tomato mascot, which this copy replaces with GameSkill's lantern hero."
+  },
+  {
+    "file": "examples/data-story.mjs",
+    "find": "番茄跳到最高的柱子上",
+    "replace": "灯笼跳到最高的柱子上",
+    "why": "Comment named the author's tomato mascot, which this copy replaces with GameSkill's lantern hero."
+  },
+  {
+    "file": "examples/launch-intro.mjs",
+    "find": "//   beats 6–11  the tomato collects 10 coins on the eighths, each one fills a bar cell (+10%)",
+    "replace": "//   beats 6–11  the lantern collects 10 coins on the eighths, each one fills a bar cell (+10%)",
+    "why": "Comment named the author's tomato mascot, which this copy replaces with GameSkill's lantern hero."
+  },
+  {
+    "file": "examples/launch-intro.mjs",
+    "find": "//   beat 12     100% → flash, title does a wave, the tomato jumps",
+    "replace": "//   beat 12     100% → flash, title does a wave, the lantern jumps",
+    "why": "Comment named the author's tomato mascot, which this copy replaces with GameSkill's lantern hero."
+  },
+  {
+    "file": "examples/launch-intro.mjs",
+    "find": "//   beats 13–16 开始游戏 blinks, launch date, the tomato hops on beat 14",
+    "replace": "//   beats 13–16 开始游戏 blinks, launch date, the lantern hops on beat 14",
+    "why": "Comment named the author's tomato mascot, which this copy replaces with GameSkill's lantern hero."
+  },
+  {
+    "file": "examples/launch-intro.mjs",
+    "find": "  // the tomato: hop-walks in on the coin grid (it has no legs), stops, jumps on the flash, hops on beat 14",
+    "replace": "  // the lantern: hop-walks in on the coin grid (it has no legs), stops, jumps on the flash, hops on beat 14",
+    "why": "Comment named the author's tomato mascot, which this copy replaces with GameSkill's lantern hero."
+  },
+  {
+    "file": "examples/data-story.mjs",
+    "find": "//   beats 8–10   the tomato hops tower to tower on the eighths",
+    "replace": "//   beats 8–10   the lantern hops tower to tower on the eighths",
+    "why": "Comment named the author's tomato mascot, which this copy replaces with GameSkill's lantern hero."
+  },
+  {
+    "file": "examples/data-story.mjs",
+    "find": "//   beats 12–16  confetti, the tomato bounces on the beat",
+    "replace": "//   beats 12–16  confetti, the lantern bounces on the beat",
+    "why": "Comment named the author's tomato mascot, which this copy replaces with GameSkill's lantern hero."
+  },
+  {
+    "file": "examples/data-story.mjs",
+    "find": "// the tomato: ground → each tower in turn, one hop per eighth from beat 8",
+    "replace": "// the lantern: ground → each tower in turn, one hop per eighth from beat 8",
+    "why": "Comment named the author's tomato mascot, which this copy replaces with GameSkill's lantern hero."
+  },
+  {
+    "file": "examples/level-up.mjs",
+    "find": "//   beats 13–16  点击 ▶ 开始, the tomato hops on beats 14 and 15",
+    "replace": "//   beats 13–16  点击 ▶ 开始, the lantern hops on beats 14 and 15",
+    "why": "Comment named the author's tomato mascot, which this copy replaces with GameSkill's lantern hero."
+  },
+  {
+    "file": "examples/level-up.mjs",
+    "find": "  // the tomato",
+    "replace": "  // the lantern",
+    "why": "Comment named the author's tomato mascot, which this copy replaces with GameSkill's lantern hero."
+  },
+  {
+    "file": "SKILL.md",
+    "find": "| Sprites | hero (the examples use 一颗西红柿番茄's pixel tomato),",
+    "replace": "| Sprites | hero (GameSkill's copy: a pixel lantern in the sprite inks),",
+    "why": "GameSkill's copy replaces the author's tomato mascot (not under MIT, see THIRD_PARTY.md) with its own lantern hero."
+  },
+  {
+    "file": "SKILL.md",
+    "find": "The one exception is a brand character, which keeps its own colours (the tomato's reds and olive leaf, `TOMATO_INKS`). To use your own hero, replace `SPRITES.tomato`, `TOMATO_INKS` and `HERO` in `pixel.mjs`.",
+    "replace": "The one exception is a brand character, which may keep its own colours (pass them as `inks` in `drawHero`). The bundled lantern uses the sprite inks only. To use your own hero, replace `SPRITES.lantern` and `HERO` in `pixel.mjs`.",
+    "why": "Describes the bundled lantern hero instead of the removed tomato and its brand inks."
+  },
+  {
+    "file": "SKILL.md",
+    "find": "| `SPRITES` | `tomato`,",
+    "replace": "| `SPRITES` | `lantern`,",
+    "why": "The tomato sprite is replaced by the lantern."
+  },
+  {
+    "file": "SKILL.md",
+    "find": "- **Music.** The user's track, a generated chiptune",
+    "replace": "- **Music.** The user's track, GameSkill's bundled loop (`gameskill/assets/lantern-chiptune-120bpm.mp3`: 24 s at 120 BPM, downbeats every 2 s, free to use), a generated chiptune",
+    "why": "Points to the bundled royalty-free loop that replaces the author's track."
+  },
+  {
+    "file": "SKILL.md",
+    "find": "python3 scripts/bake-glyphs.py \"解锁新技能\" --size 16 --out examples/cjk-16.json",
+    "replace": "python3 scripts/bake-glyphs.py \"解锁新技能\" --size 16 --out gameskill/glyphs/cjk-16.json",
+    "why": "The examples' glyph tables live in gameskill/glyphs/ in this copy."
+  },
+  {
+    "file": "SKILL.md",
+    "find": "(also `--size 12` for HUD labels, and `--size 16 --index 2` for the bold title face)",
+    "replace": "(also `--size 12` for HUD labels; for the bold title face pass a bold font, e.g. `--font NotoSansCJK-Bold.ttc --index 2`). Hiragino and other system fonts may not allow redistributing baked glyphs; prefer an openly licensed font such as Noto Sans CJK",
+    "why": "The bundled tables are baked from Noto Sans CJK; --index 2 meant Hiragino W6 only on macOS."
+  },
+  {
+    "file": "upstream-support/THIRD_PARTY.md",
+    "find": "The MIT license in [LICENSE](LICENSE) covers the code and the documentation. The items below are\n**not** covered by it.",
+    "replace": "The MIT license in [LICENSE](LICENSE) covers the code and the documentation. The items below are\n**not** covered by it.\n\n**GameSkill’s copy:** none of the items below ships in this ZIP. The tomato sprite is replaced by GameSkill’s pixel lantern, the chiptune by GameSkill’s synthesised loop (`gameskill/assets/`), and the CJK glyph tables by tables baked from Noto Sans CJK, SIL OFL 1.1 (`gameskill/glyphs/`). See CHANGES.md.",
+    "why": "Notes that the listed brand items are left out of GameSkill's ZIP and what replaces them."
+  },
+  {
+    "file": "scripts/bake-glyphs.py",
+    "find": "    font = ImageFont.truetype(font_path, size, index=index)\n",
+    "replace": "    font = ImageFont.truetype(font_path, size, index=index)\n    # GameSkill: centre the ink of a full-height glyph (国) in the size-tall cell. Noto Sans CJK sits\n    # 5 px low at 16 px, so drawing at y=0 cut off the bottom of every glyph; Hiragino is about centred already.\n    top, bottom = font.getbbox('国')[1::2]\n    shift = round(size / 2 - (top + bottom) / 2)\n",
+    "why": "With Noto Sans CJK (the openly licensed font the skill recommends, and the Linux default) the ink sits several pixels below the cell, so baked glyphs lost their bottom rows; the baker now centres a full-height glyph in the cell."
+  },
+  {
+    "file": "scripts/bake-glyphs.py",
+    "find": "        draw.text((0, 0), char, font=font, fill=1)",
+    "replace": "        draw.text((0, shift), char, font=font, fill=1)",
+    "why": "Applies the vertical centring computed above when drawing each glyph."
+  }
+]

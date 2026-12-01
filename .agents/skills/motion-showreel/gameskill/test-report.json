@@ -1,0 +1,162 @@
+{
+  "slug": "motion-showreel",
+  "skill": "motion-showreel",
+  "upstream": "ConardLi/garden-skills@08150e750bdc8c8dc452fb43c8ef5221b71c4308",
+  "upstreamSha": "08150e750bdc8c8dc452fb43c8ef5221b71c4308",
+  "patches": {
+    "count": 8,
+    "sha256": "95a2591f2a37d231385011e27d6cfac2eb2a711b5438bb47d988963b5e72137c"
+  },
+  "date": "2026-11-09",
+  "engine": "Node 22 + Playwright 1.63 driving Chrome 156 headless + ffmpeg 7.1",
+  "env": [
+    "Node v22.23.4",
+    "Playwright 1.63 and Tone.js 15.1.22 from the skill's lockfile (npm ci, registry.npmjs.org), browser download skipped",
+    "Google Chrome 156 headless through CHROME_PATH",
+    "ffmpeg 7.1 and ffprobe from the system"
+  ],
+  "trigger": "static",
+  "passed": 23,
+  "total": 23,
+  "commands": [
+    "(cd examples && node tests/run_tests.mjs)",
+    "(cd examples && node tests/run_tests.mjs ../screenshot.png)"
+  ],
+  "checks": [
+    {
+      "criterion": "trigger",
+      "name": "SKILL.md description says when to use it",
+      "pass": true,
+      "detail": "用代码制作图形、文字或界面动画视频，输出 MP4 和可编辑源码，最长 20 分钟。适用于动效作品集、产品片、UI 动效、动态排版、Logo 片头、生成艺术与讲解视频；支持独立选择 BGM/音效来源、用户口播，以及用用户提供的口播稿通过 TT"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Make a 6-second animated logo sting for my indie game with music, as an MP4\"",
+      "pass": true,
+      "detail": "rank 1/129, overlap 5"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Create a motion-graphics feature explainer video for my game's store page with code\"",
+      "pass": true,
+      "detail": "rank 1/129, overlap 6"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Animate my game's title card and UI for a trailer insert, 1920x1080 30 fps\"",
+      "pass": true,
+      "detail": "rank 2/129, overlap 2"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Record gameplay footage of my browser game into a Steam trailer\"",
+      "pass": true,
+      "detail": "rank 5/129, overlap 1"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Fix the jump physics in my platformer\"",
+      "pass": true,
+      "detail": "rank 21/129, overlap 0"
+    },
+    {
+      "criterion": "runs",
+      "name": "lockfile on the public registry and npm ci, check-env, the author's 105 tool tests, scaffold + our Lantern Moth title sting built with build.sh (determinism, render, text check, QA), MP4 spec, sound, flare, wrong spec FAILs: the lockfile resolves every package from registry.npmjs.org",
+      "pass": true,
+      "detail": "registry.npmjs.org"
+    },
+    {
+      "criterion": "runs",
+      "name": "lockfile on the public registry and npm ci, check-env, the author's 105 tool tests, scaffold + our Lantern Moth title sting built with build.sh (determinism, render, text check, QA), MP4 spec, sound, flare, wrong spec FAILs: npm ci installs Playwright and Tone.js from the lockfile",
+      "pass": true,
+      "detail": "added 7 packages in 794ms"
+    },
+    {
+      "criterion": "runs",
+      "name": "lockfile on the public registry and npm ci, check-env, the author's 105 tool tests, scaffold + our Lantern Moth title sting built with build.sh (determinism, render, text check, QA), MP4 spec, sound, flare, wrong spec FAILs: check-env.mjs finds Node, ffmpeg, Playwright and a browser",
+      "pass": true,
+      "detail": "ready | [note] WebGL runs in software (ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL 4.5)): shader/3D renders will be slow."
+    },
+    {
+      "criterion": "runs",
+      "name": "lockfile on the public registry and npm ci, check-env, the author's 105 tool tests, scaffold + our Lantern Moth title sting built with build.sh (determinism, render, text check, QA), MP4 spec, sound, flare, wrong spec FAILs: the skill's own tool tests pass",
+      "pass": true,
+      "detail": "105 passed, 0 failed"
+    },
+    {
+      "criterion": "runs",
+      "name": "lockfile on the public registry and npm ci, check-env, the author's 105 tool tests, scaffold + our Lantern Moth title sting built with build.sh (determinism, render, text check, QA), MP4 spec, sound, flare, wrong spec FAILs: scaffold.sh creates a project (render(t) page, timeline, synth score, build.sh)",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "lockfile on the public registry and npm ci, check-env, the author's 105 tool tests, scaffold + our Lantern Moth title sting built with build.sh (determinism, render, text check, QA), MP4 spec, sound, flare, wrong spec FAILs: build.sh passes",
+      "pass": true,
+      "detail": "determinism, render, text check and technical QA of our Lantern Moth title sting:  | All technical checks passed. Now review the images against references/review.md. | [note] WebGL runs in software (ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL 4.5)): shader/3D renders will be slow."
+    },
+    {
+      "criterion": "runs",
+      "name": "lockfile on the public registry and npm ci, check-env, the author's 105 tool tests, scaffold + our Lantern Moth title sting built with build.sh (determinism, render, text check, QA), MP4 spec, sound, flare, wrong spec FAILs: the determinism check ran and nothing failed",
+      "pass": true,
+      "detail": "9 check lines"
+    },
+    {
+      "criterion": "runs",
+      "name": "lockfile on the public registry and npm ci, check-env, the author's 105 tool tests, scaffold + our Lantern Moth title sting built with build.sh (determinism, render, text check, QA), MP4 spec, sound, flare, wrong spec FAILs: out/final.mp4 is 1920x1080, 30 fps, 6 s, with an audio track",
+      "pass": true,
+      "detail": "1920x1080 30/1 6.00 s, audio aac"
+    },
+    {
+      "criterion": "runs",
+      "name": "lockfile on the public registry and npm ci, check-env, the author's 105 tool tests, scaffold + our Lantern Moth title sting built with build.sh (determinism, render, text check, QA), MP4 spec, sound, flare, wrong spec FAILs: the score is not silent",
+      "pass": true,
+      "detail": "mean volume -15.4 dB"
+    },
+    {
+      "criterion": "runs",
+      "name": "lockfile on the public registry and npm ci, check-env, the author's 105 tool tests, scaffold + our Lantern Moth title sting built with build.sh (determinism, render, text check, QA), MP4 spec, sound, flare, wrong spec FAILs: the lantern flares on the hit at 3 s and the end is not black",
+      "pass": true,
+      "detail": "mean luma 28.3503 -> 52.862, end 36.0621"
+    },
+    {
+      "criterion": "runs",
+      "name": "lockfile on the public registry and npm ci, check-env, the author's 105 tool tests, scaffold + our Lantern Moth title sting built with build.sh (determinism, render, text check, QA), MP4 spec, sound, flare, wrong spec FAILs: inspect.mjs qa FAILS a file against the wrong length, fps and audio expectation",
+      "pass": true,
+      "detail": "4 FAIL lines"
+    },
+    {
+      "criterion": "runs",
+      "name": "lockfile on the public registry and npm ci, check-env, the author's 105 tool tests, scaffold + our Lantern Moth title sting built with build.sh (determinism, render, text check, QA), MP4 spec, sound, flare, wrong spec FAILs: exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "output",
+      "name": "screenshot screenshot.png rendered",
+      "pass": true
+    },
+    {
+      "criterion": "output",
+      "name": "self-check list has at least 3 items",
+      "pass": true,
+      "detail": "5 items"
+    },
+    {
+      "criterion": "single",
+      "name": "one job per skill (reviewed)",
+      "pass": true,
+      "detail": "One job: code-rendered motion-graphics video (render(t) pages to MP4 with a timeline-synced score and technical acceptance). Gameplay-capture trailers and Steam rules stay with game-trailer-from-code; in-engine cutscenes with cutscene-script."
+    },
+    {
+      "criterion": "bilingual",
+      "name": "English SKILL.md from upstream",
+      "pass": true
+    },
+    {
+      "criterion": "bilingual",
+      "name": "Chinese guide written",
+      "pass": true,
+      "detail": "1298 chars"
+    }
+  ]
+}

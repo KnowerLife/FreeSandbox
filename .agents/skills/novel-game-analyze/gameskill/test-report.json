@@ -1,0 +1,202 @@
+{
+  "slug": "novel-to-game-analyze",
+  "skill": "novel-game-analyze",
+  "upstream": "zenstory-ai/novel-to-game@9dddcd2dfdf02d46da23b1050aa7e45dfac3fae9",
+  "upstreamSha": "9dddcd2dfdf02d46da23b1050aa7e45dfac3fae9",
+  "date": "2026-10-30",
+  "engine": "agent skill (design docs), no engine",
+  "env": [
+    "Node v22.23.4",
+    "Python 3.13 (no third-party packages; Pillow only for the screenshot)",
+    "no agent run: the checks cover the skill's rules as code on our own fixtures"
+  ],
+  "trigger": "static",
+  "passed": 34,
+  "total": 34,
+  "commands": [
+    "(cd examples && python3 tests/run_rules.py)",
+    "(cd examples && python3 tests/card.py novel-to-game analyze: bible rules ../screenshot.png -- python3 tests/run_rules.py)"
+  ],
+  "checks": [
+    {
+      "criterion": "trigger",
+      "name": "SKILL.md description says when to use it",
+      "pass": true,
+      "detail": "\"Deconstruct a novel for game adaptation. Compress a raw novel, deconstruction library, or writing project into a SOURCE"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Analyze this novel for game adaptation and build a SOURCE_BIBLE with cited evidence\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 7"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Deconstruct this book into world rules, player verbs, and spaces without picking a genre\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 9"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Extract game systems from this novel and mark design gaps\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 3"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Write the GAME_DESIGN doc and scene_id structure for this game\"",
+      "pass": true,
+      "detail": "rank 41/117, overlap 0"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Brainstorm a new game concept from scratch with no source novel\"",
+      "pass": true,
+      "detail": "rank 5/117, overlap 2"
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: required_sections_present",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: missing_section_rejected",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: boundary_header_exact",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: boundary_label_only_four",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: fact_table_header_exact",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: roster_required_for_rank",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: roster_missing_rejected",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: coverage_header_counts",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: coverage_success_le_total",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: downstream_invention_rejected",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: good_bible_passes",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: coverage_gate_full_pass",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: coverage_gate_partial_block",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: concept_gate_blocks_partial",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: concept_gate_scope_limited_ok",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: design_gap_phrase",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: inference_must_be_tagged",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: assertion_not_world_fact",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: conflict_marked_conflicted",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: evidence_required",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: one_off_not_core_loop",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: identity_action_resistance",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "output",
+      "name": "screenshot screenshot.png rendered",
+      "pass": true
+    },
+    {
+      "criterion": "output",
+      "name": "self-check list has at least 3 items",
+      "pass": true,
+      "detail": "5 items"
+    },
+    {
+      "criterion": "single",
+      "name": "one job per skill (reviewed)",
+      "pass": true,
+      "detail": "One job: turn a novel into an evidence-cited SOURCE_BIBLE of facts, and hand concept selection and design to sibling skills."
+    },
+    {
+      "criterion": "bilingual",
+      "name": "English SKILL.md from upstream",
+      "pass": true
+    },
+    {
+      "criterion": "bilingual",
+      "name": "Chinese guide written",
+      "pass": true,
+      "detail": "1188 chars"
+    }
+  ]
+}

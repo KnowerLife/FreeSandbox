@@ -1,0 +1,172 @@
+{
+  "slug": "audio-design",
+  "skill": "audio-design",
+  "upstream": "gamedev-skills/awesome-gamedev-agent-skills@184b72be02884f782a0058f2eeae2ce4277453e4",
+  "upstreamSha": "184b72be02884f782a0058f2eeae2ce4277453e4",
+  "date": "2026-10-28",
+  "engine": "Godot 4.7.2",
+  "env": [
+    "Node v20.19.2",
+    "Godot 4.7.2-stable (linux x86_64), dummy audio driver (mixes, so bus peak meters are real)",
+    "xvfb + OpenGL 3 (gl_compatibility) for the screenshot"
+  ],
+  "trigger": "static",
+  "passed": 28,
+  "total": 28,
+  "commands": [
+    "(cd examples && {godot} --headless --path . -s tests/run_tests.gd)",
+    "(cd examples && xvfb-run -a -s -screen 0 1280x720x24 {godot} --path . --rendering-driver opengl3 --resolution 640x360 -s tests/screenshot.gd)"
+  ],
+  "checks": [
+    {
+      "criterion": "trigger",
+      "name": "SKILL.md description says when to use it",
+      "pass": true,
+      "detail": "Implement game audio practice — bus/mixer architecture and gain in decibels, ducking (sidechain), adaptive/dynamic music"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Duck the music under dialogue with a sidechain\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 3"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Plan the audio bus mix and a volume slider for music and SFX\"",
+      "pass": true,
+      "detail": "rank 2/117, overlap 5"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Add SFX variation so repeated footsteps don't sound identical\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 2"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Generate a solvable sliding puzzle\"",
+      "pass": true,
+      "detail": "rank 8/117, overlap 0"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Add squash and stretch to the player\"",
+      "pass": true,
+      "detail": "rank 12/117, overlap 0"
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: Music routes through MusicDuck to Master",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: slider 0 mutes the bus (true silence)",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: slider 0.5 is gain 0.25, about -12 dB, and unmuted",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: slider 1 is 0 dB",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: slider value used as dB makes 0.5 LOUDER than full (the pitfall)",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: music dips at least 6 dB while the voice plays",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: music recovers within 1 dB after the voice stops",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: attack_us range is 20..2000 microseconds, as the skill says",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: duck bus goes to -12 dB",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: player's Music setting is unchanged by ducking",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: duck bus returns to 0 dB",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: randomizer holds 3 takes with +/-1 semitone and +/-2 dB",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: footsteps can overlap (max_polyphony 4)",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: overlapping footsteps keep playing on one player",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: time to next beat is within one beat (0.5 s at 120 BPM)",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: beat counter advances with the music",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "output",
+      "name": "screenshot screenshot.png rendered",
+      "pass": true
+    },
+    {
+      "criterion": "output",
+      "name": "self-check list has at least 3 items",
+      "pass": true,
+      "detail": "5 items"
+    },
+    {
+      "criterion": "single",
+      "name": "one job per skill (reviewed)",
+      "pass": true,
+      "detail": "One job: game audio mixing (bus routing, slider-to-gain, ducking, variation, beat sync, adaptive music). Engine APIs are deferred to godot-audio and unity-audio."
+    },
+    {
+      "criterion": "bilingual",
+      "name": "English SKILL.md from upstream",
+      "pass": true
+    },
+    {
+      "criterion": "bilingual",
+      "name": "Chinese guide written",
+      "pass": true,
+      "detail": "845 chars"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "engine": "Blender 5.2.3 LTS",
+  "env": [
+    "Blender 5.2.3 LTS (linux x64), background mode, --factory-startup",
+    "Python 3 test driver, stdlib only",
+    "Workbench renderer for the screenshot"
+  ],
+  "runs": [
+    {
+      "name": "mesh_stats.py and make_lods.py run as shipped",
+      "cwd": "examples",
+      "cmd": [
+        "env",
+        "BLENDER={blender}",
+        "python3",
+        "tests/run_tests.py"
+      ]
+    },
+    {
+      "name": "AI-style dense mesh: 1.3M-triangle generated rock to a 20k budget, and the triangle-soup failure",
+      "cwd": "examples",
+      "cmd": [
+        "env",
+        "BLENDER={blender}",
+        "python3",
+        "tests/dense_to_budget.py"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "env",
+      "BLENDER={blender}",
+      "bash",
+      "tests/run_all_and_shot.sh",
+      "../screenshot.png"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "My Blender prop is too heavy for mobile, check it against a triangle budget",
+      "Generate LOD1 to LOD3 for this mesh in Blender before export",
+      "How many draw calls and how much texture memory will this asset cost",
+      "This AI-generated asset is too heavy, decimate it to a 20k triangle budget before export"
+    ],
+    "negative": [
+      "Write a GLSL dissolve shader",
+      "Set up ENet multiplayer in Godot"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: getting Blender assets under a real-time budget (measure, clean, reduce, LODs, draw calls, texture memory). Export settings and QA are handed to blender-export-pipelines and blender-asset-qa, so no split or merge is needed."
+  }
+}

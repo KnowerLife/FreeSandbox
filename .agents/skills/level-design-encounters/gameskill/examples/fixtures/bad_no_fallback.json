@@ -1,0 +1,30 @@
+{
+  "overview": "Combat encounter missing a fallback position.",
+  "layout": {
+    "graph": {
+      "start": "gate",
+      "nodes": {
+        "gate": {"next": ["moonbed"], "dead_end": false},
+        "moonbed": {"next": [], "dead_end": true}
+      }
+    }
+  },
+  "pacing": "flat",
+  "encounters": [
+    {
+      "id": "e1",
+      "kind": "combat",
+      "entry_read_time_s": 3.0,
+      "approaches": ["over_hedge", "under_trellis"],
+      "fallback": "",
+      "observed_approaches": ["over_hedge", "under_trellis"]
+    }
+  ],
+  "environmental_narrative": "none",
+  "playtest": {
+    "greybox_signed_off": true,
+    "pacing_chart_s": 300,
+    "pacing_actual_s": 310
+  },
+  "art_dressed": false
+}

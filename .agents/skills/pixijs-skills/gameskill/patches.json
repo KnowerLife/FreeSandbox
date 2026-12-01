@@ -1,0 +1,98 @@
+[
+  {
+    "file": "pixijs-assets/SKILL.md",
+    "find": "const [hero, enemy] = await Assets.load([\"hero.png\", \"enemy.png\"]);",
+    "replace": "const textures = await Assets.load([\"hero.png\", \"enemy.png\"]);\nconst hero = textures[\"hero.png\"];\nconst enemy = textures[\"enemy.png\"];",
+    "why": "Assets.load([...]) returns an object keyed by URL, not an array, so array destructuring threw a TypeError (pixi.js 8.22.0, type check and Chrome run). Read the textures by key instead."
+  },
+  {
+    "file": "pixijs-assets/references/gif.md",
+    "find": "import \"pixi.js/gif\";\nimport { Assets, GifSprite } from \"pixi.js\";",
+    "replace": "import { Assets } from \"pixi.js\";\nimport { GifSprite } from \"pixi.js/gif\";",
+    "why": "\"pixi.js\" does not export GifSprite (pixi.js 8.22.0); it is exported by \"pixi.js/gif\", which also registers the GIF loader."
+  },
+  {
+    "file": "pixijs-color/SKILL.md",
+    "find": "  Color.shared.setValue(sprite.tint).toArray(rgba).toRgbArray(rgb);",
+    "replace": "  Color.shared.setValue(sprite.tint).toArray(rgba);\n  Color.shared.toRgbArray(rgb);",
+    "why": "toArray() returns the array it filled, not the Color, so chaining .toRgbArray() threw a TypeError (pixi.js 8.22.0). Split into two calls on Color.shared."
+  },
+  {
+    "file": "pixijs-core-concepts/references/renderers.md",
+    "find": "colorAttachments: [{ texture: new TextureSource({ width: 512, height: 512 }), loadOp: \"clear\" }],",
+    "replace": "colorAttachments: [{ texture: new TextureSource({ width: 512, height: 512 }), loadOp: \"clear\", storeOp: \"store\" }],",
+    "why": "The colour attachment type requires storeOp (pixi.js 8.22.0 typings, from WebGPU); added storeOp: \"store\"."
+  },
+  {
+    "file": "pixijs-custom-rendering/references/advanced-gpu.md",
+    "find": "colorAttachments: [{ texture: color, loadOp: \"clear\", clearValue: [0, 0, 0, 1] }],",
+    "replace": "colorAttachments: [{ texture: color, loadOp: \"clear\", storeOp: \"store\", clearValue: [0, 0, 0, 1] }],",
+    "why": "The colour attachment type requires storeOp (pixi.js 8.22.0 typings, from WebGPU); added storeOp: \"store\"."
+  },
+  {
+    "file": "pixijs-custom-rendering/references/advanced-gpu.md",
+    "find": "colorAttachments: [{ texture: color, loadOp: \"load\" }],",
+    "replace": "colorAttachments: [{ texture: color, loadOp: \"load\", storeOp: \"store\" }],",
+    "why": "Same as the edit above: storeOp is required on colour attachments (pixi.js 8.22.0 typings)."
+  },
+  {
+    "file": "pixijs-custom-rendering/SKILL.md",
+    "find": "`Filter.from({ gl, resources })` is the shorthand. Pass only a fragment shader; PixiJS supplies a default vertex shader that handles output frame positioning.",
+    "replace": "`Filter.from({ gl, resources })` is the shorthand. Pass your fragment shader with `defaultFilterVert` (exported by pixi.js) as the vertex shader; it handles output frame positioning. Filter.from does not fill in a vertex shader for you.",
+    "why": "Filter.from() does not add a vertex shader: with only a fragment shader GlProgram throws \"Cannot read properties of undefined (reading 'substring')\" (pixi.js 8.22.0, Chrome run). Pass the exported defaultFilterVert as the vertex shader and correct the sentence that said one is supplied."
+  },
+  {
+    "file": "pixijs-custom-rendering/SKILL.md",
+    "find": "import { Filter } from \"pixi.js\";\n\nconst filter = Filter.from({\n  gl: {\n    fragment: `\n            in vec2 vTextureCoord;\n            out vec4 finalColor;\n            uniform sampler2D uTexture;\n            uniform float uStrength;",
+    "replace": "import { defaultFilterVert, Filter } from \"pixi.js\";\n\nconst filter = Filter.from({\n  gl: {\n    vertex: defaultFilterVert,\n    fragment: `\n            in vec2 vTextureCoord;\n            out vec4 finalColor;\n            uniform sampler2D uTexture;\n            uniform float uStrength;",
+    "why": "Filter.from() does not add a vertex shader: with only a fragment shader GlProgram throws \"Cannot read properties of undefined (reading 'substring')\" (pixi.js 8.22.0, Chrome run). Pass the exported defaultFilterVert as the vertex shader and correct the sentence that said one is supplied."
+  },
+  {
+    "file": "pixijs-custom-rendering/SKILL.md",
+    "find": "  gl: { fragment: blendFragSrc },",
+    "replace": "  gl: { vertex: defaultFilterVert, fragment: blendFragSrc },",
+    "why": "Filter.from() does not add a vertex shader: with only a fragment shader GlProgram throws \"Cannot read properties of undefined (reading 'substring')\" (pixi.js 8.22.0, Chrome run). Pass the exported defaultFilterVert as the vertex shader and correct the sentence that said one is supplied."
+  },
+  {
+    "file": "pixijs-filters/SKILL.md",
+    "find": "The simplest way to create a custom filter. Only a fragment shader is needed; PixiJS provides a default vertex shader.",
+    "replace": "The simplest way to create a custom filter. Write the fragment shader and pass `defaultFilterVert` (exported by pixi.js) as the vertex shader; Filter.from does not fill one in.",
+    "why": "Filter.from() does not add a vertex shader: with only a fragment shader GlProgram throws \"Cannot read properties of undefined (reading 'substring')\" (pixi.js 8.22.0, Chrome run). Pass the exported defaultFilterVert as the vertex shader and correct the sentence that said one is supplied."
+  },
+  {
+    "file": "pixijs-filters/SKILL.md",
+    "find": "import { Filter } from \"pixi.js\";\n\nconst filter = Filter.from({\n  gl: {\n    fragment: `\n            in vec2 vTextureCoord;\n            out vec4 finalColor;\n            uniform sampler2D uTexture;\n            uniform float uTime;",
+    "replace": "import { defaultFilterVert, Filter } from \"pixi.js\";\n\nconst filter = Filter.from({\n  gl: {\n    vertex: defaultFilterVert,\n    fragment: `\n            in vec2 vTextureCoord;\n            out vec4 finalColor;\n            uniform sampler2D uTexture;\n            uniform float uTime;",
+    "why": "Filter.from() does not add a vertex shader: with only a fragment shader GlProgram throws \"Cannot read properties of undefined (reading 'substring')\" (pixi.js 8.22.0, Chrome run). Pass the exported defaultFilterVert as the vertex shader and correct the sentence that said one is supplied."
+  },
+  {
+    "file": "pixijs-filters/SKILL.md",
+    "find": "import { Filter, GlProgram, Rectangle } from \"pixi.js\";",
+    "replace": "import { defaultFilterVert, Filter, GlProgram, Rectangle } from \"pixi.js\";",
+    "why": "Filter.from() does not add a vertex shader: with only a fragment shader GlProgram throws \"Cannot read properties of undefined (reading 'substring')\" (pixi.js 8.22.0, Chrome run). Pass the exported defaultFilterVert as the vertex shader and correct the sentence that said one is supplied."
+  },
+  {
+    "file": "pixijs-filters/SKILL.md",
+    "find": "  glProgram: GlProgram.from({ fragment }),",
+    "replace": "  glProgram: GlProgram.from({ vertex: defaultFilterVert, fragment }),",
+    "why": "Filter.from() does not add a vertex shader: with only a fragment shader GlProgram throws \"Cannot read properties of undefined (reading 'substring')\" (pixi.js 8.22.0, Chrome run). Pass the exported defaultFilterVert as the vertex shader and correct the sentence that said one is supplied."
+  },
+  {
+    "file": "pixijs-filters/SKILL.md",
+    "find": "// kernelSize must be odd (5, 7, 9, ... 15); repeatEdgePixels avoids transparent edges\nconst blur = new BlurFilter({\n  strength: 4,\n  quality: 4,\n  kernelSize: 5,\n  repeatEdgePixels: false,\n});",
+    "replace": "// kernelSize must be odd (5, 7, 9, ... 15); repeatEdgePixels avoids transparent edges\nconst blur = new BlurFilter({\n  strength: 4,\n  quality: 4,\n  kernelSize: 5,\n});\nblur.repeatEdgePixels = false; // a property, not a constructor option",
+    "why": "repeatEdgePixels is not a BlurFilter constructor option (the constructor ignores it and the typings reject it, pixi.js 8.22.0); it is a property, so set it after construction."
+  },
+  {
+    "file": "pixijs-scene-mesh/references/mesh-plane.md",
+    "find": "const geometry = fixedPlane.geometry;\ngeometry.width = 500;",
+    "replace": "const geometry = fixedPlane.geometry as PlaneGeometry;\ngeometry.width = 500;",
+    "why": "MeshPlane.geometry is typed as MeshGeometry, which has no width, height or build (pixi.js 8.22.0); the object is a PlaneGeometry, so cast it."
+  },
+  {
+    "file": "pixijs-ticker/SKILL.md",
+    "find": "    this.onRender = this._onRender.bind(this);\n  }\n  private _onRender() {",
+    "replace": "    this.onRender = this.spin.bind(this);\n  }\n  private spin() {",
+    "why": "_onRender is the field pixi.js itself uses to store the onRender callback (pixi.js 8.22.0), so a method of that name collides with it (type error, and the setter overwrites it). Renamed the method."
+  }
+]

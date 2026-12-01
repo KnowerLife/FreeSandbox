@@ -1,0 +1,31 @@
+{
+  "engine": "Godot 4.7.2",
+  "env": ["Godot 4.7.2-stable (linux x86_64)", "xvfb + OpenGL 3 (gl_compatibility) for the screenshot"],
+  "runs": [
+    {
+      "name": "headless save/load checks",
+      "cwd": "examples",
+      "cmd": ["{godot}", "--headless", "--path", ".", "-s", "tests/run_tests.gd"]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": ["xvfb-run", "-a", "-s", "-screen 0 1280x720x24", "{godot}", "--path", ".", "--rendering-driver", "opengl3", "--resolution", "640x360", "-s", "tests/screenshot.gd"]
+  },
+  "triggers": {
+    "positive": [
+      "Build a save system with save slots and autosave",
+      "Players lose progress when the game crashes during save, fix save file corruption",
+      "Migrate old save files to the new version after I changed the data format"
+    ],
+    "negative": [
+      "Make my character jump higher in Godot",
+      "Create pixel art sprite sheets for a walk cycle"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: persisting game state (format, slots, atomic writes, versioning, autosave). Input bindings and scene structure are referenced, not covered."
+  }
+}

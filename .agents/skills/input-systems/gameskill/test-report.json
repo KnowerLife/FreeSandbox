@@ -1,0 +1,193 @@
+{
+  "slug": "input-systems",
+  "skill": "input-systems",
+  "upstream": "gamedev-skills/awesome-gamedev-agent-skills@184b72be02884f782a0058f2eeae2ce4277453e4",
+  "upstreamSha": "184b72be02884f782a0058f2eeae2ce4277453e4",
+  "date": "2026-10-28",
+  "engine": "Godot 4.7.2",
+  "env": [
+    "Node v20.19.2",
+    "Godot 4.7.2-stable (linux x86_64)",
+    "xvfb + OpenGL 3 (gl_compatibility) for the screenshot"
+  ],
+  "trigger": "static",
+  "passed": 32,
+  "total": 32,
+  "commands": [
+    "(cd examples && {godot} --headless --path . --fixed-fps 60 -s tests/run_tests.gd)",
+    "(cd examples && xvfb-run -a -s -screen 0 1280x720x24 {godot} --path . --rendering-driver opengl3 --resolution 640x360 --fixed-fps 60 -s tests/screenshot.gd)"
+  ],
+  "checks": [
+    {
+      "criterion": "trigger",
+      "name": "SKILL.md description says when to use it",
+      "pass": true,
+      "detail": "Architect game input — action mapping (abstracting keys into named actions), rebinding with conflict detection and persi"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Let players rebind controls and detect conflicts, saved between sessions\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 3"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"My gamepad stick drifts, add an analog deadzone\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 3"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Add input buffering so a jump pressed just before landing still works\"",
+      "pass": true,
+      "detail": "rank 3/117, overlap 2"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Bake lighting for my Blender scene\"",
+      "pass": true,
+      "detail": "rank 25/117, overlap 0"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Write a Godot shader that dissolves a sprite\"",
+      "pass": true,
+      "detail": "rank 42/117, overlap 0"
+    },
+    {
+      "criterion": "runs",
+      "name": "headless input checks: deadzone zeroes small stick noise",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless input checks: output ramps from 0 at the deadzone edge",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless input checks: radial deadzone caps diagonal length at 1",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless input checks: diagonal keeps its direction",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless input checks: curve > 1 gives finer control near centre",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless input checks: key repeat is not bindable",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless input checks: stick noise is not bindable",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless input checks: conflict",
+      "pass": true,
+      "detail": "D is already move_right"
+    },
+    {
+      "criterion": "runs",
+      "name": "headless input checks: conflict leaves jump unchanged",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless input checks: rebind jump to J succeeds",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless input checks: old key binding was replaced",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless input checks: pad binding of the same action is kept",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless input checks: stores the physical key, keycode left 0",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless input checks: pad binding is for all devices (-1)",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless input checks: defaults restored before load",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless input checks: load_bindings reads the saved file",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless input checks: saved rebinding survives a restart",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless input checks: reset to defaults",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless input checks: player lands",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless input checks: buffered early press jumps on touchdown",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless input checks: exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "output",
+      "name": "screenshot screenshot.png rendered",
+      "pass": true
+    },
+    {
+      "criterion": "output",
+      "name": "self-check list has at least 3 items",
+      "pass": true,
+      "detail": "5 items"
+    },
+    {
+      "criterion": "single",
+      "name": "one job per skill (reviewed)",
+      "pass": true,
+      "detail": "One job: the input layer (actions, deadzones, buffering, rebinding, persistence). Movement physics and save formats are only referenced and live in sibling skills."
+    },
+    {
+      "criterion": "bilingual",
+      "name": "English SKILL.md from upstream",
+      "pass": true
+    },
+    {
+      "criterion": "bilingual",
+      "name": "Chinese guide written",
+      "pass": true,
+      "detail": "714 chars"
+    }
+  ]
+}

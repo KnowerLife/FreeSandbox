@@ -1,0 +1,48 @@
+{
+  "engine": "Godot 4.7.2 (glTF import, physics) + Blender 5.2.3 LTS (background)",
+  "env": [
+    "Python 3 standard library only (the skill installs nothing)",
+    "Godot 4.7.2-stable headless: --import, PackedScene, CollisionShape3D, AnimationPlayer, RigidBody3D",
+    "Blender 5.2.3 LTS (linux x64), background mode, no add-ons, to rebuild the example",
+    "xvfb + OpenGL 3 (gl_compatibility) for the screenshot"
+  ],
+  "runs": [
+    {
+      "name": "moss mailbox accepted, rebuilt from Blender and accepted, broken copy rejected on the right checks",
+      "cwd": "../original",
+      "cmd": [
+        "env",
+        "GODOT={godot}",
+        "BLENDER={blender}",
+        "python3",
+        "test/run_tests.py"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "the moss mailbox in Godot, as imported and at the end of its open clip, colliders tinted",
+    "cwd": ".",
+    "file": "screenshot.png",
+    "cmd": [
+      "env",
+      "GODOT={godot}",
+      "python3",
+      "../original/test/screenshot.py",
+      "screenshot.png"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "Check if my exported glb model is really ready for Godot: size in metres, colliders and no import errors",
+      "My Blender model comes into Godot 100 times too big and floating above the ground, verify the glb before I use it",
+      "Accept this AI generated 3D model for my game: import it in Godot, check triangles, collision and the animation clip"
+    ],
+    "negative": [
+      "Write the dialogue tree for my visual novel",
+      "Tune the coyote time of my platformer jump"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: decide whether one GLB is ready for a Godot game (import errors, budget, size, origin, materials, colliders, clips, a drop test, runtime errors) and say how to fix each failure. Making or rigging the model stays with the Blender and art skills; placing it in a level stays with the engine skills."
+  }
+}

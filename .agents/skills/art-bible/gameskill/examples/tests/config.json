@@ -1,0 +1,5 @@
+{"skill": "art-bible",
+ "expect_config": {"review_mode": "solo", "automation": "collaborative", "workflow": "minimal"},
+ "solo_skip": [["solo review skips the art-director sign-off (no CCGS agents needed)", "`solo` → skip. Note: \"AD-ART-BIBLE skipped — Solo mode.\""]],
+ "template_checks": [{"file": ".claude/docs/templates/art-bible.md", "headings": ["1. Visual Identity Statement", "2. Mood & Atmosphere", "3. Shape Language", "4. Color System", "5. Character Design Direction", "6. Environment Design Language", "7. UI/HUD Visual Direction", "8. Asset Standards", "9. Reference Direction"]}],
+ "sample_checks": [{"file": "sample-art-bible.md", "headings": ["1. Visual Identity Statement", "2. Mood & Atmosphere", "3. Shape Language", "4. Color System", "5. Character Design Direction", "6. Environment Design Language", "7. UI/HUD Visual Direction", "8. Asset Standards", "9. Reference Direction"]}]}

@@ -1,0 +1,5 @@
+Lantern Moth playtest — night garden run 1
+[feel] The moth's glow trail reads clearly against the dark hedges.
+[feel] Player understood the goal within the first minute.
+[balance] Lantern fuel drains too fast in the second garden.
+[polish] Menu cursor is slightly slow to respond.

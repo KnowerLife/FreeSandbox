@@ -1,0 +1,25 @@
+{
+  "name": "good_lantern_moth",
+  "workflow": "standard",
+  "review_mode": "full",
+  "concept_exists": true,
+  "headings": ["Overview", "Systems Enumeration", "Dependency Map", "Recommended Design Order"],
+  "enum_columns": ["#", "Name", "Category", "Priority", "Status", "Design Doc", "Depends On"],
+  "systems": ["Light Core", "Moth Flight", "Garden Layout", "Petal Inventory", "HUD"],
+  "deps": {
+    "Light Core": [],
+    "Moth Flight": ["Light Core"],
+    "Garden Layout": ["Light Core"],
+    "Petal Inventory": ["Garden Layout"],
+    "HUD": ["Moth Flight", "Petal Inventory"]
+  },
+  "priority": {
+    "Light Core": "MVP",
+    "Moth Flight": "MVP",
+    "Garden Layout": "MVP",
+    "Petal Inventory": "Vertical Slice",
+    "HUD": "Alpha"
+  },
+  "gate_verdict": "APPROVE",
+  "pr_scope_verdict": "REALISTIC"
+}

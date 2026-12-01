@@ -1,0 +1,165 @@
+{
+  "slug": "godot-gdscript-headless-testing",
+  "skill": "godot-gdscript-headless-testing",
+  "upstream": "gamedev-skills/awesome-gamedev-agent-skills@19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9",
+  "upstreamSha": "19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9",
+  "date": "2026-10-30",
+  "engine": "Godot 4.7.2",
+  "env": [
+    "Node v22.23.4",
+    "Godot 4.7.2-stable (linux x86_64), headless, runners launched as child processes with timeout",
+    "xvfb + OpenGL 3 (gl_compatibility) for the screenshot"
+  ],
+  "trigger": "static",
+  "passed": 26,
+  "total": 26,
+  "commands": [
+    "(cd examples && {godot} --headless --path . -s tests/run_tests.gd)",
+    "(cd examples && xvfb-run -a -s -screen 0 1280x720x24 {godot} --path . --rendering-driver opengl3 --resolution 640x360 -s tests/screenshot.gd)"
+  ],
+  "checks": [
+    {
+      "criterion": "trigger",
+      "name": "SKILL.md description says when to use it",
+      "pass": true,
+      "detail": "Run GDScript test suites from the command line with `godot --headless`, using a SceneTree/MainLoop runner script that ex"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Run my GDScript tests headless in CI with godot --headless\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 5"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"My godot --headless test runner exits 0 even though tests fail\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 6"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Write a SceneTree test runner that exits non-zero for GitHub Actions\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 8"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Build a tower defense with waves\"",
+      "pass": true,
+      "detail": "rank 3/117, overlap 0"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Design RPG stats and leveling\"",
+      "pass": true,
+      "detail": "rank 39/117, overlap 0"
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: godot --headless --version prints a version",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: passing runner exits 0",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: passing runner prints Results",
+      "pass": true,
+      "detail": "5 passed, 0 failed"
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: failing runner exits 1",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: failure is reported with its label on stderr",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: tests after a failure still run",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: runtime error in a test is counted as a failure (-> bool guard)",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: without the guard the same run exits 0 (the pitfall is real)",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: async runner (frame + timer) exits 0",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: bare assert() in _initialize never reaches quit",
+      "pass": true,
+      "detail": "killed by the timeout (124)"
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: --script also accepts an absolute path",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: fresh checkout without --import",
+      "pass": true,
+      "detail": "class_name runner fails (non-zero)"
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: --import on the fresh checkout exits 0",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: after --import the class_name runner passes",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "output",
+      "name": "screenshot screenshot.png rendered",
+      "pass": true
+    },
+    {
+      "criterion": "output",
+      "name": "self-check list has at least 3 items",
+      "pass": true,
+      "detail": "5 items"
+    },
+    {
+      "criterion": "single",
+      "name": "one job per skill (reviewed)",
+      "pass": true,
+      "detail": "One job: running GDScript tests from the command line with a real exit code (runner, async tests, import on fresh checkout, CI timeouts). Writing game logic and exporting builds are other skills."
+    },
+    {
+      "criterion": "bilingual",
+      "name": "English SKILL.md from upstream",
+      "pass": true
+    },
+    {
+      "criterion": "bilingual",
+      "name": "Chinese guide written",
+      "pass": true,
+      "detail": "1236 chars"
+    }
+  ]
+}

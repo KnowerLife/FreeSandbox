@@ -1,0 +1,12 @@
+{
+  "name": "addition_parry_window",
+  "expect_valid": true,
+  "change": {
+    "kind": "Addition",
+    "new_states": 2,
+    "estimated_hours": 12
+  },
+  "title": "Wing Parry Window Addition",
+  "date": "2026-03-12",
+  "spec": "# Quick Design Spec: Wing Parry Window Addition\n\n**Type**: Addition\n**System**: Lantern Moth wing block\n**GDD Reference**: `design/gdd/lantern-moth.md`\n**Date**: 2026-03-12\n\n## Change Summary\n\nAdds a short parry window to the wing block.\n\n## Motivation\n\nRewards precise timing; supports the challenge aesthetic.\n\n## Design Delta\n\nCurrent GDD says (quoting `design/gdd/lantern-moth.md`, Block):\n\n> Blocking always absorbs one hit.\n\nThis spec changes that to:\n\nBlocking within 6 frames of impact parries instead of absorbing.\n\n## New Rules / Values\n\nStates: blocking, parrying. Parry window 6 frames.\n\n## Affected Systems\n\n| System | Impact | Action Required |\n|--------|--------|-----------------|\n| wing block | new parry state | update GDD |\n\n## Acceptance Criteria\n\n- [ ] Parry triggers within 6 frames\n- [ ] Parry negates the hit\n- [ ] Block still absorbs outside the window\n- [ ] No regression: normal block absorbs one hit\n\n## GDD Update Required?\n\nYes — `design/gdd/lantern-moth.md`, Block section.\n"
+}

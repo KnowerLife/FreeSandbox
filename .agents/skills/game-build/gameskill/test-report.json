@@ -1,0 +1,197 @@
+{
+  "slug": "novel-to-game-build",
+  "skill": "game-build",
+  "upstream": "zenstory-ai/novel-to-game@9dddcd2dfdf02d46da23b1050aa7e45dfac3fae9",
+  "upstreamSha": "9dddcd2dfdf02d46da23b1050aa7e45dfac3fae9",
+  "date": "2026-10-30",
+  "engine": "agent skill (design docs), no engine",
+  "env": [
+    "Node v24.22.1",
+    "Python 3.13 (no third-party packages; Pillow only for the screenshot)",
+    "no agent run: the checks cover the skill's rules as code on our own fixtures"
+  ],
+  "trigger": "static",
+  "passed": 33,
+  "total": 33,
+  "commands": [
+    "(cd examples && python3 tests/run_rules.py)",
+    "(cd examples && python3 tests/card.py novel-to-game build: brief and stage rules ../screenshot.png -- python3 tests/run_rules.py)"
+  ],
+  "checks": [
+    {
+      "criterion": "trigger",
+      "name": "SKILL.md description says when to use it",
+      "pass": true,
+      "detail": "\"Build a risk-matched whitebox or the approved production game for its target runtime. Turn GAME_DESIGN, and ART_DIRECTI"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Turn this approved GAME_DESIGN into a running game for the target runtime\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 6"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Build a whitebox prototype to test the riskiest design question\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 5"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Implement the approved game design and hand a runnable candidate to game-qa\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 5"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Rig a character in Blender with Rigify\"",
+      "pass": true,
+      "detail": "rank 32/117, overlap 0"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Run the QA pass and write the test report\"",
+      "pass": true,
+      "detail": "rank 25/117, overlap 0"
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: sections_required_whitebox",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: whitebox_validates",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: production_validates",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: missing_section_rejected",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: production_needs_art_direction",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: whitebox_verify_not_applicable",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: stage_path_enum",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: bad_stage_rejected",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: unknown_value_needs_not_available",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: whitebox_owner_design",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: production_owner_game_qa",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: evidence_relative",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: start_required",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: alt_runtime_needs_limitation",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: whitebox_completion_evidence",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: production_completion_evidence",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: output_paths_whitebox",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: output_paths_production",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: verdict_pass",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: verdict_fail",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: needs_game_design",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "output",
+      "name": "screenshot screenshot.png rendered",
+      "pass": true
+    },
+    {
+      "criterion": "output",
+      "name": "self-check list has at least 3 items",
+      "pass": true,
+      "detail": "5 items"
+    },
+    {
+      "criterion": "single",
+      "name": "one job per skill (reviewed)",
+      "pass": true,
+      "detail": "One job: turn the approved GAME_DESIGN (and ART_DIRECTION in production) into a minimal BUILD_BRIEF and a runnable candidate with replayable evidence, then hand it to game-qa."
+    },
+    {
+      "criterion": "bilingual",
+      "name": "English SKILL.md from upstream",
+      "pass": true
+    },
+    {
+      "criterion": "bilingual",
+      "name": "Chinese guide written",
+      "pass": true,
+      "detail": "1251 chars"
+    }
+  ]
+}

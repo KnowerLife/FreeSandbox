@@ -1,0 +1,20 @@
+{
+  "ui.hud.lantern_count": {
+    "text": "Lanternes : {count}",
+    "placeholders": ["count"],
+    "plural_forms": 2
+  },
+  "menu.main.play_button": {
+    "text": "Jouer",
+    "placeholders": []
+  },
+  "dialogue.moth.greeting": {
+    "text": "Le jardin de nuit est calme.",
+    "placeholders": [],
+    "stale": true
+  },
+  "menu.old.quit": {
+    "text": "Quitter",
+    "placeholders": []
+  }
+}

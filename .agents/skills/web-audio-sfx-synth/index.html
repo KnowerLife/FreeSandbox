@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Web Audio SFX synth · soundboard</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; font: 14px/1.4 system-ui, sans-serif; background: #14161f; color: #e8eaf2; }
+  header { display: flex; align-items: center; gap: 16px; padding: 14px 20px; }
+  h1 { font-size: 18px; margin: 0; flex: 1; }
+  #state { padding: 3px 8px; border-radius: 6px; background: #2b2f40; font-size: 12px; }
+  button { font: inherit; color: inherit; background: #262a3a; border: 1px solid #3a4058; border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+  #grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 0 20px; }
+  .card { text-align: left; padding: 8px 10px 6px; }
+  .card:active { transform: scale(0.98); }
+  .card b { display: block; margin-bottom: 4px; }
+  .card canvas { width: 100%; height: 46px; display: block; }
+  .card small { color: #9aa1b8; }
+  #stage { margin: 12px 20px; height: 70px; border-radius: 10px; background: linear-gradient(90deg, #3b2350, #1d2440 50%, #173b40); position: relative; cursor: crosshair; }
+  #stage span { position: absolute; top: 24px; left: 0; right: 0; text-align: center; color: #c9cde0; pointer-events: none; }
+  #dot { position: absolute; top: 28px; width: 14px; height: 14px; border-radius: 50%; background: #ffcf66; transform: translateX(-7px); display: none; }
+</style>
+</head>
+<body>
+<header><h1>Web Audio SFX synth · 12 sounds, no audio files</h1><span id="state">audio: off (tap anything)</span><button id="mute">Mute</button></header>
+<div id="grid"></div>
+<div id="stage"><span>Click left or right: the shot is panned to where you click</span><div id="dot"></div></div>
+<script type="module">
+import { RECIPES, playRecipe, recipeDuration, createSfx } from './src/sfx.js';
+
+const sfx = createSfx({ seed: 4 });
+const grid = document.getElementById('grid'), stateEl = document.getElementById('state');
+const report = { ready: false, renders: {}, plays: [], rejected: 0 };
+window.__sfx = report;
+
+// Render every recipe offline once: draws the waveform and measures peak / tail (used by the tests too).
+async function renderOffline(name) {
+  const r = RECIPES[name], sr = 22050, len = Math.ceil((recipeDuration(r) + 0.05) * sr);
+  const off = new OfflineAudioContext(2, len, sr);
+  playRecipe(off, r, { when: 0 });
+  const buf = await off.startRendering(), d = buf.getChannelData(0);
+  let peak = 0, sum = 0, tail = 0, bad = 0;
+  for (let i = 0; i < d.length; i++) { const a = Math.abs(d[i]); if (!Number.isFinite(a)) bad++; peak = Math.max(peak, a); sum += a * a; }
+  for (let i = d.length - Math.floor(sr * 0.01); i < d.length; i++) tail = Math.max(tail, Math.abs(d[i]));
+  return { data: d, peak, rms: Math.sqrt(sum / d.length), tail, bad, seconds: d.length / sr };
+}
+function drawWave(cv, d) {
+  const w = cv.width = cv.clientWidth * devicePixelRatio, h = cv.height = 46 * devicePixelRatio, x = cv.getContext('2d');
+  x.fillStyle = '#1a1d29'; x.fillRect(0, 0, w, h);
+  const step = Math.max(1, Math.floor(d.length / w));
+  x.fillStyle = '#7fd6c2';
+  for (let i = 0; i < w; i++) { let m = 0; for (let j = i * step; j < (i + 1) * step && j < d.length; j++) m = Math.max(m, Math.abs(d[j])); x.fillRect(i, h / 2 - m * h / 2, 1, Math.max(1, m * h)); }
+}
+function gesture() { sfx.unlock(); setTimeout(() => (stateEl.textContent = `audio: ${sfx.state}`), 50); }
+function play(name, o) { gesture(); const res = sfx.play(name, o); report.plays.push({ name, ...res }); if (!res.ok) report.rejected++; return res; }
+
+for (const name of Object.keys(RECIPES)) {
+  const b = document.createElement('button'); b.className = 'card'; b.dataset.sound = name;
+  b.innerHTML = `<b>${name}</b><canvas></canvas><small></small>`;
+  b.addEventListener('pointerdown', () => play(name));
+  grid.append(b);
+}
+const stage = document.getElementById('stage'), dot = document.getElementById('dot');
+stage.addEventListener('pointerdown', (e) => {
+  const r = stage.getBoundingClientRect(), x = e.clientX - r.left;
+  dot.style.display = 'block'; dot.style.left = x + 'px';
+  play('shoot', { x, listenerX: r.width / 2, halfWidth: r.width / 2 });
+});
+document.getElementById('mute').addEventListener('pointerdown', (e) => { gesture(); e.target.textContent = sfx.mute() ? 'Unmute' : 'Mute'; });
+
+for (const b of grid.children) {
+  const res = await renderOffline(b.dataset.sound);
+  drawWave(b.querySelector('canvas'), res.data);
+  b.querySelector('small').textContent = `${res.seconds.toFixed(2)} s · peak ${res.peak.toFixed(2)}`;
+  const { data, ...stats } = res; report.renders[b.dataset.sound] = stats;
+}
+report.ready = true;
+</script>
+</body>
+</html>

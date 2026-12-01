@@ -1,0 +1,46 @@
+{
+  "engine": "Blender 5.2.3 LTS + Godot 4.7.2",
+  "env": [
+    "Blender 5.2.3 LTS (linux x64), background mode, EEVEE",
+    "Godot 4.7.2 stable, headless import + OpenGL 3 (llvmpipe) under xvfb for real rendering",
+    "Python 3.13 with numpy, Pillow, PyYAML and pytest; no AI model or paid API",
+    "our own Moss Courier character sheet and Lantern Lane scene, made by the test"
+  ],
+  "runs": [
+    {
+      "name": "install layout, the author's validator and tests, Blender reconstruction loop, textures, Godot",
+      "cwd": "examples",
+      "cmd": [
+        "env",
+        "BLENDER={blender}",
+        "GODOT={godot}",
+        "python3",
+        "tests/run_tests.py"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "python3",
+      "tests/screenshot.py",
+      "../screenshot.png"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "Rebuild this character concept sheet as a 3D model in Blender and measure the silhouette against the reference",
+      "Plan this multi-stage game task from brief to verified build with acceptance gates",
+      "My Godot scene looks flat and default; which graphics settings cost frame time and which change the image?"
+    ],
+    "negative": [
+      "Write branching dialogue lines for my shopkeeper NPC",
+      "Set up rollback netcode for online multiplayer matches"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: run game and asset work as gated stages that end in a measured artifact (a render compared with its reference, a texture check, a frame-time ablation), with one skill loaded per stage."
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "slug": "godot-mcp",
+  "skill": "godot-mcp",
+  "upstream": "GameSkill original (onsite/<slug>/original)",
+  "sourceHash": "e731f42066456e8e0aa0e5697d0feffd6e49a67ab43794e49ff5f88b2824922a",
+  "date": "2026-10-30",
+  "engine": "Godot 4.7.2 (headless tools, run_project under xvfb) + Node 22, bundled godot-mcp 0.1.1",
+  "env": [
+    "Node v22.23.4",
+    "Godot 4.7.2 stable (linux x64); run_project and the screenshot under xvfb-run with software OpenGL (Compatibility renderer)",
+    "Node 18+ runs server/godot-mcp.mjs; no npm install, nothing downloaded",
+    "MCP spoken over stdio (newline-delimited JSON-RPC) by test/client.mjs, as an agent's client does"
+  ],
+  "trigger": "static",
+  "passed": 32,
+  "total": 32,
+  "commands": [
+    "(cd ../original && env GODOT={godot} xvfb-run -a node --test --test-reporter=tap test/mcp.test.mjs)",
+    "(cd . && cp ../original/shots/sheet.png screenshot.png)"
+  ],
+  "checks": [
+    {
+      "criterion": "trigger",
+      "name": "SKILL.md description says when to use it",
+      "pass": true,
+      "detail": "Set up and use the godot-mcp server (Coding-Solo, MIT) that GameSkill ships pre-built in this folder, so an agent can dr"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Connect my coding agent to Godot over MCP so it can run the game and read the errors\"",
+      "pass": true,
+      "detail": "rank 1/118, overlap 10"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Set up the Godot MCP server for Claude Code without npx\"",
+      "pass": true,
+      "detail": "rank 2/118, overlap 4"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Run my Godot project through MCP, read the debug output and fix the first error\"",
+      "pass": true,
+      "detail": "rank 1/118, overlap 9"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Write a water shader for my Godot 2D game\"",
+      "pass": true,
+      "detail": "rank 16/118, overlap 1"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Balance the loot drop rates in my roguelike\"",
+      "pass": true,
+      "detail": "rank 8/118, overlap 0"
+    },
+    {
+      "criterion": "runs",
+      "name": "bundled godot-mcp over MCP stdio on Firefly Jar: handshake, 14 tools, scene edits, sprite, MeshLibrary, UIDs, run + debug output + stop, path checks: initialize: the bundled server answers the MCP handshake as godot-mcp",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "bundled godot-mcp over MCP stdio on Firefly Jar: handshake, 14 tools, scene edits, sprite, MeshLibrary, UIDs, run + debug output + stop, path checks: tools/list: all 14 tools with input schemas",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "bundled godot-mcp over MCP stdio on Firefly Jar: handshake, 14 tools, scene edits, sprite, MeshLibrary, UIDs, run + debug output + stop, path checks: get_godot_version: finds Godot from GODOT_PATH",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "bundled godot-mcp over MCP stdio on Firefly Jar: handshake, 14 tools, scene edits, sprite, MeshLibrary, UIDs, run + debug output + stop, path checks: list_projects: finds our project in its parent folder",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "bundled godot-mcp over MCP stdio on Firefly Jar: handshake, 14 tools, scene edits, sprite, MeshLibrary, UIDs, run + debug output + stop, path checks: get_project_info: reports the folder name, Godot version and counts the scene and script",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "bundled godot-mcp over MCP stdio on Firefly Jar: handshake, 14 tools, scene edits, sprite, MeshLibrary, UIDs, run + debug output + stop, path checks: SKILL.md step: import the project once so textures can be loaded",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "bundled godot-mcp over MCP stdio on Firefly Jar: handshake, 14 tools, scene edits, sprite, MeshLibrary, UIDs, run + debug output + stop, path checks: create_scene: writes a Node2D scene file",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "bundled godot-mcp over MCP stdio on Firefly Jar: handshake, 14 tools, scene edits, sprite, MeshLibrary, UIDs, run + debug output + stop, path checks: add_node: adds a Sprite2D and a Label and sets plain-value properties",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "bundled godot-mcp over MCP stdio on Firefly Jar: handshake, 14 tools, scene edits, sprite, MeshLibrary, UIDs, run + debug output + stop, path checks: add_node: a {x, y} object is not turned into a Vector2 (SKILL.md says how to set it)",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "bundled godot-mcp over MCP stdio on Firefly Jar: handshake, 14 tools, scene edits, sprite, MeshLibrary, UIDs, run + debug output + stop, path checks: load_sprite: puts our firefly texture on the Sprite2D",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "bundled godot-mcp over MCP stdio on Firefly Jar: handshake, 14 tools, scene edits, sprite, MeshLibrary, UIDs, run + debug output + stop, path checks: save_scene: saves a variant copy as a new file",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "bundled godot-mcp over MCP stdio on Firefly Jar: handshake, 14 tools, scene edits, sprite, MeshLibrary, UIDs, run + debug output + stop, path checks: export_mesh_library: exports a 3D scene with a box mesh as a MeshLibrary",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "bundled godot-mcp over MCP stdio on Firefly Jar: handshake, 14 tools, scene edits, sprite, MeshLibrary, UIDs, run + debug output + stop, path checks: update_project_uids: resaves resources and writes .uid files",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "bundled godot-mcp over MCP stdio on Firefly Jar: handshake, 14 tools, scene edits, sprite, MeshLibrary, UIDs, run + debug output + stop, path checks: get_uid: returns the uid:// of our script (after update_project_uids, as SKILL.md says)",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "bundled godot-mcp over MCP stdio on Firefly Jar: handshake, 14 tools, scene edits, sprite, MeshLibrary, UIDs, run + debug output + stop, path checks: run_project + get_debug_output: the agent sees printed lines and the error",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "bundled godot-mcp over MCP stdio on Firefly Jar: handshake, 14 tools, scene edits, sprite, MeshLibrary, UIDs, run + debug output + stop, path checks: get_debug_output while running keeps both stdout and stderr lines",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "bundled godot-mcp over MCP stdio on Firefly Jar: handshake, 14 tools, scene edits, sprite, MeshLibrary, UIDs, run + debug output + stop, path checks: stop_project: stops the run; afterwards there is no process and no output to read",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "bundled godot-mcp over MCP stdio on Firefly Jar: handshake, 14 tools, scene edits, sprite, MeshLibrary, UIDs, run + debug output + stop, path checks: rejects a project path with \"..\" and a folder without project.godot",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "bundled godot-mcp over MCP stdio on Firefly Jar: handshake, 14 tools, scene edits, sprite, MeshLibrary, UIDs, run + debug output + stop, path checks: the edited scene still loads and runs in Godot",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "bundled godot-mcp over MCP stdio on Firefly Jar: handshake, 14 tools, scene edits, sprite, MeshLibrary, UIDs, run + debug output + stop, path checks: exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "output",
+      "name": "screenshot screenshot.png rendered",
+      "pass": true
+    },
+    {
+      "criterion": "output",
+      "name": "self-check list has at least 3 items",
+      "pass": true,
+      "detail": "6 items"
+    },
+    {
+      "criterion": "single",
+      "name": "one job per skill (reviewed)",
+      "pass": true,
+      "detail": "One job: connect an agent to Godot 4 through the bundled godot-mcp server (register it, then run/read/stop the game and make simple scene edits over MCP), with the gotchas we measured. GDScript testing frameworks stay in godot-gdscript-headless-testing; a larger live-editor tool set is Godot AI (link only)."
+    },
+    {
+      "criterion": "bilingual",
+      "name": "English SKILL.md",
+      "pass": true
+    },
+    {
+      "criterion": "bilingual",
+      "name": "Chinese SKILL.zh.md shipped next to SKILL.md",
+      "pass": true,
+      "detail": "2928 chars"
+    },
+    {
+      "criterion": "bilingual",
+      "name": "Chinese guide written",
+      "pass": true,
+      "detail": "1604 chars"
+    }
+  ]
+}

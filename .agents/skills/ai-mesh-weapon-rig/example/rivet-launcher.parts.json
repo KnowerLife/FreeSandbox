@@ -1,0 +1,17 @@
+{
+ "prop": "Rivet launcher: a fictional toy tool made for this example (not a real firearm or any game's weapon)",
+ "fictional": true,
+ "length_m": 0.3,
+ "parts": {
+  "body":    { "color": [235, 110, 30],  "bone": "root",    "build": { "shape": "box", "size": [0.05, 0.22, 0.075], "at": [0, 0, 0], "bevel": 0.01 } },
+  "grip":    { "color": [30, 160, 140],  "bone": "root",    "build": { "shape": "box", "size": [0.04, 0.05, 0.11], "at": [0, -0.075, -0.085], "bevel": 0.008 } },
+  "nozzle":  { "color": [195, 198, 202], "bone": "root",    "build": { "shape": "cylinder", "radius": 0.022, "depth": 0.05, "at": [0, 0.135, 0.005] } },
+  "cover":   { "color": [140, 142, 146], "bone": "slide",   "build": { "shape": "box", "size": [0.04, 0.15, 0.018], "at": [0, -0.02, 0.047], "bevel": 0.004 } },
+  "trigger": { "color": [245, 200, 40],  "bone": "trigger", "build": { "shape": "box", "size": [0.012, 0.018, 0.04], "at": [0, -0.03, -0.055], "bevel": 0.003 } },
+  "mag":     { "color": [40, 120, 210],  "bone": "mag",     "build": { "shape": "box", "size": [0.036, 0.05, 0.10], "at": [0, 0.06, -0.085], "bevel": 0.005 } }
+ },
+ "rig": { "root_at": "grip", "slide": "cover", "trigger": "trigger", "mag": "mag", "muzzle": "nozzle" },
+ "orient": { "method": "pairs", "forward": ["grip", "mag"], "up": ["grip", "cover"] },
+ "hints": [ { "among": ["nozzle", "cover"], "part": "nozzle", "rule": "front", "fraction": 0.18 } ],
+ "travel": { "slide_m": 0.045, "trigger_deg": 22, "mag_drop_m": 0.16 }
+}

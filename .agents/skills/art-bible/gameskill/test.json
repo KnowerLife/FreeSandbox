@@ -1,0 +1,48 @@
+{
+  "engine": "Claude Code skill (CCGS), no engine",
+  "env": [
+    "bash 5.2, Python 3.13 (no third-party packages; Pillow only for the screenshot)",
+    "install simulated in a scratch git project, as .claude/skills/<name>/",
+    "no agent run: the checks cover install, the helper call and the skill's decision rules"
+  ],
+  "runs": [
+    {
+      "name": "install alone vs with upstream-support",
+      "cwd": "examples",
+      "cmd": [
+        "python3",
+        "tests/check_install.py",
+        "tests/config.json"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "python3",
+      "tests/card.py",
+      "ccgs art-bible: install checks",
+      "../screenshot.png",
+      "--",
+      "python3",
+      "tests/check_install.py",
+      "tests/config.json"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "Write an art bible for my game's visual identity",
+      "Define the color system, shape language and asset standards for our art",
+      "Create a visual style guide before we start producing art assets"
+    ],
+    "negative": [
+      "Profile my game's frame time",
+      "Find balance outliers in my weapon data"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: author the 9-section art bible that gates asset production. Making the assets is left to art skills."
+  }
+}

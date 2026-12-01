@@ -1,0 +1,12 @@
+{
+  "name": "redirect_cross_system",
+  "expect_valid": false,
+  "change": {
+    "kind": "New Small System",
+    "estimated_hours": 30,
+    "cross_system": true
+  },
+  "title": "Garden Weather System",
+  "date": "2026-03-14",
+  "spec": "# Quick Design Spec: Garden Weather System\n\n**Type**: New Small System\n**Scope**: Adds weather affecting every garden system.\n**Date**: 2026-03-14\n**Estimated Implementation**: 30 hours\n\n## Overview\n\nWeather that touches movement, glow, and enemies.\n\n## Core Rules\n\n1. Rain slows the moth.\n\n## Tuning Knobs\n\n| Knob | Default | Range | Category | Rationale |\n|------|---------|-------|----------|-----------|\n| rain_rate | 1 | 0-5 | curve | pacing |\n\nAll values must live in `assets/data/weather.json`, not hardcoded.\n\n## Acceptance Criteria\n\n- [ ] Rain slows the moth\n- [ ] Handles no-rain edge case\n- [ ] Feels stormy\n- [ ] No regression in glow\n\n## Systems Index\n\nThis system is below systems-index tracking threshold — quick spec is sufficient.\n"
+}

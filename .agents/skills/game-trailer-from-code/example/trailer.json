@@ -1,0 +1,22 @@
+{
+  "title": { "en": "Lantern Moth", "zh": "灯蛾" },
+  "game": "lantern-moth/?autopilot&miss=3&seed=7",
+  "viewport": [960, 540],
+  "fps": 30,
+  "length": 15,
+  "audio": { "rules": { "flaps": "flap", "score": "score", "state=dead": "crash" }, "bpm": 112 },
+  "shots": [
+    { "from": 4.4, "dur": 2.0, "caption": { "en": "One button: tap to flap", "zh": "一个键：点一下就扇翅" } },
+    { "from": 6.4, "dur": 1.8 },
+    { "from": 8.0, "dur": 2.2, "caption": { "en": "Miss once and you start again", "zh": "失误一次就从头再来" } },
+    { "from": 15.0, "dur": 2.4, "caption": { "en": "Fly the gates by lantern light", "zh": "借着灯光穿过每道门" } },
+    { "from": 16.9, "dur": 2.2 },
+    { "from": 19.4, "dur": 2.4 }
+  ],
+  "card": { "dur": 2.0, "text": { "en": "Wishlist Lantern Moth on Steam", "zh": "在 Steam 把《灯蛾》加入愿望单" } },
+  "screenshots": [5.2, 7.0, 9.5, 16.0, 20.3],
+  "keyArt": 6.9,
+  "keyArtFocus": "28% 50%",
+  "loop": { "from": 4.6, "dur": 3.0 },
+  "colors": { "ink": "#fff4d6", "accent": "#ffcf66", "shadow": "#1b1440" }
+}

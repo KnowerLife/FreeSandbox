@@ -1,0 +1,182 @@
+{
+  "slug": "godot-gdscript",
+  "skill": "godot-gdscript",
+  "upstream": "gamedev-skills/awesome-gamedev-agent-skills@19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9",
+  "upstreamSha": "19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9",
+  "date": "2026-10-30",
+  "engine": "Godot 4.7.2",
+  "env": [
+    "Node v22.23.4",
+    "Godot 4.7.2-stable (linux x86_64), headless, GDScript 2 static typing",
+    "xvfb + OpenGL 3 (gl_compatibility) for the screenshot"
+  ],
+  "trigger": "static",
+  "passed": 30,
+  "total": 30,
+  "commands": [
+    "(cd examples && {godot} --headless --path . -s tests/run_tests.gd)",
+    "(cd examples && xvfb-run -a -s -screen 0 1280x720x24 {godot} --path . --rendering-driver opengl3 --resolution 640x360 -s tests/screenshot.gd)"
+  ],
+  "checks": [
+    {
+      "criterion": "trigger",
+      "name": "SKILL.md description says when to use it",
+      "pass": true,
+      "detail": "Write idiomatic GDScript for Godot 4.7: static typing, the node lifecycle (_ready/_process/_physics_process), @export/@o"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Write idiomatic GDScript for Godot 4.7 with static typing and @export\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 7"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"My .gd script uses yield and export var, port it to Godot 4.x\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 5"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Connect a signal and await it in GDScript instead of polling\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 3"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"How should I structure my scene tree and autoloads in Godot?\"",
+      "pass": true,
+      "detail": "rank 24/117, overlap 1"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Compose a sad piano track for the game over screen\"",
+      "pass": true,
+      "detail": "rank 10/117, overlap 0"
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: signal_emitted",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: clamp_zero",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: died_signal",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: heal_clamp",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: state_hurt",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: int_div_pitfall",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: maxi_typed",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: filter_lambda",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: seeded_rng",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: spawn_count",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: kind_name",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: dict_get_default",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: setter_no_reemit",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: await_signal",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: onready_after_tree",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: instance_valid",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: typed_dict",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: lambda_capture",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "output",
+      "name": "screenshot screenshot.png rendered",
+      "pass": true
+    },
+    {
+      "criterion": "output",
+      "name": "self-check list has at least 3 items",
+      "pass": true,
+      "detail": "5 items"
+    },
+    {
+      "criterion": "single",
+      "name": "one job per skill (reviewed)",
+      "pass": true,
+      "detail": "One job: write and fix GDScript 2.0 language code (typing, lifecycle, annotations, signals, await, 3.x to 4.x changes), handing scene structure to godot-nodes-scenes and signal architecture to godot-signals-groups."
+    },
+    {
+      "criterion": "bilingual",
+      "name": "English SKILL.md from upstream",
+      "pass": true
+    },
+    {
+      "criterion": "bilingual",
+      "name": "Chinese guide written",
+      "pass": true,
+      "detail": "1476 chars"
+    }
+  ]
+}

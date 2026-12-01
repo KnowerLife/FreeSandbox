@@ -1,0 +1,249 @@
+{
+ "mode": "procedural",
+ "spec": "rivet-launcher.parts.json",
+ "steps": [
+  {
+   "step": "built the prop from the spec primitives and joined them into one mesh",
+   "faces": 296
+  },
+  {
+   "step": "loose parts in the input mesh",
+   "islands": 6,
+   "largest_share": 0.182
+  },
+  {
+   "step": "labelled faces",
+   "method": "material per primitive",
+   "faces_per_part": {
+    "body": 54,
+    "grip": 54,
+    "nozzle": 26,
+    "cover": 54,
+    "trigger": 54,
+    "mag": 54
+   },
+   "fragments": {
+    "body": 1,
+    "grip": 1,
+    "nozzle": 1,
+    "cover": 1,
+    "trigger": 1,
+    "mag": 1
+   },
+   "main_fragment_share": {
+    "body": 1.0,
+    "grip": 1.0,
+    "nozzle": 1.0,
+    "cover": 1.0,
+    "trigger": 1.0,
+    "mag": 1.0
+   }
+  },
+  {
+   "step": "split into part objects",
+   "parts": {
+    "body": {
+     "faces": 54,
+     "open_edges_before_cap": 0,
+     "open_edges_after_cap": 0,
+     "non_manifold_edges": 0
+    },
+    "grip": {
+     "faces": 54,
+     "open_edges_before_cap": 0,
+     "open_edges_after_cap": 0,
+     "non_manifold_edges": 0
+    },
+    "nozzle": {
+     "faces": 26,
+     "open_edges_before_cap": 0,
+     "open_edges_after_cap": 0,
+     "non_manifold_edges": 0
+    },
+    "cover": {
+     "faces": 54,
+     "open_edges_before_cap": 0,
+     "open_edges_after_cap": 0,
+     "non_manifold_edges": 0
+    },
+    "trigger": {
+     "faces": 54,
+     "open_edges_before_cap": 0,
+     "open_edges_after_cap": 0,
+     "non_manifold_edges": 0
+    },
+    "mag": {
+     "faces": 54,
+     "open_edges_before_cap": 0,
+     "open_edges_after_cap": 0,
+     "non_manifold_edges": 0
+    }
+   }
+  },
+  {
+   "step": "rigged",
+   "bones": [
+    "root",
+    "slide",
+    "socket_eject",
+    "trigger",
+    "mag",
+    "socket_mag",
+    "socket_muzzle",
+    "socket_grip"
+   ],
+   "deform": [
+    "root",
+    "slide",
+    "trigger",
+    "mag"
+   ]
+  },
+  {
+   "step": "clips",
+   "fire_frames": 9,
+   "reload_frames": 46,
+   "inspect_frames": 60,
+   "fps": 30
+  },
+  {
+   "step": "mechanism check",
+   "mag_drop_m": 0.1537,
+   "mag_clears_body": true,
+   "slide_travel_m": 0.045,
+   "slide_travel_ok": true,
+   "muzzle_is_front": true
+  },
+  {
+   "step": "exported",
+   "glb": "rivet-launcher.glb",
+   "bytes": 88132
+  }
+ ],
+ "parts": {
+  "body": {
+   "faces": 54,
+   "open_edges_before_cap": 0,
+   "open_edges_after_cap": 0,
+   "non_manifold_edges": 0
+  },
+  "grip": {
+   "faces": 54,
+   "open_edges_before_cap": 0,
+   "open_edges_after_cap": 0,
+   "non_manifold_edges": 0
+  },
+  "nozzle": {
+   "faces": 26,
+   "open_edges_before_cap": 0,
+   "open_edges_after_cap": 0,
+   "non_manifold_edges": 0
+  },
+  "cover": {
+   "faces": 54,
+   "open_edges_before_cap": 0,
+   "open_edges_after_cap": 0,
+   "non_manifold_edges": 0
+  },
+  "trigger": {
+   "faces": 54,
+   "open_edges_before_cap": 0,
+   "open_edges_after_cap": 0,
+   "non_manifold_edges": 0
+  },
+  "mag": {
+   "faces": 54,
+   "open_edges_before_cap": 0,
+   "open_edges_after_cap": 0,
+   "non_manifold_edges": 0
+  }
+ },
+ "bbox": {
+  "body": [
+   [
+    -0.025,
+    -0.11,
+    -0.0375
+   ],
+   [
+    0.025,
+    0.11,
+    0.0375
+   ]
+  ],
+  "grip": [
+   [
+    -0.02,
+    -0.1,
+    -0.14
+   ],
+   [
+    0.02,
+    -0.05,
+    -0.03
+   ]
+  ],
+  "nozzle": [
+   [
+    -0.022,
+    0.11,
+    -0.017
+   ],
+   [
+    0.022,
+    0.16,
+    0.027
+   ]
+  ],
+  "cover": [
+   [
+    -0.02,
+    -0.095,
+    0.038
+   ],
+   [
+    0.02,
+    0.055,
+    0.056
+   ]
+  ],
+  "trigger": [
+   [
+    -0.006,
+    -0.039,
+    -0.075
+   ],
+   [
+    0.006,
+    -0.021,
+    -0.035
+   ]
+  ],
+  "mag": [
+   [
+    -0.018,
+    0.035,
+    -0.135
+   ],
+   [
+    0.018,
+    0.085,
+    -0.035
+   ]
+  ]
+ },
+ "mechanism": {
+  "mag_drop_m": 0.1537,
+  "mag_clears_body": true,
+  "slide_travel_m": 0.045,
+  "slide_travel_ok": true,
+  "muzzle_is_front": true
+ },
+ "glb_bytes": 88132,
+ "renders": [
+  "rest.png",
+  "fire.png",
+  "reload.png",
+  "inspect.png"
+ ]
+}

@@ -1,0 +1,163 @@
+{
+  "slug": "level-design",
+  "skill": "level-design",
+  "upstream": "gamedev-skills/awesome-gamedev-agent-skills@184b72be02884f782a0058f2eeae2ce4277453e4",
+  "upstreamSha": "184b72be02884f782a0058f2eeae2ce4277453e4",
+  "date": "2026-10-28",
+  "engine": "Godot 4.7.2",
+  "env": [
+    "Node v20.19.2",
+    "Godot 4.7.2-stable (linux x86_64), CharacterBody2D at 60 Hz",
+    "xvfb + OpenGL 3 (gl_compatibility) for the screenshot"
+  ],
+  "trigger": "static",
+  "passed": 26,
+  "total": 26,
+  "commands": [
+    "(cd examples && {godot} --headless --fixed-fps 60 --path . -s tests/run_tests.gd)",
+    "(cd examples && xvfb-run -a -s -screen 0 1280x720x24 {godot} --fixed-fps 60 --path . --rendering-driver opengl3 --resolution 640x360 -s tests/screenshot.gd)"
+  ],
+  "checks": [
+    {
+      "criterion": "trigger",
+      "name": "SKILL.md description says when to use it",
+      "pass": true,
+      "detail": "Design and build playable levels — the blockout/whitebox-to-playable workflow, player metrics and grid layout, pacing an"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Lay out my level's platform gaps from the player metrics\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 3"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Plan the pacing and tension curve of a level\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 4"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Check my level graph for soft-locks with keys and gates\"",
+      "pass": true,
+      "detail": "rank 2/117, overlap 2"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Export my Godot game to the web\"",
+      "pass": true,
+      "detail": "rank 31/117, overlap 0"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Make footsteps vary in pitch\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 0"
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: MAX_JUMP_H is 90 and AIR_TIME is about 0.86 s",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: MAX_JUMP_DIST is about 206 and SAFE_GAP 70% of it",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: measured jump height is within 5% of MAX_JUMP_H",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: measured air time is within 3 ticks of AIR_TIME",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: measured running jump distance is within 5% of MAX_JUMP_DIST",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: a SAFE_GAP gap is cleared",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: a HARD_GAP gap is cleared (jumping from the edge)",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: a gap of MAX_JUMP_DIST + 20 is impossible",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: the example beat table rises with rest dips (sawtooth)",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: a flatline-high table is flagged",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: the skill's room table soft-locks",
+      "pass": true,
+      "detail": "no room grants red_key"
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: granting red_key in vista makes the boss reachable",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: vista is reachable only through the side room's double jump",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: without the double jump the vista is gated off",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "output",
+      "name": "screenshot screenshot.png rendered",
+      "pass": true
+    },
+    {
+      "criterion": "output",
+      "name": "self-check list has at least 3 items",
+      "pass": true,
+      "detail": "5 items"
+    },
+    {
+      "criterion": "single",
+      "name": "one job per skill (reviewed)",
+      "pass": true,
+      "detail": "One job: level layout, metrics, pacing and gating. Genre rules, procedural generation and tile rendering are handed to sibling skills."
+    },
+    {
+      "criterion": "bilingual",
+      "name": "English SKILL.md from upstream",
+      "pass": true
+    },
+    {
+      "criterion": "bilingual",
+      "name": "Chinese guide written",
+      "pass": true,
+      "detail": "816 chars"
+    }
+  ]
+}

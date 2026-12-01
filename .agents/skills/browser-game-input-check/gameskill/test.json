@@ -1,0 +1,34 @@
+{
+  "engine": "Headless Chrome (DevTools protocol) + Node 22",
+  "env": [
+    "Node 22 built-in WebSocket and http, no npm packages",
+    "Google Chrome headless=new, driven over the DevTools protocol (Input.dispatchKeyEvent, Runtime.evaluate, Page.captureScreenshot)"
+  ],
+  "runs": [
+    {
+      "name": "input.js unit tests, Lantern Moth 15/15, the broken copy fails exactly 8 checks, pages without probe / with an error / missing",
+      "cwd": "../original",
+      "cmd": ["node", "test/run_tests.mjs"]
+    }
+  ],
+  "screenshot": {
+    "name": "Lantern Moth after the checker moved the moth and fired a flare",
+    "cwd": ".",
+    "file": "screenshot.png",
+    "cmd": ["node", "../original/tools/input_check.mjs", "../original/example/lantern-moth/index.html", "--shot", "screenshot.png"]
+  },
+  "triggers": {
+    "positive": [
+      "Arrow keys scroll the page in my canvas browser game and keys get stuck after alt-tab, fix the keyboard input",
+      "WASD does not work on AZERTY keyboards in my HTML5 game, and the jump fires twice sometimes",
+      "Check the keyboard controls of my web game in headless Chrome"
+    ],
+    "negative": [
+      "Add rumble to my Unity gamepad controller",
+      "Compose background music for a boss fight"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: keyboard input in browser games - a module that handles it correctly and a checker that proves it in Chrome. Gamepad, touch and remapping UI are out of scope."
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "lantern_moth_unknown",
+  "files": ["README.md", "src/main.c"],
+  "task_tags": ["save"],
+  "engine_hint": null
+}

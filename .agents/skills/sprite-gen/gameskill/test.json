@@ -1,0 +1,89 @@
+{
+  "engine": "Python 3.13",
+  "env": [
+    "Python 3.13 venv with pillow 12.3, numpy 2.5.4, pytest (as pyproject.toml asks); set SG_PY to its python",
+    "ffmpeg 7.1 and img2webp from Google's libwebp 1.5.0 Linux build on PATH; Godot 4.7.2 (set GODOT) for the strip import check",
+    "No GPT, Grok or codex login and no RIFE: the video path runs on clips we draw (make_walk_clip.py), not on a video model",
+    "The gallery images under docs/assets/ are left out of this download"
+  ],
+  "runs": [
+    {
+      "name": "hands-on: slice a chroma-key sheet into cut-outs",
+      "cwd": "examples",
+      "cmd": [
+        "sh",
+        "-c",
+        "${SG_PY:-/workspace/tools/sg-venv/bin/python} tests/run_hands_on.py"
+      ]
+    },
+    {
+      "name": "hands-on: video path on a made-up creature (video-frames, video-loop, video-cycle-align, Godot import)",
+      "cwd": "examples",
+      "cmd": [
+        "sh",
+        "-c",
+        "${SG_PY:-/workspace/tools/sg-venv/bin/python} tests/run_video_hands_on.py"
+      ]
+    },
+    {
+      "name": "author tests: frames",
+      "cwd": "examples",
+      "cmd": [
+        "sh",
+        "-c",
+        "${SG_PY:-/workspace/tools/sg-venv/bin/python} tests/run_suite.py ${SG_PY:-/workspace/tools/sg-venv/bin/python} frames"
+      ]
+    },
+    {
+      "name": "author tests: compose, background, effects, util, spec, qa, curate",
+      "cwd": "examples",
+      "cmd": [
+        "sh",
+        "-c",
+        "${SG_PY:-/workspace/tools/sg-venv/bin/python} tests/run_suite.py ${SG_PY:-/workspace/tools/sg-venv/bin/python} compose background effects util spec qa curate"
+      ]
+    },
+    {
+      "name": "author tests: gen, workflow (run offline, no provider key)",
+      "cwd": "examples",
+      "cmd": [
+        "sh",
+        "-c",
+        "${SG_PY:-/workspace/tools/sg-venv/bin/python} tests/run_suite.py ${SG_PY:-/workspace/tools/sg-venv/bin/python} gen workflow"
+      ]
+    },
+    {
+      "name": "author tests: video (cycle align, foot naming, pipeline, edge border; RIFE-only tests deselected by the author's config)",
+      "cwd": "examples",
+      "cmd": [
+        "sh",
+        "-c",
+        "${SG_PY:-/workspace/tools/sg-venv/bin/python} tests/run_suite.py ${SG_PY:-/workspace/tools/sg-venv/bin/python} video/test_cycle_align.py video/test_cycle_align_foot.py video/test_video_pipeline.py video/test_edge_border.py"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "sh",
+      "-c",
+      "${SG_PY:-/workspace/tools/sg-venv/bin/python} tests/run_hands_on.py"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "Turn this AI video of my character walking into a seamless sprite walk cycle",
+      "Remove the chroma green background from these sprite frames",
+      "Palette swap this sprite sheet and export it for the engine"
+    ],
+    "negative": [
+      "Set up a Three.js scene with a GLB model",
+      "Write a launch checklist for release day"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "Mostly one area (2D game images and sprites), but the skill also covers logos, image-to-video clips, talking-face layers and scene composition, so it is broad."
+  }
+}

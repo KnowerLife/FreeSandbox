@@ -1,0 +1,41 @@
+{
+  "engine": "Node 20 (no dependencies) + Chrome 156 headless for the report screenshot",
+  "env": [
+    "No dependencies (plain ES modules)",
+    "Google Chrome 156 headless (screenshot only)"
+  ],
+  "runs": [
+    {
+      "name": "countdown, refund window, AI disclosure linter, retro, review triage, CSV and report tests",
+      "cwd": "../original",
+      "format": "tap",
+      "cmd": ["node", "--test", "--test-reporter=tap", "test/logic.test.mjs"]
+    },
+    {
+      "name": "CLI on the fictional example: exit codes, bilingual report, HTML screenshot",
+      "cwd": "../original",
+      "format": "tap",
+      "cmd": ["node", "test/cli.test.mjs"]
+    }
+  ],
+  "screenshot": {
+    "name": "bilingual launch report for the fictional example",
+    "cwd": ".",
+    "file": "screenshot.png",
+    "cmd": ["cp", "../original/shots/report.png", "screenshot.png"]
+  },
+  "triggers": {
+    "positive": [
+      "When do I need to submit my Steam store page and build for review before my release date",
+      "Players keep refunding my short Steam game under two hours, what should I check",
+      "Help me write the AI disclosure for the Steam content survey and analyse my launch numbers and reviews"
+    ],
+    "negative": [
+      "Make a gameplay trailer for my game",
+      "Add a drift boost to my kart racer"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: Steam launch timing and the checks around it (countdown to every review deadline, refund-window risk, AI disclosure, post-launch retro and review triage) from the user's own data, locally. Trailers and store images are left to game-trailer-from-code; platform certification lists to ccgs-launch-checklist."
+  }
+}

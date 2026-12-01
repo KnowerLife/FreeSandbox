@@ -1,0 +1,4 @@
+# Items the core loop works without (an agent's judgement, given here as data)
+Moth costume shop
+Photo mode
+Online leaderboard

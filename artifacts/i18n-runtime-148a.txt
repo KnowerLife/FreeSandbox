@@ -1,0 +1,15 @@
+PASS English page boots
+PASS English runtime uses en document, title and manifest - {"lang":"en","manifest":"./manifest.en.webmanifest"}
+PASS URL locale override is not persisted - null
+PASS Russian page boots
+PASS Russian static and dynamic strings render - {"play":"Играть","status":"Готово"}
+PASS Russian URL override switches manifest without persisting - {"manifest":"./manifest.ru.webmanifest","saved":null}
+PASS Russian HUD differs from English baseline - play:Play World -> Играть; net:Online -> В сети
+PASS Home selector switches to English
+PASS Live switch restores English static, dynamic and manifest state - {"lang":"en","title":"CubeCraft World","play":"Play World","status":"Ready","net":"Online","manifest":"./manifest.en.webmanifest","saved":"en"}
+PASS Manual language selection is persisted - en
+PASS Home selector switches back to Russian
+PASS Page reloads without URL override
+PASS Saved locale wins on reload without URL override - {"lang":"ru","manifest":"./manifest.ru.webmanifest"}
+PASS no runtime exceptions during locale changes
+artifact: artifacts/i18n-runtime-148a.json

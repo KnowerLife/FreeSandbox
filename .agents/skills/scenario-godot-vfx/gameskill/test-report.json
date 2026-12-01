@@ -1,0 +1,277 @@
+{
+  "slug": "scenario-godot-vfx",
+  "skill": "scenario-godot-vfx",
+  "upstream": "scenario-labs/skills@d44410f058991f677ccf733a8e86ce95110857eb",
+  "upstreamSha": "d44410f058991f677ccf733a8e86ce95110857eb",
+  "date": "2026-10-28",
+  "engine": "Godot 4.7.2",
+  "env": [
+    "Node v20.19.2",
+    "Godot 4.7.2-stable (linux x86_64), Forward+ on Vulkan (Mesa lavapipe, software) under xvfb",
+    "Python 3.13 + Pillow 12.3",
+    "scenario-godot-expert scripts from the same commit (shipped under upstream-support/)"
+  ],
+  "trigger": "static",
+  "passed": 43,
+  "total": 43,
+  "commands": [
+    "(cd examples && env GODOT={godot} bash tests/run.sh)",
+    "(cd examples && cp out/contact_sheet.png ../screenshot.png)"
+  ],
+  "checks": [
+    {
+      "criterion": "trigger",
+      "name": "SKILL.md description says when to use it",
+      "pass": true,
+      "detail": "\"Use when making or fixing particle effects and game feel in Godot 4.7: GPUParticles3D or GPUParticles2D explosion, fire"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"My Godot GPUParticles3D color curve does nothing\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 6"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Make an explosion effect with sparks and smoke in Godot 4\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 5"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Add hit-stop and screen shake to my Godot game\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 5"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Export my Blender character to Unreal\"",
+      "pass": true,
+      "detail": "rank 45/117, overlap 0"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Write a launch checklist for release day\"",
+      "pass": true,
+      "detail": "rank 13/117, overlap 0"
+    },
+    {
+      "criterion": "runs",
+      "name": "SKILL.md workflow steps 1-8 on a scratch project: new 3D project writes Jolt and the renderer into project.godot",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "SKILL.md workflow steps 1-8 on a scratch project: install copies tooling to addons/agentkit/vfx and shaders/runtime to res://vfx",
+      "pass": true,
+      "detail": "17 files"
+    },
+    {
+      "criterion": "runs",
+      "name": "SKILL.md workflow steps 1-8 on a scratch project: compile",
+      "pass": true,
+      "detail": "0 errors over 10 scripts: checked 10"
+    },
+    {
+      "criterion": "runs",
+      "name": "SKILL.md workflow steps 1-8 on a scratch project: build high",
+      "pass": true,
+      "detail": "ok, no captured errors, 5 scenes saved"
+    },
+    {
+      "criterion": "runs",
+      "name": "SKILL.md workflow steps 1-8 on a scratch project: build mobile",
+      "pass": true,
+      "detail": "ok, no captured errors, 5 scenes saved"
+    },
+    {
+      "criterion": "runs",
+      "name": "SKILL.md workflow steps 1-8 on a scratch project: build low",
+      "pass": true,
+      "detail": "ok, no captured errors, 5 scenes saved"
+    },
+    {
+      "criterion": "runs",
+      "name": "SKILL.md workflow steps 1-8 on a scratch project: audit explosion_high",
+      "pass": true,
+      "detail": "0 errors: 2 warnings: ['no_collider']"
+    },
+    {
+      "criterion": "runs",
+      "name": "SKILL.md workflow steps 1-8 on a scratch project: audit explosion_high inside its stage",
+      "pass": true,
+      "detail": "the no_collider warning goes away: ids []"
+    },
+    {
+      "criterion": "runs",
+      "name": "SKILL.md workflow steps 1-8 on a scratch project: audit explosion_mobile",
+      "pass": true,
+      "detail": "0 errors: 1 warnings: ['no_collider']"
+    },
+    {
+      "criterion": "runs",
+      "name": "SKILL.md workflow steps 1-8 on a scratch project: audit explosion_mobile inside its stage",
+      "pass": true,
+      "detail": "the no_collider warning goes away: ids []"
+    },
+    {
+      "criterion": "runs",
+      "name": "SKILL.md workflow steps 1-8 on a scratch project: audit explosion_low",
+      "pass": true,
+      "detail": "0 errors: 5 warnings: ['hdr_on_compat', 'no_collider']"
+    },
+    {
+      "criterion": "runs",
+      "name": "SKILL.md workflow steps 1-8 on a scratch project: audit explosion_low inside its stage",
+      "pass": true,
+      "detail": "the no_collider warning goes away: ids ['hdr_on_compat']"
+    },
+    {
+      "criterion": "runs",
+      "name": "SKILL.md workflow steps 1-8 on a scratch project: tiers lower amount instead of amount_ratio",
+      "pass": true,
+      "detail": "high > mobile > low: 208 / 48 / 34"
+    },
+    {
+      "criterion": "runs",
+      "name": "SKILL.md workflow steps 1-8 on a scratch project: low tier drops decal, light and sub-emitter",
+      "pass": true,
+      "detail": "{\"amount\": 34, \"collision\": 1, \"decals\": 0, \"emitters\": 5, \"lights\": 0, \"sub_emitters\": 0, \"trails\": 0}"
+    },
+    {
+      "criterion": "runs",
+      "name": "SKILL.md workflow steps 1-8 on a scratch project: high tier has the debris smoke sub-emitter",
+      "pass": true,
+      "detail": "{\"amount\": 208, \"collision\": 2, \"decals\": 1, \"emitters\": 7, \"lights\": 1, \"sub_emitters\": 1, \"trails\": 0}"
+    },
+    {
+      "criterion": "runs",
+      "name": "SKILL.md workflow steps 1-8 on a scratch project: audit catches the classic mistakes in broken.tscn",
+      "pass": true,
+      "detail": "21 findings, 4 errors (SKILL step 3): {\"error\": 4, \"info\": 2, \"warn\": 15}"
+    },
+    {
+      "criterion": "runs",
+      "name": "SKILL.md workflow steps 1-8 on a scratch project: broken.tscn",
+      "pass": true,
+      "detail": "audit reports preprocess_one_shot"
+    },
+    {
+      "criterion": "runs",
+      "name": "SKILL.md workflow steps 1-8 on a scratch project: broken.tscn",
+      "pass": true,
+      "detail": "audit reports amount_ratio"
+    },
+    {
+      "criterion": "runs",
+      "name": "SKILL.md workflow steps 1-8 on a scratch project: broken.tscn",
+      "pass": true,
+      "detail": "audit reports shadow_on_glow"
+    },
+    {
+      "criterion": "runs",
+      "name": "SKILL.md workflow steps 1-8 on a scratch project: hit-stop sets time_scale 0.05 and restores 1.0",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "SKILL.md workflow steps 1-8 on a scratch project: overlapping hit-stops hold the lowest scale (0.02) with no early restore",
+      "pass": true,
+      "detail": "restored at 200 ms (procedures: 207)"
+    },
+    {
+      "criterion": "runs",
+      "name": "SKILL.md workflow steps 1-8 on a scratch project: shake stays within 0.30 x 0.22 m and ends at exactly 0",
+      "pass": true,
+      "detail": "max 0.130 x 0.119 m, 566 ms"
+    },
+    {
+      "criterion": "runs",
+      "name": "SKILL.md workflow steps 1-8 on a scratch project: 5 spawned explosions free themselves",
+      "pass": true,
+      "detail": "node count back to baseline: 13 -> peak 63 -> 13"
+    },
+    {
+      "criterion": "runs",
+      "name": "SKILL.md workflow steps 1-8 on a scratch project: fireball",
+      "pass": true,
+      "detail": "one ray hit on the wall, explosion spawned, fireball freed: hit at frame 75, freed at 96"
+    },
+    {
+      "criterion": "runs",
+      "name": "SKILL.md workflow steps 1-8 on a scratch project: sub_emitter_frequency is Hz",
+      "pass": true,
+      "detail": "at 4 Hz the dots are about 0.25 m apart, not 1 dot: 7 dots (8 if every emission landed; procedures saw 7), gaps [0.5, 0.25, 0.25, 0.25, 0.25, 0.25]"
+    },
+    {
+      "criterion": "runs",
+      "name": "SKILL.md workflow steps 1-8 on a scratch project: sub-emitter cap formula",
+      "pass": true,
+      "detail": "8 debris x 30 Hz x 0.5 s = 120"
+    },
+    {
+      "criterion": "runs",
+      "name": "SKILL.md workflow steps 1-8 on a scratch project: tunnel step = speed / fixed_fps (default 30)",
+      "pass": true,
+      "detail": "12 m/s moves 0.4 m per step"
+    },
+    {
+      "criterion": "runs",
+      "name": "SKILL.md workflow steps 1-8 on a scratch project: fit_aabb in the stage",
+      "pass": true,
+      "detail": "every emitter's saved visibility_aabb encloses the live particles: 7 emitters, outside: []"
+    },
+    {
+      "criterion": "runs",
+      "name": "SKILL.md workflow steps 1-8 on a scratch project: to_cpu twin lists what it lost",
+      "pass": true,
+      "detail": "Debris sub-emitter + collision, Sparks collision: {\"Debris\": [\"sub_emitter\", \"collision\", \"sub_emitter_mode\"], \"Shockwave\": [\"alpha_curve (baked into color_ramp)\"], \"Sparks\": [\"transform_align (align_y used)\", \"collision\"]}"
+    },
+    {
+      "criterion": "runs",
+      "name": "SKILL.md workflow steps 1-8 on a scratch project: timeline",
+      "pass": true,
+      "detail": "8 frames at exact times, none all-black, all-white or uniform: flags {}"
+    },
+    {
+      "criterion": "runs",
+      "name": "SKILL.md workflow steps 1-8 on a scratch project: timeline aabb_check reports nothing outside",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "criterion": "runs",
+      "name": "SKILL.md workflow steps 1-8 on a scratch project: exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "output",
+      "name": "screenshot screenshot.png rendered",
+      "pass": true
+    },
+    {
+      "criterion": "output",
+      "name": "self-check list has at least 3 items",
+      "pass": true,
+      "detail": "5 items"
+    },
+    {
+      "criterion": "single",
+      "name": "one job per skill (reviewed)",
+      "pass": true,
+      "detail": "One job: particle effects and juice in Godot 4.7 (build, audit, capture, tier per renderer). Project tooling comes from scenario-godot-expert; 2D movement and tiles go to scenario-godot-2d."
+    },
+    {
+      "criterion": "bilingual",
+      "name": "English SKILL.md from upstream",
+      "pass": true
+    },
+    {
+      "criterion": "bilingual",
+      "name": "Chinese guide written",
+      "pass": true,
+      "detail": "1638 chars"
+    }
+  ]
+}

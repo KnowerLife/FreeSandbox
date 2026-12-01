@@ -1,0 +1,8 @@
+[
+  {
+    "file": "SKILL.md",
+    "find": "description: \"Lightweight spec for small changes — tuning adjustments, minor mechanics. Embeds directly into stories; skips full GDD.\"",
+    "replace": "description: \"Use when a change is small (a tuning value, a minor behaviour tweak, a small addition or a self-contained system under about one week of work) and a full GDD would be too much. Lightweight spec for small changes — tuning adjustments, minor mechanics. Embeds directly into stories; skips full GDD.\"",
+    "why": "The description did not say when to use the skill, which agents rely on to pick it. Added a leading 'Use when …' sentence taken from what the skill body already covers; the author's text follows unchanged."
+  }
+]

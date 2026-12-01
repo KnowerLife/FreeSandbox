@@ -1,0 +1,42 @@
+{
+  "engine": "Godot 4.7.2",
+  "env": [
+    "Godot 4.7.2-stable (linux x86_64) with the official 4.7.2 export templates (Linux, Web no-threads)",
+    "xvfb + OpenGL 3 to screenshot the exported build"
+  ],
+  "runs": [
+    {
+      "name": "real exports + run the builds",
+      "cwd": "examples",
+      "cmd": [
+        "env",
+        "GODOT={godot}",
+        "bash",
+        "tests/run_tests.sh"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot of the exported build",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "bash",
+      "tests/screenshot.sh"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "Export my Godot game headless from the CLI in CI",
+      "Godot web export shows a blank page, SharedArrayBuffer error",
+      "No export template found when exporting from Godot"
+    ],
+    "negative": [
+      "Write a rim light shader",
+      "Duck the music under dialogue"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: getting a Godot 4 project out as a build (templates, presets, CLI export, web/mobile requirements, runtime feature checks, writable paths). Store submission and CI provider setup are out of scope."
+  }
+}

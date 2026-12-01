@@ -1,0 +1,41 @@
+{
+  "engine": "three.js 0.186.1 + Chromium",
+  "env": [
+    "Node 22 + npm (three 0.186.1 from npm)",
+    "Python 3 with Pillow and Playwright (headless Chromium, SwiftShader WebGL)"
+  ],
+  "runs": [
+    {
+      "name": "our effect and capture_strip.py",
+      "cwd": "examples",
+      "cmd": [
+        "python3",
+        "tests/run_tests.py"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "python3",
+      "tests/screenshot.py",
+      "../screenshot.png"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "Design a heavy hit impact VFX with sparks, smoke and a shockwave in three.js",
+      "My Niagara explosion looks cheap and washed out, fix the timing and brightness",
+      "Build a stylized fire slash effect in Unity VFX Graph with proper dissipation"
+    ],
+    "negative": [
+      "Make a turn-based card game rules engine",
+      "Export my Blender model to glTF"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: design, build and verify real-time game visual effects; general game feel such as hit-stop and screen shake is left to game-feel."
+  }
+}

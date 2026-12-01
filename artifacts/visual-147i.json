@@ -1,0 +1,230 @@
+{
+  "tag": "147i",
+  "url": "http://localhost:4173/index.html?autostart=1&seed=1337",
+  "generatedAt": "2026-11-30T10:58:07.454Z",
+  "scenes": [
+    {
+      "name": "surface",
+      "file": "docs/screenshots/v147-surface-147i.png",
+      "measured": {
+        "seed": 1337,
+        "cameraMode": "first",
+        "player": [
+          0.5,
+          14,
+          0.5
+        ],
+        "chunks": 21,
+        "drawCalls": 60
+      }
+    },
+    {
+      "name": "third-person",
+      "file": "docs/screenshots/v147-third-person-147i.png",
+      "measured": {
+        "mode": "third",
+        "avatarVisible": true,
+        "worldReticle": true,
+        "cameraDistance": 4.2
+      }
+    },
+    {
+      "name": "inventory-filter",
+      "file": "docs/screenshots/v147-inventory-filter-147i.png",
+      "measured": {
+        "debug": {
+          "open": true,
+          "tab": "inventory",
+          "sort": "default",
+          "search": "glass",
+          "ownedOnly": false,
+          "displayedIds": [
+            "glass"
+          ],
+          "selectedId": "glass",
+          "selected": "grass",
+          "inventory": {
+            "grass": 24,
+            "dirt": 24,
+            "stone": 24,
+            "wood": 24,
+            "planks": 24,
+            "leaves": 24,
+            "glass": 24,
+            "sand": 24,
+            "brick": 24,
+            "water": 24,
+            "snow": 24,
+            "ice": 24,
+            "clay": 24,
+            "cobble": 24,
+            "thatch": 24,
+            "mud": 24,
+            "coal_ore": 24,
+            "iron_ore": 24,
+            "gold_ore": 24,
+            "respawn_anchor": 24,
+            "apple": 24,
+            "bread": 24,
+            "deepstone": 24,
+            "stone_bricks": 24,
+            "lava": 24,
+            "torch": 24,
+            "ladder": 24,
+            "diamond_ore": 24
+          }
+        },
+        "slots": 1,
+        "detailName": "Glass",
+        "sticky": "sticky"
+      }
+    },
+    {
+      "name": "crafting-groups",
+      "file": "docs/screenshots/v147-crafting-groups-147i.png",
+      "measured": [
+        {
+          "key": "can",
+          "title": "Can craft (9)Ready with the materials you carry",
+          "recipes": 9
+        },
+        {
+          "key": "need",
+          "title": "Need materials (2)Craftable once you gather what is missing",
+          "recipes": 2
+        }
+      ]
+    },
+    {
+      "name": "equipment",
+      "file": "docs/screenshots/v147-equipment-147i.png",
+      "measured": {
+        "gear": {
+          "crafted": [
+            "wood_chest",
+            "wood_weapon"
+          ],
+          "equipped": [
+            "wood_chest",
+            "wood_weapon"
+          ],
+          "enchanted": [
+            "chest",
+            "weapon"
+          ],
+          "slots": [
+            "head",
+            "chest",
+            "legs",
+            "feet",
+            "weapon",
+            "tool"
+          ]
+        },
+        "equip": {
+          "visible": true,
+          "slots": 6,
+          "itemCards": 38,
+          "durabilityBars": 2,
+          "enchantChips": 2,
+          "level": 4,
+          "xp": 919,
+          "text": "Level 4 XP 919 Defense 3 Damage 3 Mining +0 Weight 2 Speed ×1.09 head: empty Equip an item to gain its stats. wood chest Durability 40/40 · protection 1 protection 1 Unequip Repair (4 wood) protection 2 (80 xp + 4 wood) legs: empty Equip an item to gain its stats. feet: empty Equip an item to gain its stats. wood weapo"
+        }
+      }
+    },
+    {
+      "name": "underground",
+      "file": "docs/screenshots/v147-underground-147i.png",
+      "measured": {
+        "player": [
+          14.5,
+          -14.28,
+          16.5
+        ],
+        "chunks": 21,
+        "around": [
+          "deepstone",
+          null,
+          null,
+          null,
+          null
+        ],
+        "band": "deep"
+      }
+    },
+    {
+      "name": "settlement",
+      "file": "docs/screenshots/v147-settlement-147i.png",
+      "measured": {
+        "player": [
+          -93.5,
+          14.7,
+          -30.5
+        ],
+        "chunks": 16,
+        "centerBlock": "cobble",
+        "drawCalls": 33
+      }
+    },
+    {
+      "name": "mobs-a",
+      "file": "docs/screenshots/v147-mobs-a-147i.png",
+      "requested": [
+        "rabbit",
+        "chicken",
+        "horse",
+        "wolf",
+        "bear",
+        "fox",
+        "zombie",
+        "skeleton"
+      ],
+      "spawned": [
+        "rabbit",
+        "chicken",
+        "horse",
+        "wolf",
+        "bear",
+        "fox",
+        "zombie",
+        "skeleton"
+      ],
+      "count": 8
+    },
+    {
+      "name": "mobs-b",
+      "file": "docs/screenshots/v147-mobs-b-147i.png",
+      "requested": [
+        "spider",
+        "bat",
+        "cave_slime",
+        "cave_spider",
+        "wraith",
+        "resident"
+      ],
+      "spawned": [
+        "spider",
+        "bat",
+        "cave_slime",
+        "cave_spider",
+        "wraith",
+        "resident"
+      ],
+      "count": 6
+    },
+    {
+      "name": "bosses",
+      "file": "docs/screenshots/v147-bosses-147i.png",
+      "requested": [
+        "deep_guardian",
+        "ruin_king"
+      ],
+      "spawned": [
+        "deep_guardian",
+        "ruin_king"
+      ],
+      "count": 2
+    }
+  ]
+}

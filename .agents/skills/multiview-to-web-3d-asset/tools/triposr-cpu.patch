@@ -1,0 +1,54 @@
+diff --git a/tsr/models/isosurface.py b/tsr/models/isosurface.py
+index 076321b..f290a8d 100644
+--- a/tsr/models/isosurface.py
++++ b/tsr/models/isosurface.py
+@@ -3,7 +3,19 @@ from typing import Callable, Optional, Tuple
+ import numpy as np
+ import torch
+ import torch.nn as nn
+-from torchmcubes import marching_cubes
++try:
++    from torchmcubes import marching_cubes
++    _SKIMAGE = False
++except ImportError:  # box has no g++/cmake: fall back to scikit-image (CPU)
++    from skimage import measure as _measure
++    _SKIMAGE = True
++
++    def marching_cubes(vol, thresh):
++        v, f, _, _ = _measure.marching_cubes(vol.cpu().numpy(), thresh)
++        # torchmcubes returns (z,y,x) order; emulate it so the caller's swap is right
++        v = v[:, ::-1].copy()
++        f = f[:, ::-1].copy()  # match torchmcubes winding (outward normals)
++        return torch.from_numpy(v).float(), torch.from_numpy(f.astype(np.int64))
+ 
+ 
+ class IsosurfaceHelper(nn.Module):
+diff --git a/tsr/system.py b/tsr/system.py
+index bcdb69b..4f18fe7 100644
+--- a/tsr/system.py
++++ b/tsr/system.py
+@@ -172,16 +172,15 @@ class TSR(BaseModule):
+         self.set_marching_cubes_resolution(resolution)
+         meshes = []
+         for scene_code in scene_codes:
++            # box patch: query the grid in slabs and keep only density (bounded RAM on CPU)
++            grid = self.isosurface_helper.grid_vertices
++            parts = []
+             with torch.no_grad():
+-                density = self.renderer.query_triplane(
+-                    self.decoder,
+-                    scale_tensor(
+-                        self.isosurface_helper.grid_vertices.to(scene_codes.device),
+-                        self.isosurface_helper.points_range,
+-                        (-self.renderer.cfg.radius, self.renderer.cfg.radius),
+-                    ),
+-                    scene_code,
+-                )["density_act"]
++                for i in range(0, grid.shape[0], 2_000_000):
++                    pts = scale_tensor(grid[i:i + 2_000_000].to(scene_codes.device), self.isosurface_helper.points_range, (-self.renderer.cfg.radius, self.renderer.cfg.radius))
++                    parts.append(self.renderer.query_triplane(self.decoder, pts, scene_code)["density_act"].reshape(-1).cpu())
++            density = torch.cat(parts)
++            del parts
+             v_pos, t_pos_idx = self.isosurface_helper(-(density - threshold))
+             v_pos = scale_tensor(
+                 v_pos,

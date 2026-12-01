@@ -1,0 +1,43 @@
+{
+  "engine": "Godot 4.7.2",
+  "env": [
+    "Godot 4.7.2-stable (linux x86_64), headless --check-only",
+    "Python 3.13 + Pillow 12.3"
+  ],
+  "runs": [
+    {
+      "name": "every complete GDScript file in the 59 skills",
+      "cwd": "examples",
+      "cmd": [
+        "env",
+        "GODOT={godot}",
+        "python3",
+        "tests/compile_snippets.py"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "python3",
+      "tests/screenshot.py",
+      "../screenshot.png"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "Build a hierarchical state machine for my Godot enemy AI",
+      "Set up an inventory system with Resources in Godot 4",
+      "Review my GDScript code for Godot best practices"
+    ],
+    "negative": [
+      "Export my Blender character to Unreal",
+      "Write a launch checklist for release day"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "A pack of 59 skills with one job each (one Godot topic per skill, a bootstrap skill routes between them); we review the pack as one Godot coding reference."
+  }
+}

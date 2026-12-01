@@ -1,0 +1,53 @@
+{
+  "engine": "three.js r186 (0.186.1) in Chrome 156 headless",
+  "env": [
+    "three.js r186 vendored in vendor/three (no CDN)",
+    "puppeteer-core 24 from package-lock.json",
+    "Google Chrome 156 headless (SwiftShader WebGL), touch emulation on"
+  ],
+  "runs": [
+    {
+      "name": "weapon feel and touch tests (fire rate, frame-rate independence, pattern, recovery debt, ADS, spread, viewmodel, stick, touch aim)",
+      "cwd": "../original",
+      "format": "tap",
+      "cmd": [
+        "sh",
+        "-c",
+        "npm ci --silent --no-audit --no-fund && node --test --test-reporter=tap test/logic.test.mjs"
+      ]
+    },
+    {
+      "name": "demo in headless Chrome",
+      "cwd": "../original",
+      "format": "tap",
+      "cmd": [
+        "node",
+        "test/browser.test.mjs"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "demo screenshot",
+    "cwd": ".",
+    "file": "screenshot.png",
+    "cmd": [
+      "cp",
+      "../original/shots/fps-range.png",
+      "screenshot.png"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "My three.js FPS gun feels floaty, add recoil, recovery and aim down sights",
+      "Recoil recovery pulls my aim below the target after I compensate, how do I fix it",
+      "Add mobile touch controls with a look zone and precision aim to my browser FPS"
+    ],
+    "negative": [
+      "Export my Godot game for the web",
+      "Make pixel art sprites with Aseprite"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: how a first-person weapon feels (recoil pattern and recovery, ADS, spread, viewmodel motion, flash) plus the phone controls that aim it. Movement, enemies and level design are out of scope; the range exists only to show the weapon."
+  }
+}

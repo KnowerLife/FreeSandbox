@@ -1,0 +1,35 @@
+{
+  "engine": "Pixel Snapper 1.0.0 (Rust, built with cargo) + Godot 4.7.2 (texture import)",
+  "env": [
+    "Python 3 standard library only for the skill's tools",
+    "Rust 1.85 / cargo, cargo build --release --locked of the bundled Pixel Snapper (crates from crates.io via its Cargo.lock)",
+    "Godot 4.7.2-stable headless: --import, ProjectSettings, Texture2D"
+  ],
+  "runs": [
+    {
+      "name": "AI-looking copies at 5 scales/seeds snapped back to the 32x32 original, 4 frames on one grid, guards, Godot import",
+      "cwd": "../original",
+      "cmd": ["python3", "test/run_tests.py", "--godot", "{godot}"]
+    }
+  ],
+  "screenshot": {
+    "name": "left: AI-looking input, right: the cleaned 32x32 sprite shown 8x",
+    "cwd": ".",
+    "file": "screenshot.png",
+    "cmd": ["python3", "../original/test/run_tests.py", "--shot", "screenshot.png"]
+  },
+  "triggers": {
+    "positive": [
+      "This AI generated sprite looks blurry and has hundreds of colours, make it real 32x32 pixel art with the PICO-8 palette",
+      "Snap my image-model pixel art frames to a clean grid so the animation does not jitter, then make a sprite sheet",
+      "Why does my AI pixel art look mushy in Godot? Clean it to true pixels and check the import"
+    ],
+    "negative": [
+      "Write a shader for a CRT scanline effect",
+      "Model a low-poly tree in Blender"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: turn an image that should be pixel art into true pixel art at a chosen grid and palette (snap, binary alpha, palette, exact size) and prove it with a check and an optional Godot import. Drawing the art, choosing a style and animating stay with the art and style skills."
+  }
+}

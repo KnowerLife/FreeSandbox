@@ -1,0 +1,3 @@
+{"skill": "team-combat",
+ "expect_config": {"review_mode": "solo", "automation": "collaborative", "team.size": "individual"},
+ "agents": ["ai-programmer", "game-designer", "gameplay-programmer", "qa-tester", "sound-designer", "technical-artist"]}

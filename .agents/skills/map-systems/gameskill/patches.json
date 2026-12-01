@@ -1,0 +1,8 @@
+[
+  {
+    "file": "SKILL.md",
+    "find": "description: \"Decompose a concept into individual systems, map dependencies, prioritize design order, create the systems index.\"",
+    "replace": "description: \"Use when a game concept needs to be split into systems with a dependency map and a design order, or to pick the next system to design from the index. Decompose a concept into individual systems, map dependencies, prioritize design order, create the systems index.\"",
+    "why": "The description did not say when to use the skill, which agents rely on to pick it. Added a leading 'Use when …' sentence taken from what the skill body already covers; the author's text follows unchanged."
+  }
+]

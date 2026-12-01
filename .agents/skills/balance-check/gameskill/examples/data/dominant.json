@@ -1,0 +1,4 @@
+{"targets": {"player_damage_base": [90, 110]}, "values": {"player_damage_base": 100},
+ "combat": [{"name": "railgun", "damage": 60, "rate": 1.0, "range": 20, "cost": 0},
+            {"name": "pistol", "damage": 20, "rate": 2.0, "range": 10, "cost": 0},
+            {"name": "shotgun", "damage": 50, "rate": 0.8, "range": 4, "cost": 2}]}

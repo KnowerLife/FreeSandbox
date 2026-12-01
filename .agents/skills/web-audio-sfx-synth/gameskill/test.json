@@ -1,0 +1,42 @@
+{
+  "engine": "Web Audio API in Chrome 156 headless (OfflineAudioContext + AudioContext)",
+  "env": [
+    "No runtime dependencies (one ES module)",
+    "puppeteer-core 24 from package-lock.json",
+    "Google Chrome 156 headless"
+  ],
+  "runs": [
+    {
+      "name": "recipe and mixer tests (validator, envelope, variation, pan, distance, voice limiter)",
+      "cwd": "../original",
+      "format": "tap",
+      "cmd": ["sh", "-c", "npm ci --silent --no-audit --no-fund && node --test --test-reporter=tap test/logic.test.mjs"]
+    },
+    {
+      "name": "soundboard in headless Chrome",
+      "cwd": "../original",
+      "format": "tap",
+      "cmd": ["node", "test/browser.test.mjs"]
+    }
+  ],
+  "screenshot": {
+    "name": "soundboard screenshot",
+    "cwd": ".",
+    "file": "screenshot.png",
+    "cmd": ["cp", "../original/shots/soundboard.png", "screenshot.png"]
+  },
+  "triggers": {
+    "positive": [
+      "Add sound effects to my HTML5 web game without audio files using Web Audio",
+      "Why is there no sound in my browser game until I click, and how do I synthesise SFX",
+      "Procedural jsfxr style game sound effects in the browser with an oscillator and noise"
+    ],
+    "negative": [
+      "Make my Godot platformer jump feel better",
+      "Write a launch checklist for release day"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: short game sound effects synthesised in the browser with Web Audio (recipes, master bus, unlock, variation, pan/distance, voice limits). Music, adaptive mixing and engine audio buses are left to audio-design and the engine skills."
+  }
+}

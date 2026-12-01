@@ -1,0 +1,235 @@
+{
+  "slug": "blender-facial-shapekeys",
+  "skill": "blender-facial-shapekeys",
+  "upstream": "EL4CTEO/blender-skills@71d031dab8bc6729504d11a78cbe91945401045f",
+  "upstreamSha": "71d031dab8bc6729504d11a78cbe91945401045f",
+  "date": "2026-10-30",
+  "engine": "Blender 5.2.3 LTS",
+  "env": [
+    "Node v24.22.1",
+    "Blender 5.2.3 LTS (linux x64), background mode",
+    "Python 3.13 test driver, no third-party packages"
+  ],
+  "trigger": "static",
+  "passed": 36,
+  "total": 36,
+  "commands": [
+    "(cd examples && env BLENDER={blender} python3 tests/run_tests.py)",
+    "(cd examples && {blender} -b --factory-startup -P tests/screenshot.py -- out ../screenshot.png)"
+  ],
+  "checks": [
+    {
+      "criterion": "trigger",
+      "name": "SKILL.md description says when to use it",
+      "pass": true,
+      "detail": "Facial rigs and shape keys in Blender 5.2 - ARKit 52 blendshapes, visemes for lip-sync, sculpting expressions, splitting"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Create the 52 ARKit blendshapes on this head mesh in Blender\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 4"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Add visemes for lip-sync and split eyeBlink into Left/Right\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 5"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Set up drivers and corrective combination shapes for the face\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 4"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Retopologize the head mesh and lay out UVs\"",
+      "pass": true,
+      "detail": "rank 3/117, overlap 1"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Export the character to glTF with textures\"",
+      "pass": true,
+      "detail": "rank 6/117, overlap 1"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: scene builds and saves",
+      "pass": true,
+      "detail": "/workspace/gs-adapt-b1/onsite/blender-facial-shapekeys/gameskill/examples/tests/build_scene.py:20: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: create arkit",
+      "pass": true,
+      "detail": "script reports ok and 52 keys: {'ok': True, 'mesh': 'Head', 'created': 52, 'saved': '/workspace/gs-adapt-b1/onsite/blender-facial-shapekeys/gameskill/examples/out/arkit.blend'}"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: create arkit",
+      "pass": true,
+      "detail": "all 52 ARKit names present, exact case: missing=[]"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: create arkit",
+      "pass": true,
+      "detail": "no extra keys beyond Basis + ARKit: count=53"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: create arkit",
+      "pass": true,
+      "detail": "keys are relative (exportable): True"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: report",
+      "pass": true,
+      "detail": "fresh keys all unsculpted: unsculpted=52"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: report",
+      "pass": true,
+      "detail": "arkit_missing empty: []"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: sculpt helper runs",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: report",
+      "pass": true,
+      "detail": "sculpted jawOpen has max offset > 0: 0.08"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: report",
+      "pass": true,
+      "detail": "jawOpen no longer unsculpted: ['browDownRight', 'browInnerUp', 'browOuterUpLeft', 'browOuterUpRight', 'cheekPuff', 'cheekSquintLeft', 'cheekSquintRigh"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: split",
+      "pass": true,
+      "detail": "returns Left/Right names: ['eyeBlinkLeft', 'eyeBlinkRight']"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: split",
+      "pass": true,
+      "detail": "both halves exist and are sculpted: {'browDownLeft': 0.03, 'browDownRight': 0.0, 'browInnerUp': 0.0, 'browOuterUpLeft': 0.0, 'browOuterUpRight': 0.0, 'cheekPuff': 0.0, 'cheekSquintLeft': 0.0, 'cheekSquintRight': 0.0, 'eyeBlinkLeft': 0.0"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: split",
+      "pass": true,
+      "detail": "Left + Right reconstruct the source delta: err=0.0"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: mirror",
+      "pass": true,
+      "detail": "reports from/to: {'from': 'browDownLeft', 'to': 'browDownRight', 'op': ['FINISHED']}"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: mirror",
+      "pass": true,
+      "detail": "browDownRight exists and is sculpted: 0.03"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: drivers",
+      "pass": true,
+      "detail": "controller created with one prop per key: {'controller': 'FaceCtrl', 'count': 52}"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: drivers",
+      "pass": true,
+      "detail": "FaceCtrl has 52 custom properties: props=52"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: drivers",
+      "pass": true,
+      "detail": "every key has a SINGLE_PROP driver on the Key ID: drivers=52"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: create visemes",
+      "pass": true,
+      "detail": "15 viseme keys present: missing=[]"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: rule",
+      "pass": true,
+      "detail": "modifier_apply fails on a shape-keyed mesh: {'plain': 'failed', 'keys_before': 53, 'keys_after': 54}"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: rule",
+      "pass": true,
+      "detail": "modifier_apply_as_shapekey adds a key instead: {'plain': 'failed', 'keys_before': 53, 'keys_after': 54}"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: rule",
+      "pass": true,
+      "detail": "combination key driven by a*b evaluates to 0.5: {'value': 0.5, 'expr': 'a*b', 'simple': True}"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: rule",
+      "pass": true,
+      "detail": "combination expression is simple (no Python auto-run): {'value': 0.5, 'expr': 'a*b', 'simple': True}"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: rule",
+      "pass": true,
+      "detail": "head mesh under 4000 tris: tris=960"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "output",
+      "name": "screenshot screenshot.png rendered",
+      "pass": true
+    },
+    {
+      "criterion": "output",
+      "name": "self-check list has at least 3 items",
+      "pass": true,
+      "detail": "5 items"
+    },
+    {
+      "criterion": "single",
+      "name": "one job per skill (reviewed)",
+      "pass": true,
+      "detail": "One job: build and edit facial shape keys and their drivers, handing body rigging, animation, and export to sibling skills."
+    },
+    {
+      "criterion": "bilingual",
+      "name": "English SKILL.md from upstream",
+      "pass": true
+    },
+    {
+      "criterion": "bilingual",
+      "name": "Chinese guide written",
+      "pass": true,
+      "detail": "1252 chars"
+    }
+  ]
+}

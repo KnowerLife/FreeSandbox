@@ -1,0 +1,45 @@
+{
+  "engine": "agent skill (design docs), no engine",
+  "env": [
+    "Python 3.13 (no third-party packages; Pillow only for the screenshot)",
+    "no agent run: the checks cover the skill's rules as code on our own fixtures"
+  ],
+  "runs": [
+    {
+      "name": "rules as code",
+      "cwd": "examples",
+      "cmd": [
+        "python3",
+        "tests/run_rules.py"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "python3",
+      "tests/card.py",
+      "level design: encounter rules",
+      "../screenshot.png",
+      "--",
+      "python3",
+      "tests/run_rules.py"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "Design the encounter spaces and pacing curve for this level",
+      "Lay out a level with encounter placement and a greybox sign-off gate",
+      "Design the encounter placement and level layout with fallback positions"
+    ],
+    "negative": [
+      "Write the GDD for this game",
+      "Balance the damage numbers of these weapons"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: produce the encounter plan and pacing check, then hand layout craft to `level-design`, team level work to `ccgs-team-level`, and document writing to `game-design-gdd`."
+  }
+}

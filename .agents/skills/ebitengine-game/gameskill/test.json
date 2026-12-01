@@ -1,0 +1,36 @@
+{
+  "engine": "Ebitengine v2.10.5 (Go 1.27.3), WebAssembly build in Chrome headless",
+  "env": [
+    "Go 1.27.3 linux/amd64; Ebitengine v2.10.5 fetched by go mod tidy from the Go module proxy",
+    "Python 3 for new_game.py and check_ebitengine.py",
+    "Google Chrome headless (SwiftShader WebGL) for the WebAssembly run; puppeteer-core 24 from package-lock.json",
+    "Linux desktop build not run: the test machine has no X11/OpenGL/ALSA headers; Windows cross-build only compiled"
+  ],
+  "runs": [
+    {
+      "name": "Lantern Hop scaffold, rule tests, vet, checker, cross-builds and the WebAssembly demo",
+      "cwd": "examples",
+      "cmd": ["sh", "-c", "npm ci --silent --no-audit --no-fund && python3 tests/run_tests.py --shot ../screenshot.png"]
+    }
+  ],
+  "screenshot": {
+    "name": "Lantern Hop starter, scripted demo in the browser build",
+    "cwd": ".",
+    "file": "screenshot.png",
+    "cmd": ["test", "-s", "screenshot.png"]
+  },
+  "triggers": {
+    "positive": [
+      "Create a playable 2D game in Go with Ebitengine, with input, audio and scenes",
+      "My Ebitengine game plays sounds from Draw, fix the game loop",
+      "Build my Ebitengine game for the browser with WebAssembly"
+    ],
+    "negative": [
+      "Rig my character in Blender",
+      "Write a Godot shader for water"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: Ebitengine/Go game code, from scaffold to builds. Design, feel and UI concerns are handed to the portable discipline skills it names."
+  }
+}

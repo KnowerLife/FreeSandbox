@@ -1,0 +1,390 @@
+{
+  "slug": "godot-prompter",
+  "skill": "godot-prompter",
+  "upstream": "jame581/GodotPrompter@d7b26cdb5fae14d4ef7b713c5bf259395e75c3c6",
+  "upstreamSha": "d7b26cdb5fae14d4ef7b713c5bf259395e75c3c6",
+  "patches": {
+    "count": 1,
+    "sha256": "755d25cafd6ba4ad62a9b6a6b48c4a39816d50cd6f67a4a7f317fd08c7890e73"
+  },
+  "date": "2026-10-28",
+  "engine": "Godot 4.7.2",
+  "env": [
+    "Node v22.11.0",
+    "Godot 4.7.2-stable (linux x86_64), headless --check-only",
+    "Python 3.13 + Pillow 12.3"
+  ],
+  "trigger": "static",
+  "passed": 61,
+  "total": 61,
+  "commands": [
+    "(cd examples && env GODOT={godot} python3 tests/compile_snippets.py)",
+    "(cd examples && python3 tests/screenshot.py ../screenshot.png)"
+  ],
+  "checks": [
+    {
+      "criterion": "trigger",
+      "name": "every skill in the pack says when to use it (59 skills)",
+      "pass": true,
+      "detail": "59/59"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Build a hierarchical state machine for my Godot enemy AI\"",
+      "pass": true,
+      "detail": "rank 2/118, overlap 2, via limboai"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Set up an inventory system with Resources in Godot 4\"",
+      "pass": true,
+      "detail": "rank 1/118, overlap 2, via inventory-system"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Review my GDScript code for Godot best practices\"",
+      "pass": true,
+      "detail": "rank 1/118, overlap 6, via godot-code-review"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Export my Blender character to Unreal\"",
+      "pass": true,
+      "detail": "rank 26/118, overlap 1, via dedicated-server"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Write a launch checklist for release day\"",
+      "pass": true,
+      "detail": "rank 1/118, overlap 1, via godot-code-review"
+    },
+    {
+      "criterion": "runs",
+      "name": "every complete GDScript file in the 59 skills: complete GDScript files extracted",
+      "pass": true,
+      "detail": "231 files from 48 skills"
+    },
+    {
+      "criterion": "runs",
+      "name": "every complete GDScript file in the 59 skills: 2d-essentials",
+      "pass": true,
+      "detail": "every complete file compiles or only lacks names from outside the skill: 2 compile, 0 need context"
+    },
+    {
+      "criterion": "runs",
+      "name": "every complete GDScript file in the 59 skills: ability-system",
+      "pass": true,
+      "detail": "every complete file compiles or only lacks names from outside the skill: 12 compile, 4 need context"
+    },
+    {
+      "criterion": "runs",
+      "name": "every complete GDScript file in the 59 skills: addon-development",
+      "pass": true,
+      "detail": "every complete file compiles or only lacks names from outside the skill: 4 compile, 6 need context"
+    },
+    {
+      "criterion": "runs",
+      "name": "every complete GDScript file in the 59 skills: ai-navigation",
+      "pass": true,
+      "detail": "every complete file compiles or only lacks names from outside the skill: 10 compile, 0 need context"
+    },
+    {
+      "criterion": "runs",
+      "name": "every complete GDScript file in the 59 skills: animation-system",
+      "pass": true,
+      "detail": "every complete file compiles or only lacks names from outside the skill: 6 compile, 0 need context"
+    },
+    {
+      "criterion": "runs",
+      "name": "every complete GDScript file in the 59 skills: audio-system",
+      "pass": true,
+      "detail": "every complete file compiles or only lacks names from outside the skill: 3 compile, 1 need context"
+    },
+    {
+      "criterion": "runs",
+      "name": "every complete GDScript file in the 59 skills: beehave",
+      "pass": true,
+      "detail": "every complete file compiles or only lacks names from outside the skill: 0 compile, 6 need context"
+    },
+    {
+      "criterion": "runs",
+      "name": "every complete GDScript file in the 59 skills: camera-system",
+      "pass": true,
+      "detail": "every complete file compiles or only lacks names from outside the skill: 7 compile, 0 need context"
+    },
+    {
+      "criterion": "runs",
+      "name": "every complete GDScript file in the 59 skills: component-system",
+      "pass": true,
+      "detail": "every complete file compiles or only lacks names from outside the skill: 1 compile, 2 need context"
+    },
+    {
+      "criterion": "runs",
+      "name": "every complete GDScript file in the 59 skills: dedicated-server",
+      "pass": true,
+      "detail": "every complete file compiles or only lacks names from outside the skill: 4 compile, 2 need context"
+    },
+    {
+      "criterion": "runs",
+      "name": "every complete GDScript file in the 59 skills: dependency-injection",
+      "pass": true,
+      "detail": "every complete file compiles or only lacks names from outside the skill: 5 compile, 5 need context"
+    },
+    {
+      "criterion": "runs",
+      "name": "every complete GDScript file in the 59 skills: dialogue-manager",
+      "pass": true,
+      "detail": "every complete file compiles or only lacks names from outside the skill: 0 compile, 1 need context"
+    },
+    {
+      "criterion": "runs",
+      "name": "every complete GDScript file in the 59 skills: dialogue-system",
+      "pass": true,
+      "detail": "every complete file compiles or only lacks names from outside the skill: 3 compile, 3 need context"
+    },
+    {
+      "criterion": "runs",
+      "name": "every complete GDScript file in the 59 skills: event-bus",
+      "pass": true,
+      "detail": "every complete file compiles or only lacks names from outside the skill: 2 compile, 4 need context"
+    },
+    {
+      "criterion": "runs",
+      "name": "every complete GDScript file in the 59 skills: export-pipeline",
+      "pass": true,
+      "detail": "every complete file compiles or only lacks names from outside the skill: 2 compile, 0 need context"
+    },
+    {
+      "criterion": "runs",
+      "name": "every complete GDScript file in the 59 skills: gdextension",
+      "pass": true,
+      "detail": "every complete file compiles or only lacks names from outside the skill: 0 compile, 1 need context"
+    },
+    {
+      "criterion": "runs",
+      "name": "every complete GDScript file in the 59 skills: gdscript-advanced",
+      "pass": true,
+      "detail": "every complete file compiles or only lacks names from outside the skill: 3 compile, 3 need context"
+    },
+    {
+      "criterion": "runs",
+      "name": "every complete GDScript file in the 59 skills: gdscript-patterns",
+      "pass": true,
+      "detail": "every complete file compiles or only lacks names from outside the skill: 1 compile, 5 need context"
+    },
+    {
+      "criterion": "runs",
+      "name": "every complete GDScript file in the 59 skills: godot-brainstorming",
+      "pass": true,
+      "detail": "every complete file compiles or only lacks names from outside the skill: 0 compile, 1 need context"
+    },
+    {
+      "criterion": "runs",
+      "name": "every complete GDScript file in the 59 skills: godot-code-review",
+      "pass": true,
+      "detail": "every complete file compiles or only lacks names from outside the skill: 1 compile, 0 need context"
+    },
+    {
+      "criterion": "runs",
+      "name": "every complete GDScript file in the 59 skills: godot-debugging",
+      "pass": true,
+      "detail": "every complete file compiles or only lacks names from outside the skill: 1 compile, 0 need context"
+    },
+    {
+      "criterion": "runs",
+      "name": "every complete GDScript file in the 59 skills: godot-mentor",
+      "pass": true,
+      "detail": "every complete file compiles or only lacks names from outside the skill: 1 compile, 0 need context"
+    },
+    {
+      "criterion": "runs",
+      "name": "every complete GDScript file in the 59 skills: godot-optimization",
+      "pass": true,
+      "detail": "every complete file compiles or only lacks names from outside the skill: 3 compile, 1 need context"
+    },
+    {
+      "criterion": "runs",
+      "name": "every complete GDScript file in the 59 skills: godot-project-setup",
+      "pass": true,
+      "detail": "every complete file compiles or only lacks names from outside the skill: 2 compile, 0 need context"
+    },
+    {
+      "criterion": "runs",
+      "name": "every complete GDScript file in the 59 skills: godot-testing",
+      "pass": true,
+      "detail": "every complete file compiles or only lacks names from outside the skill: 2 compile, 5 need context"
+    },
+    {
+      "criterion": "runs",
+      "name": "every complete GDScript file in the 59 skills: godot-ui",
+      "pass": true,
+      "detail": "every complete file compiles or only lacks names from outside the skill: 1 compile, 2 need context"
+    },
+    {
+      "criterion": "runs",
+      "name": "every complete GDScript file in the 59 skills: hud-system",
+      "pass": true,
+      "detail": "every complete file compiles or only lacks names from outside the skill: 5 compile, 3 need context"
+    },
+    {
+      "criterion": "runs",
+      "name": "every complete GDScript file in the 59 skills: input-handling",
+      "pass": true,
+      "detail": "every complete file compiles or only lacks names from outside the skill: 2 compile, 0 need context"
+    },
+    {
+      "criterion": "runs",
+      "name": "every complete GDScript file in the 59 skills: inventory-system",
+      "pass": true,
+      "detail": "every complete file compiles or only lacks names from outside the skill: 7 compile, 0 need context"
+    },
+    {
+      "criterion": "runs",
+      "name": "every complete GDScript file in the 59 skills: limboai",
+      "pass": true,
+      "detail": "every complete file compiles or only lacks names from outside the skill: 0 compile, 6 need context"
+    },
+    {
+      "criterion": "runs",
+      "name": "every complete GDScript file in the 59 skills: localization",
+      "pass": true,
+      "detail": "every complete file compiles or only lacks names from outside the skill: 2 compile, 1 need context"
+    },
+    {
+      "criterion": "runs",
+      "name": "every complete GDScript file in the 59 skills: mobile-development",
+      "pass": true,
+      "detail": "every complete file compiles or only lacks names from outside the skill: 0 compile, 1 need context"
+    },
+    {
+      "criterion": "runs",
+      "name": "every complete GDScript file in the 59 skills: multiplayer-basics",
+      "pass": true,
+      "detail": "every complete file compiles or only lacks names from outside the skill: 5 compile, 1 need context"
+    },
+    {
+      "criterion": "runs",
+      "name": "every complete GDScript file in the 59 skills: multiplayer-sync",
+      "pass": true,
+      "detail": "every complete file compiles or only lacks names from outside the skill: 3 compile, 1 need context"
+    },
+    {
+      "criterion": "runs",
+      "name": "every complete GDScript file in the 59 skills: phantom-camera",
+      "pass": true,
+      "detail": "every complete file compiles or only lacks names from outside the skill: 0 compile, 6 need context"
+    },
+    {
+      "criterion": "runs",
+      "name": "every complete GDScript file in the 59 skills: physics-system",
+      "pass": true,
+      "detail": "every complete file compiles or only lacks names from outside the skill: 10 compile, 1 need context"
+    },
+    {
+      "criterion": "runs",
+      "name": "every complete GDScript file in the 59 skills: player-controller",
+      "pass": true,
+      "detail": "every complete file compiles or only lacks names from outside the skill: 5 compile, 0 need context"
+    },
+    {
+      "criterion": "runs",
+      "name": "every complete GDScript file in the 59 skills: popochiu",
+      "pass": true,
+      "detail": "every complete file compiles or only lacks names from outside the skill: 0 compile, 2 need context"
+    },
+    {
+      "criterion": "runs",
+      "name": "every complete GDScript file in the 59 skills: procedural-generation",
+      "pass": true,
+      "detail": "every complete file compiles or only lacks names from outside the skill: 4 compile, 0 need context"
+    },
+    {
+      "criterion": "runs",
+      "name": "every complete GDScript file in the 59 skills: rendering-pipeline",
+      "pass": true,
+      "detail": "every complete file compiles or only lacks names from outside the skill: 1 compile, 0 need context"
+    },
+    {
+      "criterion": "runs",
+      "name": "every complete GDScript file in the 59 skills: resource-pattern",
+      "pass": true,
+      "detail": "every complete file compiles or only lacks names from outside the skill: 7 compile, 3 need context"
+    },
+    {
+      "criterion": "runs",
+      "name": "every complete GDScript file in the 59 skills: responsive-ui",
+      "pass": true,
+      "detail": "every complete file compiles or only lacks names from outside the skill: 3 compile, 0 need context"
+    },
+    {
+      "criterion": "runs",
+      "name": "every complete GDScript file in the 59 skills: save-load",
+      "pass": true,
+      "detail": "every complete file compiles or only lacks names from outside the skill: 3 compile, 1 need context"
+    },
+    {
+      "criterion": "runs",
+      "name": "every complete GDScript file in the 59 skills: scene-organization",
+      "pass": true,
+      "detail": "every complete file compiles or only lacks names from outside the skill: 1 compile, 0 need context"
+    },
+    {
+      "criterion": "runs",
+      "name": "every complete GDScript file in the 59 skills: shader-basics",
+      "pass": true,
+      "detail": "every complete file compiles or only lacks names from outside the skill: 1 compile, 0 need context"
+    },
+    {
+      "criterion": "runs",
+      "name": "every complete GDScript file in the 59 skills: state-machine",
+      "pass": true,
+      "detail": "every complete file compiles or only lacks names from outside the skill: 7 compile, 0 need context"
+    },
+    {
+      "criterion": "runs",
+      "name": "every complete GDScript file in the 59 skills: web-services",
+      "pass": true,
+      "detail": "every complete file compiles or only lacks names from outside the skill: 3 compile, 1 need context"
+    },
+    {
+      "criterion": "runs",
+      "name": "every complete GDScript file in the 59 skills: xr-development",
+      "pass": true,
+      "detail": "every complete file compiles or only lacks names from outside the skill: 4 compile, 2 need context, 1 documented"
+    },
+    {
+      "criterion": "runs",
+      "name": "every complete GDScript file in the 59 skills: exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "output",
+      "name": "screenshot screenshot.png rendered",
+      "pass": true
+    },
+    {
+      "criterion": "output",
+      "name": "self-check list has at least 3 items",
+      "pass": true,
+      "detail": "5 items"
+    },
+    {
+      "criterion": "single",
+      "name": "one job per skill (reviewed)",
+      "pass": true,
+      "detail": "A pack of 59 skills with one job each (one Godot topic per skill, a bootstrap skill routes between them); we review the pack as one Godot coding reference."
+    },
+    {
+      "criterion": "bilingual",
+      "name": "English SKILL.md from upstream",
+      "pass": true
+    },
+    {
+      "criterion": "bilingual",
+      "name": "Chinese guide written",
+      "pass": true,
+      "detail": "1202 chars"
+    }
+  ]
+}

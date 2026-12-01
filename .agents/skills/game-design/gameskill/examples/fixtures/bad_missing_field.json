@@ -1,0 +1,21 @@
+{
+  "headings": ["Core Loop", "Mechanics", "Economy", "Success Metrics", "Assumptions", "Open Questions"],
+  "mechanics": [
+    {
+      "name": "Carry Light",
+      "purpose": "Give the moth a resource to ferry through the garden.",
+      "player_experience_goal": "Feel responsible for a fragile glow.",
+      "inputs": ["player move direction"],
+      "outputs": ["light carried flag"],
+      "edge_cases": ["light dims to zero"],
+      "playtested": false
+    }
+  ],
+  "economy": {
+    "start": 10,
+    "variables": [
+      {"name": "light_units", "value": "[PLACEHOLDER]", "rationale": "Tuned to garden size.", "playtested": false}
+    ],
+    "paths": [[{"delta": -1}]]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "tuning_out_of_range",
+  "expect_valid": false,
+  "change": {
+    "kind": "Tuning",
+    "behavioral_change": false,
+    "estimated_hours": 1
+  },
+  "title": "Moth Glow Radius Tuning",
+  "date": "2026-03-11",
+  "mapping": {"new": 20, "min": 2, "max": 10, "extension_explained": false},
+  "spec": "# Quick Design Spec: Moth Glow Radius Tuning\n\n**Type**: Tuning\n**System**: Lantern Moth glow\n**GDD Reference**: `design/gdd/lantern-moth.md` — Tuning Knobs section\n**Date**: 2026-03-11\n\n## Change\n\n| Parameter | Old Value | New Value | Rationale |\n|-----------|-----------|-----------|-----------|\n| glow_radius | 8 | 20 | brighter night |\n\n## Tuning Knob Mapping\n\nMaps to GDD Tuning Knob: glow_radius (2-10).\nNew value is outside the documented range.\n\n## Acceptance Criteria\n\n- [ ] glow_radius reads 20 from `assets/data/moth.json`\n- [ ] Behavior difference is observable at night\n- [ ] No regression in dim glow\n"
+}

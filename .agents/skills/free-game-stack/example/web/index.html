@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>Lantern Courier (free-game-stack example)</title>
+<style>
+  html, body { margin: 0; background: #10141f; color: #e8e2cf; font: 14px/1.4 system-ui, sans-serif; }
+  #wrap { width: 640px; margin: 0 auto; }
+  #talk { min-height: 64px; padding: 8px 10px; background: #1b2233; border-top: 2px solid #f2b84b; }
+  #talk button { margin: 4px 6px 0 0; font: inherit; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="640" height="300"></canvas>
+  <div id="talk"></div>
+</div>
+<script src="../../node_modules/inkjs/dist/ink.js"></script>
+<script type="module" src="game.mjs"></script>
+</body>
+</html>

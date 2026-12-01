@@ -1,0 +1,185 @@
+{
+  "slug": "godot-export",
+  "skill": "godot-export",
+  "upstream": "gamedev-skills/awesome-gamedev-agent-skills@184b72be02884f782a0058f2eeae2ce4277453e4",
+  "upstreamSha": "184b72be02884f782a0058f2eeae2ce4277453e4",
+  "date": "2026-10-28",
+  "engine": "Godot 4.7.2",
+  "env": [
+    "Node v20.19.2",
+    "Godot 4.7.2-stable (linux x86_64) with the official 4.7.2 export templates (Linux, Web no-threads)",
+    "xvfb + OpenGL 3 to screenshot the exported build"
+  ],
+  "trigger": "static",
+  "passed": 30,
+  "total": 30,
+  "commands": [
+    "(cd examples && env GODOT={godot} bash tests/run_tests.sh)",
+    "(cd examples && bash tests/screenshot.sh)"
+  ],
+  "checks": [
+    {
+      "criterion": "trigger",
+      "name": "SKILL.md description says when to use it",
+      "pass": true,
+      "detail": "Export and build a Godot 4.7 project for distribution: install export templates, define export presets (Windows/macOS/Li"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Export my Godot game headless from the CLI in CI\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 3"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Godot web export shows a blank page, SharedArrayBuffer error\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 3"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"No export template found when exporting from Godot\"",
+      "pass": true,
+      "detail": "rank 2/117, overlap 2"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Write a rim light shader\"",
+      "pass": true,
+      "detail": "rank 18/117, overlap 0"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Duck the music under dialogue\"",
+      "pass": true,
+      "detail": "rank 11/117, overlap 0"
+    },
+    {
+      "criterion": "runs",
+      "name": "real exports + run the builds: export-release \"Linux\" exits 0 and writes an executable",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "real exports + run the builds: a preset name with the wrong case fails (names are case-sensitive)",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "real exports + run the builds: export-pack writes only the data pack",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "real exports + run the builds: export-patch writes a patch smaller than the full pack",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "real exports + run the builds: Web export writes index.html, .wasm and .pck",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "real exports + run the builds: Web preset with thread support off ships the no-threads engine (no COOP/COEP needed)",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "real exports + run the builds: release build",
+      "pass": true,
+      "detail": "template feature on, editor off, not debug"
+    },
+    {
+      "criterion": "runs",
+      "name": "real exports + run the builds: headless run reports the headless display server",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "real exports + run the builds: non-resource .txt is in the build because of include_filter *.txt",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "real exports + run the builds: custom feature tag \"demo\" is on only in the demo preset",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "real exports + run the builds: the demo preset without the filter leaves the .txt out",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "real exports + run the builds: measured",
+      "pass": true,
+      "detail": ".json ships even without a filter (Godot 4 imports it as a resource)"
+    },
+    {
+      "criterion": "runs",
+      "name": "real exports + run the builds: export-debug build reports a debug build",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "real exports + run the builds: an export-pack .pck runs when named after the executable",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "real exports + run the builds: user:// is writable from an installed build",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "real exports + run the builds: res:// is not writable when the install folder is read-only",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "real exports + run the builds: measured",
+      "pass": true,
+      "detail": "with a separate .pck, res:// writes land next to the executable"
+    },
+    {
+      "criterion": "runs",
+      "name": "real exports + run the builds: --headless --quit-after 60 exits 0",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "real exports + run the builds: exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "output",
+      "name": "screenshot screenshot.png rendered",
+      "pass": true
+    },
+    {
+      "criterion": "output",
+      "name": "self-check list has at least 3 items",
+      "pass": true,
+      "detail": "5 items"
+    },
+    {
+      "criterion": "single",
+      "name": "one job per skill (reviewed)",
+      "pass": true,
+      "detail": "One job: getting a Godot 4 project out as a build (templates, presets, CLI export, web/mobile requirements, runtime feature checks, writable paths). Store submission and CI provider setup are out of scope."
+    },
+    {
+      "criterion": "bilingual",
+      "name": "English SKILL.md from upstream",
+      "pass": true
+    },
+    {
+      "criterion": "bilingual",
+      "name": "Chinese guide written",
+      "pass": true,
+      "detail": "991 chars"
+    }
+  ]
+}

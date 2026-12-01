@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<link rel="icon" href="data:,">
+<title>Comet Dodge</title>
+<style>html,body{margin:0;height:100%;background:#0b1020;overflow:hidden;touch-action:none}canvas{display:block;width:100vw;height:100vh;object-fit:contain}</style>
+</head>
+<body>
+<canvas id="c" width="480" height="270"></canvas>
+<script>
+// A small but complete game: move with arrows / A D or drag, dodge comets, score by surviving. One file, no assets.
+const c = document.getElementById('c'), g = c.getContext('2d');
+const S = { x: 240, vx: 0, rocks: [], t: 0, score: 0, best: 0, over: false, keys: new Set(), drag: null };
+addEventListener('keydown', (e) => { S.keys.add(e.code); if (S.over && (e.code === 'Space' || e.code === 'Enter')) reset(); if (e.code.startsWith('Arrow') || e.code === 'Space') e.preventDefault(); });
+addEventListener('keyup', (e) => S.keys.delete(e.code));
+c.addEventListener('pointerdown', (e) => { S.drag = e.clientX; if (S.over) reset(); });
+addEventListener('pointermove', (e) => { if (S.drag !== null) { S.x += (e.clientX - S.drag) * (480 / c.clientWidth); S.drag = e.clientX; } });
+addEventListener('pointerup', () => { S.drag = null; });
+function reset() { Object.assign(S, { x: 240, vx: 0, rocks: [], t: 0, score: 0, over: false }); }
+let seed = 7; const rnd = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
+let last = performance.now();
+function step(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  if (!S.over) {
+    const dir = (S.keys.has('ArrowRight') || S.keys.has('KeyD') ? 1 : 0) - (S.keys.has('ArrowLeft') || S.keys.has('KeyA') ? 1 : 0);
+    S.vx += (dir * 900 - S.vx * 8) * dt; S.x = Math.max(14, Math.min(466, S.x + S.vx * dt));
+    S.t += dt; S.score += dt * 10;
+    if (rnd() < dt * (1.2 + S.t * 0.08)) S.rocks.push({ x: 10 + rnd() * 460, y: -10, r: 6 + rnd() * 8, v: 70 + rnd() * 60 + S.t * 3 });
+    for (const r of S.rocks) r.y += r.v * dt;
+    S.rocks = S.rocks.filter((r) => r.y < 290);
+    if (S.rocks.some((r) => Math.hypot(r.x - S.x, r.y - 246) < r.r + 9)) { S.over = true; S.best = Math.max(S.best, S.score | 0); }
+  }
+  draw(); requestAnimationFrame(step);
+}
+function draw() {
+  g.fillStyle = '#0b1020'; g.fillRect(0, 0, 480, 270);
+  for (let i = 0; i < 40; i++) { g.fillStyle = '#ffffff40'; g.fillRect((i * 97) % 480, (i * 53 + S.t * 20 * (1 + i % 3)) % 270, 2, 2); }
+  for (const r of S.rocks) { g.fillStyle = '#e07a4a'; g.beginPath(); g.arc(r.x, r.y, r.r, 0, 7); g.fill(); g.fillStyle = '#ffb38a50'; g.beginPath(); g.arc(r.x, r.y - r.r * 1.6, r.r * 0.7, 0, 7); g.fill(); }
+  g.fillStyle = S.over ? '#777' : '#7fe0ff'; g.beginPath(); g.moveTo(S.x, 234); g.lineTo(S.x + 11, 256); g.lineTo(S.x - 11, 256); g.closePath(); g.fill();
+  g.fillStyle = '#fff'; g.font = '700 14px system-ui'; g.fillText(`Score ${S.score | 0}   Best ${S.best}`, 10, 20);
+  if (S.over) { g.font = '800 26px system-ui'; g.textAlign = 'center'; g.fillText('Hit! Space or tap to retry', 240, 140); g.textAlign = 'left'; }
+}
+requestAnimationFrame(step);
+</script>
+</body>
+</html>

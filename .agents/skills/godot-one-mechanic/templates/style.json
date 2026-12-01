@@ -1,0 +1,23 @@
+{
+  "world": "<one sentence: place, time, who the player is>",
+  "camera": "<view, projection, how big the player is on screen>",
+  "palette": [
+    "#000000",
+    "#808080",
+    "#ffffff"
+  ],
+  "shapes": "<how forms are built: size, edges, detail>",
+  "light": "<direction, number of tones>",
+  "mood": "<pace and feel in a few words>",
+  "references": [
+    {
+      "file": "refs/<image>.png",
+      "take": "<what to take from this image>",
+      "ignore": "<what not to take>"
+    }
+  ],
+  "never": [
+    "<one thing that must never appear>"
+  ],
+  "greybox_first": true
+}

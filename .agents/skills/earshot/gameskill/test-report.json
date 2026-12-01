@@ -1,0 +1,186 @@
+{
+  "slug": "earshot",
+  "skill": "earshot",
+  "upstream": "Leonxlnx/earshot@591fa3e028032e6dce56620a20e932e35667e8d8",
+  "upstreamSha": "591fa3e028032e6dce56620a20e932e35667e8d8",
+  "patches": {
+    "count": 7,
+    "sha256": "76052791a9a3b65ffedb8503f4d336c0a3c79490a676f3fc2a23111bd71e5da7"
+  },
+  "date": "2026-11-03",
+  "engine": "Python 3.13 + torch 2.15 CPU + transformers 5 (earshot 0.4.0 from upstream-support/), ffmpeg 7",
+  "env": [
+    "Node v22.23.4",
+    "venv: torch CPU wheel from download.pytorch.org, earshot's dependencies from PyPI (about 1.7 GB)",
+    "models from Hugging Face at earshot's pinned revisions, cached once: laion/larger_clap_general (Apache-2.0), MIT/ast-finetuned-audioset-10-10-0.4593 (BSD-3-Clause), 1.1 GB",
+    "EARSHOT_OFFLINE=1 during the run: no network after the one-time download"
+  ],
+  "trigger": "static",
+  "passed": 27,
+  "total": 27,
+  "commands": [
+    "(cd examples && sh -c ${EARSHOT_PY:-/home/box/venvs/earshot/bin/python} tests/run_tests.py)",
+    "(cd examples && sh -c ${EARSHOT_PY:-/home/box/venvs/earshot/bin/python} tests/run_tests.py --shot ../screenshot.png)"
+  ],
+  "checks": [
+    {
+      "criterion": "trigger",
+      "name": "SKILL.md description says when to use it",
+      "pass": true,
+      "detail": "Listen with earshot whenever you must judge, choose, trim, verify or compare sound you cannot hear - picking a sound eff"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Which of these sound effects sounds most like a small bell? You cannot hear them, so measure\"",
+      "pass": true,
+      "detail": "rank 1/127, overlap 4"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Check that every hit in my trailer lands on its picture cut and tell me the loudness\"",
+      "pass": true,
+      "detail": "rank 1/127, overlap 4"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Is this downloaded sound effect a real recording or a cheap synth?\"",
+      "pass": true,
+      "detail": "rank 1/127, overlap 4"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Rig my character in Blender\"",
+      "pass": true,
+      "detail": "rank 34/127, overlap 0"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Write the store description for my game\"",
+      "pass": true,
+      "detail": "rank 14/127, overlap 0"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill text, shipped package, doctor, bank render + audit, rank, find, realness, picture sync on two clips, sync sheet: SKILL.md",
+      "pass": true,
+      "detail": "no repo-checkout paths left; Setup installs the shipped upstream-support/ folder"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill text, shipped package, doctor, bank render + audit, rank, find, realness, picture sync on two clips, sync sheet: SKILL.md",
+      "pass": true,
+      "detail": "links to docs, eval and real-sound are pinned to one commit"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill text, shipped package, doctor, bank render + audit, rank, find, realness, picture sync on two clips, sync sheet: SKILL.md",
+      "pass": true,
+      "detail": "the Gemini upload stays opt-in (asks first, never --yes-upload on its own)"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill text, shipped package, doctor, bank render + audit, rank, find, realness, picture sync on two clips, sync sheet: upstream-support/",
+      "pass": true,
+      "detail": "pyproject, README and every package-data group present"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill text, shipped package, doctor, bank render + audit, rank, find, realness, picture sync on two clips, sync sheet: earshot imports from the shipped folder, not from another install",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "skill text, shipped package, doctor, bank render + audit, rank, find, realness, picture sync on two clips, sync sheet: doctor",
+      "pass": true,
+      "detail": "no problems, both pinned models cached, CPU only"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill text, shipped package, doctor, bank render + audit, rank, find, realness, picture sync on two clips, sync sheet: bank",
+      "pass": true,
+      "detail": "252 sounds, 15 fitted from CC0 recordings"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill text, shipped package, doctor, bank render + audit, rank, find, realness, picture sync on two clips, sync sheet: sfx render",
+      "pass": true,
+      "detail": "four candidates written, sfx check finds no clicks, clipping or truncation"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill text, shipped package, doctor, bank render + audit, rank, find, realness, picture sync on two clips, sync sheet: rank 'a small bright bell chime'",
+      "pass": true,
+      "detail": "the bell comes first, at least plausible (z >= 2.5)"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill text, shipped package, doctor, bank render + audit, rank, find, realness, picture sync on two clips, sync sheet: rank 'a heavy punch impact'",
+      "pass": true,
+      "detail": "the punch comes first, strong (z >= 3)"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill text, shipped package, doctor, bank render + audit, rank, find, realness, picture sync on two clips, sync sheet: find",
+      "pass": true,
+      "detail": "the bell inside 4 s of noise is found at 2.0 s (+/- 0.1 s) with a strong match"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill text, shipped package, doctor, bank render + audit, rank, find, realness, picture sync on two clips, sync sheet: realness",
+      "pass": true,
+      "detail": "a decaying 880 Hz sine reads as code-synthesized"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill text, shipped package, doctor, bank render + audit, rank, find, realness, picture sync on two clips, sync sheet: timeline",
+      "pass": true,
+      "detail": "the lantern cut at 1.0 s is found and its bell lands within one frame"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill text, shipped package, doctor, bank render + audit, rank, find, realness, picture sync on two clips, sync sheet: timeline",
+      "pass": true,
+      "detail": "with the bell 300 ms late the same cut is reported with no sound on it"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill text, shipped package, doctor, bank render + audit, rank, find, realness, picture sync on two clips, sync sheet: sheet",
+      "pass": true,
+      "detail": "a sync sheet PNG is drawn for the on-cut video"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill text, shipped package, doctor, bank render + audit, rank, find, realness, picture sync on two clips, sync sheet: exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "output",
+      "name": "screenshot screenshot.png rendered",
+      "pass": true
+    },
+    {
+      "criterion": "output",
+      "name": "self-check list has at least 3 items",
+      "pass": true,
+      "detail": "5 items"
+    },
+    {
+      "criterion": "single",
+      "name": "one job per skill (reviewed)",
+      "pass": true,
+      "detail": "One job: let the agent judge sound by measurement (match, find, realness, loudness, picture sync) and render bank effects, before it says anything about how audio sounds. Composing music and recording sound are out of scope."
+    },
+    {
+      "criterion": "bilingual",
+      "name": "English SKILL.md from upstream",
+      "pass": true
+    },
+    {
+      "criterion": "bilingual",
+      "name": "Chinese guide written",
+      "pass": true,
+      "detail": "1464 chars"
+    }
+  ]
+}

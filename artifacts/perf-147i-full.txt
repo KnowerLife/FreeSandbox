@@ -1,0 +1,90 @@
+PASS game booted with spawn chunks and idle mesh queue - chunks=9
+{
+  "samples": 228,
+  "p50Ms": 16.7,
+  "p95Ms": 116.7,
+  "maxMs": 316.7,
+  "fpsFromP50": 59.9,
+  "fpsFromP95": 8.6,
+  "p50WorkMs": 1.9,
+  "p95WorkMs": 7.9,
+  "maxWorkMs": 317.2,
+  "drawCalls": 30.6,
+  "triangles": 3737,
+  "visibleSections": 27.4,
+  "totalSections": 168.3,
+  "visibleGroups": 27.4,
+  "totalGroups": 168.3,
+  "cull": {
+    "frustum": 123,
+    "distance": 0,
+    "visible": 41
+  },
+  "perfAvailable": true,
+  "oldGateSkips": 16,
+  "stages": {
+    "idle": {
+      "count": 286,
+      "avgMs": 7.95,
+      "p50Ms": 0,
+      "p95Ms": 1.1,
+      "maxMs": 426.3
+    },
+    "chunks": {
+      "count": 286,
+      "avgMs": 0.01,
+      "p50Ms": 0,
+      "p95Ms": 0,
+      "maxMs": 0.7
+    },
+    "world": {
+      "count": 286,
+      "avgMs": 0.19,
+      "p50Ms": 0,
+      "p95Ms": 0.7,
+      "maxMs": 7.1
+    },
+    "gameplay": {
+      "count": 286,
+      "avgMs": 1.43,
+      "p50Ms": 1.3,
+      "p95Ms": 3.8,
+      "maxMs": 9.1
+    },
+    "visibility": {
+      "count": 286,
+      "avgMs": 0.03,
+      "p50Ms": 0,
+      "p95Ms": 0.1,
+      "maxMs": 0.8
+    },
+    "pick": {
+      "count": 286,
+      "avgMs": 2.66,
+      "p50Ms": 0,
+      "p95Ms": 1.8,
+      "maxMs": 356.3
+    },
+    "render": {
+      "count": 286,
+      "avgMs": 0,
+      "p50Ms": 0,
+      "p95Ms": 0,
+      "maxMs": 0.5
+    },
+    "betweenFrames": {
+      "count": 285,
+      "avgMs": 32.48,
+      "p50Ms": 15.4,
+      "p95Ms": 101,
+      "maxMs": 467.9
+    }
+  }
+}
+Headless rAF interval: p50 16.7 ms, p95 116.7 ms (compositor-paced, not a CPU budget gate)
+PASS collected enough measured frames - 228/240
+PASS p95 main-thread frame work <= 33.3 ms - 7.9 ms
+PASS median main-thread frame work <= 25 ms - 1.9 ms
+PASS culling measurably reduces visible sections - 27.4/168.3
+PASS no JS errors
+Wrote /Users/gladyshev/Downloads/CubeCraftWorld/artifacts/perf-147i-full.json

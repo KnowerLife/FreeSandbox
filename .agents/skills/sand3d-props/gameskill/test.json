@@ -1,0 +1,35 @@
+{
+  "engine": "Blender 5.2.3 LTS (background) running the bundled sand3d 1.6.3",
+  "env": [
+    "Python 3 standard library for tools/s3d.py and tools/glbcheck.py",
+    "Blender 5.2.3 LTS (linux x64), background mode, bundled Python 3.13; sand3d 1.6.3 from vendor/, nothing pip-installed",
+    "Workbench renderer for the still (no GPU)"
+  ],
+  "runs": [
+    {
+      "name": "supply chest built twice in fresh Blender processes, joints and size checked in the GLB and URDF, posed open, broken pose and checker failures",
+      "cwd": "../original",
+      "cmd": ["env", "BLENDER={blender}", "python3", "test/run_tests.py"]
+    }
+  ],
+  "screenshot": {
+    "name": "our supply chest posed open, Blender workbench render",
+    "cwd": ".",
+    "file": "screenshot.png",
+    "cmd": ["env", "BLENDER={blender}", "python3", "../original/test/run_tests.py", "--shot", "screenshot.png"]
+  },
+  "triggers": {
+    "positive": [
+      "Model a treasure chest prop with a hinged lid for my game in code, and export a GLB with the hinge",
+      "Write a Python program that builds an articulated door and lever in Blender headless and checks the joints",
+      "Make a drawer cabinet prop with sliding drawers as a GLB, built from code so I can change the sizes"
+    ],
+    "negative": [
+      "Write the save system for my Godot RPG",
+      "Generate a pixel art sprite sheet for my character"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: write articulated props as sand3d programs, build them in background Blender, and prove the GLB has the parts, joints, size and budget expected. Engine-side colliders stay with godot-blender-import-hook and game-readiness with glb-godot-acceptance."
+  }
+}

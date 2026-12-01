@@ -1,0 +1,64 @@
+{
+  "engine": "Godot 4.7.2",
+  "env": [
+    "Godot 4.7.2-stable (linux x86_64)",
+    "xvfb + OpenGL 3 (gl_compatibility): a real 1920x1080 window for input, focus and captures",
+    "Python 3.13 + Pillow 12.3 for the skill scripts"
+  ],
+  "runs": [
+    {
+      "name": "scene, binding, focus and exit checks (xvfb)",
+      "cwd": "examples",
+      "cmd": [
+        "xvfb-run",
+        "-a",
+        "-s",
+        "-screen 0 2000x1200x24",
+        "{godot}",
+        "--path",
+        ".",
+        "--rendering-driver",
+        "opengl3",
+        "--audio-driver",
+        "Dummy",
+        "-s",
+        "tests/run_tests.gd"
+      ]
+    },
+    {
+      "name": "the skill scripts on the example",
+      "cwd": "examples",
+      "cmd": [
+        "env",
+        "GODOT={godot}",
+        "python3",
+        "tests/run_tools.py"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "parity audit",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "env",
+      "GODOT={godot}",
+      "bash",
+      "tests/screenshot.sh"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "Implement this approved shop UI mockup in Godot and verify it matches at runtime",
+      "Build a Godot menu from separated art with gameplay binding and visual verification",
+      "Make my Godot UI match the reference design pixel-close"
+    ],
+    "negative": [
+      "Export my Blender character to Unreal",
+      "Find balance outliers in my weapon data"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: taking an approved UI design all the way into Godot scenes, data binding and a runtime visual check. Isolated node or layout questions are handed to ordinary Godot UI guidance."
+  }
+}

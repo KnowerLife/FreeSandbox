@@ -1,0 +1,8 @@
+[
+  {
+    "file": "SKILL.md",
+    "find": "    if (n <= cut) discard;                     // cut away dissolved pixels (all of them at 1)",
+    "replace": "    if (n <= cut || amount >= 1.0) discard;    // cut away dissolved pixels (all of them at 1)",
+    "why": "At amount 1 with the default edge 0.05, float32 maths gives cut = 0.99999994, so noise texels that are exactly 1.0 (pure white in an 8-bit map) stayed visible although the comment says all pixels are cut at 1. We rendered it and saw one column survive. Adding `|| amount >= 1.0` (a branch on a uniform, which the skill notes is cheap) makes amount 1 hide everything; nothing else changes."
+  }
+]

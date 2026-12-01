@@ -1,0 +1,15 @@
+{
+  "name": "new_small_system_daynight",
+  "expect_valid": true,
+  "change": {
+    "kind": "New Small System",
+    "estimated_hours": 40
+  },
+  "title": "Night Garden Day Cycle",
+  "date": "2026-03-13",
+  "knob_rows": [
+    {"knob": "cycle_minutes", "default": 10, "min": 5, "max": 20, "category": "curve"},
+    {"knob": "moon_brightness", "default": 0.6, "min": 0.2, "max": 1.0, "category": "feel"}
+  ],
+  "spec": "# Quick Design Spec: Night Garden Day Cycle\n\n**Type**: New Small System\n**Scope**: Cycles the garden between dusk and dawn; no weather.\n**Date**: 2026-03-13\n**Estimated Implementation**: 40 hours\n\n## Overview\n\nThe garden shifts lighting over a fixed cycle so the moth's glow matters more at night.\n\n## Core Rules\n\n1. Advance the cycle clock each tick.\n2. At dawn, dim the moth glow.\n\n## Tuning Knobs\n\n| Knob | Default | Range | Category | Rationale |\n|------|---------|-------|----------|-----------|\n| cycle_minutes | 10 | 5-20 | curve | pacing |\n| moon_brightness | 0.6 | 0.2-1.0 | feel | mood |\n\nAll values must live in `assets/data/day-cycle.json`, not hardcoded.\n\n## Acceptance Criteria\n\n- [ ] Cycle advances correctly\n- [ ] Dawn dims the glow\n- [ ] Feels calm in playtest\n- [ ] No regression in moth glow\n\n## Systems Index\n\nThis system is below systems-index tracking threshold — quick spec is sufficient.\n"
+}

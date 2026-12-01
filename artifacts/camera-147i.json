@@ -1,0 +1,35 @@
+{
+  "url": "http://localhost:4173/index.html?autostart=1&seed=1337",
+  "results": [
+    {
+      "ok": true,
+      "name": "game booted for camera check",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "first person renders at the eye with crosshair only",
+      "detail": "{\"mode\":\"first\",\"delta\":0,\"crosshair\":true,\"reticle\":false,\"avatar\":false,\"button\":\"Third\"}"
+    },
+    {
+      "ok": true,
+      "name": "third person shows the avatar and world reticle",
+      "detail": "{\"mode\":\"third\",\"distance\":4.2,\"rigDistance\":4.2,\"crosshair\":false,\"reticle\":true,\"avatar\":true,\"button\":\"First\"}"
+    },
+    {
+      "ok": true,
+      "name": "third person camera sits behind the player at the configured distance",
+      "detail": "4.2 units"
+    },
+    {
+      "ok": true,
+      "name": "third person camera follows small moves with no image jump",
+      "detail": "maxStep=0.030, distance=4.20..4.20"
+    },
+    {
+      "ok": true,
+      "name": "switching back to first person restores the eye and HUD",
+      "detail": "{\"mode\":\"first\",\"delta\":0,\"crosshair\":true,\"reticle\":false,\"avatar\":false,\"button\":\"Third\"}"
+    }
+  ]
+}

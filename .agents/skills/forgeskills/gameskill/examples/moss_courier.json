@@ -1,0 +1,19 @@
+{
+  "name": "Moss Courier",
+  "game": "Lantern Lane (GameSkill's own test game, no existing IP)",
+  "height_m": 1.2,
+  "envelope_m": [0.36, 0.2, 1.25],
+  "proportions": {
+    "chin": 0.80, "neck_base": 0.755, "shoulder": 0.75, "waist": 0.55, "hip": 0.47,
+    "crotch": 0.42, "wrist": 0.43, "elbow": 0.585, "knee": 0.22, "calf": 0.14, "ankle": 0.065
+  },
+  "spans": {
+    "head_w": 0.15, "head_d": 0.16, "neck_w": 0.07, "shoulder_w": 0.33, "chest_w": 0.28,
+    "chest_d": 0.17, "waist_w": 0.25, "waist_d": 0.15, "hip_w": 0.25, "hip_d": 0.15,
+    "thigh_d": 0.11, "knee_d": 0.085, "calf_d": 0.08, "ankle_d": 0.055, "upperarm_d": 0.075,
+    "forearm_d": 0.065, "wrist_d": 0.045, "foot_len": 0.17, "foot_w": 0.075, "hand_len": 0.11
+  },
+  "palette": {
+    "coat": "#4F6B3A", "skin": "#C98E6B", "trousers": "#3B3F52", "boots": "#5A3A24", "cap": "#B5462E"
+  }
+}

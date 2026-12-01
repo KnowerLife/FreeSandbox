@@ -1,0 +1,40 @@
+{
+  "ok": true,
+  "status": "pass",
+  "url": "https://192.168.1.61:8443/index.html",
+  "insecure": true,
+  "certificate": "certs/cert.pem",
+  "checks": [
+    {
+      "name": "HTTPS page loads",
+      "status": "PASS",
+      "detail": "HTTP 200, 17309 bytes, final=https://192.168.1.61:8443",
+      "ms": 45
+    },
+    {
+      "name": "certificate SANs include localhost, 127.0.0.1, 192.168.1.61",
+      "status": "PASS",
+      "detail": "certs/cert.pem: DNS=[localhost, cubecraft.local] IP=[127.0.0.1, 192.168.1.61]",
+      "ms": 56
+    },
+    {
+      "name": "manifest and service worker are same-origin HTTPS",
+      "status": "PASS",
+      "detail": "manifest 2 refs same-origin=true, sw.js text/javascript, mixed-http=0",
+      "ms": 12
+    },
+    {
+      "name": "WSS handshake through proxy reaches game server",
+      "status": "PASS",
+      "detail": "connected wss://192.168.1.61:8443/ws",
+      "ms": 5
+    },
+    {
+      "name": "/health reports ok",
+      "status": "PASS",
+      "detail": "HTTP 200, ok=true, static=true, ws=true",
+      "ms": 26
+    }
+  ],
+  "generatedAt": "2026-11-30T06:53:25.470Z"
+}

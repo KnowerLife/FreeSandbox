@@ -1,0 +1,42 @@
+{
+  "engine": "Three.js 0.184 + Vite 8",
+  "env": [
+    "Node 20, npm, three 0.184 / vite 8 / TypeScript 6 from the scaffold package.json",
+    "Playwright Chromium headless shell 148 (SwiftShader, software WebGL)",
+    "Python 3.13"
+  ],
+  "runs": [
+    {
+      "name": "scaffold, build, play-test and inspect",
+      "cwd": "examples",
+      "cmd": [
+        "python3",
+        "tests/run_tests.py"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "cp",
+      "out/desktop.png",
+      "../screenshot.png"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "Build a Three.js browser game with Vite and TypeScript",
+      "My Three.js game canvas is blank, help me debug it",
+      "Release my Three.js game to static hosting with a production build"
+    ],
+    "negative": [
+      "Export my Blender character to Unreal",
+      "Make a Godot 2D platformer jump feel better"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "A kit of 9 Three.js game skills, one job each (gameplay, graphics, UI, debug, QA/release, three asset generators), with threejs-game-director routing between them."
+  }
+}

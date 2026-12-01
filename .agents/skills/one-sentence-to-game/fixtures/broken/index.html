@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Comet Dodge (broken)</title>
+<style>html,body{margin:0;background:#0b1020}canvas{display:block}</style>
+</head>
+<body>
+<canvas id="c" width="480" height="270"></canvas>
+<script>
+// Typical first-round mistakes: an asset that was never created, and a handler that calls a missing function.
+const c = document.getElementById('c'), g = c.getContext('2d');
+const ship = new Image(); ship.src = 'assets/ship.png';
+let x = 240;
+addEventListener('keydown', (e) => { if (e.code === 'ArrowRight') x += 10; updateHud(x); });
+function draw() { g.fillStyle = '#0b1020'; g.fillRect(0, 0, 480, 270); g.fillStyle = '#7fe0ff'; g.fillRect(x - 10, 236, 20, 20); g.fillStyle = '#fff'; g.font = '14px system-ui'; g.fillText('Score 0', 10, 20); requestAnimationFrame(draw); }
+requestAnimationFrame(draw);
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "feature": "lantern-moth-swarm",
+  "team_size": "small",
+  "ai_involved": true,
+  "engine_name": "godot",
+  "automation": "guided",
+  "workflow": "standard",
+  "has_numeric_rules": true,
+  "design_doc": {
+    "sections": ["Summary", "Overview", "Detailed Design", "Edge Cases",
+                 "Dependencies", "Acceptance Criteria", "Formulas"]
+  },
+  "phase_results": [
+    {"id": 1, "blocked": false},
+    {"id": 2, "blocked": true}
+  ]
+}

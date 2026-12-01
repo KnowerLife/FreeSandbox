@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<link rel="icon" href="data:,">
+<title>Lantern Moth · one-button flight</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #120d22; overflow: hidden; touch-action: none; user-select: none; }
+  canvas { display: block; width: 100vw; height: 100vh; object-fit: contain; }
+</style>
+</head>
+<body>
+<canvas id="c" width="960" height="540"></canvas>
+<script type="module">
+import { CONFIG, createGame, flap, update, restart, autopilot } from './src/logic.js';
+
+const params = new URLSearchParams(location.search);
+const AUTO = params.has('autopilot');
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+let g = createGame(+(params.get('seed') || 7));
+let best = 0, shake = 0, pop = 0, lastScore = 0, frames = 0, deadAt = 0;
+const sparks = [];
+
+// one input: Space / Up / W / click / tap. Restart after a short lockout so a panic tap does not skip the result.
+function press() {
+  if (g.state === 'dead') { if (performance.now() - deadAt > 450) { restart(g); lastScore = 0; } return; }
+  flap(g);
+}
+addEventListener('keydown', (e) => { if (['Space', 'ArrowUp', 'KeyW'].includes(e.code)) { e.preventDefault(); if (!e.repeat) press(); } });
+cv.addEventListener('pointerdown', (e) => { e.preventDefault(); press(); });
+
+// background layers (parallax hills, drawn once per frame from cheap shapes)
+function hills(off, color, amp, base) {
+  ctx.fillStyle = color; ctx.beginPath(); ctx.moveTo(0, 540);
+  for (let x = 0; x <= 960; x += 24) ctx.lineTo(x, base + Math.sin((x + off) * 0.006) * amp + Math.sin((x + off) * 0.017) * amp * 0.4);
+  ctx.lineTo(960, 540); ctx.fill();
+}
+function gate(q) {
+  const w = CONFIG.gateWidth, top = q.y - q.gap / 2, bot = q.y + q.gap / 2;
+  for (const [y0, y1] of [[0, top], [bot, 540]]) {
+    const grd = ctx.createLinearGradient(q.x, 0, q.x + w, 0);
+    grd.addColorStop(0, '#2f6b45'); grd.addColorStop(0.5, '#5fae6e'); grd.addColorStop(1, '#2a5a3c');
+    ctx.fillStyle = grd; ctx.fillRect(q.x + 8, y0, w - 16, y1 - y0);
+    ctx.fillStyle = '#1f4630';
+    for (let y = Math.ceil(y0 / 46) * 46; y < y1; y += 46) ctx.fillRect(q.x + 6, y, w - 12, 5); // bamboo nodes
+  }
+  ctx.fillStyle = '#d9573b'; ctx.fillRect(q.x - 4, top - 14, w + 8, 14); ctx.fillRect(q.x - 4, bot, w + 8, 14); // torii caps
+}
+function moth(y, vy, t) {
+  const x = CONFIG.flyerX, tilt = Math.max(-0.5, Math.min(0.9, vy / 700));
+  const glow = ctx.createRadialGradient(x, y, 2, x, y, 46);
+  glow.addColorStop(0, 'rgba(255,214,120,0.55)'); glow.addColorStop(1, 'rgba(255,214,120,0)');
+  ctx.fillStyle = glow; ctx.fillRect(x - 50, y - 50, 100, 100);
+  ctx.save(); ctx.translate(x, y); ctx.rotate(tilt);
+  const beat = vy < -150 ? 1 : Math.sin(t * 18) * 0.5 + 0.5;
+  ctx.fillStyle = '#f3e3c3';
+  for (const s of [-1, 1]) { ctx.beginPath(); ctx.ellipse(-4, s * (6 + beat * 6), 15, 6 + beat * 4, s * (0.5 + beat * 0.4), 0, 7); ctx.fill(); }
+  ctx.fillStyle = '#ffcf66'; ctx.beginPath(); ctx.ellipse(0, 0, 13, 9, 0, 0, 7); ctx.fill();
+  ctx.fillStyle = '#3a2a1a'; ctx.beginPath(); ctx.arc(8, -2, 2.2, 0, 7); ctx.fill();
+  ctx.restore();
+}
+
+let prev = performance.now();
+function frame(now) {
+  const dt = (now - prev) / 1000; prev = now; frames++;
+  if (AUTO) { if (g.state === 'dead') { restart(g); lastScore = 0; } autopilot(g); }
+  const was = g.state; update(g, dt);
+  if (was !== 'dead' && g.state === 'dead') { shake = 0.35; deadAt = now; best = Math.max(best, g.score); for (let i = 0; i < 24; i++) sparks.push({ x: CONFIG.flyerX, y: g.y, vx: Math.cos(i) * (80 + i * 9), vy: Math.sin(i) * (80 + i * 9), life: 0.7 }); }
+  if (g.score !== lastScore) { pop = 0.25; lastScore = g.score; best = Math.max(best, g.score); }
+  shake = Math.max(0, shake - dt); pop = Math.max(0, pop - dt);
+
+  ctx.save();
+  if (shake) ctx.translate((Math.random() - 0.5) * 18 * shake, (Math.random() - 0.5) * 18 * shake);
+  const sky = ctx.createLinearGradient(0, 0, 0, 540); sky.addColorStop(0, '#1b1440'); sky.addColorStop(0.6, '#6a3f6e'); sky.addColorStop(1, '#e48a5a');
+  ctx.fillStyle = sky; ctx.fillRect(-20, -20, 1000, 580);
+  const scroll = frames * (g.state === 'flying' ? 1 : 0.3);
+  hills(scroll * 0.6, '#3b2a55', 30, 400); hills(scroll * 1.2 + 400, '#2a1f3e', 40, 455);
+  for (const q of g.gates) gate(q);
+  for (const s of sparks) { s.life -= dt; s.x += s.vx * dt; s.y += s.vy * dt; s.vy += 400 * dt; if (s.life > 0) { ctx.fillStyle = `rgba(255,200,110,${s.life})`; ctx.fillRect(s.x, s.y, 4, 4); } }
+  while (sparks.length && sparks[0].life <= 0) sparks.shift();
+  moth(g.y, g.vy, now / 1000);
+  ctx.restore();
+
+  ctx.fillStyle = '#fff'; ctx.textAlign = 'center';
+  ctx.font = `bold ${56 + pop * 60}px system-ui, sans-serif`; ctx.fillText(String(g.score), 480, 80);
+  ctx.font = '18px system-ui, sans-serif'; ctx.fillStyle = 'rgba(255,255,255,0.8)';
+  if (g.state === 'ready') ctx.fillText('Tap, click or press Space to flap', 480, 330);
+  if (g.state === 'dead') ctx.fillText(`Best ${best} · tap to try again`, 480, 330);
+  window.__game = { state: g.state, score: g.score, best, y: g.y, vy: g.vy, flaps: g.flaps, frames };
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

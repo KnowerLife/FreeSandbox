@@ -1,0 +1,16 @@
+{
+  "name": "cubecraft-world",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "start": "python3 -m http.server 4173",
+    "check": "tsc --noEmit && node --check src/main.js && node --check src/game.js && node --check src/world/storage.js",
+    "test": "node --test",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check:js": "node --check src/main.js && node --check src/game.js && node --check src/world/storage.js"
+  },
+  "devDependencies": {}
+}

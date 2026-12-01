@@ -1,0 +1,35 @@
+{
+  "engine": "three.js r181 (WebGL2) in headless Chrome + Node 22",
+  "env": [
+    "three.js r181 three.module.min.js + three.core.min.js, bundled unchanged",
+    "Google Chrome headless=new with SwiftShader WebGL, driven over the DevTools protocol",
+    "Node 22 built-in WebSocket and http, no npm packages"
+  ],
+  "runs": [
+    {
+      "name": "Windmill Hill 160x120 x4: block-clean, Sweetie 16 only, outline, deterministic, dither; palette-off, outline-off and plain-render copies fail the right checks",
+      "cwd": "../original",
+      "cmd": ["node", "test/run_tests.mjs"]
+    }
+  ],
+  "screenshot": {
+    "name": "Windmill Hill rendered at 160x120 in the Sweetie 16 palette with outlines, shown 4x",
+    "cwd": "../original",
+    "file": "../gameskill/screenshot.png",
+    "cmd": ["node", "tools/pixel_check.mjs", "demo/index.html?t=0.6", "--root", ".", "--art", "160x120", "--palette", "page", "--outline", "1a1c2c", "--shot", "../gameskill/screenshot.png"]
+  },
+  "triggers": {
+    "positive": [
+      "Render my three.js low poly scene as true pixel art with a fixed palette and outlines",
+      "Make a 3D browser game look like real pixel art at 160x120, not blurry upscaled",
+      "Check that my WebGL pixel art game really uses whole pixels and only the palette colours"
+    ],
+    "negative": [
+      "Write a save system for my Godot RPG",
+      "Mix the music for my game trailer"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: draw a three.js scene as true pixel art (low-res target, outline, palette, integer nearest upscale) and prove the canvas is pixel art. Making the models stays with the 3D skills; cleaning 2D AI art stays with pixel-snap-cleanup."
+  }
+}

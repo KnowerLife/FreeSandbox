@@ -1,0 +1,11 @@
+{
+  "game": "tidepool-hop/metrics.js",
+  "playtest": "a round with planted mistakes, for the self-test",
+  "items": [
+    { "id": "B1", "said": "It needs more polish.", "class": "polish", "why": "vague", "change": { "feel.gravity": 900 }, "check": { "metric": "feel.apexTime", "<=": 0.4 } },
+    { "id": "B2", "said": "Jumping is too hard.", "class": "feel", "why": "made the gap smaller", "change": { "level.rocks.2.w": 160 }, "check": { "metric": "gameplay.gapMargin", ">=": 8 } },
+    { "id": "B3", "said": "Falling feels slow.", "class": "feel", "why": "more gravity", "change": { "feel.gravty": 1600 }, "check": { "metric": "feel.fallTime", "<=": 0.3 } },
+    { "id": "B4", "class": "feel", "why": "faster", "change": { "feel.gravity": 1200 }, "check": { "metric": "feel.apexTime", "between": [0.28, 0.4] } },
+    { "id": "B5", "said": "The arrow is hard to see.", "class": "ui", "change": { "hud.goalArrow": true, "hud.arrowMargin": 16, "feel.coyote": 0.1, "feel.buffer": 0.1 }, "check": { "metric": "feel.edgeJump", "is": true } }
+  ]
+}

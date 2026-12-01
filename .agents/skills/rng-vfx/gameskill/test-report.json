@@ -1,0 +1,234 @@
+{
+  "slug": "rng-vfx",
+  "skill": "rng-vfx",
+  "upstream": "MRRengi/rng-vfx@daf99b9f8f47349a9df16c1da02073bd7d910e7c",
+  "upstreamSha": "daf99b9f8f47349a9df16c1da02073bd7d910e7c",
+  "date": "2026-10-30",
+  "engine": "three.js 0.186.1 + Chromium",
+  "env": [
+    "Node v24.22.1",
+    "Node 22 + npm (three 0.186.1 from npm)",
+    "Python 3 with Pillow and Playwright (headless Chromium, SwiftShader WebGL)"
+  ],
+  "trigger": "static",
+  "passed": 37,
+  "total": 37,
+  "commands": [
+    "(cd examples && python3 tests/run_tests.py)",
+    "(cd examples && python3 tests/screenshot.py ../screenshot.png)"
+  ],
+  "checks": [
+    {
+      "criterion": "trigger",
+      "name": "SKILL.md description says when to use it",
+      "pass": true,
+      "detail": "Use when designing or building real-time game visual effects - hits, slashes, impacts, explosions, fire, smoke, magic, p"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Design a heavy hit impact VFX with sparks, smoke and a shockwave in three.js\"",
+      "pass": true,
+      "detail": "rank 2/117, overlap 6"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"My Niagara explosion looks cheap and washed out, fix the timing and brightness\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 8"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Build a stylized fire slash effect in Unity VFX Graph with proper dissipation\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 7"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Make a turn-based card game rules engine\"",
+      "pass": true,
+      "detail": "rank 50/117, overlap 0"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Export my Blender model to glTF\"",
+      "pass": true,
+      "detail": "rank 24/117, overlap 0"
+    },
+    {
+      "criterion": "runs",
+      "name": "our effect and capture_strip.py: every references/*.md SKILL.md names ships",
+      "pass": true,
+      "detail": "11 named, missing []"
+    },
+    {
+      "criterion": "runs",
+      "name": "our effect and capture_strip.py: engine reference for unity ships",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "our effect and capture_strip.py: engine reference for unreal ships",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "our effect and capture_strip.py: engine reference for threejs ships",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "our effect and capture_strip.py: SKILL.md's scale example holds",
+      "pass": true,
+      "detail": "1.8 m at 10 m, 40 deg, 1080p is about 270 px: 267 px"
+    },
+    {
+      "criterion": "runs",
+      "name": "our effect and capture_strip.py: and a 2 cm spark is about 3 px, a 2 m slash about 300 px",
+      "pass": true,
+      "detail": "3.0 px, 297 px"
+    },
+    {
+      "criterion": "runs",
+      "name": "our effect and capture_strip.py: our brief's px-per-metre comment matches the formula",
+      "pass": true,
+      "detail": "93"
+    },
+    {
+      "criterion": "runs",
+      "name": "our effect and capture_strip.py: npm install three",
+      "pass": true,
+      "detail": "`npm help npmrc` for supported config options."
+    },
+    {
+      "criterion": "runs",
+      "name": "our effect and capture_strip.py: three is the pinned 0.186.1",
+      "pass": true,
+      "detail": "0.186.1"
+    },
+    {
+      "criterion": "runs",
+      "name": "our effect and capture_strip.py: fx.js parses as a module",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "our effect and capture_strip.py: no Math.random in the effect (seeded only)",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "our effect and capture_strip.py: page loads with no page or console errors",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "our effect and capture_strip.py: window.fx has duration, contact, pause, play, seek, setCamera, setBloom",
+      "pass": true,
+      "detail": "contact,duration,pause,play,seek,setBloom,setCamera"
+    },
+    {
+      "criterion": "runs",
+      "name": "our effect and capture_strip.py: fast arrival",
+      "pass": true,
+      "detail": "contact frame is over twice as bright as 2 frames before: 2.87 -> 57.26"
+    },
+    {
+      "criterion": "runs",
+      "name": "our effect and capture_strip.py: short strong hold",
+      "pass": true,
+      "detail": "+2f still at least 90% of the contact brightness: 57.26 -> 56.16"
+    },
+    {
+      "criterion": "runs",
+      "name": "our effect and capture_strip.py: long dissipation",
+      "pass": true,
+      "detail": "+15f still brighter than before contact: 7.22 vs 2.87"
+    },
+    {
+      "criterion": "runs",
+      "name": "our effect and capture_strip.py: uneven fade",
+      "pass": true,
+      "detail": "the first 8 frames lose more than frames 15 to 30: 32.0 vs 3.0"
+    },
+    {
+      "criterion": "runs",
+      "name": "our effect and capture_strip.py: it leaves",
+      "pass": true,
+      "detail": "at 95% of the duration the frame is back near the start: 3.11 vs 2.87"
+    },
+    {
+      "criterion": "runs",
+      "name": "our effect and capture_strip.py: seek(t) renders the same frame twice (deterministic)",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "our effect and capture_strip.py: bloom on adds light (world reacts in the glow)",
+      "pass": true,
+      "detail": "off 20.42 vs on 56.16"
+    },
+    {
+      "criterion": "runs",
+      "name": "our effect and capture_strip.py: close camera gives a different frame",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "our effect and capture_strip.py: capture_strip.py exits 0 with no page errors",
+      "pass": true,
+      "detail": "duration 1.80s, contact 0.300s, review frames in /workspace/gs-adapt-b1/onsite/rng-vfx/gameskill/examples/out/review"
+    },
+    {
+      "criterion": "runs",
+      "name": "our effect and capture_strip.py: gameplay.png sheet and its 10 single frames",
+      "pass": true,
+      "detail": "10 singles"
+    },
+    {
+      "criterion": "runs",
+      "name": "our effect and capture_strip.py: close.png sheet and its 10 single frames",
+      "pass": true,
+      "detail": "10 singles"
+    },
+    {
+      "criterion": "runs",
+      "name": "our effect and capture_strip.py: motion_gameplay.png",
+      "pass": true,
+      "detail": "37 consecutive frames (-6f..+30f) at 6 per row: (1920, 1260)"
+    },
+    {
+      "criterion": "runs",
+      "name": "our effect and capture_strip.py: exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "output",
+      "name": "screenshot screenshot.png rendered",
+      "pass": true
+    },
+    {
+      "criterion": "output",
+      "name": "self-check list has at least 3 items",
+      "pass": true,
+      "detail": "5 items"
+    },
+    {
+      "criterion": "single",
+      "name": "one job per skill (reviewed)",
+      "pass": true,
+      "detail": "One job: design, build and verify real-time game visual effects; general game feel such as hit-stop and screen shake is left to game-feel."
+    },
+    {
+      "criterion": "bilingual",
+      "name": "English SKILL.md from upstream",
+      "pass": true
+    },
+    {
+      "criterion": "bilingual",
+      "name": "Chinese guide written",
+      "pass": true,
+      "detail": "1307 chars"
+    }
+  ]
+}

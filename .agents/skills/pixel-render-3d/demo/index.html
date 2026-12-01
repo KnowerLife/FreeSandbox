@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Windmill Hill - pixel-render-3d demo</title>
+  <!-- Windmill Hill: a GameSkill original demo scene (MIT), not from any game -->
+  <style>
+    body { margin: 0; background: #000; display: flex; justify-content: center; align-items: center; height: 100vh; }
+    canvas { image-rendering: pixelated; image-rendering: crisp-edges; }
+  </style>
+</head>
+<body>
+  <canvas id="c" width="640" height="480"></canvas>
+  <script type="importmap">{ "imports": { "three": "../vendor/three/three.module.min.js" } }</script>
+  <script type="module">
+    import * as THREE from 'three';
+    import { PixelRenderer } from '../pixel-render.js';
+
+    const params = new URLSearchParams(location.search);
+    const freezeTime = params.get('t') !== null ? parseFloat(params.get('t')) : null;
+    const paletteOff = params.get('palette') === 'off';
+    const outlineOff = params.get('outline') === 'off';
+    const ditherOn = params.get('dither') === '1';
+    const direct = params.get('direct') === '1';   // comparison: plain full-resolution render, no pixel pass
+
+    const canvas = document.getElementById('c');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true });
+    renderer.setPixelRatio(1);
+    renderer.setSize(640, 480, false);
+    renderer.toneMapping = THREE.NoToneMapping;
+    renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color('#29366f');
+
+    const camera = new THREE.PerspectiveCamera(40, 4 / 3, 0.5, 60);
+    camera.position.set(11, 6.0, 13.5);
+    camera.lookAt(0, 2.4, 0);
+
+    const ambient = new THREE.AmbientLight(0xffffff, 1.3);
+    scene.add(ambient);
+    const dir = new THREE.DirectionalLight(0xffffff, 2.4);
+    dir.position.set(8, 12, 6);
+    scene.add(dir);
+
+    // Hill
+    const hill = new THREE.Mesh(
+      new THREE.ConeGeometry(6, 2.5, 7),
+      new THREE.MeshLambertMaterial({ color: '#38b764', flatShading: true })
+    );
+    hill.position.y = -0.25;
+    scene.add(hill);
+
+    // Windmill tower
+    const tower = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.7, 1.0, 3.2, 8),
+      new THREE.MeshLambertMaterial({ color: '#f4f4f4', flatShading: true })
+    );
+    tower.position.y = 2.6;
+    scene.add(tower);
+
+    // Windmill roof
+    const roof = new THREE.Mesh(
+      new THREE.ConeGeometry(1.1, 1.4, 8),
+      new THREE.MeshLambertMaterial({ color: '#b13e53', flatShading: true })
+    );
+    roof.position.y = 4.9;
+    scene.add(roof);
+
+    // Windmill blades: a hub on the side of the tower that faces the camera, four arms on pivots
+    const blades = new THREE.Group();
+    const toCam = new THREE.Vector3(camera.position.x, 0, camera.position.z).normalize();
+    blades.position.set(toCam.x * 0.95, 4.4, toCam.z * 0.95);
+    blades.lookAt(blades.position.clone().add(toCam));
+    const bladeGeo = new THREE.BoxGeometry(0.45, 2.4, 0.08);
+    const bladeMat = new THREE.MeshLambertMaterial({ color: '#ffcd75', flatShading: true });
+    for (let i = 0; i < 4; i++) {
+      const pivot = new THREE.Group();
+      pivot.rotation.z = (i * Math.PI) / 2;
+      const blade = new THREE.Mesh(bladeGeo, bladeMat);
+      blade.position.y = 1.25;
+      pivot.add(blade);
+      blades.add(pivot);
+    }
+    blades.add(new THREE.Mesh(new THREE.SphereGeometry(0.22, 8, 6), new THREE.MeshLambertMaterial({ color: '#b13e53', flatShading: true })));
+    scene.add(blades);
+
+    function makeTree(x, z, trunkColor, leafColor) {
+      const g = new THREE.Group();
+      const trunk = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.15, 0.2, 1.0, 6),
+        new THREE.MeshLambertMaterial({ color: trunkColor, flatShading: true })
+      );
+      trunk.position.y = 0.5;
+      g.add(trunk);
+      const leaf = new THREE.Mesh(
+        new THREE.ConeGeometry(0.7, 1.6, 7),
+        new THREE.MeshLambertMaterial({ color: leafColor, flatShading: true })
+      );
+      leaf.position.y = 1.6;
+      g.add(leaf);
+      g.position.set(x, 1.0, z);
+      return g;
+    }
+
+    scene.add(makeTree(-2.5, 1.5, '#5d275d', '#257179'));
+    scene.add(makeTree(3.0, -1.8, '#5d275d', '#257179'));
+
+    const palette = ['#1a1c2c', '#5d275d', '#b13e53', '#ef7d57', '#ffcd75', '#a7f070', '#38b764', '#257179', '#29366f', '#3b5dc9', '#41a6f6', '#73eff7', '#f4f4f4', '#94b0c2', '#566c86', '#333c57'];
+
+    const pixel = new PixelRenderer(renderer, {
+      width: 160,
+      height: 120,
+      palette: paletteOff ? null : palette,
+      outline: outlineOff ? null : '#1a1c2c',
+      outlineDepth: 0.02,
+      dither: ditherOn ? 1 : 0,
+    });
+
+    window.__pixel = {
+      width: 160,
+      height: 120,
+      get scale() { return pixel.scale; },
+      palette: [...palette],
+      outline: '#1a1c2c',
+      ready: false,
+    };
+
+    const clock = new THREE.Clock();
+
+    const draw = () => {
+      if (!direct) return pixel.render(scene, camera);
+      camera.aspect = 4 / 3; camera.updateProjectionMatrix();
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.setRenderTarget(null); renderer.render(scene, camera);
+    };
+
+    function animate() {
+      if (freezeTime !== null) {
+        blades.rotation.z = freezeTime * 0.8;
+        draw();
+        window.__pixel.ready = true;
+        return;
+      }
+      const dt = clock.getDelta();
+      blades.rotation.z += dt * 0.8;
+      draw();
+      window.__pixel.ready = true;
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+  </script>
+</body>
+</html>

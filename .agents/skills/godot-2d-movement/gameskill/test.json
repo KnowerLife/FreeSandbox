@@ -1,0 +1,31 @@
+{
+  "engine": "Godot 4.7.2",
+  "env": ["Godot 4.7.2-stable (linux x86_64)", "xvfb + OpenGL 3 (gl_compatibility) for the screenshot"],
+  "runs": [
+    {
+      "name": "headless movement checks",
+      "cwd": "examples",
+      "cmd": ["{godot}", "--headless", "--path", ".", "--fixed-fps", "60", "-s", "tests/run_tests.gd"]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": ["xvfb-run", "-a", "-s", "-screen 0 1280x720x24", "{godot}", "--path", ".", "--rendering-driver", "opengl3", "--resolution", "640x360", "--fixed-fps", "60", "-s", "tests/screenshot.gd"]
+  },
+  "triggers": {
+    "positive": [
+      "My Godot CharacterBody2D falls through the floor and is_on_floor() is always false",
+      "Write a 2D platformer player controller in Godot 4 with jump and gravity",
+      "Make top-down 8-direction movement for my Godot character"
+    ],
+    "negative": [
+      "Export my Godot game to the web",
+      "Design a save file format with versioning"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "Covers one job: kinematic 2D character movement with CharacterBody2D. Physics bodies, tilemaps and animation are delegated to sibling skills, so no split or merge is needed."
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "engine": "Canvas 2D in Chrome 156 headless",
+  "env": [
+    "No runtime dependencies (plain ES modules + Canvas 2D)",
+    "puppeteer-core 24 from package-lock.json",
+    "Google Chrome 156 headless, touch emulation on"
+  ],
+  "runs": [
+    {
+      "name": "power-grid rules tests (links, BFS, capacity order, sell recompute, beam, lamps, night sight, wave fights)",
+      "cwd": "../original",
+      "format": "tap",
+      "cmd": [
+        "sh",
+        "-c",
+        "npm ci --silent --no-audit --no-fund && node --test --test-reporter=tap test/logic.test.mjs"
+      ]
+    },
+    {
+      "name": "demo in headless Chrome",
+      "cwd": "../original",
+      "format": "tap",
+      "cmd": [
+        "node",
+        "test/browser.test.mjs"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "demo screenshot",
+    "cwd": ".",
+    "file": "screenshot.png",
+    "cmd": [
+      "cp",
+      "../original/shots/td-night.png",
+      "screenshot.png"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "Add a power grid with relays and pylons to my tower defense game",
+      "My tower defense towers turn on and off randomly when I build, how should power capacity be allocated",
+      "Tower defense night waves with a movable spotlight that buffs towers"
+    ],
+    "negative": [
+      "Export my Godot game for the web",
+      "Make pixel art sprites with Aseprite"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: the power grid (links, BFS, stable capacity allocation, recompute on sell), the movable light beam and night sight rules of a tower defense. Paths, waves and targeting exist only to exercise those rules."
+  }
+}

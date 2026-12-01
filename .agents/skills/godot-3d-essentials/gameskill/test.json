@@ -1,0 +1,55 @@
+{
+  "engine": "Godot 4.7.2",
+  "env": [
+    "Godot 4.7.2-stable (linux x86_64), headless, 3D scene built in code",
+    "xvfb + OpenGL 3 (gl_compatibility) for the screenshot"
+  ],
+  "runs": [
+    {
+      "name": "headless checks",
+      "cwd": "examples",
+      "cmd": [
+        "{godot}",
+        "--headless",
+        "--path",
+        ".",
+        "-s",
+        "tests/run_tests.gd"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "xvfb-run",
+      "-a",
+      "-s",
+      "-screen 0 1280x720x24",
+      "{godot}",
+      "--path",
+      ".",
+      "--rendering-driver",
+      "opengl3",
+      "--resolution",
+      "640x360",
+      "-s",
+      "tests/screenshot.gd"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "Set up a 3D scene in Godot 4.7 with a Camera3D and a DirectionalLight3D",
+      "Configure WorldEnvironment sky, ambient and glow in a Godot project",
+      "Assign a StandardMaterial3D to a MeshInstance3D and block out a level with GridMap"
+    ],
+    "negative": [
+      "Write a spatial shader for a water surface in Godot",
+      "Set up a CharacterBody3D with raycasts and collision layers in Godot"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: build the 3D scene itself (transforms, camera, lights, environment, materials, GridMap), and hand physics, shaders, animation and camera rigs to sibling skills."
+  }
+}

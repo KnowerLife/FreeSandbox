@@ -1,0 +1,45 @@
+{
+  "engine": "agent skill (design docs), no engine",
+  "env": [
+    "Python 3.13 (no third-party packages; Pillow only for the screenshot)",
+    "no agent run: the checks cover the skill's rules as code on our own fixtures"
+  ],
+  "runs": [
+    {
+      "name": "rules as code",
+      "cwd": "examples",
+      "cmd": [
+        "python3",
+        "tests/run_rules.py"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "python3",
+      "tests/card.py",
+      "novel-to-game pipeline: brief and gate rules",
+      "../screenshot.png",
+      "--",
+      "python3",
+      "tests/run_rules.py"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "Turn this novel into a fully playable game on the target platform",
+      "Adapt this book into a playable prototype with evidence-based QA",
+      "Make an interactive story from this novel, any language"
+    ],
+    "negative": [
+      "Fix the movement speed in my pygame game",
+      "Design sound effects for my game"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: orchestrate the whole novel-to-game pipeline and hand off analysis, concept, and build to sibling skills."
+  }
+}

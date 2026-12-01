@@ -1,0 +1,43 @@
+{
+  "engine": "Node + ffmpeg (the skill's own render.mjs, no browser)",
+  "env": [
+    "ffmpeg 7 with libx264 and libmp3lame; Python 3 + Pillow for the checks",
+    "Noto Sans CJK (SIL OFL 1.1) for the glyph tables and the baker check",
+    "the author's tomato mascot, chiptune track and Hiragino glyph tables are excluded and replaced by GameSkill's own"
+  ],
+  "runs": [
+    {
+      "name": "carve-outs, replacements, upstream examples and Lantern Run rendered",
+      "cwd": "examples",
+      "cmd": [
+        "python3",
+        "tests/run_tests.py"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "Lantern Run probe-still contact sheet",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "python3",
+      "tests/run_tests.py",
+      "--shot",
+      "../screenshot.png"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "Make a pixel 8-bit launch intro for my arcade game as an MP4",
+      "Pixel-art level-up animation with chiptune sound effects, made with code",
+      "Animate a pixel data chart year-in-review in retro-game style"
+    ],
+    "negative": [
+      "Set up multiplayer netcode in Godot",
+      "Balance the damage formula of my RPG"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: short pixel-art motion graphics drawn by code and rendered to video. Single illustrations and sprites go to codixel or pxl."
+  }
+}

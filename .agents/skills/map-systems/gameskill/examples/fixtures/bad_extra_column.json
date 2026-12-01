@@ -1,0 +1,13 @@
+{
+  "name": "bad_extra_column",
+  "workflow": "standard",
+  "review_mode": "lean",
+  "concept_exists": true,
+  "headings": ["Overview", "Systems Enumeration", "Dependency Map", "Recommended Design Order"],
+  "enum_columns": ["#", "Name", "Category", "Priority", "Status", "Design Doc", "Depends On", "Description"],
+  "systems": ["Light Core", "Moth Flight"],
+  "deps": {"Light Core": [], "Moth Flight": ["Light Core"]},
+  "priority": {"Light Core": "MVP", "Moth Flight": "MVP"},
+  "gate_verdict": "APPROVE",
+  "pr_scope_verdict": "REALISTIC"
+}

@@ -1,0 +1,35 @@
+{
+  "engine": "effekseer-vfx CLI on Linux x64: EffekseerCore 1.80.7 on .NET 9 + Godot 4.7.2 (official Effekseer plugin)",
+  "env": [
+    "Python 3.13 with the skill's own venv (setup.sh --authoring-only)",
+    "GameSkill linux-setup.sh: Effekseer 1.80.7 and the .NET 9.0.20 linux-x64 runtime, both checksum-verified",
+    "Godot 4.7.2-stable under xvfb for the filmstrip review"
+  ],
+  "runs": [
+    {
+      "name": "setup, init, lint, build and Godot review for the author's hit and fire set and our lantern pop",
+      "cwd": "examples",
+      "cmd": ["env", "GODOT={godot}", "python3", "tests/run_tests.py"]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": ["env", "GODOT={godot}", "python3", "tests/screenshot.py", "../screenshot.png"]
+  },
+  "triggers": {
+    "positive": [
+      "Make a heavy hit effect for my Godot action game with Effekseer",
+      "I need a fireball projectile and its explosion as Effekseer effects, and show me how they look",
+      "Review this .efk slash effect and tell me what to fix"
+    ],
+    "negative": [
+      "Make a pixel art coin sparkle sprite sheet",
+      "Write the inventory UI for my RPG"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: real-time Effekseer effects as code, built with EffekseerCore and judged from Godot-rendered frames, with a separate reviewer skill. Pixel-art effects, shaders and game-feel timing are left to pixelfx, godot-shaders and game-feel."
+  }
+}

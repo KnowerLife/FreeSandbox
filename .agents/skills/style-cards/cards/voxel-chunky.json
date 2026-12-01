@@ -1,0 +1,20 @@
+{
+  "id": "voxel-chunky",
+  "name": "Chunky voxels (0.25 m)",
+  "kind": "mesh",
+  "use_for": "Block worlds and destructible props",
+  "limits": {
+    "max_tris": 20000,
+    "shading": "flat",
+    "max_materials": 12,
+    "textures": 0,
+    "grid": 0.25,
+    "axis_aligned": true
+  },
+  "prompt": "Voxel art on a 0.25 m grid: every face axis-aligned and every vertex on the grid. At most 12 plain colours, no textures, no smoothing, hidden faces removed.",
+  "avoid": [
+    "rotated or scaled voxels",
+    "smooth shading",
+    "internal faces"
+  ]
+}

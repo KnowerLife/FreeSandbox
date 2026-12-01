@@ -1,0 +1,15 @@
+{
+  "name": "game-trailer-from-code",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "serve": "node test/serve.mjs",
+    "trailer": "node tools/make-trailer.mjs example/trailer.json",
+    "check": "node tools/check-trailer.mjs out/trailer_en.mp4 --srt out/trailer_en.srt --assets out/store",
+    "rhythm": "node tools/rhythm.mjs out/trailer_en.mp4 --cutlist example/trailer.json",
+    "beat-plan": "node tools/rhythm.mjs --plan example/trailer.json",
+    "test": "node --test test/logic.test.mjs",
+    "test:browser": "node test/browser.test.mjs"
+  },
+  "devDependencies": { "puppeteer-core": "^24.0.0" }
+}

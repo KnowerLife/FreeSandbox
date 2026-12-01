@@ -1,0 +1,45 @@
+{
+  "engine": "agent skill (design docs), no engine",
+  "env": [
+    "Python 3.13 (no third-party packages; Pillow only for the screenshot)",
+    "no agent run: the checks cover the skill's rules as code on our own fixtures"
+  ],
+  "runs": [
+    {
+      "name": "rules as code",
+      "cwd": "examples",
+      "cmd": [
+        "python3",
+        "tests/run_rules.py"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "python3",
+      "tests/card.py",
+      "novel-to-game build: brief and stage rules",
+      "../screenshot.png",
+      "--",
+      "python3",
+      "tests/run_rules.py"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "Turn this approved GAME_DESIGN into a running game for the target runtime",
+      "Build a whitebox prototype to test the riskiest design question",
+      "Implement the approved game design and hand a runnable candidate to game-qa"
+    ],
+    "negative": [
+      "Rig a character in Blender with Rigify",
+      "Run the QA pass and write the test report"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: turn the approved GAME_DESIGN (and ART_DIRECTION in production) into a minimal BUILD_BRIEF and a runnable candidate with replayable evidence, then hand it to game-qa."
+  }
+}

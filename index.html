@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#7C3AED" />
+    <meta name="description" content="CubeCraft World is a lightweight pixel-voxel sandbox. Mine, build, explore." />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <link rel="manifest" href="./manifest.en.webmanifest" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <title data-i18n="meta.title">CubeCraft World</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./src/styles/base.css" />
+    <link rel="stylesheet" href="./src/styles/hud.css" />
+    <link rel="stylesheet" href="./src/styles/inventory.css" />
+    <style>
+      #bootError{display:none;position:fixed;inset:16px;z-index:99999;padding:16px;border-radius:12px;background:#1f2937;color:#fff;font:14px/1.5 ui-monospace,monospace;white-space:pre-wrap;overflow:auto;border:1px solid rgba(255,255,255,.15)}
+    </style>
+  </head>
+  <body data-ui-density="normal">
+    <div id="bootError" role="alert" aria-live="assertive"></div>
+    <script>
+      (function(){
+        var box = document.getElementById('bootError');
+        function show(msg){ if(!box) return; box.style.display='block'; box.textContent += (box.textContent?'\n\n':'') + msg; }
+        window.addEventListener('error', function(e){
+          var msg = e.message || String(e.error || 'unknown');
+          if (/ResizeObserver loop/.test(msg)) return;
+          show('Error: ' + msg + (e.filename?'\n'+e.filename+':'+e.lineno:'') );
+        });
+        window.addEventListener('unhandledrejection', function(e){ show('Promise: ' + (e.reason && (e.reason.stack||e.reason.message||e.reason) || 'unknown')); });
+        window.__showBootError = show;
+      })();
+    </script>
+    <div id="app">
+      <div id="home" class="screen">
+        <div class="hero">
+          <section class="card hero-copy">
+            <div class="eyebrow" data-i18n="home.badge">MVP • Browser voxel sandbox</div>
+            <h1 data-i18n="home.title">CubeCraft World</h1>
+            <p class="lead" data-i18n="home.lead">Mine, build and explore an endless pixel world. Runs in your browser, works offline, keeps your saves on this device.</p>
+            <div class="actions">
+              <button id="playBtn" class="btn btn-primary" data-i18n="home.play">Play World</button>
+              <button id="seedBtn" class="btn btn-secondary" data-i18n="home.newSeed">New Seed</button>
+              <button id="installBtn" class="btn btn-ghost hidden" data-i18n="home.install">Install App</button>
+            </div>
+            <label class="seed-field" for="seedInput"><span data-i18n="home.seedLabel">World seed</span><input id="seedInput" type="text" inputmode="numeric" spellcheck="false" autocomplete="off" data-i18n-aria-label="home.seedAria" aria-label="World seed"></label>
+            <label class="seed-field" for="languageSelect"><span data-i18n="home.language">Language / Язык</span><select id="languageSelect" data-i18n-aria-label="home.languageAria" aria-label="Interface language"><option value="en">English</option><option value="ru">Русский</option></select></label>
+            <div class="stats">
+              <div class="stat"><strong data-i18n="home.statPixel">Pixel</strong><span data-i18n="home.statPixelHint">Crisp voxel art look</span></div>
+              <div class="stat"><strong data-i18n="home.statSave">Save</strong><span data-i18n="home.statSaveHint">Local world delta</span></div>
+              <div class="stat"><strong data-i18n="home.statCross">Cross-device</strong><span data-i18n="home.statCrossHint">Desktop + touch</span></div>
+            </div>
+          </section>
+          <section class="card preview">
+            <div class="preview-window">
+              <canvas id="previewCanvas" class="preview-canvas" role="img" data-i18n-aria-label="home.previewAria" aria-label="World preview" aria-describedby="seedNote"></canvas>
+            </div>
+            <div class="preview-note" id="seedNote" data-i18n="home.footer">Pixel voxel sandbox. Mine, build, explore.</div>
+          </section>
+        </div>
+      </div>
+
+      <div id="game" class="game-shell hidden">
+        <canvas id="gameCanvas" class="game-canvas" tabindex="0" role="application" data-i18n-aria-label="hud.canvasAria" aria-label="Game world. Click to capture the mouse, WASD to move, Space to jump, left click to break, right click to place, V for camera, I for inventory, Esc to release."></canvas>
+        <div class="hud" role="group" data-i18n-aria-label="hud.gameAria" aria-label="Game heads-up display">
+          <div class="topbar">
+            <div id="hudStatusPills" style="display:flex;gap:8px;flex-wrap:wrap" role="group" data-i18n-aria-label="hud.statusAria" aria-label="World status">
+              <div class="pill" data-i18n="hud.title">CubeCraft MVP</div>
+              <div class="pill" id="hudSeed"></div>
+              <div class="pill" id="hudBlocks">0 edits</div>
+              <div class="pill" id="hudFps">0 FPS</div>
+              <div class="pill" id="hudTime">Day</div>
+              <div class="pill" id="hudSelected">Grass</div>
+              <div class="pill" id="hudLevel">Lv 1</div>
+              <div class="pill" id="hudXp">XP 0</div>
+              <div class="pill" id="hudGear">Gear 0/6</div>
+              <div class="pill" id="hudSave" aria-live="polite">Save: -</div>
+              <div class="pill" id="hudStatus" role="status" aria-live="polite" aria-atomic="true">Ready</div>
+              <div class="pill" id="hudNet">Online</div>
+              <div class="pill target" id="hudTarget">No block</div>
+            </div>
+            <input id="hudSeedInput" class="hud-seed-input" type="text" data-i18n-aria-label="hud.seedDisplayAria" aria-label="World seed display" autocomplete="off" spellcheck="false">
+            <button id="viewBtn" class="btn btn-secondary hud-view-btn" data-i18n-aria-label="hud.viewFirstAria" aria-label="Switch to first person (V)" data-i18n="hud.viewFirst">View</button>
+            <button id="invBtn" class="btn btn-secondary hud-inv-btn" data-i18n="hud.inventory" data-i18n-aria-label="hud.inventoryAria" aria-label="Open inventory (I)">Inv</button>
+            <button id="menuBtn" class="btn btn-secondary" style="padding:10px 14px;min-height:44px" data-i18n="touch.menu">Menu</button>
+          </div>
+          <div class="survival-hud" id="survivalHud" role="group" data-i18n-aria-label="hud.survivalAria" aria-label="Survival status">
+            <div class="survival-bar" id="hudHealth" role="progressbar" data-i18n-aria-label="hud.hpLabel" aria-label="HP" aria-valuemin="0" aria-valuemax="20" aria-valuenow="20"><i aria-hidden="true" class="survival-fill health"></i><span class="survival-value">HP 20/20</span></div>
+            <div class="survival-bar" id="hudHunger" role="progressbar" data-i18n-aria-label="hud.foodLabel" aria-label="FOOD" aria-valuemin="0" aria-valuemax="20" aria-valuenow="20"><i aria-hidden="true" class="survival-fill hunger"></i><span class="survival-value">FOOD 20/20</span></div>
+            <div class="survival-bar" id="hudOxygen" role="progressbar" data-i18n-aria-label="hud.airLabel" aria-label="AIR" aria-valuemin="0" aria-valuemax="10" aria-valuenow="10"><i aria-hidden="true" class="survival-fill oxygen"></i><span class="survival-value">AIR 10/10</span></div>
+          </div>
+          <div class="crosshair" id="crosshair"></div>
+          <div class="world-reticle hidden" id="worldReticle" aria-hidden="true"></div>
+          <div class="minimap-wrap" id="minimapWrap" role="group" data-i18n-aria-label="hud.minimapAria" aria-label="Minimap and player coordinates">
+            <canvas id="minimap" width="180" height="180" role="img" data-i18n-aria-label="hud.minimapAria" aria-label="Minimap showing nearby blocks, the spawn point and your trail" aria-describedby="hudPos"></canvas>
+            <div class="minimap-meta"><span id="hudPos">XYZ 0 0 0</span><span class="minimap-hint" data-i18n="hud.spawn">Spawn ● / trail</span></div>
+          </div>
+          <div id="capturePrompt" class="capture-prompt hidden" role="status"><span data-i18n="hud.capture">Click to capture mouse</span><br><small data-i18n="hud.released">Esc to release</small></div>
+          <div class="hotbar" id="hotbar" role="toolbar" data-i18n-aria-label="hud.hotbar" aria-label="Block hotbar" aria-orientation="horizontal"></div>
+          <div class="help" id="helpBox" role="note" data-i18n-aria-label="hud.controls" aria-label="Controls help"></div>
+          <div class="touch-controls" id="touchControls" role="group" data-i18n-aria-label="hud.touchAria" aria-label="Touch controls">
+            <div class="touch-look" id="lookArea" role="group" data-i18n-aria-label="touch.look" aria-label="Drag here to look around"></div>
+            <div class="joystick" id="joystick" role="group" aria-label="Movement joystick"><div class="joystick-knob" id="joystickKnob"></div></div>
+            <div class="touch-actions" role="group" aria-label="Touch actions">
+              <button type="button" class="touch-btn" data-action="jump" data-i18n="touch.jump" data-i18n-aria-label="touch.jump" aria-label="Jump">Jump</button>
+              <button type="button" class="touch-btn" data-action="break" data-i18n="touch.break" data-i18n-aria-label="touch.break" aria-label="Break block">Break</button>
+              <button type="button" class="touch-btn" data-action="place" data-i18n="touch.place" data-i18n-aria-label="touch.place" aria-label="Place block">Place</button>
+              <button type="button" class="touch-btn" data-action="eat" data-i18n="touch.eat" data-i18n-aria-label="touch.eat" aria-label="Eat selected food">Eat</button>
+              <button type="button" class="touch-btn" data-action="camera" data-i18n="touch.view" data-i18n-aria-label="touch.view" aria-label="Toggle camera view">View</button>
+              <button type="button" class="touch-btn" data-action="menu" data-i18n="touch.menu" data-i18n-aria-label="touch.menu" aria-label="Open menu">Menu</button>
+            </div>
+          </div>
+        </div>
+        <div id="pauseMenu" class="overlay-menu hidden" role="dialog" aria-modal="true" aria-labelledby="pauseTitle" aria-describedby="pauseHelp">
+          <div class="card menu-card">
+            <h2 id="pauseTitle" data-i18n="pause.title">Paused</h2>
+            <p id="pauseHelp" data-i18n="pause.help">Desktop: click to capture, WASD move, Shift sprint, Space jump, F eat, left click break, right click place (hold right button to look around), Q/E or wheel hotbar, V camera, I inventory, Esc release. Mobile: left stick moves, drag the look area to rotate, buttons break/place/eat/jump, two-finger swipe opens inventory.</p>
+            <div class="menu-grid">
+              <button id="resumeBtn" class="btn btn-primary" data-i18n="pause.resume">Resume</button>
+              <button id="saveBtn" class="btn btn-secondary" data-i18n="pause.save">Save Now</button>
+              <button id="exportBtn" class="btn btn-secondary" data-i18n="pause.exportCc">Export .cubecraft</button>
+              <button id="exportJsonBtn" class="btn btn-secondary" data-i18n="pause.exportJson">Export JSON</button>
+              <button id="importBtn" class="btn btn-secondary" data-i18n="pause.import">Import World</button>
+              <button id="settingsBtn" class="btn btn-secondary" data-i18n="pause.settings">Settings</button>
+              <button id="inventoryBtn" class="btn btn-secondary" data-i18n="pause.inventory">Inventory</button>
+              <button id="craftBtn" class="btn btn-secondary" data-i18n="pause.crafting">Crafting</button>
+              <button id="newWorldBtn" class="btn btn-secondary" data-i18n="pause.newSeed">New World Seed</button>
+              <button id="resetBtn" class="btn btn-ghost" data-i18n="pause.reset">Reset Local Save</button>
+              <button id="exitBtn" class="btn btn-ghost" data-i18n="pause.home">Back to Home</button>
+            </div>
+            <div id="craftPanel" class="settings hidden" role="group" data-i18n-aria-label="crafting.title" aria-label="Crafting recipes"></div>
+            <div id="settingsPanel" class="settings hidden" role="group" data-i18n-aria-label="settings.title" aria-label="Game settings">
+              <section class="settings-section" aria-label="Gameplay">
+                <h3 class="settings-heading" data-i18n="settings.group.gameplay">Gameplay</h3>
+                <label><span data-i18n="settings.fov">FOV</span><span id="setFovVal" class="settings-val">75</span><input id="setFov" type="range" min="60" max="100" value="75"></label>
+                <label><span data-i18n="settings.sensitivity">Sensitivity</span><span id="setSensVal" class="settings-val">1.0</span><input id="setSens" type="range" min="50" max="200" value="100"></label>
+                <label><span data-i18n="settings.fog">Fog Distance</span><span id="setFogVal" class="settings-val">55</span><input id="setFog" type="range" min="25" max="120" value="55"></label>
+                <label><span data-i18n="settings.daySpeed">Day Speed</span><span id="setDayVal" class="settings-val">1.0x</span><input id="setDay" type="range" min="0" max="300" value="100"></label>
+                <label><span data-i18n="settings.shake">Screen Shake</span><span id="setShakeVal" class="settings-val">100%</span><input id="setShake" type="range" min="0" max="100" value="100"></label>
+                <label class="toggle"><span data-i18n="settings.reduceMotion">Reduce Motion</span><input id="setReduceMotion" type="checkbox"></label>
+              </section>
+              <section class="settings-section" aria-label="Audio">
+                <h3 class="settings-heading" data-i18n="settings.group.audio">Audio</h3>
+                <label><span data-i18n="settings.master">Master Volume</span><span id="masterVolumeVal" class="settings-val">80%</span><input id="masterVolume" type="range" min="0" max="100" value="80" aria-label="Master volume"></label>
+                <label><span data-i18n="settings.music">Music Volume</span><span id="musicVolumeVal" class="settings-val">60%</span><input id="musicVolume" type="range" min="0" max="100" value="60" aria-label="Music volume"></label>
+                <label><span data-i18n="settings.sfx">SFX Volume</span><span id="sfxVolumeVal" class="settings-val">90%</span><input id="sfxVolume" type="range" min="0" max="100" value="90" aria-label="SFX volume"></label>
+                <label><span data-i18n="settings.ambient">Ambient Volume</span><span id="ambientVolumeVal" class="settings-val">70%</span><input id="ambientVolume" type="range" min="0" max="100" value="70" aria-label="Ambient volume"></label>
+                <label class="toggle"><span data-i18n="settings.mute">Mute Audio</span><input id="muteAudio" type="checkbox" aria-label="Mute audio"></label>
+              </section>
+              <section class="settings-section" aria-label="Graphics and world">
+                <h3 class="settings-heading" data-i18n="settings.group.graphics">Graphics &amp; World</h3>
+                <label><span data-i18n="settings.quality">Quality</span><select id="setQuality"><option value="auto" data-i18n="settings.quality.auto">Auto</option><option value="low" data-i18n="settings.quality.low">Low</option><option value="medium" data-i18n="settings.quality.medium">Medium</option><option value="high" data-i18n="settings.quality.high">High</option></select></label>
+                <label><span data-i18n="settings.lod">LOD</span><select id="setLod"><option value="auto" data-i18n="settings.quality.auto">Auto</option><option value="high" data-i18n="settings.quality.high">High</option><option value="low" data-i18n="settings.quality.low">Low</option></select></label>
+                <label><span data-i18n="settings.blockDetail">Block Detail</span><select id="setStuds"><option value="auto" data-i18n="settings.blockDetail.auto">Auto (performance)</option><option value="on" data-i18n="settings.blockDetail.detailed">Detailed 3D</option><option value="off" data-i18n="settings.blockDetail.fast">Fast Pixel</option></select></label>
+                <label><span data-i18n="settings.viewDistance">View Distance</span><span id="setViewDistVal" class="settings-val">3</span><input id="setViewDist" type="range" min="1" max="8" value="3"></label>
+                <label><span data-i18n="settings.simDist">Simulation Dist</span><span id="setSimDistVal" class="settings-val">2</span><input id="setSimDist" type="range" min="1" max="6" value="2"></label>
+                <label><span data-i18n="settings.pregenRadius">Pregen Radius</span><span id="setPregenVal" class="settings-val">3</span><input id="setPregen" type="range" min="1" max="16" value="3"></label>
+                <button id="pregenBtn" class="btn btn-secondary settings-action" data-i18n="pause.pregen">Pre-generate Area</button>
+              </section>
+              <section class="settings-section" aria-label="Interface">
+                <h3 class="settings-heading" data-i18n="settings.group.interface">Interface</h3>
+                <label><span data-i18n="settings.density">UI Density</span><select id="densitySelect" aria-label="UI density"><option value="compact" data-i18n="settings.density.compact">Compact</option><option value="normal" selected data-i18n="settings.density.normal">Normal</option><option value="comfortable" data-i18n="settings.density.comfortable">Comfortable</option></select></label>
+                <label><span data-i18n="settings.language">Language</span><select id="settingsLanguageSelect" data-i18n-aria-label="home.languageAria" aria-label="Interface language"><option value="en">English</option><option value="ru">Русский</option></select></label>
+                <div class="settings-hud-grid" role="group" data-i18n-aria-label="settings.hud" aria-label="HUD Elements">
+                  <span class="settings-hud-title" data-i18n="settings.hud">HUD Elements</span>
+                  <label class="toggle"><span data-i18n="settings.hud.statusPills">Status Pills</span><input id="setHudStatusPills" type="checkbox" checked></label>
+                  <label class="toggle"><span data-i18n="settings.hud.survival">Health/Food/Air</span><input id="setHudSurvival" type="checkbox" checked></label>
+                  <label class="toggle"><span data-i18n="settings.hud.minimap">Minimap</span><input id="setHudMinimap" type="checkbox" checked></label>
+                  <label class="toggle"><span data-i18n="settings.hud.hotbar">Hotbar</span><input id="setHudHotbar" type="checkbox" checked></label>
+                  <label class="toggle"><span data-i18n="settings.hud.help">Help</span><input id="setHudHelp" type="checkbox" checked></label>
+                  <label class="toggle"><span data-i18n="settings.hud.crosshair">Crosshair</span><input id="setHudCrosshair" type="checkbox" checked></label>
+                  <label class="toggle"><span data-i18n="settings.hud.reticle">3rd-Person Reticle</span><input id="setHudReticle" type="checkbox" checked></label>
+                </div>
+              </section>
+            </div>
+            <input id="importFile" type="file" accept="application/json,.json,.cubecraft,application/octet-stream" class="hidden" data-i18n-aria-label="inventory.importAria" aria-label="Import world file" />
+          </div>
+        </div>
+
+        <div id="inventoryModal" class="inventory-modal hidden" role="dialog" aria-modal="true" aria-labelledby="inventoryTitle" aria-describedby="inventoryHelp">
+          <div class="inventory-card" role="document">
+            <div class="inv-head">
+              <h2 id="inventoryTitle" data-i18n="inventory.title">Inventory</h2>
+              <button id="inventoryCloseBtn" type="button" class="btn btn-ghost inv-close" data-i18n="inventory.close" data-i18n-aria-label="inventory.closeAria" aria-label="Close inventory">Close</button>
+            </div>
+            <div class="inv-tabs" role="tablist" data-i18n-aria-label="inventory.tabsAria" aria-label="Inventory sections">
+              <button id="invTabInventory" type="button" class="inv-tab" role="tab" aria-selected="true" aria-controls="invPanelInventory" tabindex="0" data-tab="inventory" data-i18n="inventory.tabInventory">Inventory</button>
+              <button id="invTabCrafting" type="button" class="inv-tab" role="tab" aria-selected="false" aria-controls="invPanelCrafting" tabindex="-1" data-tab="crafting" data-i18n="inventory.tabCrafting">Crafting</button>
+              <button id="invTabEquipment" type="button" class="inv-tab" role="tab" aria-selected="false" aria-controls="invPanelEquipment" tabindex="-1" data-tab="equipment" data-i18n="inventory.tabEquipment">Equipment</button>
+            </div>
+            <p id="inventoryHelp" class="inv-help" data-i18n="inventory.help">Search or filter slots, then tap/focus one to inspect it. I opens or closes Inventory, Esc closes it. Sorting changes only this view.</p>
+            <div id="invPanelInventory" class="inv-panel" role="tabpanel" aria-labelledby="invTabInventory" tabindex="0">
+              <div class="inv-filters" role="group" data-i18n-aria-label="inventory.filtersAria" aria-label="Filter inventory display">
+                <label class="inv-search-wrap"><span data-i18n="inventory.search">Search</span><input id="invSearch" type="search" data-i18n-placeholder="inventory.searchPlaceholder" placeholder="Find an item" data-i18n-aria-label="inventory.searchAria" aria-label="Search inventory items" autocomplete="off"></label>
+                <label class="inv-owned-only"><input id="invOwnedOnly" type="checkbox"> <span data-i18n="inventory.ownedOnly">Owned only</span></label>
+                <span id="invVisibleCount" class="inv-visible-count" aria-live="polite" data-i18n="inventory.allItems">All items</span>
+              </div>
+              <div class="inv-toolbar" role="group" data-i18n-aria-label="inventory.sortAria" aria-label="Sort inventory display">
+                <span class="inv-toolbar-label" data-i18n="inventory.sort">Sort</span>
+                <button type="button" class="inv-sort" data-sort="name" aria-pressed="false" data-i18n="inventory.sortName" data-i18n-aria-label="inventory.sortNameAria" aria-label="Sort displayed items by name">Name</button>
+                <button type="button" class="inv-sort" data-sort="count" aria-pressed="false" data-i18n="inventory.sortCount" data-i18n-aria-label="inventory.sortCountAria" aria-label="Sort displayed items by count">Count</button>
+                <button type="button" class="inv-sort" data-sort="type" aria-pressed="false" data-i18n="inventory.sortType" data-i18n-aria-label="inventory.sortTypeAria" aria-label="Sort displayed items by type">Type</button>
+                <button type="button" class="inv-sort" data-sort="default" aria-pressed="true" data-i18n="inventory.sortReset" data-i18n-aria-label="inventory.sortResetAria" aria-label="Restore original display order">Reset</button>
+                <span id="invSortState" class="inv-sort-state" aria-live="polite" data-i18n="inventory.sortDefault">Default order</span>
+              </div>
+              <div id="invGrid" class="inv-grid" role="group" data-i18n-aria-label="inventory.slotsAria" aria-label="Inventory slots"></div>
+            </div>
+            <div id="invPanelCrafting" class="inv-panel hidden" role="tabpanel" aria-labelledby="invTabCrafting" tabindex="0">
+              <div id="invRecipes" class="inv-recipes"></div>
+            </div>
+            <div id="invPanelEquipment" class="inv-panel hidden" role="tabpanel" aria-labelledby="invTabEquipment" tabindex="0">
+              <div class="equip-profile" role="group" aria-label="Character profile">
+                <canvas id="equipProfileCanvas" class="equip-profile-canvas" width="64" height="64" aria-label="Character profile"></canvas>
+                <div class="equip-profile-meta">
+                  <strong data-i18n="inventory.profile">Character</strong>
+                  <span id="equipProfileName" class="equip-profile-name">Player</span>
+                </div>
+              </div>
+              <div class="equip-summary" id="invEquipSummary" aria-live="polite"></div>
+              <div class="equip-slots" id="invEquipSlots" role="group" data-i18n-aria-label="inventory.equippedAria" aria-label="Equipped items"></div>
+              <h3 class="equip-subhead" data-i18n="inventory.ownedGear">Owned gear</h3>
+              <div class="equip-owned" id="invEquipOwned" role="group" data-i18n-aria-label="inventory.ownedAria" aria-label="Owned equipment"></div>
+              <h3 class="equip-subhead" data-i18n="inventory.craftGear">Craft gear</h3>
+              <div class="equip-craft" id="invEquipCraft" role="group" data-i18n-aria-label="inventory.craftAria" aria-label="Equipment recipes"></div>
+            </div>
+            <aside id="invDetail" class="inv-detail" role="region" data-i18n-aria-label="inventory.detailsAria" aria-label="Selected slot details" aria-live="polite">
+              <div class="inv-detail-main">
+                <span id="invDetailSwatch" class="inv-detail-swatch" aria-hidden="true"></span>
+                <div class="inv-detail-heading">
+                  <strong id="invDetailName" data-i18n="inventory.noSelection">No slot selected</strong>
+                  <span id="invDetailMeta" data-i18n="inventory.noSelectionHint">Choose a slot to see its details</span>
+                </div>
+                <span id="invDetailCount" class="inv-detail-count">—</span>
+              </div>
+              <p id="invDetailDesc" class="inv-detail-desc" data-i18n="inventory.inspectHint">Tap or keyboard-focus any slot to inspect it.</p>
+              <div class="inv-detail-tags" data-i18n-aria-label="inventory.propertiesAria" aria-label="Item properties">
+                <span id="invDetailType" class="inv-tag">—</span>
+                <span id="invDetailPlaceable" class="inv-tag">—</span>
+                <span id="invDetailFood" class="inv-tag hidden">—</span>
+              </div>
+              <div class="inv-detail-actions">
+                <button id="invSelectBtn" type="button" class="btn btn-secondary hidden" data-i18n="inventory.selectForHotbar">Select for hotbar</button>
+                <button id="invEatBtn" type="button" class="btn btn-primary hidden" data-i18n="inventory.eatOne">Eat one</button>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="toastStack" class="toast-stack" role="log" aria-live="polite" aria-relevant="additions text" aria-atomic="false"></div>
+    <script async src="./src/vendor/es-module-shims.js"></script>
+    <script type="importmap">
+      { "imports": { "three": "./src/vendor/three.module.js" } }
+    </script>
+    <script type="module" src="./src/main.js?v=148a"></script>
+  </body>
+</html>

@@ -1,0 +1,55 @@
+{
+  "engine": "Godot 4.7.2",
+  "env": [
+    "Godot 4.7.2-stable (linux x86_64), headless, TileMapLayer + TileSet built in code",
+    "xvfb + OpenGL 3 (gl_compatibility) for the screenshot"
+  ],
+  "runs": [
+    {
+      "name": "headless checks",
+      "cwd": "examples",
+      "cmd": [
+        "{godot}",
+        "--headless",
+        "--path",
+        ".",
+        "-s",
+        "tests/run_tests.gd"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "xvfb-run",
+      "-a",
+      "-s",
+      "-screen 0 1280x720x24",
+      "{godot}",
+      "--path",
+      ".",
+      "--rendering-driver",
+      "opengl3",
+      "--resolution",
+      "640x360",
+      "-s",
+      "tests/screenshot.gd"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "Set up a Godot TileMapLayer with a TileSet and tile collision",
+      "Use terrain sets to autotile my Godot tilemap",
+      "Read tile custom data from code with get_cell_tile_data"
+    ],
+    "negative": [
+      "Write a dialogue tree for NPCs",
+      "Tune FPS recoil and spread"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: Godot 4 tile maps (TileSet, TileMapLayer, physics and custom data layers, terrains, cell access). Level design and procedural layout are handed to sibling skills."
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "pixel-dmg-green-4",
+  "name": "Four greens handheld LCD",
+  "kind": "image",
+  "use_for": "The green-screen handheld look with four fixed greens",
+  "limits": {
+    "canvas_multiple": 8,
+    "max_colours": 4,
+    "palette": [
+      "#0f380f",
+      "#306230",
+      "#8bac0f",
+      "#9bbc0f"
+    ],
+    "alpha": "none",
+    "coverage": 1.0
+  },
+  "prompt": "Pixel art in exactly four greens, darkest to lightest: #0f380f, #306230, #8bac0f, #9bbc0f. 8 px tiles, fully opaque, no anti-aliasing; use the lightest green as the background.",
+  "avoid": [
+    "any non-green colour",
+    "transparency",
+    "more than four shades"
+  ]
+}

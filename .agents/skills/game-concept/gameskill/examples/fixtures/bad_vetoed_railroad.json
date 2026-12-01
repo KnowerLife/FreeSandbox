@@ -1,0 +1,51 @@
+{
+  "name": "bad_vetoed_railroad",
+  "brief": {
+    "platform": "pc",
+    "input": "mouse+keyboard",
+    "audience": "adult",
+    "rating": "teen",
+    "duration": "short",
+    "target_market": "global",
+    "non_goals": "no combat",
+    "language": "en",
+    "duration_cap_min": "30"
+  },
+  "concept": {
+    "locked": {"platform": "pc", "input": "mouse+keyboard", "audience": "adult"},
+    "locked_and_open": "locked: platform/input/audience; open: rating, duration",
+    "experience_promise": {
+      "promise": "spend light to unlock the next cutscene",
+      "observable": "cutscene plays",
+      "failure": "out of light"
+    },
+    "precedents": "borrow nothing meaningful",
+    "candidate_cards": [
+      {
+        "id": "railroad",
+        "main_genre": "interactive-story",
+        "experienceProfile": "narrative-led",
+        "borrowed_precedents": ["dialogue trees"],
+        "rejected_precedents": ["combat"],
+        "core_action_loop": "spend light, watch fixed scene",
+        "pressure": "light budget",
+        "failure": "cannot pay",
+        "world_response": "none beyond the fixed scene",
+        "player_identity": "the moth who pays",
+        "signature_command": "N/A",
+        "source_tension_via_action": "tension lives in cutscenes only",
+        "signature_image": "a moth paying at a gate",
+        "minimal_slice": {"duration_min": 20, "needs_unavailable_tools": false},
+        "max_risk": "players notice the railroad",
+        "veto_observation": "if players notice, veto intervention_is_paid_railroad",
+        "vetoes": {"intervention_is_paid_railroad": true, "tension_only_in_cutscene": true},
+        "evidence": 3,
+        "branch_structure": "linear",
+        "content_budget": "one fixed scene per chapter"
+      }
+    ],
+    "veto_and_choice": "hard vetoes fire: intervention_is_paid_railroad, tension_only_in_cutscene; state: no_viable_direction",
+    "agency_contract": "n/a (no viable direction)",
+    "validation_questions": "n/a (no viable direction)"
+  }
+}

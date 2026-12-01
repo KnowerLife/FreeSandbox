@@ -1,0 +1,17 @@
+{
+  "feature": "moth-dust-trail",
+  "team_size": "individual",
+  "ai_involved": false,
+  "engine_name": "",
+  "automation": "autonomous",
+  "workflow": "minimal",
+  "has_numeric_rules": false,
+  "design_doc": {
+    "sections": ["Summary", "Overview", "Detailed Design", "Edge Cases",
+                 "Acceptance Criteria"]
+  },
+  "phase_results": [
+    {"id": 1, "blocked": false},
+    {"id": 2, "blocked": false}
+  ]
+}

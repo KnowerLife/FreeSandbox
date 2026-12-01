@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>Tidewater: pause menu (after)</title>
+<!-- Same screen, same content, rebuilt with the rules in SKILL.md. GameSkill original. -->
+<style>
+  :root {
+    --sea: #1d3a46; --sea-deep: #142a33; --paper: #efe6d2; --ink: #2a2622; --ink-soft: #5b5248; --rule: #c9bb9e; --signal: #b8431f;
+    --display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --text: "Gill Sans", "Gill Sans MT", "Trebuchet MS", "DejaVu Sans", sans-serif;
+    --mono: ui-monospace, "SFMono-Regular", Menlo, "DejaVu Sans Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; height: 100vh; background: var(--sea); color: var(--paper); font: 16px/1.4 var(--text); }
+  /* the game behind the menu: one flat sea and a quay, no gradient needed */
+  .world { position: fixed; inset: 0; background: var(--sea); }
+  .quay { position: fixed; left: 0; right: 0; bottom: 0; height: 22vh; background: var(--sea-deep); border-top: 6px solid #2b4d5a; }
+  .hud { position: fixed; top: 16px; left: 20px; display: flex; gap: 22px; align-items: baseline; color: var(--paper); }
+  .hud .label { font: 12px var(--text); letter-spacing: .08em; text-transform: uppercase; color: #b9c8c9; margin-right: 6px; }
+  .num { font: 18px var(--mono); font-variant-numeric: tabular-nums; }
+  .ledger { position: fixed; left: 8vw; top: 13vh; width: 440px; padding: 28px 30px 24px; background: var(--paper); color: var(--ink);
+            border-radius: 3px; border-left: 10px solid var(--signal); box-shadow: 6px 6px 0 rgba(0,0,0,.28); }
+  h1 { font: 600 34px/1 var(--display); margin: 0; }
+  .where { color: var(--ink-soft); margin: 6px 0 20px; }
+  nav { display: grid; gap: 4px; margin-bottom: 22px; }
+  button { font: 17px var(--text); text-align: left; padding: 9px 12px; border: 0; border-radius: 3px; background: transparent; color: var(--ink); cursor: pointer; }
+  button:hover { background: #e2d6bc; }
+  button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  button[data-primary] { background: var(--signal); color: #fff8ee; font-weight: 600; }
+  button[data-primary]:hover { background: #9c3517; }
+  button .key { float: right; font: 13px var(--mono); color: inherit; opacity: .8; }
+  h2 { font: 600 15px var(--display); letter-spacing: .04em; margin: 0 0 6px; border-bottom: 1px solid var(--rule); padding-bottom: 4px; }
+  table { width: 100%; border-collapse: collapse; }
+  td { padding: 5px 0; border-bottom: 1px dotted var(--rule); }
+  td.q, td.p { text-align: right; width: 64px; }
+  td.q span, td.p span { font: 15px var(--mono); font-variant-numeric: tabular-nums; }
+  .swatch { display: inline-block; width: 10px; height: 10px; margin-right: 8px; border: 1px solid var(--ink); vertical-align: 0; }
+</style>
+</head>
+<body>
+  <div class="world"></div><div class="quay"></div>
+  <div class="hud"><span><span class="label">Day</span><span class="num">12</span></span><span><span class="label">Coins</span><span class="num">1,240</span></span><span><span class="label">Hold</span><span class="num">7/12</span></span></div>
+  <main class="ledger" aria-labelledby="t">
+    <h1 id="t">Paused</h1>
+    <div class="where">Saltmarsh Quay, an hour before high tide</div>
+    <nav>
+      <button data-primary autofocus>Back to the boat<span class="key">Esc</span></button>
+      <button>Open the ledger<span class="key">L</span></button>
+      <button>Settings</button>
+      <button>Save and quit</button>
+    </nav>
+    <h2>In the hold</h2>
+    <table>
+      <tr><td><span class="swatch" style="background:#c9a66b"></span>Salted cod</td><td class="q"><span>4</span></td><td class="p"><span>36</span></td></tr>
+      <tr><td><span class="swatch" style="background:#8a7a5c"></span>Rope coil</td><td class="q"><span>2</span></td><td class="p"><span>18</span></td></tr>
+      <tr><td><span class="swatch" style="background:#d9b44a"></span>Lamp oil</td><td class="q"><span>1</span></td><td class="p"><span>52</span></td></tr>
+    </table>
+  </main>
+</body>
+</html>

@@ -1,0 +1,10 @@
+# Pattern 3 from SKILL.md: an autoload singleton registered as "GameState".
+extends Node
+
+signal score_changed(value: int)
+
+var score := 0
+
+func add_score(points: int) -> void:
+	score += points
+	score_changed.emit(score)

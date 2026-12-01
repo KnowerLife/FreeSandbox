@@ -1,0 +1,17 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://audio.gd" id="1_audio"]
+
+[node name="Audio" type="Node"]
+script = ExtResource("1_audio")
+
+[node name="Sfx" type="AudioStreamPlayer" parent="."]
+bus = &"SFX"
+
+[node name="MusicA" type="AudioStreamPlayer" parent="."]
+bus = &"Music"
+
+[node name="MusicB" type="AudioStreamPlayer" parent="."]
+bus = &"Music"
+
+[node name="Meters" type="Node2D" parent="."]

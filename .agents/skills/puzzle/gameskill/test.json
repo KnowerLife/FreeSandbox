@@ -1,0 +1,55 @@
+{
+  "engine": "Godot 4.7.2",
+  "env": [
+    "Godot 4.7.2-stable (linux x86_64)",
+    "xvfb + OpenGL 3 (gl_compatibility) for the screenshot"
+  ],
+  "runs": [
+    {
+      "name": "headless checks",
+      "cwd": "examples",
+      "cmd": [
+        "{godot}",
+        "--headless",
+        "--path",
+        ".",
+        "-s",
+        "tests/run_tests.gd"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "xvfb-run",
+      "-a",
+      "-s",
+      "-screen 0 1280x720x24",
+      "{godot}",
+      "--path",
+      ".",
+      "--rendering-driver",
+      "opengl3",
+      "--resolution",
+      "640x360",
+      "-s",
+      "tests/screenshot.gd"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "Build a match-3 with cascades and a seeded refill",
+      "Make a sokoban level with push rules and undo",
+      "How do I check if a sliding tile puzzle shuffle is solvable?"
+    ],
+    "negative": [
+      "Add screen shake when the enemy is hit",
+      "Export my Godot game for the web"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: discrete board puzzles (board model, move legality, resolve-to-stable, scoring, undo, solvable generation). Tile rendering, juice and saving are handed to sibling skills."
+  }
+}

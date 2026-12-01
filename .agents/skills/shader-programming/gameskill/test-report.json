@@ -1,0 +1,168 @@
+{
+  "slug": "shader-programming",
+  "skill": "shader-programming",
+  "upstream": "gamedev-skills/awesome-gamedev-agent-skills@184b72be02884f782a0058f2eeae2ce4277453e4",
+  "upstreamSha": "184b72be02884f782a0058f2eeae2ce4277453e4",
+  "patches": {
+    "count": 1,
+    "sha256": "8b3bec8165581d0aeadf09b6ff524293a3deee2351b27d83a8a8908aa3e2cc7f"
+  },
+  "date": "2026-10-28",
+  "engine": "OpenGL 3.3 core (Mesa llvmpipe, EGL) + glslang 16.6.0",
+  "env": [
+    "Node v22.11.0",
+    "Python 3.13 venv: moderngl 5, numpy, Pillow (offscreen EGL rendering)",
+    "Mesa llvmpipe OpenGL 4.5 core, shaders compiled as #version 330",
+    "glslangValidator 16.6.0 (Khronos release)"
+  ],
+  "trigger": "static",
+  "passed": 26,
+  "total": 26,
+  "commands": [
+    "(cd examples && bash tests/run.sh)",
+    "(cd examples && bash -c \"${PYTHON:-python3}\" tests/save_sheet.py ../screenshot.png)"
+  ],
+  "checks": [
+    {
+      "criterion": "trigger",
+      "name": "SKILL.md description says when to use it",
+      "pass": true,
+      "detail": "Write game shaders from cross-engine fundamentals — the vertex→fragment pipeline, coordinate spaces, UV math, and common"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Write a dissolve shader with a glowing edge in GLSL\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 4"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"My fresnel rim light shader looks wrong, check my coordinate spaces\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 6"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Convert this GLSL fragment shader to HLSL\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 4"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Set up ENet multiplayer in Godot\"",
+      "pass": true,
+      "detail": "rank 27/117, overlap 0"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Write branching NPC dialogue with Ink\"",
+      "pass": true,
+      "detail": "rank 12/117, overlap 1"
+    },
+    {
+      "criterion": "runs",
+      "name": "snippets validated and rendered, pixels checked: all seven snippets found",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "snippets validated and rendered, pixels checked: each snippet passes glslangValidator as #version 330",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "snippets validated and rendered, pixels checked: GLSL ES 3.00 rejects uniform initializers, as the skill warns",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "snippets validated and rendered, pixels checked: tint multiplies",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "snippets validated and rendered, pixels checked: scroll wraps with fract and depends only on time",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "snippets validated and rendered, pixels checked: dissolve amount 0 shows the sprite with no edge specks",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "snippets validated and rendered, pixels checked: dissolve amount 1 discards everything",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "snippets validated and rendered, pixels checked: float32 rounds cut to 0.9999999403953552 at amount 1, so the snippet also discards when amount >= 1",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "snippets validated and rendered, pixels checked: dissolve edge band glows at the boundary",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "snippets validated and rendered, pixels checked: fresnel rim peaks at the silhouette",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "snippets validated and rendered, pixels checked: outline draws only on the border",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "snippets validated and rendered, pixels checked: vignette darkens edges, centre untouched",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "snippets validated and rendered, pixels checked: colour grade",
+      "pass": true,
+      "detail": "identity settings leave colour unchanged; saturation 0 gives Rec.709 grey"
+    },
+    {
+      "criterion": "runs",
+      "name": "snippets validated and rendered, pixels checked: reversed smoothstep form is written safely",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "snippets validated and rendered, pixels checked: exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "output",
+      "name": "screenshot screenshot.png rendered",
+      "pass": true
+    },
+    {
+      "criterion": "output",
+      "name": "self-check list has at least 3 items",
+      "pass": true,
+      "detail": "3 items"
+    },
+    {
+      "criterion": "single",
+      "name": "one job per skill (reviewed)",
+      "pass": true,
+      "detail": "One job: portable shader fundamentals (pipeline, spaces, UVs) and the common 2D/3D effects in GLSL with HLSL equivalents. Engine shader dialects go to godot-shaders and engine docs, so no split or merge is needed."
+    },
+    {
+      "criterion": "bilingual",
+      "name": "English SKILL.md from upstream",
+      "pass": true
+    },
+    {
+      "criterion": "bilingual",
+      "name": "Chinese guide written",
+      "pass": true,
+      "detail": "245 chars"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+[
+  {
+    "file": "scripts/rig_check.py",
+    "find": "    \"Head\": r\"head$\", \"LeftUpperLeg\"",
+    "replace": "    \"Head\": r\"head$|^spine\\.006$\", \"LeftUpperLeg\"",
+    "why": "Rigify's basic_human names the head bone spine.006, so on a Rigify game skeleton the Unity humanoid map left Head unmapped although SKILL.md says the game skeleton maps automatically. The Head pattern now also matches spine.006."
+  }
+]

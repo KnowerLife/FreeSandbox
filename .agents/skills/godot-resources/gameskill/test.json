@@ -1,0 +1,55 @@
+{
+  "engine": "Godot 4.7.2",
+  "env": [
+    "Godot 4.7.2-stable (linux x86_64), headless, ResourceSaver/ResourceLoader to user://",
+    "xvfb + OpenGL 3 (gl_compatibility) for the screenshot"
+  ],
+  "runs": [
+    {
+      "name": "headless checks",
+      "cwd": "examples",
+      "cmd": [
+        "{godot}",
+        "--headless",
+        "--path",
+        ".",
+        "-s",
+        "tests/run_tests.gd"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "xvfb-run",
+      "-a",
+      "-s",
+      "-screen 0 1280x720x24",
+      "{godot}",
+      "--path",
+      ".",
+      "--rendering-driver",
+      "opengl3",
+      "--resolution",
+      "640x360",
+      "-s",
+      "tests/screenshot.gd"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "Model items and enemy configs as custom Resource classes with @export fields in Godot",
+      "Create .tres resource files for stats and load them with ResourceLoader at runtime",
+      "Duplicate a shared resource before changing it so other nodes don't change too"
+    ],
+    "negative": [
+      "Set up the node tree and scene instancing for my Godot level",
+      "Tune the screen shake when the player lands a hit"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: define and load custom Resource data; node/scene structure goes to godot-nodes-scenes and runtime progress saving goes to save-systems."
+  }
+}

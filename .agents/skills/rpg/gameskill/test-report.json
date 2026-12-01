@@ -1,0 +1,217 @@
+{
+  "slug": "rpg",
+  "skill": "rpg",
+  "upstream": "gamedev-skills/awesome-gamedev-agent-skills@19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9",
+  "upstreamSha": "19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9",
+  "date": "2026-10-30",
+  "engine": "Godot 4.7.2",
+  "env": [
+    "Node v22.23.4",
+    "Godot 4.7.2-stable (linux x86_64), headless, pure GDScript logic",
+    "xvfb + OpenGL 3 (gl_compatibility) for the screenshot"
+  ],
+  "trigger": "static",
+  "passed": 37,
+  "total": 37,
+  "commands": [
+    "(cd examples && {godot} --headless --path . -s tests/run_tests.gd)",
+    "(cd examples && xvfb-run -a -s -screen 0 1280x720x24 {godot} --path . --rendering-driver opengl3 --resolution 640x360 -s tests/screenshot.gd)"
+  ],
+  "checks": [
+    {
+      "criterion": "trigger",
+      "name": "SKILL.md description says when to use it",
+      "pass": true,
+      "detail": "Build an RPG: stats and leveling, inventory and equipment, quests, branching dialogue, save/load, and combat. Use for an"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Design RPG stats, leveling and an XP curve\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 4"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Build an RPG inventory and equipment system with stat modifiers\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 5"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Add quests and combat damage to my JRPG\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 3"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Make a camera follow with deadzone\"",
+      "pass": true,
+      "detail": "rank 10/117, overlap 0"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Export my Godot game to the web\"",
+      "pass": true,
+      "detail": "rank 31/117, overlap 0"
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: xp_curve_quadratic",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: level_up_once",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: level_up_gains",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: derive_max_hp",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: derive_attack",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: crit_capped",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: modifier_order_flat_then_percent",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: modifier_removal",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: base_untouched_by_mods",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: stacking_capped",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: equip_applies_mod",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: unequip_removes_mod",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: quest_active",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: quest_partial",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: quest_complete",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: quest_turn_in",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: dialogue_branch",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: damage_ratio_mitigation",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: damage_crit",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: damage_floor",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: save_has_version",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: save_roundtrip_stats",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: save_roundtrip_quest_progress",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: save_roundtrip_flags",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: save_rejects_bad_version",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "output",
+      "name": "screenshot screenshot.png rendered",
+      "pass": true
+    },
+    {
+      "criterion": "output",
+      "name": "self-check list has at least 3 items",
+      "pass": true,
+      "detail": "5 items"
+    },
+    {
+      "criterion": "single",
+      "name": "one job per skill (reviewed)",
+      "pass": true,
+      "detail": "One job: the RPG core (stats, leveling, equipment modifiers, inventory, quests, a damage formula, save data). Dialogue authoring and UI layout go to sibling skills."
+    },
+    {
+      "criterion": "bilingual",
+      "name": "English SKILL.md from upstream",
+      "pass": true
+    },
+    {
+      "criterion": "bilingual",
+      "name": "Chinese guide written",
+      "pass": true,
+      "detail": "937 chars"
+    }
+  ]
+}

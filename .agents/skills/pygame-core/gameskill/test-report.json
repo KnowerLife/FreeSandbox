@@ -1,0 +1,177 @@
+{
+  "slug": "pygame-core",
+  "skill": "pygame-core",
+  "upstream": "gamedev-skills/awesome-gamedev-agent-skills@19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9",
+  "upstreamSha": "19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9",
+  "date": "2026-10-30",
+  "engine": "pygame-ce 2.5.8 (SDL 2.32.10)",
+  "env": [
+    "Node v22.23.4",
+    "Python 3.13.5",
+    "SDL_VIDEODRIVER=dummy, SDL_AUDIODRIVER=dummy (headless)"
+  ],
+  "trigger": "static",
+  "passed": 29,
+  "total": 29,
+  "commands": [
+    "(cd examples && python3 tests/run_tests.py)",
+    "(cd examples && python3 tests/screenshot.py ../screenshot.png)"
+  ],
+  "checks": [
+    {
+      "criterion": "trigger",
+      "name": "SKILL.md description says when to use it",
+      "pass": true,
+      "detail": "Structure a pygame (pygame-ce) game in Python: the init/event/update/draw loop, delta-time movement, Surface/Rect blitti"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Structure a pygame game loop with delta-time movement\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 6"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Use pygame Sprite groups and collision in my Python game\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 5"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Debug keyboard and mouse input in pygame\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 4"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Set up a Godot TileMapLayer with collision\"",
+      "pass": true,
+      "detail": "rank 11/117, overlap 1"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Build a first-person shooter in Unreal\"",
+      "pass": true,
+      "detail": "rank 22/117, overlap 0"
+    },
+    {
+      "criterion": "runs",
+      "name": "pygame checks: init_state",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "pygame checks: start_play",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "pygame checks: dt_independence",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "pygame checks: float_position_not_truncated",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "pygame checks: dt_clamped",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "pygame checks: diagonal_normalized",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "pygame checks: quit_event_stops",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "pygame checks: posted_event_handled",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "pygame checks: mouse_starts",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "pygame checks: collision_collects",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "pygame checks: kill_removes_from_all_groups",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "pygame checks: game_over_when_empty",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "pygame checks: draw_returns_surface",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "pygame checks: run_max_frames",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "pygame checks: seeded_determinism",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "pygame checks: convert_alpha_used",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "pygame checks: escape_quits",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "pygame checks: exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "output",
+      "name": "screenshot screenshot.png rendered",
+      "pass": true
+    },
+    {
+      "criterion": "output",
+      "name": "self-check list has at least 3 items",
+      "pass": true,
+      "detail": "5 items"
+    },
+    {
+      "criterion": "single",
+      "name": "one job per skill (reviewed)",
+      "pass": true,
+      "detail": "One job: the pygame core (loop, dt movement, Surface and Rect drawing, input, Sprite and Group collision). Genre rules and art are other skills."
+    },
+    {
+      "criterion": "bilingual",
+      "name": "English SKILL.md from upstream",
+      "pass": true
+    },
+    {
+      "criterion": "bilingual",
+      "name": "Chinese guide written",
+      "pass": true,
+      "detail": "1066 chars"
+    }
+  ]
+}

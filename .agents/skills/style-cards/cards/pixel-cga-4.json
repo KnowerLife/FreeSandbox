@@ -1,0 +1,24 @@
+{
+  "id": "pixel-cga-4",
+  "name": "CGA four-colour pixel art",
+  "kind": "image",
+  "use_for": "A harsh early-PC look: black, cyan, magenta and white",
+  "limits": {
+    "canvas_multiple": 8,
+    "max_colours": 4,
+    "palette": [
+      "#000000",
+      "#55ffff",
+      "#ff55ff",
+      "#ffffff"
+    ],
+    "alpha": "none",
+    "coverage": 1.0
+  },
+  "prompt": "Pixel art in exactly four colours: #000000, #55ffff, #ff55ff, #ffffff (black background, cyan, magenta, white). 8 px grid, fully opaque, no anti-aliasing, dithering allowed only as a 50% checker.",
+  "avoid": [
+    "any fifth colour",
+    "transparency",
+    "smooth gradients"
+  ]
+}

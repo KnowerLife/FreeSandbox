@@ -1,0 +1,8 @@
+[
+  {
+    "file": "using-godot-prompter/SKILL.md",
+    "find": "description: Bootstrap skill — establishes",
+    "replace": "description: Use when starting any Godot task, to find which GodotPrompter skill fits it. Bootstrap skill — establishes",
+    "why": "The description did not say when to use the skill, which agents rely on to pick it. Added a leading 'Use when …' sentence taken from what the skill body already covers; the author's text follows unchanged."
+  }
+]

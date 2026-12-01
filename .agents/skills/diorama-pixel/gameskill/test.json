@@ -1,0 +1,41 @@
+{
+  "engine": "Node 22 + headless Chromium",
+  "env": [
+    "Node 22 + npm (playwright-core from the skill's package.json)",
+    "Google Chrome / Chromium headless, network blocked during the look"
+  ],
+  "runs": [
+    {
+      "name": "build, validate and look",
+      "cwd": "examples",
+      "cmd": [
+        "python3",
+        "tests/run_tests.py"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "python3",
+      "tests/screenshot.py",
+      "../screenshot.png"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "Build an animated pixel art isometric diorama for my landing page",
+      "Make a dithered 16-bit cozy little scene in one HTML file with no dependencies",
+      "Create a retro pixel vignette with tiny looping people for a blog post"
+    ],
+    "negative": [
+      "Write a GDScript state machine for enemy AI",
+      "Convert my PNG sprite into a palette-locked pixel sprite sheet"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: build one self-contained animated pixel-art diorama page and check it with the skill's own build, validate and look scripts."
+  }
+}

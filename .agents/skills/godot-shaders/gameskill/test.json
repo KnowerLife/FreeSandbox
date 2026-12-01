@@ -1,0 +1,66 @@
+{
+  "engine": "Godot 4.7.2",
+  "env": [
+    "Godot 4.7.2-stable (linux x86_64)",
+    "xvfb + OpenGL 3 (gl_compatibility) for pixel checks and the screenshot"
+  ],
+  "runs": [
+    {
+      "name": "pixel checks (xvfb, OpenGL 3)",
+      "cwd": "examples",
+      "cmd": [
+        "xvfb-run",
+        "-a",
+        "-s",
+        "-screen 0 1280x720x24",
+        "{godot}",
+        "--path",
+        ".",
+        "--rendering-driver",
+        "opengl3",
+        "--audio-driver",
+        "Dummy",
+        "--resolution",
+        "640x360",
+        "-s",
+        "tests/run_tests.gd"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "xvfb-run",
+      "-a",
+      "-s",
+      "-screen 0 1280x720x24",
+      "{godot}",
+      "--path",
+      ".",
+      "--rendering-driver",
+      "opengl3",
+      "--audio-driver",
+      "Dummy",
+      "--resolution",
+      "640x360",
+      "-s",
+      "tests/screenshot.gd"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "Write a Godot dissolve shader with a noise texture",
+      "Port my Godot 3 shader that uses SCREEN_TEXTURE to Godot 4",
+      "Add a rim light spatial shader in Godot"
+    ],
+    "negative": [
+      "Set up save slots with autosave",
+      "Make a level critical path with gates"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: Godot shading language (canvas_item, spatial, screen-reading effects, uniforms and the 3.x to 4.x renames). General shader theory is left to shader-programming."
+  }
+}

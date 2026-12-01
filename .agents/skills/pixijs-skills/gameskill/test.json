@@ -1,0 +1,51 @@
+{
+  "engine": "PixiJS 8.22.0",
+  "env": [
+    "pixi.js 8.22.0 and TypeScript 5.9.3 from npm (package-lock.json)",
+    "Google Chrome 156 headless, WebGL through SwiftShader",
+    "Node 20, Python 3.13"
+  ],
+  "runs": [
+    {
+      "name": "type-check every ts block",
+      "cwd": "examples",
+      "cmd": [
+        "sh",
+        "-c",
+        "npm ci --silent --no-audit --no-fund && node tests/typecheck.mjs"
+      ]
+    },
+    {
+      "name": "run skill code in Chrome",
+      "cwd": "examples",
+      "cmd": [
+        "python3",
+        "tests/run_runtime.py"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "sh",
+      "-c",
+      "python3 tests/run_runtime.py ../screenshot.png >/dev/null 2>&1; test -s ../screenshot.png"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "Set up a PixiJS v8 Application with a sprite",
+      "Migrate my PixiJS v7 code to v8",
+      "Write a custom PixiJS filter shader"
+    ],
+    "negative": [
+      "Export my Blender character to Unreal",
+      "Make a Godot 2D platformer jump feel better"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "A pack of 26 PixiJS v8 skills, one topic each, with a router skill (pixijs) that points to the right one; reviewed as one PixiJS reference."
+  }
+}

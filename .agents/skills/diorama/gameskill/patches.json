@@ -1,0 +1,38 @@
+[
+  {
+    "file": "templates/qa/shoot.mjs",
+    "find": "args: ['--ignore-gpu-blocklist', '--enable-webgl', '--use-angle=metal'],",
+    "replace": "args: ['--ignore-gpu-blocklist', '--enable-webgl', process.platform === 'darwin' ? '--use-angle=metal' : '--use-angle=swiftshader', '--enable-unsafe-swiftshader'],",
+    "why": "The QA harness launches Chromium with --use-angle=metal, which exists only on macOS; on Linux and Windows headless Chrome then gets no WebGL context and every QA script fails before the first frame. Kept Metal on macOS and use SwiftShader elsewhere (one line, same flags otherwise)."
+  },
+  {
+    "file": "templates/qa/audit.mjs",
+    "find": "args: ['--ignore-gpu-blocklist', '--enable-webgl', '--use-angle=metal'],",
+    "replace": "args: ['--ignore-gpu-blocklist', '--enable-webgl', process.platform === 'darwin' ? '--use-angle=metal' : '--use-angle=swiftshader', '--enable-unsafe-swiftshader'],",
+    "why": "The QA harness launches Chromium with --use-angle=metal, which exists only on macOS; on Linux and Windows headless Chrome then gets no WebGL context and every QA script fails before the first frame. Kept Metal on macOS and use SwiftShader elsewhere (one line, same flags otherwise)."
+  },
+  {
+    "file": "templates/qa/strip.mjs",
+    "find": "args: ['--ignore-gpu-blocklist', '--enable-webgl', '--use-angle=metal'],",
+    "replace": "args: ['--ignore-gpu-blocklist', '--enable-webgl', process.platform === 'darwin' ? '--use-angle=metal' : '--use-angle=swiftshader', '--enable-unsafe-swiftshader'],",
+    "why": "The QA harness launches Chromium with --use-angle=metal, which exists only on macOS; on Linux and Windows headless Chrome then gets no WebGL context and every QA script fails before the first frame. Kept Metal on macOS and use SwiftShader elsewhere (one line, same flags otherwise)."
+  },
+  {
+    "file": "templates/qa/frames.mjs",
+    "find": "args: ['--ignore-gpu-blocklist', '--enable-webgl', '--use-angle=metal'],",
+    "replace": "args: ['--ignore-gpu-blocklist', '--enable-webgl', process.platform === 'darwin' ? '--use-angle=metal' : '--use-angle=swiftshader', '--enable-unsafe-swiftshader'],",
+    "why": "The QA harness launches Chromium with --use-angle=metal, which exists only on macOS; on Linux and Windows headless Chrome then gets no WebGL context and every QA script fails before the first frame. Kept Metal on macOS and use SwiftShader elsewhere (one line, same flags otherwise)."
+  },
+  {
+    "file": "templates/qa/sweep.mjs",
+    "find": "args: ['--ignore-gpu-blocklist', '--enable-webgl', '--use-angle=metal'],",
+    "replace": "args: ['--ignore-gpu-blocklist', '--enable-webgl', process.platform === 'darwin' ? '--use-angle=metal' : '--use-angle=swiftshader', '--enable-unsafe-swiftshader'],",
+    "why": "The QA harness launches Chromium with --use-angle=metal, which exists only on macOS; on Linux and Windows headless Chrome then gets no WebGL context and every QA script fails before the first frame. Kept Metal on macOS and use SwiftShader elsewhere (one line, same flags otherwise)."
+  },
+  {
+    "file": "templates/qa/portrait.mjs",
+    "find": "args: ['--ignore-gpu-blocklist', '--enable-webgl', '--use-angle=metal'],",
+    "replace": "args: ['--ignore-gpu-blocklist', '--enable-webgl', process.platform === 'darwin' ? '--use-angle=metal' : '--use-angle=swiftshader', '--enable-unsafe-swiftshader'],",
+    "why": "The QA harness launches Chromium with --use-angle=metal, which exists only on macOS; on Linux and Windows headless Chrome then gets no WebGL context and every QA script fails before the first frame. Kept Metal on macOS and use SwiftShader elsewhere (one line, same flags otherwise)."
+  }
+]

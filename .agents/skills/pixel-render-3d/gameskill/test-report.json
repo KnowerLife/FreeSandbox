@@ -1,0 +1,159 @@
+{
+  "slug": "pixel-render-3d",
+  "skill": "pixel-render-3d",
+  "upstream": "GameSkill original (onsite/<slug>/original)",
+  "sourceHash": "5673820b3efbbef49c539588e9bb291f0e11acfc004cdc0716185fe90c71849a",
+  "date": "2026-11-09",
+  "engine": "three.js r181 (WebGL2) in headless Chrome + Node 22",
+  "env": [
+    "Node v22.23.4",
+    "three.js r181 three.module.min.js + three.core.min.js, bundled unchanged",
+    "Google Chrome headless=new with SwiftShader WebGL, driven over the DevTools protocol",
+    "Node 22 built-in WebSocket and http, no npm packages"
+  ],
+  "trigger": "static",
+  "passed": 24,
+  "total": 24,
+  "commands": [
+    "(cd ../original && node test/run_tests.mjs)",
+    "(cd ../original && node tools/pixel_check.mjs demo/index.html?t=0.6 --root . --art 160x120 --palette page --outline 1a1c2c --shot ../gameskill/screenshot.png)"
+  ],
+  "checks": [
+    {
+      "criterion": "trigger",
+      "name": "SKILL.md description says when to use it",
+      "pass": true,
+      "detail": "Render a three.js 3D scene as true pixel art for a browser game - a drop-in pixel-render.js (three.js, MIT, bundled) dra"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Render my three.js low poly scene as true pixel art with a fixed palette and outlines\"",
+      "pass": true,
+      "detail": "rank 1/129, overlap 9"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Make a 3D browser game look like real pixel art at 160x120, not blurry upscaled\"",
+      "pass": true,
+      "detail": "rank 1/129, overlap 7"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Check that my WebGL pixel art game really uses whole pixels and only the palette colours\"",
+      "pass": true,
+      "detail": "rank 1/129, overlap 8"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Write a save system for my Godot RPG\"",
+      "pass": true,
+      "detail": "rank 49/129, overlap 0"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Mix the music for my game trailer\"",
+      "pass": true,
+      "detail": "rank 6/129, overlap 0"
+    },
+    {
+      "criterion": "runs",
+      "name": "Windmill Hill 160x120 x4: block-clean, Sweetie 16 only, outline, deterministic, dither; palette-off, outline-off and plain-render copies fail the right checks: Windmill Hill at 160x120 shown 4x",
+      "pass": true,
+      "detail": "every 4x4 block one colour - exit 0"
+    },
+    {
+      "criterion": "runs",
+      "name": "Windmill Hill 160x120 x4: block-clean, Sweetie 16 only, outline, deterministic, dither; palette-off, outline-off and plain-render copies fail the right checks: only Sweetie 16 palette colours on screen, at least 6 of them - 9 used",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "Windmill Hill 160x120 x4: block-clean, Sweetie 16 only, outline, deterministic, dither; palette-off, outline-off and plain-render copies fail the right checks: depth-edge outline drawn in #1a1c2c - 839 art pixels",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "Windmill Hill 160x120 x4: block-clean, Sweetie 16 only, outline, deterministic, dither; palette-off, outline-off and plain-render copies fail the right checks: same time, same pixels (deterministic over two runs)",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "Windmill Hill 160x120 x4: block-clean, Sweetie 16 only, outline, deterministic, dither; palette-off, outline-off and plain-render copies fail the right checks: another time (blades turned) also passes and differs",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "Windmill Hill 160x120 x4: block-clean, Sweetie 16 only, outline, deterministic, dither; palette-off, outline-off and plain-render copies fail the right checks: Bayer dither on",
+      "pass": true,
+      "detail": "still palette-only and block-clean"
+    },
+    {
+      "criterion": "runs",
+      "name": "Windmill Hill 160x120 x4: block-clean, Sweetie 16 only, outline, deterministic, dither; palette-off, outline-off and plain-render copies fail the right checks: palette off",
+      "pass": true,
+      "detail": "the checker fails exactly the palette check - every pixel is one of the 16 palette colours"
+    },
+    {
+      "criterion": "runs",
+      "name": "Windmill Hill 160x120 x4: block-clean, Sweetie 16 only, outline, deterministic, dither; palette-off, outline-off and plain-render copies fail the right checks: outline off",
+      "pass": true,
+      "detail": "the checker fails exactly the outline check - outline colour #1a1c2c present"
+    },
+    {
+      "criterion": "runs",
+      "name": "Windmill Hill 160x120 x4: block-clean, Sweetie 16 only, outline, deterministic, dither; palette-off, outline-off and plain-render copies fail the right checks: plain full-res three.js render of the same scene",
+      "pass": true,
+      "detail": "fails the block check (not pixel art) - 914 mixed blocks"
+    },
+    {
+      "criterion": "runs",
+      "name": "Windmill Hill 160x120 x4: block-clean, Sweetie 16 only, outline, deterministic, dither; palette-off, outline-off and plain-render copies fail the right checks: a page that throws and draws nothing fails \"rendered\" and \"no errors\"",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "Windmill Hill 160x120 x4: block-clean, Sweetie 16 only, outline, deterministic, dither; palette-off, outline-off and plain-render copies fail the right checks: a missing page exits 2",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "Windmill Hill 160x120 x4: block-clean, Sweetie 16 only, outline, deterministic, dither; palette-off, outline-off and plain-render copies fail the right checks: exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "output",
+      "name": "screenshot ../gameskill/screenshot.png rendered",
+      "pass": true
+    },
+    {
+      "criterion": "output",
+      "name": "self-check list has at least 3 items",
+      "pass": true,
+      "detail": "3 items"
+    },
+    {
+      "criterion": "single",
+      "name": "one job per skill (reviewed)",
+      "pass": true,
+      "detail": "One job: draw a three.js scene as true pixel art (low-res target, outline, palette, integer nearest upscale) and prove the canvas is pixel art. Making the models stays with the 3D skills; cleaning 2D AI art stays with pixel-snap-cleanup."
+    },
+    {
+      "criterion": "bilingual",
+      "name": "English SKILL.md",
+      "pass": true
+    },
+    {
+      "criterion": "bilingual",
+      "name": "Chinese SKILL.zh.md shipped next to SKILL.md",
+      "pass": true,
+      "detail": "2200 chars"
+    },
+    {
+      "criterion": "bilingual",
+      "name": "Chinese guide written",
+      "pass": true,
+      "detail": "1286 chars"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "platform": "PC desktop, keyboard+mouse",
+  "market_language": "zh-CN UI, global market",
+  "genre_precedent": "stealth-exploration, light as resource",
+  "experienceProfile": "hybrid",
+  "art_finish": "hand-painted, targetFinish=playable-prototype",
+  "content_rating": "all ages",
+  "core_fantasy": "carry a fragile light through a dark garden",
+  "duration_structure": "15 min slice, single run",
+  "budget": "40 model-hours",
+  "release_positioning": "N/A",
+  "engine_runtime": "target=web export, actual=local browser",
+  "player_structure": "single player",
+  "audience": "casual, curiosity-driven",
+  "targetFinish": "playable-prototype",
+  "blocking_items": []
+}

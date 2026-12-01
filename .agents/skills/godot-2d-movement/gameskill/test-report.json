@@ -1,0 +1,157 @@
+{
+  "slug": "godot-2d-movement",
+  "skill": "godot-2d-movement",
+  "upstream": "gamedev-skills/awesome-gamedev-agent-skills@184b72be02884f782a0058f2eeae2ce4277453e4",
+  "upstreamSha": "184b72be02884f782a0058f2eeae2ce4277453e4",
+  "date": "2026-10-28",
+  "engine": "Godot 4.7.2",
+  "env": [
+    "Node v20.19.2",
+    "Godot 4.7.2-stable (linux x86_64)",
+    "xvfb + OpenGL 3 (gl_compatibility) for the screenshot"
+  ],
+  "trigger": "static",
+  "passed": 25,
+  "total": 25,
+  "commands": [
+    "(cd examples && {godot} --headless --path . --fixed-fps 60 -s tests/run_tests.gd)",
+    "(cd examples && xvfb-run -a -s -screen 0 1280x720x24 {godot} --path . --rendering-driver opengl3 --resolution 640x360 --fixed-fps 60 -s tests/screenshot.gd)"
+  ],
+  "checks": [
+    {
+      "criterion": "trigger",
+      "name": "SKILL.md description says when to use it",
+      "pass": true,
+      "detail": "Implement 2D kinematic character movement in Godot 4.7 with CharacterBody2D and move_and_slide(): platformer run/jump wi"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"My Godot CharacterBody2D falls through the floor and is_on_floor() is always false\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 3"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Write a 2D platformer player controller in Godot 4 with jump and gravity\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 6"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Make top-down 8-direction movement for my Godot character\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 6"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Export my Godot game to the web\"",
+      "pass": true,
+      "detail": "rank 13/117, overlap 1"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Design a save file format with versioning\"",
+      "pass": true,
+      "detail": "rank 28/117, overlap 0"
+    },
+    {
+      "criterion": "runs",
+      "name": "headless movement checks: platformer lands on the floor",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless movement checks: lands at floor height",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless movement checks: runs right at speed (no delta crawl)",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless movement checks: decelerates to a stop",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless movement checks: jump sets upward velocity",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless movement checks: jump rises",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless movement checks: lands again after the jump",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless movement checks: walks off the ledge",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless movement checks: coyote jump works just after leaving the ledge",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless movement checks: no jump in mid-air after coyote time",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless movement checks: top-down uses floating motion",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless movement checks: top-down diagonal speed is normalized",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless movement checks: top-down stops without input",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless movement checks: exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "output",
+      "name": "screenshot screenshot.png rendered",
+      "pass": true
+    },
+    {
+      "criterion": "output",
+      "name": "self-check list has at least 3 items",
+      "pass": true,
+      "detail": "5 items"
+    },
+    {
+      "criterion": "single",
+      "name": "one job per skill (reviewed)",
+      "pass": true,
+      "detail": "Covers one job: kinematic 2D character movement with CharacterBody2D. Physics bodies, tilemaps and animation are delegated to sibling skills, so no split or merge is needed."
+    },
+    {
+      "criterion": "bilingual",
+      "name": "English SKILL.md from upstream",
+      "pass": true
+    },
+    {
+      "criterion": "bilingual",
+      "name": "Chinese guide written",
+      "pass": true,
+      "detail": "771 chars"
+    }
+  ]
+}

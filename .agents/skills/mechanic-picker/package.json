@@ -1,0 +1,11 @@
+{
+  "name": "mechanic-picker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "serve": "node test/serve.mjs",
+    "pick": "node tools/pick.mjs",
+    "test": "node test/run.mjs"
+  },
+  "devDependencies": { "puppeteer-core": "^24.0.0" }
+}

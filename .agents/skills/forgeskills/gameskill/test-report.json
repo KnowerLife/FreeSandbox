@@ -1,0 +1,381 @@
+{
+  "slug": "forgeskills",
+  "skill": "forgeskills",
+  "upstream": "sekaikx/ForgeSkills@cefbba0720b58b110a2e8ab36e71e46246ea1e29",
+  "upstreamSha": "cefbba0720b58b110a2e8ab36e71e46246ea1e29",
+  "patches": {
+    "count": 10,
+    "sha256": "370b4955ad5045cfc12204be7deb438912aa72ecd5dec371d77360bb343bf21a"
+  },
+  "date": "2026-10-30",
+  "engine": "Blender 5.2.3 LTS + Godot 4.7.2",
+  "env": [
+    "Node v24.22.1",
+    "Blender 5.2.3 LTS (linux x64), background mode, EEVEE",
+    "Godot 4.7.2 stable, headless import + OpenGL 3 (llvmpipe) under xvfb for real rendering",
+    "Python 3.13 with numpy, Pillow, PyYAML and pytest; no AI model or paid API",
+    "our own Moss Courier character sheet and Lantern Lane scene, made by the test"
+  ],
+  "trigger": "static",
+  "passed": 61,
+  "total": 61,
+  "commands": [
+    "(cd examples && env BLENDER={blender} GODOT={godot} python3 tests/run_tests.py)",
+    "(cd examples && python3 tests/screenshot.py ../screenshot.png)"
+  ],
+  "checks": [
+    {
+      "criterion": "trigger",
+      "name": "every skill in the pack says when to use it (27 skills)",
+      "pass": true,
+      "detail": "27/27"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Rebuild this character concept sheet as a 3D model in Blender and measure the silhouette against the reference\"",
+      "pass": true,
+      "detail": "rank 1/118, overlap 5, via gamedev-reference-reconstruction"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Plan this multi-stage game task from brief to verified build with acceptance gates\"",
+      "pass": true,
+      "detail": "rank 1/118, overlap 8, via gamedev-orchestrator"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"My Godot scene looks flat and default; which graphics settings cost frame time and which change the image?\"",
+      "pass": true,
+      "detail": "rank 1/118, overlap 8, via gamedev-godot-visual-polish"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Write branching dialogue lines for my shopkeeper NPC\"",
+      "pass": true,
+      "detail": "rank 13/118, overlap 1, via gamedev-concept-lab"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Set up rollback netcode for online multiplayer matches\"",
+      "pass": true,
+      "detail": "rank 3/118, overlap 1, via gamedev-boss-encounter"
+    },
+    {
+      "criterion": "runs",
+      "name": "install layout, the author's validator and tests, Blender reconstruction loop, textures, Godot: 27 skills install one level down; gamedev-unity-pipeline (not run here) is left out",
+      "pass": true,
+      "detail": "27 skills"
+    },
+    {
+      "criterion": "runs",
+      "name": "install layout, the author's validator and tests, Blender reconstruction loop, textures, Godot: every frontmatter parses as strict YAML and name equals the folder",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "install layout, the author's validator and tests, Blender reconstruction loop, textures, Godot: every description is at most 1024 characters",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "install layout, the author's validator and tests, Blender reconstruction loop, textures, Godot: every description says when to use it",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "install layout, the author's validator and tests, Blender reconstruction loop, textures, Godot: every `gamedev-*` cross-reference resolves to an installed skill",
+      "pass": true,
+      "detail": "27 referenced"
+    },
+    {
+      "criterion": "runs",
+      "name": "install layout, the author's validator and tests, Blender reconstruction loop, textures, Godot: every tools/ and docs/ file the skills cite ships in forgeskills/upstream-support/",
+      "pass": true,
+      "detail": "13 paths"
+    },
+    {
+      "criterion": "runs",
+      "name": "install layout, the author's validator and tests, Blender reconstruction loop, textures, Godot: each skill that runs tools/ says where the installed copy is",
+      "pass": true,
+      "detail": "8 skills"
+    },
+    {
+      "criterion": "runs",
+      "name": "install layout, the author's validator and tests, Blender reconstruction loop, textures, Godot: every relative link in the installed skills resolves",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "install layout, the author's validator and tests, Blender reconstruction loop, textures, Godot: author's validate_skills.py on the installed .agents/skills layout",
+      "pass": true,
+      "detail": "27 skills, 0 errors: exit 0, found 27"
+    },
+    {
+      "criterion": "runs",
+      "name": "install layout, the author's validator and tests, Blender reconstruction loop, textures, Godot: the validator fails when a referenced skill is missing (the gate is real)",
+      "pass": true,
+      "detail": "exit 1"
+    },
+    {
+      "criterion": "runs",
+      "name": "install layout, the author's validator and tests, Blender reconstruction loop, textures, Godot: author's token_budget.py --strict",
+      "pass": true,
+      "detail": "every description and body within its cap (skill text with our edits, before the update-check footer): largest body: 2091 tokens; median body: 1495 tokens"
+    },
+    {
+      "criterion": "runs",
+      "name": "install layout, the author's validator and tests, Blender reconstruction loop, textures, Godot: author's pytest suite for the measurement tools passes",
+      "pass": true,
+      "detail": "9 passed"
+    },
+    {
+      "criterion": "runs",
+      "name": "install layout, the author's validator and tests, Blender reconstruction loop, textures, Godot: target model",
+      "pass": true,
+      "detail": "validate_scene gate passes (height within 2% of 1.20 m, nothing stray): height 1.1813 m"
+    },
+    {
+      "criterion": "runs",
+      "name": "install layout, the author's validator and tests, Blender reconstruction loop, textures, Godot: target exported as glTF for the engine",
+      "pass": true,
+      "detail": "500524 bytes"
+    },
+    {
+      "criterion": "runs",
+      "name": "install layout, the author's validator and tests, Blender reconstruction loop, textures, Godot: our turnaround sheet and textures are made",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "install layout, the author's validator and tests, Blender reconstruction loop, textures, Godot: measure_sheet.py isolates the front figure inside its panel as a square target",
+      "pass": true,
+      "detail": "box ('208', '140', '432', '680'), (582, 582)"
+    },
+    {
+      "criterion": "runs",
+      "name": "install layout, the author's validator and tests, Blender reconstruction loop, textures, Godot: measure_sheet.py --palette",
+      "pass": true,
+      "detail": "the largest subject colour is the green coat, no backdrop grey: top #304023"
+    },
+    {
+      "criterion": "runs",
+      "name": "install layout, the author's validator and tests, Blender reconstruction loop, textures, Godot: validate_scene.py fails a scene with a parcel left floating 1.4 m away, and names it",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "install layout, the author's validator and tests, Blender reconstruction loop, textures, Godot: pass 'blockout'",
+      "pass": true,
+      "detail": "built, gated by validate_scene and rendered with transparent film"
+    },
+    {
+      "criterion": "runs",
+      "name": "install layout, the author's validator and tests, Blender reconstruction loop, textures, Godot: pass 'fixed'",
+      "pass": true,
+      "detail": "built, gated by validate_scene and rendered with transparent film"
+    },
+    {
+      "criterion": "runs",
+      "name": "install layout, the author's validator and tests, Blender reconstruction loop, textures, Godot: pass 'capped'",
+      "pass": true,
+      "detail": "built, gated by validate_scene and rendered with transparent film"
+    },
+    {
+      "criterion": "runs",
+      "name": "install layout, the author's validator and tests, Blender reconstruction loop, textures, Godot: pass 'final'",
+      "pass": true,
+      "detail": "built, gated by validate_scene and rendered with transparent film"
+    },
+    {
+      "criterion": "runs",
+      "name": "install layout, the author's validator and tests, Blender reconstruction loop, textures, Godot: compare.py --out writes a JSON report (with GameSkill's int fix)",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "install layout, the author's validator and tests, Blender reconstruction loop, textures, Godot: pass 0, the default human blockout, fails the 0.85 silhouette gate",
+      "pass": true,
+      "detail": "IoU 0.5392"
+    },
+    {
+      "criterion": "runs",
+      "name": "install layout, the author's validator and tests, Blender reconstruction loop, textures, Godot: pass 1, one change (measured fractions), clears the silhouette gate and raises IoU",
+      "pass": true,
+      "detail": "IoU 0.5392 -> 0.9358"
+    },
+    {
+      "criterion": "runs",
+      "name": "install layout, the author's validator and tests, Blender reconstruction loop, textures, Godot: the band profile names what is still wrong",
+      "pass": true,
+      "detail": "the top band (the missing cap) is the worst: band errors [8.49, 2.45, 0.04, 0.03, 0.01, 0.0, 0.0, 1.21, 0.21, 0.7]"
+    },
+    {
+      "criterion": "runs",
+      "name": "install layout, the author's validator and tests, Blender reconstruction loop, textures, Godot: pass 2, one change (+cap), passes every shape gate",
+      "pass": true,
+      "detail": "bands <= 5%, aspect <= 3%: max band 0.94"
+    },
+    {
+      "criterion": "runs",
+      "name": "install layout, the author's validator and tests, Blender reconstruction loop, textures, Godot: pass 2 is still grey, so the palette gate fails",
+      "pass": true,
+      "detail": "dE 19.13"
+    },
+    {
+      "criterion": "runs",
+      "name": "install layout, the author's validator and tests, Blender reconstruction loop, textures, Godot: pass 3, one change (+palette), passes every gate",
+      "pass": true,
+      "detail": "IoU 0.9776"
+    },
+    {
+      "criterion": "runs",
+      "name": "install layout, the author's validator and tests, Blender reconstruction loop, textures, Godot: compare.py masks the render from alpha and keys the sheet crop",
+      "pass": true,
+      "detail": "alpha/keyed"
+    },
+    {
+      "criterion": "runs",
+      "name": "install layout, the author's validator and tests, Blender reconstruction loop, textures, Godot: overlay.py draws reference, render and the disagreement (red = reference only, cyan = render only)",
+      "pass": true,
+      "detail": "(1168, 538), red 29518, cyan 3469"
+    },
+    {
+      "criterion": "runs",
+      "name": "install layout, the author's validator and tests, Blender reconstruction loop, textures, Godot: palette_report.py",
+      "pass": true,
+      "detail": "per-colour dE is OFF on the grey pass and under 12 on the painted pass: mean dE 18.1 -> 3.3"
+    },
+    {
+      "criterion": "runs",
+      "name": "install layout, the author's validator and tests, Blender reconstruction loop, textures, Godot: tex_to_maps.py writes roughness, normal and cavity maps at the albedo's size",
+      "pass": true,
+      "detail": "cobble_ao.png, cobble_normal.png, cobble_roughness.png"
+    },
+    {
+      "criterion": "runs",
+      "name": "install layout, the author's validator and tests, Blender reconstruction loop, textures, Godot: the normal map decodes to unit tangent-space normals facing out (z > 0)",
+      "pass": true,
+      "detail": "|n| 0.992"
+    },
+    {
+      "criterion": "runs",
+      "name": "install layout, the author's validator and tests, Blender reconstruction loop, textures, Godot: tile_seam_check.py passes our whole-period cobblestone (exit 0)",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "install layout, the author's validator and tests, Blender reconstruction loop, textures, Godot: tile_seam_check.py fails the same stones with a light falloff (exit 1, vertical seam)",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "install layout, the author's validator and tests, Blender reconstruction loop, textures, Godot: uv_density.py fails a kit where one crate was scaled 3x without rescaling its UVs (exit 1)",
+      "pass": true,
+      "detail": "exit 1, spread 3.0x"
+    },
+    {
+      "criterion": "runs",
+      "name": "install layout, the author's validator and tests, Blender reconstruction loop, textures, Godot: the same kit passes once the allowed spread is above the measured 3x (the threshold is the gate)",
+      "pass": true,
+      "detail": "spread 3.0x, allowed 3.2x"
+    },
+    {
+      "criterion": "runs",
+      "name": "install layout, the author's validator and tests, Blender reconstruction loop, textures, Godot: Godot imports the project and our glTF with no script or shader errors",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "install layout, the author's validator and tests, Blender reconstruction loop, textures, Godot: godot-pipeline scale check",
+      "pass": true,
+      "detail": "the glTF stands on y=0 at the height Blender measured (within 1%): Godot 1.1812 m vs Blender 1.1813 m"
+    },
+    {
+      "criterion": "runs",
+      "name": "install layout, the author's validator and tests, Blender reconstruction loop, textures, Godot: our Lantern Lane and foliage scenes build and save",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "install layout, the author's validator and tests, Blender reconstruction loop, textures, Godot: both gamedev-foliage shaders compile and render (no shader errors)",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "runs",
+      "name": "install layout, the author's validator and tests, Blender reconstruction loop, textures, Godot: leaf cards and grass are on screen",
+      "pass": true,
+      "detail": "5.1% green pixels"
+    },
+    {
+      "criterion": "runs",
+      "name": "install layout, the author's validator and tests, Blender reconstruction loop, textures, Godot: the wind moves both the bush and the grass between two frames 1 s apart",
+      "pass": true,
+      "detail": "0.22% / 2.84% pixels changed"
+    },
+    {
+      "criterion": "runs",
+      "name": "install layout, the author's validator and tests, Blender reconstruction loop, textures, Godot: ablation_capture.gd runs on our scene with the real renderer",
+      "pass": true,
+      "detail": "2 viewpoints, 5 settings, paired runs: gl_compatibility, toggles ['sun_shadows', 'glow', 'fog', 'msaa_3d', 'node_LampGlass']"
+    },
+    {
+      "criterion": "runs",
+      "name": "install layout, the author's validator and tests, Blender reconstruction loop, textures, Godot: one screenshot per measured run is written next to ablation.json",
+      "pass": true,
+      "detail": "24 screenshots"
+    },
+    {
+      "criterion": "runs",
+      "name": "install layout, the author's validator and tests, Blender reconstruction loop, textures, Godot: ablation_report.py gives every setting a verdict against the noise floor",
+      "pass": true,
+      "detail": "sun_shadows earns, glow earns, msaa_3d CUT?, fog earns, node_LampGlass cheap"
+    },
+    {
+      "criterion": "runs",
+      "name": "install layout, the author's validator and tests, Blender reconstruction loop, textures, Godot: shadows are measured as costing frame time and visibly changing the image",
+      "pass": true,
+      "detail": "6.767 ms, earns"
+    },
+    {
+      "criterion": "runs",
+      "name": "install layout, the author's validator and tests, Blender reconstruction loop, textures, Godot: ablation_report.py exits 1 when the scene is over a 1 ms budget",
+      "pass": true,
+      "detail": "exit 1"
+    },
+    {
+      "criterion": "runs",
+      "name": "install layout, the author's validator and tests, Blender reconstruction loop, textures, Godot: exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "output",
+      "name": "screenshot screenshot.png rendered",
+      "pass": true
+    },
+    {
+      "criterion": "output",
+      "name": "self-check list has at least 3 items",
+      "pass": true,
+      "detail": "5 items"
+    },
+    {
+      "criterion": "single",
+      "name": "one job per skill (reviewed)",
+      "pass": true,
+      "detail": "One job: run game and asset work as gated stages that end in a measured artifact (a render compared with its reference, a texture check, a frame-time ablation), with one skill loaded per stage."
+    },
+    {
+      "criterion": "bilingual",
+      "name": "English SKILL.md from upstream",
+      "pass": true
+    },
+    {
+      "criterion": "bilingual",
+      "name": "Chinese guide written",
+      "pass": true,
+      "detail": "3172 chars"
+    }
+  ]
+}

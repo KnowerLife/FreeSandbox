@@ -1,0 +1,55 @@
+{
+  "engine": "Godot 4.7.2",
+  "env": [
+    "Godot 4.7.2-stable (linux x86_64), dummy audio driver (mixes, so bus peak meters are real)",
+    "xvfb + OpenGL 3 (gl_compatibility) for the screenshot"
+  ],
+  "runs": [
+    {
+      "name": "headless checks",
+      "cwd": "examples",
+      "cmd": [
+        "{godot}",
+        "--headless",
+        "--path",
+        ".",
+        "-s",
+        "tests/run_tests.gd"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "xvfb-run",
+      "-a",
+      "-s",
+      "-screen 0 1280x720x24",
+      "{godot}",
+      "--path",
+      ".",
+      "--rendering-driver",
+      "opengl3",
+      "--resolution",
+      "640x360",
+      "-s",
+      "tests/screenshot.gd"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "Set up Godot audio buses with a music volume slider",
+      "Crossfade between two music tracks in Godot",
+      "My jump sound cuts off when retriggered in Godot"
+    ],
+    "negative": [
+      "Make a match-3 board with cascades",
+      "Fix bullets tunneling through walls"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: Godot audio APIs (players, buses, volume in dB, crossfades, latency-compensated timing). Mixing strategy is left to audio-design."
+  }
+}

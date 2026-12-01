@@ -1,0 +1,152 @@
+{
+  "slug": "godot-blender-import-hook",
+  "skill": "godot-blender-import-hook",
+  "upstream": "GameSkill original (onsite/<slug>/original)",
+  "sourceHash": "f65ef3b318e1bc68073d405ea4c015802fa99bbc09cac12f9cb6bbeaec37b011",
+  "date": "2026-11-09",
+  "engine": "Blender 5.2.3 LTS (background export) + Godot 4.7.2 (headless import with EditorScenePostImport)",
+  "env": [
+    "Node v22.23.4",
+    "Python 3 standard library only",
+    "Blender 5.2.3 LTS (linux x64), background mode, glTF exporter with extras",
+    "Godot 4.7.2-stable headless: --import with [importer_defaults] scene import_script, PackedScene probe",
+    "xvfb + OpenGL 3 (opengl3) and --write-movie for the screenshot"
+  ],
+  "trigger": "static",
+  "passed": 23,
+  "total": 23,
+  "commands": [
+    "(cd ../original && env GODOT={godot} BLENDER={blender} python3 test/run_tests.py)",
+    "(cd . && env GODOT={godot} BLENDER={blender} python3 ../original/test/run_tests.py --shot screenshot.png)"
+  ],
+  "checks": [
+    {
+      "criterion": "trigger",
+      "name": "SKILL.md description says when to use it",
+      "pass": true,
+      "detail": "Tag objects in Blender (custom properties collider = box/convex/trimesh, group = name, remove = 1), export a GLB headles"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Add colliders to my Blender level automatically when Godot imports the glb, without editing the imported scene\"",
+      "pass": true,
+      "detail": "rank 1/129, overlap 8"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"My manual fixes in the Godot imported scene get lost on reimport, set up a post import script from Blender custom properties\"",
+      "pass": true,
+      "detail": "rank 1/129, overlap 12"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Tag Blender objects so Godot 4 puts them in groups and deletes the layout guides on import\"",
+      "pass": true,
+      "detail": "rank 1/129, overlap 8"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Write a dialogue system for my RPG\"",
+      "pass": true,
+      "detail": "rank 27/129, overlap 0"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Make the pause menu look less generic\"",
+      "pass": true,
+      "detail": "rank 18/129, overlap 0"
+    },
+    {
+      "criterion": "runs",
+      "name": "tagged potting shed exported from Blender, hook installed, 10/10 tag checks in Godot; no-hook, already-imported, bad-tag and conflicting-hook cases: Blender 5.2 headless exports the tagged potting shed GLB with extras",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "tagged potting shed exported from Blender, hook installed, 10/10 tag checks in Godot; no-hook, already-imported, bad-tag and conflicting-hook cases: install copies the hook and sets it as the default scene import script",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "tagged potting shed exported from Blender, hook installed, 10/10 tag checks in Godot; no-hook, already-imported, bad-tag and conflicting-hook cases: install is idempotent",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "tagged potting shed exported from Blender, hook installed, 10/10 tag checks in Godot; no-hook, already-imported, bad-tag and conflicting-hook cases: Godot 4.7 import",
+      "pass": true,
+      "detail": "4 colliders of the tagged kinds, guide removed, 3 groups, no problems (10/10) - exit 0"
+    },
+    {
+      "criterion": "runs",
+      "name": "tagged potting shed exported from Blender, hook installed, 10/10 tag checks in Godot; no-hook, already-imported, bad-tag and conflicting-hook cases: without the hook",
+      "pass": true,
+      "detail": "the check fails (hook did not run, guide still there) with fixes"
+    },
+    {
+      "criterion": "runs",
+      "name": "tagged potting shed exported from Blender, hook installed, 10/10 tag checks in Godot; no-hook, already-imported, bad-tag and conflicting-hook cases: install also points an already-imported GLB at the hook",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "tagged potting shed exported from Blender, hook installed, 10/10 tag checks in Godot; no-hook, already-imported, bad-tag and conflicting-hook cases: that project passes after install + reimport - exit 0",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "tagged potting shed exported from Blender, hook installed, 10/10 tag checks in Godot; no-hook, already-imported, bad-tag and conflicting-hook cases: an unknown collider tag is reported (Lantern collider = \"sphere\")",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "tagged potting shed exported from Blender, hook installed, 10/10 tag checks in Godot; no-hook, already-imported, bad-tag and conflicting-hook cases: install refuses to overwrite another import script without --force",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "tagged potting shed exported from Blender, hook installed, 10/10 tag checks in Godot; no-hook, already-imported, bad-tag and conflicting-hook cases: --force replaces it cleanly",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "tagged potting shed exported from Blender, hook installed, 10/10 tag checks in Godot; no-hook, already-imported, bad-tag and conflicting-hook cases: exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "output",
+      "name": "screenshot screenshot.png rendered",
+      "pass": true
+    },
+    {
+      "criterion": "output",
+      "name": "self-check list has at least 3 items",
+      "pass": true,
+      "detail": "3 items"
+    },
+    {
+      "criterion": "single",
+      "name": "one job per skill (reviewed)",
+      "pass": true,
+      "detail": "One job: carry game tags from Blender to Godot through the GLB and apply them on every import (colliders, groups, removal), with an install and a headless check. Checking whether a model is game-ready stays with glb-godot-acceptance; modelling stays with the Blender skills."
+    },
+    {
+      "criterion": "bilingual",
+      "name": "English SKILL.md",
+      "pass": true
+    },
+    {
+      "criterion": "bilingual",
+      "name": "Chinese SKILL.zh.md shipped next to SKILL.md",
+      "pass": true,
+      "detail": "1978 chars"
+    },
+    {
+      "criterion": "bilingual",
+      "name": "Chinese guide written",
+      "pass": true,
+      "detail": "1474 chars"
+    }
+  ]
+}

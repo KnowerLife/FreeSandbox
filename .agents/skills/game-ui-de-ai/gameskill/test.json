@@ -1,0 +1,36 @@
+{
+  "engine": "HTML/CSS lint in Chrome headless (computed styles, keyboard focus)",
+  "env": [
+    "No runtime dependencies: tools/rules.js runs inside any page",
+    "puppeteer-core 24 from package-lock.json",
+    "Google Chrome headless"
+  ],
+  "runs": [
+    {
+      "name": "12-rule lint on the before/after pause menu and 12 single-tell mutations",
+      "cwd": "../original",
+      "format": "tap",
+      "cmd": ["sh", "-c", "npm ci --silent --no-audit --no-fund && node test/ui.test.mjs"]
+    }
+  ],
+  "screenshot": {
+    "name": "before and after",
+    "cwd": ".",
+    "file": "screenshot.png",
+    "cmd": ["cp", "../original/shots/before-after.png", "screenshot.png"]
+  },
+  "triggers": {
+    "positive": [
+      "My game's main menu looks AI-generated, make it look like it belongs to the game",
+      "Review the HUD and pause menu an agent wrote and remove the generic gradient and glass look",
+      "Our game UI looks like a SaaS dashboard with emoji everywhere, fix it"
+    ],
+    "negative": [
+      "Rig my character in Blender",
+      "Add online leaderboards to my game"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: remove the generic AI look from game menus and HUDs and check it with a style lint. Layout systems, engine-specific UI nodes and accessibility audits beyond these 12 rules are left to UI and engine skills."
+  }
+}

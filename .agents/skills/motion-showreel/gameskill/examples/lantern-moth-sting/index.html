@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lantern Moth — title sting</title>
+<link rel="icon" href="data:,">
+<style>html, body { margin: 0; background: #000; overflow: hidden; } canvas { display: block; }</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script type="module" src="./preview.js"></script>
+<script type="module">
+// Lantern Moth title sting (GameSkill example for motion-showreel). Our own game, our own drawing:
+// a moth spirals in to a swinging lantern; on the hit the light flares and the title springs up
+// one letter per tick; the moth keeps circling under the tagline. render(t) depends on t only.
+import { DUR, CUES, SHOTS, b, BEAT } from './timeline.js';
+import { seg, lerp, ease, glide, spring, pulse, stageSize, setupCanvas, camera, loadFonts, noise1, mix, rgba, TAU } from './motion.js';
+
+const { W, H } = stageSize();
+const ctx = setupCanvas(document.getElementById('c'), W, H);
+const U = Math.min(W, H) / 1080;
+const C = { night: '#1b1440', deep: '#0d0a24', glow: '#ffcf66', ink: '#fff4d6', hill: '#2a1f5c', wing: '#e9dcc0' };
+const TITLE = 'LANTERN MOTH', TAG = 'one button. one light. keep flying.';
+const FONT = s => `900 ${s}px "Arial Black", "Helvetica Neue", Arial, sans-serif`;
+const TAGF = s => `600 ${s}px "Helvetica Neue", Arial, sans-serif`;
+const HIT = CUES.find(c => c.sfx === 'impact').t;
+const ticks = CUES.filter(c => c.sfx === 'tick').map(c => c.t);
+const shot = id => SHOTS.find(s => s.id === id);
+
+function lanternPos(t) {
+  const swing = Math.sin(t * 2.1) * 0.18 * (1 - 0.6 * seg(t, HIT, HIT + 1));
+  const top = { x: W / 2, y: H * 0.08 };
+  const len = H * 0.30;
+  return { x: top.x + Math.sin(swing) * len, y: top.y + Math.cos(swing) * len, top, swing };
+}
+
+function mothPos(t, L) {
+  // spiral in from the lower left before the hit, then a steady orbit around the light
+  const k = glide(seg(t, 0, HIT));
+  const ang = -2.2 + t * 2.6;
+  const r = lerp(W * 0.55, H * 0.13, k);
+  const bob = noise1(t * 1.7, 4) * 30 * U;
+  return { x: L.x + Math.cos(ang) * r, y: L.y + Math.sin(ang) * r * 0.55 + bob + H * 0.02, ang };
+}
+
+function drawMoth(x, y, t, s) {
+  const flap = Math.abs(Math.sin(t * Math.PI / BEAT * 2));   // two flaps a beat
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  for (const side of [-1, 1]) {
+    ctx.save(); ctx.scale(side, 1); ctx.rotate(lerp(-0.2, 0.9, flap));
+    ctx.fillStyle = C.wing; ctx.beginPath();
+    ctx.ellipse(28, -10, 34, 20, -0.35, 0, TAU); ctx.fill();
+    ctx.fillStyle = rgba(C.glow, 0.55); ctx.beginPath(); ctx.arc(30, -12, 7, 0, TAU); ctx.fill();
+    ctx.restore();
+  }
+  ctx.fillStyle = '#5b4a7a'; ctx.beginPath(); ctx.ellipse(0, 4, 8, 22, 0, 0, TAU); ctx.fill();
+  ctx.restore();
+}
+
+window.DUR = DUR;
+window.render = t => {
+  ctx.save();
+  const flare = pulse(t, HIT, 0.5);
+  const sky = ctx.createLinearGradient(0, 0, 0, H);
+  sky.addColorStop(0, C.deep); sky.addColorStop(1, mix(C.night, C.glow, 0.08 + 0.25 * flare));
+  ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
+  // stars: fixed positions, twinkle from noise
+  for (let i = 0; i < 70; i++) {
+    const x = (i * 263.7 % 1) * W || ((i * 0.6180339) % 1) * W, y = ((i * 0.7548776) % 1) * H * 0.6;
+    ctx.fillStyle = rgba(C.ink, 0.25 + 0.5 * noise1(t * 2 + i, 9)); ctx.fillRect(((i * 0.6180339) % 1) * W, y, 3 * U, 3 * U);
+  }
+  const zoom = lerp(1.08, 1, glide(seg(t, 0, HIT))) + 0.04 * spring(t - HIT, { freq: 1.6, damp: 0.7 }) * (t > HIT ? 1 : 0);
+  ctx.save(); camera(ctx, W, H, { x: W / 2, y: H / 2, zoom });
+  // hills
+  ctx.fillStyle = C.hill; ctx.beginPath(); ctx.moveTo(0, H);
+  for (let x = 0; x <= W; x += 20 * U) ctx.lineTo(x, H * 0.82 - 60 * U * noise1(x / (300 * U), 2));
+  ctx.lineTo(W, H); ctx.fill();
+  const L = lanternPos(t);
+  // light
+  const R = H * (0.22 + 0.25 * flare + 0.04 * Math.sin(t * 9));
+  const g = ctx.createRadialGradient(L.x, L.y, 0, L.x, L.y, R);
+  g.addColorStop(0, rgba(C.glow, 0.85)); g.addColorStop(1, rgba(C.glow, 0));
+  ctx.fillStyle = g; ctx.fillRect(L.x - R, L.y - R, 2 * R, 2 * R);
+  // chain and lantern body
+  ctx.strokeStyle = rgba(C.ink, 0.6); ctx.lineWidth = 3 * U; ctx.beginPath(); ctx.moveTo(L.top.x, L.top.y); ctx.lineTo(L.x, L.y - 40 * U); ctx.stroke();
+  ctx.save(); ctx.translate(L.x, L.y); ctx.rotate(-L.swing);
+  ctx.fillStyle = '#3b2a1a'; ctx.fillRect(-30 * U, -46 * U, 60 * U, 10 * U); ctx.fillRect(-30 * U, 36 * U, 60 * U, 10 * U);
+  ctx.fillStyle = mix(C.glow, C.ink, 0.3 * flare); ctx.beginPath(); ctx.roundRect(-24 * U, -36 * U, 48 * U, 72 * U, 10 * U); ctx.fill();
+  ctx.restore();
+  const M = mothPos(t, L);
+  drawMoth(M.x, M.y, t, U * lerp(0.7, 1.1, seg(t, 0, HIT)));
+  ctx.restore();
+
+  // title: each letter springs up on its tick, after the flare
+  if (t >= shot('title').t0) {
+    const size = 150 * U; ctx.font = FONT(size); ctx.textBaseline = 'alphabetic';
+    const widths = [...TITLE].map(ch => ctx.measureText(ch).width), total = widths.reduce((a, v) => a + v, 0);
+    let x = W / 2 - total / 2, k = 0; const y = H * 0.78;
+    [...TITLE].forEach((ch, i) => {
+      if (ch !== ' ') {
+        const s = spring(t - ticks[k++], { freq: 2.8, damp: 0.6 });
+        ctx.save(); ctx.beginPath(); ctx.rect(x - 4 * U, y - size, widths[i] + 8 * U, size * 1.15); ctx.clip();
+        ctx.fillStyle = C.ink; ctx.shadowColor = rgba(C.glow, 0.7); ctx.shadowBlur = 24 * U;
+        ctx.fillText(ch, x, y + (1 - Math.min(1, s)) * size * 1.1);
+        ctx.restore();
+      }
+      x += widths[i];
+    });
+  }
+  if (t >= shot('card').t0) {
+    const a = ease.outCubic(seg(t, shot('card').t0, shot('card').t0 + 0.5));
+    ctx.font = TAGF(44 * U); ctx.textAlign = 'center'; ctx.fillStyle = rgba(C.glow, a);
+    ctx.fillText(TAG, W / 2, H * 0.78 + 80 * U + (1 - a) * 20 * U); ctx.textAlign = 'left';
+  }
+  ctx.restore();
+};
+
+await loadFonts([FONT(150 * U), TAGF(44 * U)]);
+window.render(0);
+window.READY = true;
+</script>
+</body>
+</html>

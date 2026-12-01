@@ -1,0 +1,301 @@
+{
+  "slug": "ccgs-playtest-report",
+  "skill": "playtest-report",
+  "upstream": "Donchitos/Claude-Code-Game-Studios@05ad7c8a5b8aa2aa86bbd3439ae7cf7295cac418",
+  "upstreamSha": "05ad7c8a5b8aa2aa86bbd3439ae7cf7295cac418",
+  "patches": {
+    "count": 1,
+    "sha256": "92070def363e47a4f2109a3d791fb314ab7d07a3405c3ddb24cd5d6128a38e1f"
+  },
+  "date": "2026-10-30",
+  "engine": "Claude Code skill (CCGS), no engine",
+  "env": [
+    "Node v22.23.4",
+    "bash 5.2, Python 3.13 (no third-party packages; Pillow only for the screenshot)",
+    "install simulated in a scratch git project, as .claude/skills/<name>/",
+    "no agent run: the checks cover install, the helper call and the skill's rules as code"
+  ],
+  "trigger": "static",
+  "passed": 51,
+  "total": 51,
+  "commands": [
+    "(cd examples && python3 tests/check_install.py tests/config.json)",
+    "(cd examples && python3 tests/run_rules.py)",
+    "(cd examples && python3 tests/card.py ccgs playtest-report: modes, routing and the CD-PLAYTEST gate ../screenshot.png -- python3 tests/run_rules.py)"
+  ],
+  "checks": [
+    {
+      "criterion": "trigger",
+      "name": "SKILL.md description says when to use it",
+      "pass": true,
+      "detail": "\"Use when planning a playtest session or turning raw playtest notes into findings. Structured playtest report template, "
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Write a playtest report from my playtest notes\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 3"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Give me a structured playtest report template\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 4"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Turn raw playtest notes into findings and route bugs\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 5"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Build a tower defense with waves\"",
+      "pass": true,
+      "detail": "rank 3/117, overlap 0"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Write an art bible for our game\"",
+      "pass": true,
+      "detail": "rank 27/117, overlap 0"
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: frontmatter name matches the folder",
+      "pass": true,
+      "detail": "playtest-report"
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: description is set and under 1024 characters",
+      "pass": true,
+      "detail": "176"
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: allowed-tools lists the helper call",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: the allowed-tools path pattern names the install folder",
+      "pass": true,
+      "detail": "install as .claude/skills/playtest-report/"
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: every references/*.md that SKILL.md points to is in the folder",
+      "pass": true,
+      "detail": "0 referenced, missing []"
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: SKILL.md has one dynamic-context command",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: installed alone, the context command fails (helper missing)",
+      "pass": true,
+      "detail": "exit 127"
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: with upstream-support merged, the context command exits 0",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: with no project.yaml it falls back to the documented defaults",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: default automation resolves to collaborative",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: every .claude/docs and hooks file the skill reads is present",
+      "pass": true,
+      "detail": "4 files, missing []"
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code (playtest.py): phase1_no_arg_asks",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code (playtest.py): phase1_new_mode",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code (playtest.py): phase1_analyze_path",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code (playtest.py): phase1_review_override_parsed",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code (playtest.py): phase1_review_overrides_resolved",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code (playtest.py): phase1_no_override_keeps_resolved",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code (playtest.py): phase2a_template_has_all_sections",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code (playtest.py): phase2a_template_bug_table_header",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code (playtest.py): phase2a_new_mode_complete_nothing_saved",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code (playtest.py): phase2b_defect_goes_to_bugs",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code (playtest.py): phase2b_defect_not_in_pain_points",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code (playtest.py): phase2b_feel_goes_to_design",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code (playtest.py): phase2b_balance_bucket",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code (playtest.py): phase2b_polish_bucket",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code (playtest.py): phase2b_untagged_ignored",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code (playtest.py): phase3_design_route",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code (playtest.py): phase3_bugs_route",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code (playtest.py): phase3b_solo_skips_gate",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code (playtest.py): phase3b_lean_skips_gate",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code (playtest.py): phase3b_full_runs_gate",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code (playtest.py): phase3b_concept_preferred",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code (playtest.py): phase3b_brief_fallback",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code (playtest.py): phase3b_no_pillars_message",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code (playtest.py): phase3b_approve_section",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code (playtest.py): phase3b_not_assessed_not_approval",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code (playtest.py): phase4_save_path",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code (playtest.py): phase5_analyze_verdict_complete",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code (playtest.py): exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "output",
+      "name": "screenshot screenshot.png rendered",
+      "pass": true
+    },
+    {
+      "criterion": "output",
+      "name": "self-check list has at least 3 items",
+      "pass": true,
+      "detail": "5 items"
+    },
+    {
+      "criterion": "single",
+      "name": "one job per skill (reviewed)",
+      "pass": true,
+      "detail": "One job: a playtest report (blank template or analysed notes) with findings routed to design, balance, bugs and polish. Fixing the findings is handed to other CCGS skills."
+    },
+    {
+      "criterion": "bilingual",
+      "name": "English SKILL.md from upstream",
+      "pass": true
+    },
+    {
+      "criterion": "bilingual",
+      "name": "Chinese guide written",
+      "pass": true,
+      "detail": "1504 chars"
+    }
+  ]
+}

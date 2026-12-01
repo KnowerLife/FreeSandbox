@@ -1,0 +1,36 @@
+{
+  "engine": "Node (picker, lint, bot playtest) + Chrome headless (grey box)",
+  "env": [
+    "No runtime dependencies: tools/pick.mjs and tools/check-brief.mjs use Node built-ins only",
+    "puppeteer-core 24 from package-lock.json",
+    "Google Chrome headless"
+  ],
+  "runs": [
+    {
+      "name": "cards, 300 random briefs, brief lint, Lantern Ferry bot playtest and grey box",
+      "cwd": "../original",
+      "format": "tap",
+      "cmd": ["sh", "-c", "npm ci --silent --no-audit --no-fund && node test/run.mjs --shot shots/ferry.png"]
+    }
+  ],
+  "screenshot": {
+    "name": "Lantern Ferry grey box, bot replay",
+    "cwd": ".",
+    "file": "screenshot.png",
+    "cmd": ["cp", "../original/shots/ferry.png", "screenshot.png"]
+  },
+  "triggers": {
+    "positive": [
+      "I have a game idea but no mechanics yet, which mechanics should I combine?",
+      "Help me scope a small game for a weekend jam with two or three mechanics",
+      "My game keeps getting bigger with every feature, help me pick the mechanics that matter"
+    ],
+    "negative": [
+      "Export my Godot project to the web",
+      "Make a pixel art sprite for a coin"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: choose 2-3 mechanics that need each other, write them on one page with playtest questions, and check the pair with a bot playtest. Building each mechanic is left to engine skills such as godot-one-mechanic."
+  }
+}

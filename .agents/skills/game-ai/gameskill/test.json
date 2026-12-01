@@ -1,0 +1,55 @@
+{
+  "engine": "Godot 4.7.2",
+  "env": [
+    "Godot 4.7.2-stable (linux x86_64), headless, pure GDScript logic",
+    "xvfb + OpenGL 3 (gl_compatibility) for the screenshot"
+  ],
+  "runs": [
+    {
+      "name": "headless checks",
+      "cwd": "examples",
+      "cmd": [
+        "{godot}",
+        "--headless",
+        "--path",
+        ".",
+        "-s",
+        "tests/run_tests.gd"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "xvfb-run",
+      "-a",
+      "-s",
+      "-screen 0 1280x720x24",
+      "{godot}",
+      "--path",
+      ".",
+      "--rendering-driver",
+      "opengl3",
+      "--resolution",
+      "640x360",
+      "-s",
+      "tests/screenshot.gd"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "Add an FSM to my enemy so it patrols, chases on sight, and searches when it loses the player.",
+      "Add A* pathfinding so my enemy AI finds a path around walls",
+      "Add seek and arrive steering so the NPC moves smoothly to the target."
+    ],
+    "negative": [
+      "Tune the jump feel and camera shake in my platformer.",
+      "Set up input mapping for keyboard and gamepad."
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: engine-neutral decision, steering, and pathfinding algorithms, handing engine-specific navmesh and agent APIs to the engine skills."
+  }
+}

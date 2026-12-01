@@ -1,0 +1,6 @@
+{
+  "name": "lantern_moth_godot",
+  "files": ["project.godot", "scenes/garden.tscn", "scripts/moth.gd"],
+  "task_tags": ["shader", "platformer"],
+  "engine_hint": null
+}

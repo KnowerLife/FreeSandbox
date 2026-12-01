@@ -1,0 +1,187 @@
+{
+  "slug": "godot-signals-groups",
+  "skill": "godot-signals-groups",
+  "upstream": "gamedev-skills/awesome-gamedev-agent-skills@19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9",
+  "upstreamSha": "19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9",
+  "date": "2026-10-30",
+  "engine": "Godot 4.7.2",
+  "env": [
+    "Node v22.23.4",
+    "Godot 4.7.2-stable (linux x86_64), headless, signals and groups in a SceneTree",
+    "xvfb + OpenGL 3 (gl_compatibility) for the screenshot"
+  ],
+  "trigger": "static",
+  "passed": 31,
+  "total": 31,
+  "commands": [
+    "(cd examples && {godot} --headless --path . -s tests/run_tests.gd)",
+    "(cd examples && xvfb-run -a -s -screen 0 1280x720x24 {godot} --path . --rendering-driver opengl3 --resolution 640x360 -s tests/screenshot.gd)"
+  ],
+  "checks": [
+    {
+      "criterion": "trigger",
+      "name": "SKILL.md description says when to use it",
+      "pass": true,
+      "detail": "Build event-driven, decoupled Godot 4.7 gameplay with signals and node groups: declare and emit custom signals, connect "
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"How do I connect a custom signal in Godot 4.7 with a Callable?\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 4"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"I want to pause all enemies at once using node groups and call_group\"",
+      "pass": true,
+      "detail": "rank 2/117, overlap 3"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Port this Godot 3.x connect(\"died\", self, \"_on_died\") code to 4.x\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 5"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"How do I set up a TileMap collision layer in Godot?\"",
+      "pass": true,
+      "detail": "rank 21/117, overlap 1"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Write a shader for a water surface in Godot\"",
+      "pass": true,
+      "detail": "rank 20/117, overlap 1"
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: typed signal emits value",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: is_connected after connect",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: no duplicate connection",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: disconnect stops firing",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: one-shot fires once",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: one-shot auto-disconnects",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: bind appends extra arg",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: deferred not run synchronously",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: deferred runs next frame",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: group membership",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: call_group sets paused",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: call_group ignores missing method",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: remove_from_group",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: freed emitter cleans connections",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: freed listener does not error on emit",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: signal bus delivers",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: arg mismatch handler disconnected cleanly",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: get_first_node_in_group",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: set_group sets property",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "output",
+      "name": "screenshot screenshot.png rendered",
+      "pass": true
+    },
+    {
+      "criterion": "output",
+      "name": "self-check list has at least 3 items",
+      "pass": true,
+      "detail": "5 items"
+    },
+    {
+      "criterion": "single",
+      "name": "one job per skill (reviewed)",
+      "pass": true,
+      "detail": "One job: wire node communication with signals, connect flags and groups, and hand off raw signal syntax to godot-gdscript and scene structure to godot-nodes-scenes."
+    },
+    {
+      "criterion": "bilingual",
+      "name": "English SKILL.md from upstream",
+      "pass": true
+    },
+    {
+      "criterion": "bilingual",
+      "name": "Chinese guide written",
+      "pass": true,
+      "detail": "1467 chars"
+    }
+  ]
+}

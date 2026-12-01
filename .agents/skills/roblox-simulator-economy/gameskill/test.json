@@ -1,0 +1,36 @@
+{
+  "engine": "Lune 0.11.0 (Luau, outside Roblox Studio)",
+  "env": [
+    "Lune 0.11.0 linux x86_64 (the version the skill names)",
+    "Python 3 test driver, stdlib only; Pillow for the result card",
+    "Roblox Studio not run: the Studio server scripts in references/ are untested here",
+    "the screenshot is a card of the check output, not a game frame"
+  ],
+  "runs": [
+    {
+      "name": "skill tests, pacing calculator, Lantern Orchard config and economy_math property checks",
+      "cwd": "examples",
+      "cmd": ["sh", "-c", "LUNE=${LUNE:-/home/box/tools/lune/lune} python3 tests/run_tests.py"]
+    }
+  ],
+  "screenshot": {
+    "name": "check card",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": ["sh", "-c", "LUNE=${LUNE:-/home/box/tools/lune/lune} python3 tests/card.py 'roblox-simulator-economy checks (Lune 0.11.0)' ../screenshot.png -- python3 tests/run_tests.py"]
+  },
+  "triggers": {
+    "positive": [
+      "Balance the rebirth and upgrade costs of my Roblox simulator game",
+      "My Roblox tycoon shows 1000K and players get currency they did not earn",
+      "How much should offline earnings pay in my idle game in Luau?"
+    ],
+    "negative": [
+      "Make a pixel art sprite for a coin",
+      "Export my Godot project to Android"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: the numbers and code of a simulator/tycoon economy. Saving, networking and UI are handed to roblox-datastores, roblox-networking and roblox-ui."
+  }
+}

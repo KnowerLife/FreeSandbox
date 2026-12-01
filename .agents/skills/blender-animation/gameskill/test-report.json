@@ -1,0 +1,206 @@
+{
+  "slug": "blender-animation",
+  "skill": "blender-animation",
+  "upstream": "EL4CTEO/blender-skills@71d031dab8bc6729504d11a78cbe91945401045f",
+  "upstreamSha": "71d031dab8bc6729504d11a78cbe91945401045f",
+  "date": "2026-10-30",
+  "engine": "Blender 5.2.3 LTS",
+  "env": [
+    "Node v24.22.1",
+    "Blender 5.2.3 LTS (linux x64), background mode",
+    "Python 3.13 test driver, no third-party packages"
+  ],
+  "trigger": "static",
+  "passed": 31,
+  "total": 31,
+  "commands": [
+    "(cd examples && env BLENDER={blender} python3 tests/run_tests.py)",
+    "(cd examples && {blender} -b --factory-startup -P tests/screenshot.py -- out ../screenshot.png)"
+  ],
+  "checks": [
+    {
+      "criterion": "trigger",
+      "name": "SKILL.md description says when to use it",
+      "pass": true,
+      "detail": "Animation in Blender 5.2 - slotted/layered actions and the channelbag API, Python keyframing, F-curves, game loops, NLA "
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Bake my control rig to the export skeleton and give me one action per clip\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 7"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Set up a looping walk cycle action with a fake user in Blender 5.2\"",
+      "pass": true,
+      "detail": "rank 2/117, overlap 3"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Retarget this BVH mocap onto my game rig using constraints\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 5"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Render a turntable preview of this model with Workbench\"",
+      "pass": true,
+      "detail": "rank 12/117, overlap 0"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Set up the armature bones and IK for this character\"",
+      "pass": true,
+      "detail": "rank 25/117, overlap 0"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: build",
+      "pass": true,
+      "detail": "test scene builds and saves"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: list",
+      "pass": true,
+      "detail": "bake_action --list reports Fly/Glide/LanternSway with slots+fcurves: {'ok': True, 'actions': [{'name': 'Fly', 'range': [1.0, 25.0], 'slots': ['OBJECT:RIG_Moth'], 'fcurves': 8, 'users': 2, 'fake_user': True, 'cyclic': True}, {'name': 'Glide', 'range': [1.0, 12.0], 'slots': ['OBJECT:RIG_Moth'], 'fcurves': 8, 'users': 1, 'fake_user': True, 'cyclic': False}, {'name': 'La"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: bake",
+      "pass": true,
+      "detail": "self-bake returns ok with one baked action per clip: {'ok': True, 'baked': [{'clip': 'Fly', 'action': 'Fly', 'frames': [1, 25]}, {'clip': 'Glide', 'action': 'Glide', 'frames': [1, 12]}], 'target_constraints_muted': False, 'saved': '/workspace/gs-adapt-b1/onsite/blender-animation/gameskill/examples/out/baked.blend'}"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: inspect",
+      "pass": true,
+      "detail": "baked .blend opens and reports actions: {'fps': 30, 'actions': [{'name': 'Fly', 'range': [1.0, 25.0], 'slots': ['OBJECT:RIG_Moth'], 'fcurves': 60, 'fake_user': True, 'cyclic': True}, {'name': 'Glide', 'range': [1.0, 12.0], 'slots': ['OBJECT:RIG_Moth'], 'fcurves': 60, 'fake_user': True, 'cyclic': False}, {'name': 'LanternSway', 'range': [1"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: fake-user",
+      "pass": true,
+      "detail": "baked actions carry a fake user (survive save): {'Fly': True, 'Glide': True}"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: fps",
+      "pass": true,
+      "detail": "scene authored at 30 fps: 30"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: quaternion",
+      "pass": true,
+      "detail": "wing bones use QUATERNION rotation mode: ['QUATERNION', 'QUATERNION']"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: loop",
+      "pass": true,
+      "detail": "Fly first and last keyframes identical (loop rule): True"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: loop",
+      "pass": true,
+      "detail": "Fly action marked cyclic: True"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: slots",
+      "pass": true,
+      "detail": "every baked action has at least one slot: {'Fly': ['OBJECT:RIG_Moth'], 'Glide': ['OBJECT:RIG_Moth'], 'LanternSway': ['OBJECT:Lantern']}"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: channelbag",
+      "pass": true,
+      "detail": "baked actions expose fcurves via channelbags: {'Fly': 60, 'Glide': 60, 'LanternSway': 1}"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: range",
+      "pass": true,
+      "detail": "Fly baked range covers the authored 1..25 loop: [1.0, 25.0]"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: bake",
+      "pass": true,
+      "detail": "object action baked onto rig as RIG_Moth|LanternSway: {'ok': True, 'baked': [{'clip': 'LanternSway', 'action': 'RIG_Moth|LanternSway', 'frames': [1, 24]}], 'target_constraints_muted': True, 'saved': '/workspace/gs-adapt-b1/onsite/blender-animation/gameskill/examples/out/baked.blend'}"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: nla",
+      "pass": true,
+      "detail": "one muted CLIP_ track per baked clip: [{'name': 'CLIP_LanternSway', 'mute': True, 'strips': ['LanternSway']}]"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: nla",
+      "pass": true,
+      "detail": "CLIP_ tracks reference baked actions: ['CLIP_LanternSway']"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: constraints",
+      "pass": true,
+      "detail": "target constraints muted after bake: True"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: follow",
+      "pass": true,
+      "detail": "--follow returns following=True and clears action: {'ok': True, 'following': True}"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: root-motion",
+      "pass": true,
+      "detail": "bake with --root-motion xy reports root carries motion: {'ok': True, 'baked': [{'clip': 'Fly', 'action': 'Fly', 'frames': [1, 25]}], 'target_constraints_muted': False, 'saved': '/workspace/gs-adapt-b1/onsite/blender-animation/gameskill/examples/out/baked.blend'}"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: rigify",
+      "pass": true,
+      "detail": "bundled Rigify add-on can be enabled (or gracefully absent): {'rigify': True}"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "output",
+      "name": "screenshot screenshot.png rendered",
+      "pass": true
+    },
+    {
+      "criterion": "output",
+      "name": "self-check list has at least 3 items",
+      "pass": true,
+      "detail": "5 items"
+    },
+    {
+      "criterion": "single",
+      "name": "one job per skill (reviewed)",
+      "pass": true,
+      "detail": "One job: keyframe, action, NLA, mocap retargeting and baking animation; rigging and export settings go to sibling skills."
+    },
+    {
+      "criterion": "bilingual",
+      "name": "English SKILL.md from upstream",
+      "pass": true
+    },
+    {
+      "criterion": "bilingual",
+      "name": "Chinese guide written",
+      "pass": true,
+      "detail": "1477 chars"
+    }
+  ]
+}

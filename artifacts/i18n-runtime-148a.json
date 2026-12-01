@@ -1,0 +1,75 @@
+{
+  "version": "148a",
+  "results": [
+    {
+      "ok": true,
+      "name": "English page boots",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "English runtime uses en document, title and manifest",
+      "detail": "{\"lang\":\"en\",\"manifest\":\"./manifest.en.webmanifest\"}"
+    },
+    {
+      "ok": true,
+      "name": "URL locale override is not persisted",
+      "detail": "null"
+    },
+    {
+      "ok": true,
+      "name": "Russian page boots",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "Russian static and dynamic strings render",
+      "detail": "{\"play\":\"Играть\",\"status\":\"Готово\"}"
+    },
+    {
+      "ok": true,
+      "name": "Russian URL override switches manifest without persisting",
+      "detail": "{\"manifest\":\"./manifest.ru.webmanifest\",\"saved\":null}"
+    },
+    {
+      "ok": true,
+      "name": "Russian HUD differs from English baseline",
+      "detail": "play:Play World -> Играть; net:Online -> В сети"
+    },
+    {
+      "ok": true,
+      "name": "Home selector switches to English",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "Live switch restores English static, dynamic and manifest state",
+      "detail": "{\"lang\":\"en\",\"title\":\"CubeCraft World\",\"play\":\"Play World\",\"status\":\"Ready\",\"net\":\"Online\",\"manifest\":\"./manifest.en.webmanifest\",\"saved\":\"en\"}"
+    },
+    {
+      "ok": true,
+      "name": "Manual language selection is persisted",
+      "detail": "en"
+    },
+    {
+      "ok": true,
+      "name": "Home selector switches back to Russian",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "Page reloads without URL override",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "Saved locale wins on reload without URL override",
+      "detail": "{\"lang\":\"ru\",\"manifest\":\"./manifest.ru.webmanifest\"}"
+    },
+    {
+      "ok": true,
+      "name": "no runtime exceptions during locale changes",
+      "detail": ""
+    }
+  ]
+}

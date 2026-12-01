@@ -1,0 +1,8 @@
+[
+  {
+    "file": "SKILL.md",
+    "find": "description: \"Launch readiness across every department: code, content, store, marketing, community, infrastructure, legal, go/no-go sign-offs.\"",
+    "replace": "description: \"Use when deciding whether a game is ready to launch. Launch readiness across every department: code, content, store, marketing, community, infrastructure, legal, go/no-go sign-offs.\"",
+    "why": "The description did not say when to use the skill, which agents rely on to pick it. Added a leading 'Use when …' sentence taken from what the skill body already covers; the author's text follows unchanged."
+  }
+]

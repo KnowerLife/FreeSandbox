@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<link rel="icon" href="data:,">
+<title>Bayside Kart · drift boost</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #2d5a3a; overflow: hidden; touch-action: none; user-select: none; font-family: system-ui, sans-serif; }
+  canvas { display: block; width: 100vw; height: 100vh; object-fit: contain; }
+  #pad { position: fixed; inset: auto 0 12px 0; display: flex; justify-content: space-between; padding: 0 14px; pointer-events: none; }
+  #pad div { display: flex; gap: 10px; }
+  #pad button { pointer-events: auto; width: 70px; height: 56px; border-radius: 14px; border: 2px solid #fff8; background: #0006; color: #fff; font: 700 15px system-ui; }
+</style>
+</head>
+<body>
+<canvas id="c" width="960" height="540"></canvas>
+<div id="pad"><div><button data-k="left">◀</button><button data-k="right">▶</button></div><div><button data-k="drift">DRIFT</button><button data-k="boost">BOOST</button></div></div>
+<script type="module">
+import { CONFIG, createKart, update, stadium, trackStep, autopilot, project } from './src/logic.js';
+
+const AUTO = new URLSearchParams(location.search).has('autopilot');
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const track = stadium(), state = {};
+const start = track.pts[6];
+const kart = createKart(start[0], start[1], 0);
+const S = 5.9, OX = 480, OY = 292;                  // metres -> pixels (track centred below the bay)
+const P = (x, y) => [OX + x * S, OY + y * S];
+const keys = new Set(), touch = new Set();
+let boostPressed = false, frames = 0, popups = [], sparks = [];
+addEventListener('keydown', (e) => { keys.add(e.code); if (e.code === 'KeyE' && !e.repeat) boostPressed = true; if (e.code.startsWith('Arrow') || e.code === 'Space') e.preventDefault(); });
+addEventListener('keyup', (e) => keys.delete(e.code));
+for (const b of document.querySelectorAll('#pad button')) {
+  b.addEventListener('pointerdown', (e) => { e.preventDefault(); touch.add(b.dataset.k); if (b.dataset.k === 'boost') boostPressed = true; });
+  for (const ev of ['pointerup', 'pointercancel', 'pointerleave']) b.addEventListener(ev, () => touch.delete(b.dataset.k));
+}
+function playerInput() {
+  const left = keys.has('ArrowLeft') || keys.has('KeyA') || touch.has('left'), right = keys.has('ArrowRight') || keys.has('KeyD') || touch.has('right');
+  return {
+    throttle: keys.has('ArrowUp') || keys.has('KeyW') || touch.has('left') || touch.has('right') || touch.has('drift') ? 1 : 0,
+    brake: keys.has('ArrowDown') || keys.has('KeyS') ? 1 : 0,
+    steer: (right ? 1 : 0) - (left ? 1 : 0),
+    drift: keys.has('ShiftLeft') || keys.has('ShiftRight') || keys.has('Space') || touch.has('drift'),
+    boost: boostPressed,
+  };
+}
+
+// static track layer
+const bg = document.createElement('canvas'); bg.width = 960; bg.height = 540;
+{ const g = bg.getContext('2d');
+  g.fillStyle = '#3f7a4c'; g.fillRect(0, 0, 960, 540);
+  for (let i = 0; i < 400; i++) { g.fillStyle = i % 2 ? '#4a8656' : '#376d43'; g.fillRect((i * 97) % 960, (i * 53) % 540, 3, 3); }
+  g.fillStyle = '#3a6fa8'; g.fillRect(0, 0, 960, 44); g.fillStyle = '#e8d9a8'; g.fillRect(0, 44, 960, 8);   // bay + sand
+  const path = () => { g.beginPath(); track.pts.forEach(([x, y], i) => { const [px, py] = P(x, y); i ? g.lineTo(px, py) : g.moveTo(px, py); }); g.closePath(); };
+  g.lineJoin = 'round';
+  path(); g.strokeStyle = '#d33'; g.lineWidth = (track.width + 1.4) * S; g.setLineDash([10, 10]); g.stroke();
+  g.strokeStyle = '#eee'; g.lineDashOffset = 10; g.stroke(); g.setLineDash([]);
+  path(); g.strokeStyle = '#4b4f58'; g.lineWidth = track.width * S; g.stroke();
+  path(); g.strokeStyle = '#ffffff30'; g.lineWidth = 2; g.setLineDash([14, 16]); g.stroke(); g.setLineDash([]);
+  for (const r of track.ramps) {             // gold ramps across the track
+    const p = project(track, ...pointAtS(r));
+    const [cx, cy] = P(p.px, p.py), ang = Math.atan2(p.ty, p.tx);
+    g.save(); g.translate(cx, cy); g.rotate(ang); g.fillStyle = '#f0b429'; g.fillRect(-10, -track.width * S / 2, 20, track.width * S);
+    g.fillStyle = '#a8740a'; for (let i = -3; i <= 3; i++) g.fillRect(-10, i * 10 - 2, 20, 3); g.restore();
+  }
+  const [sx, sy] = P(start[0], start[1]); g.fillStyle = '#fff'; for (let i = 0; i < 8; i++) g.fillRect(sx - 3 + (i % 2) * 3, sy - track.width * S / 2 + i * track.width * S / 8, 3, track.width * S / 8);
+}
+function pointAtS(s) { const { pts, lens } = track; let i = 0; while (lens[i + 1] < s) i++; const a = pts[i], b = pts[(i + 1) % pts.length], u = (s - lens[i]) / (lens[i + 1] - lens[i]); return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u]; }
+
+const TIER = ['#9aa', '#4cc3ff', '#ff9a2e', '#c86bff'];
+let prev = performance.now(), seen = -1;
+const stats = { boosts: {}, walls: 0, frames: 0 };
+function frame(now) {
+  const dt = Math.min(0.05, (now - prev) / 1000); prev = now; frames++;
+  const input = AUTO ? autopilot(track, kart, state) : playerInput();
+  boostPressed = false;
+  update(kart, dt, input); trackStep(track, kart, state);
+  // the event log keeps the last 200 entries; read the ones added since last frame
+  const fresh = kart.events.filter((e) => e.t > seen); if (fresh.length) seen = fresh[fresh.length - 1].t;
+  for (const e of fresh) {
+    if (e.type === 'boost') { stats.boosts[e.kind] = (stats.boosts[e.kind] || 0) + 1; popups.push({ text: (e.kind === 'cut' ? 'CUT BOOST' : e.kind.toUpperCase() + ' BOOST') + (e.combo > 1 ? ` ×${e.combo}` : ''), life: 1.2, color: e.kind === 'cut' ? '#ffd23f' : '#fff' }); }
+    if (e.type === 'wall') stats.walls++;
+    if (e.type === 'missed') popups.push({ text: 'missed', life: 0.6, color: '#f88' });
+  }
+
+  ctx.drawImage(bg, 0, 0);
+  // sparks
+  if (kart.drift) { const tc = TIER[CONFIG.chargeTiers.filter((s) => kart.drift.charge >= s).length];
+    for (let i = 0; i < 3; i++) sparks.push({ x: kart.x - Math.cos(kart.heading) * 1.1, y: kart.y - Math.sin(kart.heading) * 1.1, vx: (Math.random() - 0.5) * 8, vy: (Math.random() - 0.5) * 8, life: 0.35, c: tc }); }
+  if (kart.boost > 0) for (let i = 0; i < 2; i++) sparks.push({ x: kart.x - Math.cos(kart.heading) * 1.3, y: kart.y - Math.sin(kart.heading) * 1.3, vx: -Math.cos(kart.heading) * 10 + (Math.random() - 0.5) * 3, vy: -Math.sin(kart.heading) * 10 + (Math.random() - 0.5) * 3, life: 0.25, c: '#ffb347' });
+  for (const s of sparks) { s.life -= dt; s.x += s.vx * dt; s.y += s.vy * dt; if (s.life > 0) { const [px, py] = P(s.x, s.y); ctx.fillStyle = s.c; ctx.globalAlpha = Math.min(1, s.life * 4); ctx.fillRect(px - 2, py - 2, 4, 4); } }
+  ctx.globalAlpha = 1; sparks = sparks.filter((s) => s.life > 0);
+  // kart (shadow, body lifted by z)
+  const [kx, ky] = P(kart.x, kart.y), lift = kart.z * S * 0.6;
+  ctx.save(); ctx.translate(kx + lift * 0.5, ky + lift * 0.5); ctx.rotate(kart.heading); ctx.fillStyle = '#0005'; ctx.fillRect(-12, -7, 24, 14); ctx.restore();
+  ctx.save(); ctx.translate(kx, ky - lift); ctx.rotate(kart.heading + (kart.drift ? -kart.drift.dir * 0.35 : 0));
+  ctx.fillStyle = '#222'; for (const [wx, wy] of [[-8, -8], [6, -8], [-8, 6], [6, 6]]) ctx.fillRect(wx, wy, 6, 3);
+  ctx.fillStyle = '#e8453c'; ctx.fillRect(-11, -6, 22, 12); ctx.fillStyle = '#ffd23f'; ctx.fillRect(2, -4, 6, 8); ctx.fillStyle = '#1d2b53'; ctx.beginPath(); ctx.arc(-3, 0, 4, 0, 7); ctx.fill();
+  ctx.restore();
+  // HUD
+  ctx.fillStyle = '#0007'; ctx.fillRect(355, 225, 250, 92); ctx.fillStyle = '#fff'; ctx.font = '700 22px system-ui';
+  ctx.fillText(`${(kart.speed * 3.6).toFixed(0)} km/h`, 370, 254); ctx.font = '15px system-ui';
+  ctx.fillText(`Lap ${(state.laps || 0) + 1} · combo ${kart.combo}`, 370, 277);
+  const w = kart.windows.exit || kart.windows.air || kart.windows.land;
+  if (w) { const name = kart.windows.exit ? (kart.windows.exit.cut ? 'CUT' : 'EXIT') : kart.windows.air ? 'AIR' : 'LAND'; const left = w.until - kart.t; ctx.fillStyle = '#ffd23f'; ctx.fillText(`${name}: press E / BOOST`, 370, 302); ctx.fillRect(540, 292, 55 * left / 0.9, 10); }
+  popups.forEach((p, i) => { p.life -= dt; ctx.globalAlpha = Math.max(0, Math.min(1, p.life * 2)); ctx.fillStyle = p.color; ctx.font = '800 24px system-ui'; ctx.textAlign = 'center'; ctx.fillText(p.text, kx, ky - 30 - (1.2 - p.life) * 30 - (popups.length - 1 - i) * 30); ctx.textAlign = 'left'; });
+  ctx.globalAlpha = 1; popups = popups.filter((p) => p.life > 0);
+  ctx.fillStyle = '#fff'; ctx.font = '13px system-ui'; ctx.textAlign = 'center'; ctx.fillText('↑ throttle · ←→ steer · Shift/Space drift · release, then E to boost', 480, 30); ctx.textAlign = 'left';
+
+  stats.frames = frames;
+  window.__kart = { laps: state.laps || 0, speed: kart.speed, boost: kart.boost, drift: !!kart.drift, windows: Object.fromEntries(Object.entries(kart.windows).map(([k, v]) => [k, !!v])), ...stats, x: kart.x, y: kart.y, heading: kart.heading };
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

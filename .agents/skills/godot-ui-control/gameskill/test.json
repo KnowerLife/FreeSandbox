@@ -1,0 +1,55 @@
+{
+  "engine": "Godot 4.7.2",
+  "env": [
+    "Godot 4.7.2-stable (linux x86_64)",
+    "xvfb + OpenGL 3 (gl_compatibility) for the screenshot"
+  ],
+  "runs": [
+    {
+      "name": "headless checks",
+      "cwd": "examples",
+      "cmd": [
+        "{godot}",
+        "--headless",
+        "--path",
+        ".",
+        "-s",
+        "tests/run_tests.gd"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "xvfb-run",
+      "-a",
+      "-s",
+      "-screen 0 1280x720x24",
+      "{godot}",
+      "--path",
+      ".",
+      "--rendering-driver",
+      "opengl3",
+      "--resolution",
+      "640x360",
+      "-s",
+      "tests/screenshot.gd"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "Lay out a pause menu in Godot 4 with VBoxContainer and make it work with a gamepad",
+      "My Godot UI does not scale with the window, how do anchors and offsets work",
+      "Apply a Theme to all my Godot buttons and set up focus navigation"
+    ],
+    "negative": [
+      "Export my Godot game to Android",
+      "Add online multiplayer with ENet"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: Godot Control-node UI (anchors, containers, Theme, focus). UI animation, genre UIs and input rebinding are handed to sibling skills, so no split or merge is needed."
+  }
+}

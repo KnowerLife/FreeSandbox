@@ -1,0 +1,8 @@
+{
+  "launch": "PASS",
+  "render": "PASS",
+  "input": "PASS",
+  "coreLoop": "NOT_RUN",
+  "outcome": "PASS",
+  "restart": "PASS"
+}

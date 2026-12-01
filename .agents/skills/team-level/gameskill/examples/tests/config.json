@@ -1,0 +1,3 @@
+{"skill": "team-level",
+ "expect_config": {"review_mode": "solo", "automation": "collaborative", "team.size": "individual"},
+ "agents": ["accessibility-specialist", "art-director", "level-designer", "narrative-director", "qa-tester", "systems-designer", "world-builder"]}

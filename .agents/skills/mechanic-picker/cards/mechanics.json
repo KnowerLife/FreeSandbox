@@ -1,0 +1,584 @@
+{
+ "version": 1,
+ "cards": [
+  {
+   "id": "dash",
+   "name": "Dash",
+   "zh": "冲刺",
+   "verb": "move",
+   "loop": "Burst past danger, then wait for the cooldown.",
+   "input": [
+    "keys",
+    "pad"
+   ],
+   "days": 1,
+   "gives": [
+    "movement",
+    "timing"
+   ],
+   "wants": [
+    "pressure"
+   ],
+   "clashes": [],
+   "question": "Do players save the dash for danger, or spam it?",
+   "questionZh": "玩家是把冲刺留给危险时刻，还是一直乱按？"
+  },
+  {
+   "id": "glide",
+   "name": "Glide",
+   "zh": "滑翔",
+   "verb": "move",
+   "loop": "Trade height for distance; landing spot is the decision.",
+   "input": [
+    "keys",
+    "pad"
+   ],
+   "days": 1,
+   "gives": [
+    "movement",
+    "space"
+   ],
+   "wants": [
+    "pressure",
+    "route"
+   ],
+   "clashes": [],
+   "question": "Do players aim their landings, or just hold the button?",
+   "questionZh": "玩家会瞄准落点，还是一直按住不放？"
+  },
+  {
+   "id": "grapple",
+   "name": "Grapple",
+   "zh": "钩索",
+   "verb": "move",
+   "loop": "Hook a point, swing, let go at the right moment.",
+   "input": [
+    "keys",
+    "pad",
+    "pointer",
+    "touch"
+   ],
+   "days": 2,
+   "gives": [
+    "movement",
+    "timing",
+    "space"
+   ],
+   "wants": [
+    "route"
+   ],
+   "clashes": [
+    "glide"
+   ],
+   "question": "Can a new player swing across in under a minute of trying?",
+   "questionZh": "新手试一分钟内能荡过去吗？"
+  },
+  {
+   "id": "carry-weight",
+   "name": "Carry weight",
+   "zh": "负重",
+   "verb": "collect",
+   "loop": "Each thing you carry slows you down; how much is enough?",
+   "input": [
+    "keys",
+    "pad",
+    "pointer",
+    "touch"
+   ],
+   "days": 1,
+   "gives": [
+    "risk",
+    "choice"
+   ],
+   "wants": [
+    "pressure",
+    "route"
+   ],
+   "clashes": [],
+   "question": "Do players change how much they carry from run to run?",
+   "questionZh": "玩家每一局带的数量会变吗？"
+  },
+  {
+   "id": "closing-window",
+   "name": "Closing window",
+   "zh": "时间窗口",
+   "verb": "survive",
+   "loop": "A timer, tide or light runs out; everything is a race against it.",
+   "input": [
+    "keys",
+    "pad",
+    "pointer",
+    "touch"
+   ],
+   "days": 1,
+   "gives": [
+    "pressure"
+   ],
+   "wants": [
+    "risk",
+    "choice",
+    "route"
+   ],
+   "clashes": [
+    "endless-waves"
+   ],
+   "question": "Do players look at the timer when they decide, not only at the end?",
+   "questionZh": "玩家做决定时会看计时，而不是只在最后才看吗？"
+  },
+  {
+   "id": "push-your-luck",
+   "name": "Push your luck",
+   "zh": "见好就收",
+   "verb": "gamble",
+   "loop": "Keep going for more or bank what you have before it busts.",
+   "input": [
+    "keys",
+    "pad",
+    "pointer",
+    "touch"
+   ],
+   "days": 1,
+   "gives": [
+    "risk",
+    "choice"
+   ],
+   "wants": [
+    "pressure"
+   ],
+   "clashes": [],
+   "question": "Does anyone bank early on purpose, and anyone bust on purpose?",
+   "questionZh": "有人故意早收手、也有人故意赌到爆吗？"
+  },
+  {
+   "id": "route-planning",
+   "name": "Route planning",
+   "zh": "规划路线",
+   "verb": "plan",
+   "loop": "Choose the order of stops on a small map.",
+   "input": [
+    "keys",
+    "pad",
+    "pointer",
+    "touch"
+   ],
+   "days": 2,
+   "gives": [
+    "route",
+    "choice"
+   ],
+   "wants": [
+    "pressure",
+    "risk"
+   ],
+   "clashes": [],
+   "question": "Do two players pick different routes on the same map?",
+   "questionZh": "同一张图两个玩家会选不同路线吗？"
+  },
+  {
+   "id": "stealth-sight",
+   "name": "Sight cones",
+   "zh": "视线躲避",
+   "verb": "sneak",
+   "loop": "Stay out of moving sight cones; being seen has a cost.",
+   "input": [
+    "keys",
+    "pad",
+    "pointer",
+    "touch"
+   ],
+   "days": 2,
+   "gives": [
+    "space",
+    "timing"
+   ],
+   "wants": [
+    "pressure"
+   ],
+   "clashes": [
+    "endless-waves"
+   ],
+   "question": "Do players wait and watch before moving?",
+   "questionZh": "玩家会先观察再行动吗？"
+  },
+  {
+   "id": "endless-waves",
+   "name": "Waves",
+   "zh": "一波波敌人",
+   "verb": "fight",
+   "loop": "Enemies arrive in growing waves; survive and upgrade between them.",
+   "input": [
+    "keys",
+    "pad",
+    "pointer",
+    "touch"
+   ],
+   "days": 2,
+   "gives": [
+    "pressure",
+    "build"
+   ],
+   "wants": [
+    "choice"
+   ],
+   "clashes": [
+    "closing-window",
+    "stealth-sight"
+   ],
+   "question": "Does wave 3 feel different from wave 1, not just bigger?",
+   "questionZh": "第三波和第一波感觉不同，而不只是数量更多吗？"
+  },
+  {
+   "id": "tower-placement",
+   "name": "Placement",
+   "zh": "摆放防御",
+   "verb": "build",
+   "loop": "Place limited pieces before the action starts, then watch.",
+   "input": [
+    "pointer",
+    "touch"
+   ],
+   "days": 2,
+   "gives": [
+    "build",
+    "space",
+    "choice"
+   ],
+   "wants": [
+    "pressure"
+   ],
+   "clashes": [],
+   "question": "Do players move pieces after watching one round?",
+   "questionZh": "看完一轮后玩家会调整摆放吗？"
+  },
+  {
+   "id": "deckbuild",
+   "name": "Deck building",
+   "zh": "构筑卡组",
+   "verb": "build",
+   "loop": "Add and remove cards between fights; the deck is the character.",
+   "input": [
+    "pointer",
+    "touch"
+   ],
+   "days": 3,
+   "gives": [
+    "build",
+    "choice"
+   ],
+   "wants": [
+    "risk"
+   ],
+   "clashes": [],
+   "question": "Do players remove cards, not only add them?",
+   "questionZh": "玩家会删牌，而不只是加牌吗？"
+  },
+  {
+   "id": "merge",
+   "name": "Merge",
+   "zh": "合成",
+   "verb": "combine",
+   "loop": "Two of a kind become one better thing; space is short.",
+   "input": [
+    "pointer",
+    "touch"
+   ],
+   "days": 1,
+   "gives": [
+    "combine",
+    "space"
+   ],
+   "wants": [
+    "pressure"
+   ],
+   "clashes": [],
+   "question": "Do players plan merges two steps ahead?",
+   "questionZh": "玩家会提前两步计划合成吗？"
+  },
+  {
+   "id": "match-rhythm",
+   "name": "Rhythm timing",
+   "zh": "节奏判定",
+   "verb": "time",
+   "loop": "Act on the beat; better timing, better result.",
+   "input": [
+    "keys",
+    "pad"
+   ],
+   "days": 2,
+   "gives": [
+    "timing"
+   ],
+   "wants": [
+    "movement"
+   ],
+   "clashes": [],
+   "question": "Do players tap along even when no input is needed?",
+   "questionZh": "不需要输入时玩家也会跟着打拍子吗？"
+  },
+  {
+   "id": "one-button",
+   "name": "One button",
+   "zh": "单键操作",
+   "verb": "time",
+   "loop": "Everything is one input; depth comes from when, not what.",
+   "input": [
+    "keys",
+    "pad",
+    "pointer",
+    "touch"
+   ],
+   "days": 1,
+   "gives": [
+    "timing"
+   ],
+   "wants": [
+    "movement",
+    "pressure"
+   ],
+   "clashes": [
+    "deckbuild",
+    "route-planning"
+   ],
+   "question": "Can someone play it with one hand while holding a drink?",
+   "questionZh": "单手拿着饮料能玩吗？"
+  },
+  {
+   "id": "physics-stack",
+   "name": "Stacking",
+   "zh": "物理堆叠",
+   "verb": "build",
+   "loop": "Stack shapes that wobble; height or count is the score.",
+   "input": [
+    "pointer",
+    "touch"
+   ],
+   "days": 2,
+   "gives": [
+    "build",
+    "risk"
+   ],
+   "wants": [
+    "pressure"
+   ],
+   "clashes": [],
+   "question": "Do players slow down as the stack grows?",
+   "questionZh": "堆得越高玩家越小心吗？"
+  },
+  {
+   "id": "drift",
+   "name": "Drift",
+   "zh": "漂移",
+   "verb": "move",
+   "loop": "Slide through corners to charge a boost.",
+   "input": [
+    "keys",
+    "pad"
+   ],
+   "days": 2,
+   "gives": [
+    "movement",
+    "timing",
+    "risk"
+   ],
+   "wants": [
+    "route"
+   ],
+   "clashes": [],
+   "question": "Do players take a riskier line to keep the drift?",
+   "questionZh": "玩家会为了保持漂移走更冒险的线吗？"
+  },
+  {
+   "id": "farming-cycle",
+   "name": "Grow and harvest",
+   "zh": "种植收获",
+   "verb": "tend",
+   "loop": "Plant, wait, harvest; time is the resource.",
+   "input": [
+    "keys",
+    "pad",
+    "pointer",
+    "touch"
+   ],
+   "days": 2,
+   "gives": [
+    "build",
+    "choice"
+   ],
+   "wants": [
+    "pressure"
+   ],
+   "clashes": [
+    "endless-waves"
+   ],
+   "question": "Do players plan the next day before it starts?",
+   "questionZh": "玩家会在新的一天开始前就计划好吗？"
+  },
+  {
+   "id": "trading",
+   "name": "Buy low, sell high",
+   "zh": "低买高卖",
+   "verb": "trade",
+   "loop": "Prices differ by place; carry goods between them.",
+   "input": [
+    "keys",
+    "pad",
+    "pointer",
+    "touch"
+   ],
+   "days": 1,
+   "gives": [
+    "choice",
+    "route",
+    "risk"
+   ],
+   "wants": [
+    "pressure"
+   ],
+   "clashes": [],
+   "question": "Do players remember prices without writing them down?",
+   "questionZh": "玩家不写下来也记得价格吗？"
+  },
+  {
+   "id": "dialogue-choice",
+   "name": "Dialogue choice",
+   "zh": "对话选择",
+   "verb": "talk",
+   "loop": "Pick what to say; characters remember.",
+   "input": [
+    "pointer",
+    "touch"
+   ],
+   "days": 2,
+   "gives": [
+    "choice"
+   ],
+   "wants": [
+    "risk"
+   ],
+   "clashes": [
+    "match-rhythm"
+   ],
+   "question": "Do players hesitate before picking a line?",
+   "questionZh": "玩家选台词前会犹豫吗？"
+  },
+  {
+   "id": "light-radius",
+   "name": "Light radius",
+   "zh": "光照范围",
+   "verb": "explore",
+   "loop": "You only see what your light reaches, and it runs down.",
+   "input": [
+    "keys",
+    "pad",
+    "pointer",
+    "touch"
+   ],
+   "days": 1,
+   "gives": [
+    "space",
+    "pressure"
+   ],
+   "wants": [
+    "route",
+    "risk"
+   ],
+   "clashes": [],
+   "question": "Do players go back for fuel before it is urgent?",
+   "questionZh": "玩家会在燃料告急前就回去补吗？"
+  },
+  {
+   "id": "gravity-flip",
+   "name": "Gravity flip",
+   "zh": "重力翻转",
+   "verb": "move",
+   "loop": "Flip which way is down to cross the level.",
+   "input": [
+    "keys",
+    "pad"
+   ],
+   "days": 1,
+   "gives": [
+    "movement",
+    "space"
+   ],
+   "wants": [
+    "timing"
+   ],
+   "clashes": [
+    "glide"
+   ],
+   "question": "Do players flip mid-air on purpose?",
+   "questionZh": "玩家会在空中故意翻转吗？"
+  },
+  {
+   "id": "tile-swap",
+   "name": "Tile swap",
+   "zh": "换位消除",
+   "verb": "combine",
+   "loop": "Swap neighbours to make lines; chains score more.",
+   "input": [
+    "pointer",
+    "touch"
+   ],
+   "days": 1,
+   "gives": [
+    "combine",
+    "choice"
+   ],
+   "wants": [
+    "pressure"
+   ],
+   "clashes": [],
+   "question": "Do players look for chains, or take the first match?",
+   "questionZh": "玩家会找连锁，还是有就消？"
+  },
+  {
+   "id": "crafting",
+   "name": "Crafting",
+   "zh": "合成制作",
+   "verb": "build",
+   "loop": "Combine found parts into tools that open new places.",
+   "input": [
+    "keys",
+    "pad",
+    "pointer",
+    "touch"
+   ],
+   "days": 3,
+   "gives": [
+    "build",
+    "combine"
+   ],
+   "wants": [
+    "route"
+   ],
+   "clashes": [
+    "one-button"
+   ],
+   "question": "Do players craft before they need the item?",
+   "questionZh": "玩家会提前做出需要的东西吗？"
+  },
+  {
+   "id": "echo-replay",
+   "name": "Echo replay",
+   "zh": "回放分身",
+   "verb": "plan",
+   "loop": "Your last run replays as a ghost that can help you.",
+   "input": [
+    "keys",
+    "pad"
+   ],
+   "days": 3,
+   "gives": [
+    "timing",
+    "space"
+   ],
+   "wants": [
+    "route"
+   ],
+   "clashes": [],
+   "question": "Do players plan a run for the ghost, not for themselves?",
+   "questionZh": "玩家会为分身规划路线，而不是为自己吗？"
+  }
+ ]
+}

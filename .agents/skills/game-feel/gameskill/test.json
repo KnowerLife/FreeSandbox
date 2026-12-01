@@ -1,0 +1,31 @@
+{
+  "engine": "Godot 4.7.2",
+  "env": ["Godot 4.7.2-stable (linux x86_64)", "xvfb + OpenGL 3 (gl_compatibility) for the screenshot"],
+  "runs": [
+    {
+      "name": "headless game-feel checks",
+      "cwd": "examples",
+      "cmd": ["{godot}", "--headless", "--path", ".", "-s", "tests/run_tests.gd"]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": ["xvfb-run", "-a", "-s", "-screen 0 1280x720x24", "{godot}", "--path", ".", "--rendering-driver", "opengl3", "--resolution", "640x360", "-s", "tests/screenshot.gd"]
+  },
+  "triggers": {
+    "positive": [
+      "Make the sword hits feel punchy with screen shake and hit stop",
+      "Add juice: squash and stretch when the player lands",
+      "My game feels flat, add impact feedback and easing to pickups"
+    ],
+    "negative": [
+      "Set up save slots with autosave",
+      "Set up physics collision layers and masks for my rigid bodies"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: feedback that makes actions feel good (shake, hit-stop, easing, squash and stretch, tiered bundles). Camera rigs and audio mixing are referenced to sibling skills."
+  }
+}

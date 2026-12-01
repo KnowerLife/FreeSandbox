@@ -1,0 +1,45 @@
+{
+  "engine": "Godot 4.7.2",
+  "env": [
+    "Godot 4.7.2-stable (linux x86_64), headless, --fixed-fps 60",
+    "Python 3.13 + Pillow 12.3 (the skill gd_2d.py helpers)",
+    "xvfb + OpenGL 3 for the screenshot"
+  ],
+  "runs": [
+    {
+      "name": "kit measured against SKILL.md numbers",
+      "cwd": "examples",
+      "cmd": [
+        "env",
+        "GODOT={godot}",
+        "bash",
+        "tests/run.sh"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "env",
+      "GODOT={godot}",
+      "bash",
+      "tests/screenshot.sh"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "My Godot platformer jump feels wrong, add coyote time and a jump buffer",
+      "Pixel art looks blurry in Godot 4, set up integer scaling",
+      "Build a TileSet with 47-tile terrain autotiles in code"
+    ],
+    "negative": [
+      "Export my Blender character to Unreal",
+      "Write a launch checklist for release day"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: 2D game feel and pixels in Godot (controllers, tiles, camera, pixel-perfect scaling, 2D lights). Project scaffolding and the run/review loop come from scenario-godot-expert; VFX goes to scenario-godot-vfx."
+  }
+}

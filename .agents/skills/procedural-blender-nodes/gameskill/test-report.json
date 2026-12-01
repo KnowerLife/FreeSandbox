@@ -1,0 +1,200 @@
+{
+  "slug": "video-to-blender",
+  "skill": "procedural-blender-nodes",
+  "upstream": "gokayfem/video-to-blender@bfeca3ff77d1468f3f9c6a801342cb6286e3f6b1",
+  "upstreamSha": "bfeca3ff77d1468f3f9c6a801342cb6286e3f6b1",
+  "date": "2026-10-30",
+  "engine": "Blender 5.2.3 LTS",
+  "env": [
+    "Node v24.22.1",
+    "Blender 5.2.3 LTS (linux x64), background mode",
+    "Python 3.13 test driver, no third-party packages",
+    "ffmpeg for video.py assemble"
+  ],
+  "trigger": "static",
+  "passed": 30,
+  "total": 30,
+  "commands": [
+    "(cd examples && env BLENDER={blender} python3 tests/run_tests.py)",
+    "(cd examples && {blender} -b --factory-startup -P tests/screenshot.py -- out ../screenshot.png)"
+  ],
+  "checks": [
+    {
+      "criterion": "trigger",
+      "name": "SKILL.md description says when to use it",
+      "pass": true,
+      "detail": "Builds, debugs, and art-directs procedural Blender node systems from Python: Geometry Nodes generators and modifiers, Sh"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Build a Geometry Nodes generator in Blender from a bpy script\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 6"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Make a procedural asset with node-based materials and artist controls\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 7"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Recreate this reference clip as an editable Blender node system\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 6"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Model a low-poly chair by hand in Blender edit mode\"",
+      "pass": true,
+      "detail": "rank 21/117, overlap 1"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Make a pixel art sprite sheet for a platformer\"",
+      "pass": true,
+      "detail": "rank 23/117, overlap 1"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: nodes_tools search ranks library groups (lamp posts -> NK Curve Samples)",
+      "pass": true,
+      "detail": "terials.py:531  Store each point's position in its piece's own frame as nk_local, so shaders texture every piece in its own"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: nodes_tools index --check",
+      "pass": true,
+      "detail": "library index is up to date: library-index.md is up to date"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: nodes_tools check",
+      "pass": true,
+      "detail": "every library group builds in Blender, 0 problems: ms  "
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: our build script runs and saves the .blend",
+      "pass": true,
+      "detail": "STATS verts 1796 faces 2000 warnings []"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: generator evaluates to real geometry with no node warnings",
+      "pass": true,
+      "detail": "STATS verts 1796 faces 2000 warnings []"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: nodekit lint (check_groups) finds 0 problems in our groups",
+      "pass": true,
+      "detail": "['0', 'Info:', 'Saved', 'as', '\"lantern_path.blend\"', 'Blender']"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: modifier exposes Path, Spacing, Stones Per Gap by name",
+      "pass": true,
+      "detail": "['Geometry', 'Lantern Material', 'Lantern Size', 'Path', 'Post Height', 'Post Material', 'Spacing', 'Stone Material', 'Stones Per Gap']"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: Spacing is a real control",
+      "pass": true,
+      "detail": "denser spacing -> more geometry: {'faces_dense': 3876, 'faces_default': 2000, 'faces_sparse': 1000}"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: Stones Per Gap 0 removes the stepping stones",
+      "pass": true,
+      "detail": "1440"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: works on a new input path (a straight line) with no warnings",
+      "pass": true,
+      "detail": "(1164, [])"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: lint still clean after reopening the saved file",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: rebuilding gives an identical graph dump (determinism)",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: validate.py reports FAILURES 0",
+      "pass": true,
+      "detail": "00:00.319  blend            | Read blend: \"/workspace/gs-adapt-b1/onsite/video-to-blender/gameskill/examples/out/lantern_path.blend\""
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: validate.py sees 0 warnings on the Lantern Path object",
+      "pass": true,
+      "detail": "00:00.319  blend            | Read blend: \"/workspace/gs-adapt-b1/onsite/video-to-blender/gameskill/examples/out/lantern_path.blend\""
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: render.py writes a still",
+      "pass": true,
+      "detail": "nd\""
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: sweep.py renders the Spacing sweep",
+      "pass": true,
+      "detail": "ameskill/examples/out/sweep_0002.png'"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: graph_doc.py writes docs for the graph",
+      "pass": true,
+      "detail": "wrote /workspace/gs-adapt-b1/onsite/video-to-blender/gameskill/examples/out/docs/GRAPH.md and /workspace/gs-adapt-b1/onsite/video-to-blender/gameskill/examples/out/docs/CONTROLS.md: 3 panels, 2 groups in hierarchy"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: video.py assemble makes an mp4",
+      "pass": true,
+      "detail": "wrote /workspace/gs-adapt-b1/onsite/video-to-blender/gameskill/examples/out/sweep.mp4"
+    },
+    {
+      "criterion": "runs",
+      "name": "skill scripts on our scene: exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "output",
+      "name": "screenshot screenshot.png rendered",
+      "pass": true
+    },
+    {
+      "criterion": "output",
+      "name": "self-check list has at least 3 items",
+      "pass": true,
+      "detail": "5 items"
+    },
+    {
+      "criterion": "single",
+      "name": "one job per skill (reviewed)",
+      "pass": true,
+      "detail": "One job: build and validate the Blender node system, handing plain mesh modelling to blender-core and export setup to blender-export-pipelines."
+    },
+    {
+      "criterion": "bilingual",
+      "name": "English SKILL.md from upstream",
+      "pass": true
+    },
+    {
+      "criterion": "bilingual",
+      "name": "Chinese guide written",
+      "pass": true,
+      "detail": "1789 chars"
+    }
+  ]
+}

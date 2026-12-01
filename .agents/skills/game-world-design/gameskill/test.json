@@ -1,0 +1,45 @@
+{
+  "engine": "agent skill (design docs), no engine",
+  "env": [
+    "Python 3.13 (no third-party packages; Pillow only for the screenshot)",
+    "no agent run: the checks cover the skill's rules as code on our own fixtures"
+  ],
+  "runs": [
+    {
+      "name": "rules as code",
+      "cwd": "examples",
+      "cmd": [
+        "python3",
+        "tests/run_rules.py"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "python3",
+      "tests/card.py",
+      "novel-to-game world design rules",
+      "../screenshot.png",
+      "--",
+      "python3",
+      "tests/run_rules.py"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "Write the game design document for the chosen concept: player promise, core loop, and level pacing.",
+      "Deepen the gameplay and levels, and define feedback and failure for the playable slice.",
+      "Design the branching story structure, scenes, dialogue and consequences for this game."
+    ],
+    "negative": [
+      "Draw the character sprites and build the art direction for this game.",
+      "Set up the Godot project, scenes, and build pipeline for this game."
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: turn the chosen concept into one GAME_DESIGN contract, then hand art direction and build to sibling skills."
+  }
+}

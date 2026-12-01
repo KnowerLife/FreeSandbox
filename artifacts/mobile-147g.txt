@@ -1,0 +1,50 @@
+PASS portrait: fresh touch session uses compact HUD - {"width":390,"height":720,"density":"compact","touchGame":true}
+PASS portrait: control zones do not overlap or leave the screen - {"overlaps":[],"outside":[]}
+PASS portrait: hotbar sits between joystick and action buttons - {"joyToHotbar":18,"hotbarToActions":18}
+PASS portrait: drag-to-look area stays large - 143616px²
+PASS portrait: jump button is a large PE-style target - {"w":94,"h":52,"ta":"manipulation"}
+PASS portrait: jump button uses the shared fixed-step input queue - {"beforeJump":{"counts":0,"presses":0},"afterJump":{"counts":1,"presses":1}}
+PASS portrait: joystick drag produces movement input - {"x":0.6052631578947368,"y":0}
+PASS portrait: break, place and eat buttons reach their game handlers - {"break":1,"place":1,"eat":1}
+PASS portrait: hotbar tap selects another block - grass -> dirt
+PASS portrait: drag-to-look changes camera yaw - 0 -> 0.24000000000000002
+PASS portrait: touch Menu button opens the pause menu
+PASS portrait: menu is one scrollable column - {"cols":1,"ta":"pan-y"}
+PASS portrait: Inv HUD button opens the inventory modal
+PASS portrait: inventory tabs are visible - {"open":true,"tabsVisible":true}
+PASS portrait: modal fits the viewport and its controls do not overlap - {"overlaps":[],"outside":[],"card":{"x":8,"y":8,"r":382,"b":712,"w":374,"h":704},"pageScroll":false}
+PASS portrait: slot detail panel is present in the modal
+PASS portrait: HUD, joystick and touch actions are hidden while the modal owns input - {"hud":"hidden","controls":"hidden","joyHit":"modal"}
+PASS portrait: touch scrolling is scoped to modal containers - {"modal":"pan-y","card":"pan-y","grid":"pan-y","recipes":"pan-y","hud":"hidden","controls":"hidden","canvas":"none","joystick":"none","hotbar":"pan-x","button":"manipulation"}
+PASS portrait: gameplay touch-action rules are unchanged - {"modal":"pan-y","card":"pan-y","grid":"pan-y","recipes":"pan-y","hud":"hidden","controls":"hidden","canvas":"none","joystick":"none","hotbar":"pan-x","button":"manipulation"}
+PASS portrait: focusing a slot fills name, count, use and placeable details - {"name":"Grass","count":"×24","desc":"Placeable building block. Select it, then right-click or tap Place.","placeable":"Placeable: yes"}
+PASS portrait: sorting reorders the display without mutating inventory or hotbar selection - {"sort":"name","before":["grass","dirt","stone","wood"],"after":["apple","bread","brick","clay"]}
+PASS portrait: crafting tab lists every recipe with ingredient counts and craft actions - {"recipes":11,"chips":23,"craftButtons":11,"allButtons":11}
+PASS portrait: every item swatch uses the generated pixel texture - {"hotbar":{"image":"url(\"data:image/png;base64,iVB","size":"contain","rendering":"pixelated"},"slot":{"image":"url(\"data:image/png;base64,iVB","size":"contain","rendering":"pixelated"},"chip":{"image":"url(\"data:image/png;base64,iVB","size":"contain","rendering":"pixelated"},"detail":{"image":"url(\"data:image/png;base64,iVB","size":"contain","rendering":"pixelated"}}
+PASS portrait: Escape closes the modal and restores the gameplay view
+PASS landscape: fresh touch session uses compact HUD - {"width":844,"height":390,"density":"compact","touchGame":true}
+PASS landscape: control zones do not overlap or leave the screen - {"overlaps":[],"outside":[]}
+PASS landscape: hotbar sits between joystick and action buttons - {"joyToHotbar":18,"hotbarToActions":18}
+PASS landscape: drag-to-look area fills the screen - 329160px²
+PASS landscape: drag-to-look reaches both screen edges - {"left":"look","right":"look","center":"look","jump":"actions","joystick":"joystick","hotbar":"hotbar"}
+PASS landscape: visible controls stay above the look layer - {"left":"look","right":"look","center":"look","jump":"actions","joystick":"joystick","hotbar":"hotbar"}
+PASS landscape: action buttons fit a thumb - {"w":44,"h":46}
+PASS landscape: jump button queues exactly one sim action - 0 -> 1
+PASS landscape: menu uses two columns inside the card - {"cols":2}
+PASS landscape: settings use two scrollable columns - {"cols":2,"ta":"pan-y"}
+PASS landscape: Inv HUD button opens the inventory modal
+PASS landscape: inventory tabs are visible - {"open":true,"tabsVisible":true}
+PASS landscape: modal fits the viewport and its controls do not overlap - {"overlaps":[],"outside":[],"card":{"x":12,"y":6,"r":832,"b":384,"w":820,"h":378},"pageScroll":false}
+PASS landscape: slot detail panel is present in the modal
+PASS landscape: HUD, joystick and touch actions are hidden while the modal owns input - {"hud":"hidden","controls":"hidden","joyHit":"modal"}
+PASS landscape: touch scrolling is scoped to modal containers - {"modal":"pan-y","card":"pan-y","grid":"pan-y","recipes":"pan-y","hud":"hidden","controls":"hidden","canvas":"none","joystick":"none","hotbar":"pan-x","button":"manipulation"}
+PASS landscape: gameplay touch-action rules are unchanged - {"modal":"pan-y","card":"pan-y","grid":"pan-y","recipes":"pan-y","hud":"hidden","controls":"hidden","canvas":"none","joystick":"none","hotbar":"pan-x","button":"manipulation"}
+PASS landscape: focusing a slot fills name, count, use and placeable details - {"name":"Dirt","count":"×24","desc":"Placeable building block. Select it, then right-click or tap Place.","placeable":"Placeable: yes"}
+PASS landscape: sorting reorders the display without mutating inventory or hotbar selection - {"sort":"name","before":["grass","dirt","stone","wood"],"after":["apple","bread","brick","clay"]}
+PASS landscape: crafting tab lists every recipe with ingredient counts and craft actions - {"recipes":11,"chips":23,"craftButtons":11,"allButtons":11}
+PASS landscape: every item swatch uses the generated pixel texture - {"hotbar":{"image":"url(\"data:image/png;base64,iVB","size":"contain","rendering":"pixelated"},"slot":{"image":"url(\"data:image/png;base64,iVB","size":"contain","rendering":"pixelated"},"chip":{"image":"url(\"data:image/png;base64,iVB","size":"contain","rendering":"pixelated"},"detail":{"image":"url(\"data:image/png;base64,iVB","size":"contain","rendering":"pixelated"}}
+PASS landscape: Escape closes the modal and restores the gameplay view
+PASS gameplay surfaces keep touch-action:none - {"canvas":"none","joystick":"none","look":"none","hotbar":"pan-x","button":"manipulation"}
+PASS UI surfaces keep native touch gestures - {"canvas":"none","joystick":"none","look":"none","hotbar":"pan-x","button":"manipulation"}
+PASS no JavaScript errors during layout checks
+49/49 passed

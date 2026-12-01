@@ -1,0 +1,54 @@
+{
+  "engine": "Python 3 + Godot 4.7.2",
+  "env": [
+    "Python 3 (stdlib) running the runner code blocks from references/runner.md",
+    "Godot 4.7.2-stable (linux x86_64) headless for the GDScript port",
+    "xvfb + OpenGL 3 (gl_compatibility) for the screenshot"
+  ],
+  "runs": [
+    {
+      "name": "reference runner, Godot port, parity",
+      "cwd": "examples",
+      "cmd": [
+        "env",
+        "GODOT={godot}",
+        "bash",
+        "tests/run_all.sh"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "xvfb-run",
+      "-a",
+      "-s",
+      "-screen 0 1280x720x24",
+      "{godot}",
+      "--path",
+      "godot",
+      "--rendering-driver",
+      "opengl3",
+      "--resolution",
+      "640x360",
+      "-s",
+      "tests/screenshot.gd"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "Build a branching dialogue tree with choices and conditions for my NPC",
+      "Should I use Ink or Yarn Spinner for my game dialogue",
+      "Write a data-driven dialogue runner with variables and localization keys"
+    ],
+    "negative": [
+      "Lay out a HUD with anchors in Godot",
+      "Set up an ENet multiplayer server"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: branching dialogue (graph, conditions, variables, localization keys) and the Ink / Yarn / custom-runner choice. Text-box UI and saving narrative state are handed to sibling skills, so no split or merge is needed."
+  }
+}

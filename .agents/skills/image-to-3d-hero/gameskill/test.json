@@ -1,0 +1,36 @@
+{
+  "engine": "three.js 0.187 in Chrome headless + Blender 5.2 headless + Node (GLB inspector)",
+  "env": [
+    "three 0.187.0 and puppeteer-core 25 from package-lock.json",
+    "Blender 5.2.3 (headless, --factory-startup)",
+    "Google Chrome headless"
+  ],
+  "runs": [
+    {
+      "name": "clip roles, GLB inspector, Blender build and fix, no paid API or keys, Bram in three.js with real key presses",
+      "cwd": "../original",
+      "format": "tap",
+      "cmd": ["sh", "-c", "npm ci --silent --no-audit --no-fund && node test/run.mjs --shot shots/hero.png"]
+    }
+  ],
+  "screenshot": {
+    "name": "Bram in three.js, waving after a walk, run and jump",
+    "cwd": ".",
+    "file": "screenshot.png",
+    "cmd": ["cp", "../original/shots/hero.png", "screenshot.png"]
+  },
+  "triggers": {
+    "positive": [
+      "I have a picture of my character, make it a 3D hero I can walk around with WASD",
+      "How do I rig and animate an AI-generated 3D model for free?",
+      "My GLB character is huge, faces backwards and its animations are not found"
+    ],
+    "negative": [
+      "Write the dialogue for my visual novel",
+      "Set up a Steam store page for my game"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: get a character from one image to a checked, playable rigged GLB with five clips using free tools, and prove it in a third-person controller. Modelling quality, decimation and engine-specific import are left to other skills (blender-game-optimization, glb-godot-acceptance)."
+  }
+}

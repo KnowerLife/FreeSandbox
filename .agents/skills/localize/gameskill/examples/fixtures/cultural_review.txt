@@ -1,0 +1,6 @@
+# Lantern Moth — cultural review fixture
+# Format: [severity] locale | description
+[blocking] ja | White lantern used as a mourning symbol in the intro cutscene
+[advisory] de | Blood-red lantern glow may need a region variant
+[note] fr | Idiom "moth to a flame" is fine in French
+[blocking] ar | Directional arrow icon points right in the HUD

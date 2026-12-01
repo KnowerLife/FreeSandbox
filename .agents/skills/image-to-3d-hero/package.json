@@ -1,0 +1,11 @@
+{
+  "name": "image-to-3d-hero-example",
+  "private": true,
+  "type": "module",
+  "description": "Test harness for the image-to-3d-hero skill (GameSkill original)",
+  "license": "MIT",
+  "dependencies": {
+    "puppeteer-core": "25.16.0",
+    "three": "0.187.0"
+  }
+}

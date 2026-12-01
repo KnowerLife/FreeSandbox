@@ -1,0 +1,19 @@
+{
+  "id": "voxel-micro",
+  "name": "Micro voxels (1/16 m)",
+  "kind": "mesh",
+  "use_for": "Detailed voxel characters",
+  "limits": {
+    "max_tris": 60000,
+    "shading": "flat",
+    "max_materials": 24,
+    "textures": 0,
+    "grid": 0.0625,
+    "axis_aligned": true
+  },
+  "prompt": "Voxel art on a 1/16 m grid, axis-aligned faces, at most 24 plain colours, no textures, hidden faces removed.",
+  "avoid": [
+    "mixed voxel sizes",
+    "smooth shading"
+  ]
+}

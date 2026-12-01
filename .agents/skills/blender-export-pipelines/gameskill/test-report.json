@@ -1,0 +1,386 @@
+{
+  "slug": "blender-export-pipelines",
+  "skill": "blender-export-pipelines",
+  "upstream": "EL4CTEO/blender-skills@71d031dab8bc6729504d11a78cbe91945401045f",
+  "upstreamSha": "71d031dab8bc6729504d11a78cbe91945401045f",
+  "date": "2026-10-30",
+  "engine": "Blender 5.2.3 LTS",
+  "env": [
+    "Node v24.22.1",
+    "Blender 5.2.3 LTS (linux x64), background mode",
+    "Godot 4.7.2-stable to import the Godot-preset GLB",
+    "Python 3.13 test driver, no third-party packages"
+  ],
+  "trigger": "static",
+  "passed": 61,
+  "total": 61,
+  "commands": [
+    "(cd examples && env BLENDER={blender} GODOT={godot} python3 tests/run_tests.py)",
+    "(cd examples && {blender} -b --factory-startup -P tests/screenshot.py -- out/export ../screenshot.png)"
+  ],
+  "checks": [
+    {
+      "criterion": "trigger",
+      "name": "SKILL.md description says when to use it",
+      "pass": true,
+      "detail": "Export from Blender 5.2 with verified presets - Roblox (FBX/glTF, cages, R15, SurfaceAppearance), Unity (FBX, Humanoid),"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Export my Blender character to Unreal as FBX without the 100x scale problem\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 5"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Export a GLB from Blender for Godot with animations\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 4"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Batch export props from Blender to Unity, one FBX per object\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 5"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Make a Godot HUD with health bars\"",
+      "pass": true,
+      "detail": "rank 5/117, overlap 1"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Write an art bible for our game\"",
+      "pass": true,
+      "detail": "rank 27/117, overlap 0"
+    },
+    {
+      "criterion": "runs",
+      "name": "export every preset and re-import: test scene builds",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "export every preset and re-import: roblox",
+      "pass": true,
+      "detail": "export returns ok with a file: 27.9 KB"
+    },
+    {
+      "criterion": "runs",
+      "name": "export every preset and re-import: roblox",
+      "pass": true,
+      "detail": "re-imported crate is 1 x 1 x 2 m: [1.0, 1.0, 2.0]"
+    },
+    {
+      "criterion": "runs",
+      "name": "export every preset and re-import: roblox_gltf",
+      "pass": true,
+      "detail": "export returns ok with a file: 2.5 KB"
+    },
+    {
+      "criterion": "runs",
+      "name": "export every preset and re-import: roblox_gltf",
+      "pass": true,
+      "detail": "re-imported crate is 1 x 1 x 2 m: [1.0, 1.0, 2.0]"
+    },
+    {
+      "criterion": "runs",
+      "name": "export every preset and re-import: unity",
+      "pass": true,
+      "detail": "export returns ok with a file: 28.3 KB"
+    },
+    {
+      "criterion": "runs",
+      "name": "export every preset and re-import: unity",
+      "pass": true,
+      "detail": "re-imported crate is 1 x 1 x 2 m: [1.0, 1.0, 2.0]"
+    },
+    {
+      "criterion": "runs",
+      "name": "export every preset and re-import: unity_skeletal",
+      "pass": true,
+      "detail": "export returns ok with a file: 28.3 KB"
+    },
+    {
+      "criterion": "runs",
+      "name": "export every preset and re-import: unity_skeletal",
+      "pass": true,
+      "detail": "re-imported crate is 1 x 1 x 2 m: [1.0, 1.0, 2.0]"
+    },
+    {
+      "criterion": "runs",
+      "name": "export every preset and re-import: unreal",
+      "pass": true,
+      "detail": "export returns ok with a file: 28.3 KB"
+    },
+    {
+      "criterion": "runs",
+      "name": "export every preset and re-import: unreal",
+      "pass": true,
+      "detail": "re-imported crate is 1 x 1 x 2 m: [1.0, 1.0, 2.0]"
+    },
+    {
+      "criterion": "runs",
+      "name": "export every preset and re-import: unreal_skeletal",
+      "pass": true,
+      "detail": "export returns ok with a file: 28.3 KB"
+    },
+    {
+      "criterion": "runs",
+      "name": "export every preset and re-import: unreal_skeletal",
+      "pass": true,
+      "detail": "re-imported crate is 1 x 1 x 2 m: [1.0, 1.0, 2.0]"
+    },
+    {
+      "criterion": "runs",
+      "name": "export every preset and re-import: godot",
+      "pass": true,
+      "detail": "export returns ok with a file: 2.5 KB"
+    },
+    {
+      "criterion": "runs",
+      "name": "export every preset and re-import: godot",
+      "pass": true,
+      "detail": "re-imported crate is 1 x 1 x 2 m: [1.0, 1.0, 2.0]"
+    },
+    {
+      "criterion": "runs",
+      "name": "export every preset and re-import: web",
+      "pass": true,
+      "detail": "export returns ok with a file: 2.6 KB"
+    },
+    {
+      "criterion": "runs",
+      "name": "export every preset and re-import: web",
+      "pass": true,
+      "detail": "re-imported crate is 1 x 1 x 2 m: [1.0, 1.0, 2.0]"
+    },
+    {
+      "criterion": "runs",
+      "name": "export every preset and re-import: gltf",
+      "pass": true,
+      "detail": "export returns ok with a file: 2.5 KB"
+    },
+    {
+      "criterion": "runs",
+      "name": "export every preset and re-import: gltf",
+      "pass": true,
+      "detail": "re-imported crate is 1 x 1 x 2 m: [1.0, 1.0, 2.0]"
+    },
+    {
+      "criterion": "runs",
+      "name": "export every preset and re-import: usd",
+      "pass": true,
+      "detail": "export returns ok with a file: 4.1 KB"
+    },
+    {
+      "criterion": "runs",
+      "name": "export every preset and re-import: usd",
+      "pass": true,
+      "detail": "re-imported crate is 1 x 1 x 2 m: [1.0, 1.0, 2.0]"
+    },
+    {
+      "criterion": "runs",
+      "name": "export every preset and re-import: --no-anim drops the baked take from a static prop",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "criterion": "runs",
+      "name": "export every preset and re-import: gltf",
+      "pass": true,
+      "detail": "one mesh, one material, one image: {'meshes': 1, 'materials': 1, 'images': 1}"
+    },
+    {
+      "criterion": "runs",
+      "name": "export every preset and re-import: glTF always triangulates",
+      "pass": true,
+      "detail": "12 triangles for a box: 12"
+    },
+    {
+      "criterion": "runs",
+      "name": "export every preset and re-import: web",
+      "pass": true,
+      "detail": "EXT_meshopt_compression and EXT_texture_webp are used: ['EXT_meshopt_compression', 'EXT_texture_webp']"
+    },
+    {
+      "criterion": "runs",
+      "name": "export every preset and re-import: web",
+      "pass": true,
+      "detail": "a 20k-triangle mesh is under half the plain GLB size (meshopt): 123.8 vs 390.8 KB"
+    },
+    {
+      "criterion": "runs",
+      "name": "export every preset and re-import: gltf",
+      "pass": true,
+      "detail": "material name M_Crate kept on re-import: ['M_Crate']"
+    },
+    {
+      "criterion": "runs",
+      "name": "export every preset and re-import: unreal_skeletal",
+      "pass": true,
+      "detail": "armature comes back at scale 1, not 100: [1.0, 1.0, 1.0]"
+    },
+    {
+      "criterion": "runs",
+      "name": "export every preset and re-import: unreal_skeletal",
+      "pass": true,
+      "detail": "3 deform bones, no leaf bones: 3"
+    },
+    {
+      "criterion": "runs",
+      "name": "export every preset and re-import: unreal_skeletal",
+      "pass": true,
+      "detail": "the active action is exported as one take: ['Rig|Scene']"
+    },
+    {
+      "criterion": "runs",
+      "name": "export every preset and re-import: unreal_skeletal",
+      "pass": true,
+      "detail": "character is 1.8 m tall with feet at z=0: ([0.5, 0.5, 1.8], -0.0)"
+    },
+    {
+      "criterion": "runs",
+      "name": "export every preset and re-import: unity_skeletal",
+      "pass": true,
+      "detail": "armature comes back at scale 1, not 100: [1.0, 1.0, 1.0]"
+    },
+    {
+      "criterion": "runs",
+      "name": "export every preset and re-import: unity_skeletal",
+      "pass": true,
+      "detail": "3 deform bones, no leaf bones: 3"
+    },
+    {
+      "criterion": "runs",
+      "name": "export every preset and re-import: unity_skeletal",
+      "pass": true,
+      "detail": "the active action is exported as one take: ['Rig|Scene']"
+    },
+    {
+      "criterion": "runs",
+      "name": "export every preset and re-import: unity_skeletal",
+      "pass": true,
+      "detail": "character is 1.8 m tall with feet at z=0: ([0.5, 0.5, 1.8], -0.0)"
+    },
+    {
+      "criterion": "runs",
+      "name": "export every preset and re-import: godot",
+      "pass": true,
+      "detail": "armature comes back at scale 1, not 100: [1.0, 1.0, 1.0]"
+    },
+    {
+      "criterion": "runs",
+      "name": "export every preset and re-import: godot",
+      "pass": true,
+      "detail": "3 deform bones, no leaf bones: 3"
+    },
+    {
+      "criterion": "runs",
+      "name": "export every preset and re-import: godot",
+      "pass": true,
+      "detail": "clip Rig_Wave exported by name: ['Rig_Wave']"
+    },
+    {
+      "criterion": "runs",
+      "name": "export every preset and re-import: godot",
+      "pass": true,
+      "detail": "character is 1.8 m tall with feet at z=0: ([0.5, 0.5, 1.8], 0.0)"
+    },
+    {
+      "criterion": "runs",
+      "name": "export every preset and re-import: --batch writes one file per top-level object",
+      "pass": true,
+      "detail": "['SM_Barrel.fbx', 'SM_Crate.fbx']"
+    },
+    {
+      "criterion": "runs",
+      "name": "export every preset and re-import: --batch exports each object at the origin",
+      "pass": true,
+      "detail": "[0.0, -0.0]"
+    },
+    {
+      "criterion": "runs",
+      "name": "export every preset and re-import: unity",
+      "pass": true,
+      "detail": "static mesh comes back with scale 1 (Apply Transform): [1.0, 1.0, 1.0]"
+    },
+    {
+      "criterion": "runs",
+      "name": "export every preset and re-import: the .blend keeps the crate at its original place",
+      "pass": true,
+      "detail": "[3.0, 0.0, 0.0]"
+    },
+    {
+      "criterion": "runs",
+      "name": "export every preset and re-import: unapplied scale is reported as a warning",
+      "pass": true,
+      "detail": "['SM_Scaled: unapplied scale (2.0, 2.0, 2.0)']"
+    },
+    {
+      "criterion": "runs",
+      "name": "export every preset and re-import: n-gon + tangents without triangulation is reported",
+      "pass": true,
+      "detail": "['SM_Hex: n-gons present; tangents need tris/quads']"
+    },
+    {
+      "criterion": "runs",
+      "name": "export every preset and re-import: a missing object fails with ok:false and exit 1, not a traceback",
+      "pass": true,
+      "detail": "KeyError: \"objects not found: ['Nope']\""
+    },
+    {
+      "criterion": "runs",
+      "name": "export every preset and re-import: Godot 4.7 imports the GLB with clip Rig_Wave",
+      "pass": true,
+      "detail": "['Rig_Wave']"
+    },
+    {
+      "criterion": "runs",
+      "name": "export every preset and re-import: Godot sees 3 bones",
+      "pass": true,
+      "detail": "3"
+    },
+    {
+      "criterion": "runs",
+      "name": "export every preset and re-import: Godot",
+      "pass": true,
+      "detail": "character is 1.8 m tall on +Y (Y-up conversion): [0.5, 1.79999995231628, 0.5]"
+    },
+    {
+      "criterion": "runs",
+      "name": "export every preset and re-import: exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "output",
+      "name": "screenshot screenshot.png rendered",
+      "pass": true
+    },
+    {
+      "criterion": "output",
+      "name": "self-check list has at least 3 items",
+      "pass": true,
+      "detail": "5 items"
+    },
+    {
+      "criterion": "single",
+      "name": "one job per skill (reviewed)",
+      "pass": true,
+      "detail": "One job: getting assets out of Blender into an engine with the right preset, then verifying the file. Modelling, rigging and QA before export are handed to the other blender-* skills."
+    },
+    {
+      "criterion": "bilingual",
+      "name": "English SKILL.md from upstream",
+      "pass": true
+    },
+    {
+      "criterion": "bilingual",
+      "name": "Chinese guide written",
+      "pass": true,
+      "detail": "1431 chars"
+    }
+  ]
+}

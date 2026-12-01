@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<link rel="icon" href="data:,">
+<title>Harbor Lamp · power-grid tower defense</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #10151f; overflow: hidden; touch-action: none; user-select: none; font-family: system-ui, sans-serif; color: #eee; }
+  #wrap { position: fixed; inset: 0 0 64px 0; display: flex; align-items: center; justify-content: center; }
+  canvas { max-width: 100%; max-height: 100%; }
+  #bar { position: fixed; left: 0; right: 0; bottom: 0; height: 64px; display: flex; gap: 6px; justify-content: center; align-items: center; background: #0b0f17; }
+  #bar button { min-width: 64px; height: 46px; border-radius: 10px; border: 2px solid #ffffff30; background: #1d2433; color: #fff; font: 600 14px system-ui; }
+  #bar button.on { border-color: #ffd34d; background: #3a3220; }
+</style>
+</head>
+<body>
+<div id="wrap"><canvas id="c" width="960" height="540"></canvas></div>
+<div id="bar">
+  <button data-tool="gun" class="on">Gun 2⚡</button><button data-tool="mortar">Mortar 3⚡</button><button data-tool="frost">Frost 2⚡</button>
+  <button data-tool="relay">Relay</button><button data-tool="sell">Sell</button><button data-tool="beam">Beam</button>
+  <button id="night">Night</button>
+</div>
+<script type="module">
+import { TYPES, RULES, createGrid, addNode, removeNode, makePath, createBattle, spawn, stepBattle, createBeam, aimBeam, canSee, isLit } from './src/logic.js';
+
+const DEMO = new URLSearchParams(location.search).has('demo');
+const C = 60, COLS = 16, ROWS = 9;
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const px = (v) => (v + 0.5) * C;
+const PATH = [[-1, 1], [6, 1], [6, 7], [11, 7], [11, 2], [16, 2]];
+const path = makePath(PATH);
+const onPath = new Set();
+for (let i = 1; i < PATH.length; i++) { const [ax, ay] = PATH[i - 1], [bx, by] = PATH[i]; for (let x = Math.min(ax, bx); x <= Math.max(ax, bx); x++) for (let y = Math.min(ay, by); y <= Math.max(ay, by); y++) onPath.add(`${x},${y}`); }
+
+const g = createGrid();
+addNode(g, 'source', 8, 4);
+for (const [t, x, y] of [['relay', 5, 4], ['gun', 4, 3], ['gun', 7, 2], ['frost', 7, 6], ['relay', 10, 5], ['mortar', 13, 5]]) addNode(g, t, x, y);
+const battle = createBattle(g, path, { lives: 20 });
+battle.beam = createBeam(8, 5.5);
+const S = { frames: 0, tool: 'gun', events: [], popups: [], flashes: new Map(), waveT: 0, built: 0, sold: 0, deaths: 0 };
+window.__td = S;
+
+function report(res, what) {
+  if (!res) return;
+  S.events.push({ what, lost: res.lost.length, gained: res.gained.length, spare: res.spare });
+  if (res.lost.length) { popup(`BROWNOUT −${res.lost.length}`, '#ff6b5a'); for (const id of res.lost) S.flashes.set(id, 1.2); }
+  if (res.gained.length) { popup(`POWER +${res.gained.length}`, '#ffd34d'); for (const id of res.gained) S.flashes.set(id, 0.8); }
+}
+const popup = (text, color) => S.popups.push({ text, color, t: 1.6 });
+
+function apply(cx, cy, wx, wy) {
+  if (S.tool === 'beam') { aimBeam(battle.beam, wx, wy); return; }
+  if (cx < 0 || cy < 0 || cx >= COLS || cy >= ROWS) return;
+  const here = g.nodes.find((n) => n.x === cx && n.y === cy);
+  if (S.tool === 'sell') { if (here) { report(removeNode(g, here.id), `sell ${here.type}`); S.sold++; } return; }
+  if (here || onPath.has(`${cx},${cy}`)) return;
+  const res = addNode(g, S.tool, cx, cy); S.built++;
+  if (TYPES[S.tool].draw && !res.node.powered) popup(res.node.connected ? 'OVER CAPACITY' : 'NO LINK', '#ffb347');
+  report(res, `build ${S.tool}`);
+}
+function toWorld(e) { const r = cv.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width * 960 / C - 0.5, y = (e.clientY - r.top) / r.height * 540 / C - 0.5; return [x, y]; }
+let dragging = false;
+cv.addEventListener('pointerdown', (e) => { const [x, y] = toWorld(e); dragging = S.tool === 'beam'; apply(Math.round(x), Math.round(y), x, y); });
+cv.addEventListener('pointermove', (e) => { if (dragging) { const [x, y] = toWorld(e); aimBeam(battle.beam, x, y); } });
+addEventListener('pointerup', () => { dragging = false; });
+for (const b of document.querySelectorAll('[data-tool]')) b.addEventListener('click', () => setTool(b.dataset.tool));
+function setTool(t) { S.tool = t; for (const b of document.querySelectorAll('[data-tool]')) b.classList.toggle('on', b.dataset.tool === t); }
+const nightBtn = document.getElementById('night');
+nightBtn.addEventListener('click', () => setNight(!battle.night));
+function setNight(v) { battle.night = v; nightBtn.classList.toggle('on', v); nightBtn.textContent = v ? 'Day' : 'Night'; }
+addEventListener('keydown', (e) => { const k = { Digit1: 'gun', Digit2: 'mortar', Digit3: 'frost', Digit4: 'relay', KeyX: 'sell', KeyB: 'beam' }[e.code]; if (k) setTool(k); if (e.code === 'KeyN') setNight(!battle.night); });
+
+// demo script: night falls, a relay is sold (brownout) and rebuilt, the beam chases the lead enemy
+const script = [[1.0, () => setNight(true)], [5.0, () => { const r = g.nodes.find((n) => n.x === 5 && n.y === 4); report(removeNode(g, r.id), 'sell relay'); }],
+  [8.0, () => report(addNode(g, 'relay', 5, 4), 'build relay')], [9.5, () => report(addNode(g, 'gun', 9, 3), 'build gun')]];
+function demoTick() {
+  while (script.length && battle.t >= script[0][0]) script.shift()[1]();
+  const lead = battle.enemies.filter((e) => e.x >= 0).sort((a, b) => b.s - a.s)[0];
+  if (lead) aimBeam(battle.beam, lead.x, lead.y);
+}
+
+const STEP = 1 / 60;
+let last = performance.now(), acc = 0;
+function tick(dt) {
+  S.waveT -= dt;
+  if (S.waveT <= 0) { const n = 1 + (battle.t / 25 | 0); for (let i = 0; i < n; i++) { const e = spawn(battle, 50 + battle.t * 1.5, 1.1); e.s = -i * 0.8; } S.waveT = 2.2; }
+  if (DEMO) demoTick();
+  const lives = battle.lives; stepBattle(battle, dt);
+  if (battle.lives < lives) popup(`LEAK −${lives - battle.lives}`, '#ff6b5a');
+  if (battle.lives <= 0) { battle.lives = 20; battle.enemies = []; S.deaths++; popup('HARBOR LOST · reset', '#ff6b5a'); }
+}
+function frame(now) {
+  // fixed 1/60 s steps that catch up with real time (up to 0.25 s per frame), so slow devices play the same game
+  const real = Math.min(0.25, (now - last) / 1000); last = now; S.frames++; acc += real;
+  while (acc >= STEP) { acc -= STEP; tick(STEP); }
+  const dt = real;
+  for (const [id, t] of S.flashes) t - dt <= 0 ? S.flashes.delete(id) : S.flashes.set(id, t - dt);
+  S.popups = S.popups.filter((p) => (p.t -= dt) > 0);
+  draw(now / 1000);
+  publish();
+  requestAnimationFrame(frame);
+}
+
+function publish() {
+  const towers = g.nodes.filter((n) => TYPES[n.type].draw);
+  const visible = battle.enemies.filter((e) => e.x >= 0 && towers.some((t) => canSee(g, battle.beam, t, e, battle.night))).length;
+  Object.assign(S, { t: battle.t, lives: battle.lives, kills: battle.kills, shots: battle.shots, night: battle.night, spare: g.spare, enemies: battle.enemies.filter((e) => e.x >= 0).length, visible,
+    powered: towers.filter((t) => t.powered).length, unpowered: towers.filter((t) => !t.powered).length, beam: { x: battle.beam.x, y: battle.beam.y },
+    nodes: g.nodes.map((n) => ({ id: n.id, type: n.type, x: n.x, y: n.y, powered: n.powered, connected: n.connected })) });
+}
+
+const dark = document.createElement('canvas'); dark.width = 960; dark.height = 540; const dctx = dark.getContext('2d');
+function hole(c, x, y, r, a = 1) { const gr = c.createRadialGradient(x, y, r * 0.4, x, y, r); gr.addColorStop(0, `rgba(0,0,0,${a})`); gr.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = gr; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); }
+
+function draw(time) {
+  // ground + water + path
+  ctx.fillStyle = '#2e4a3a'; ctx.fillRect(0, 0, 960, 540);
+  for (let x = 0; x < COLS; x++) for (let y = 0; y < ROWS; y++) { ctx.fillStyle = (x + y) % 2 ? '#31503e' : '#2b4737'; ctx.fillRect(x * C, y * C, C, C); }
+  ctx.fillStyle = '#24476e'; ctx.fillRect(0, 8.5 * C, 960, 30);
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.strokeStyle = '#8a7650'; ctx.lineWidth = 46; ctx.beginPath(); PATH.forEach(([x, y], i) => (i ? ctx.lineTo(px(x), px(y)) : ctx.moveTo(px(x), px(y)))); ctx.stroke();
+  ctx.strokeStyle = '#9c8860'; ctx.lineWidth = 34; ctx.stroke();
+  // cables
+  const byId = new Map(g.nodes.map((n) => [n.id, n]));
+  for (const a of g.nodes) for (const id of a.links || []) {
+    const b = byId.get(id); const live = b.powered;
+    ctx.strokeStyle = live ? '#ffd34d' : '#6b6b6b'; ctx.lineWidth = live ? 3 : 2; ctx.setLineDash(live ? [8, 8] : [3, 6]); ctx.lineDashOffset = live ? -time * 30 : 0;
+    ctx.beginPath(); ctx.moveTo(px(a.x), px(a.y)); ctx.lineTo(px(b.x), px(b.y)); ctx.stroke();
+  }
+  ctx.setLineDash([]);
+  // link range of transmitters (faint)
+  for (const n of g.nodes) if ((n.type === 'relay' && n.powered) || n.type === 'source') { ctx.strokeStyle = '#ffd34d22'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(px(n.x), px(n.y), TYPES[n.type].link * C, 0, 7); ctx.stroke(); }
+  // enemies
+  for (const e of battle.enemies) {
+    if (e.x < -0.6) continue;
+    const seen = !battle.night || isLit(g, battle.beam, e) || g.nodes.some((t) => TYPES[t.type].draw && canSee(g, battle.beam, t, e, true));
+    const x = px(e.x), y = px(e.y);
+    ctx.fillStyle = e.slowUntil > battle.t ? '#7fd3ff' : '#c84b4b'; ctx.beginPath(); ctx.arc(x, y, 12, 0, 7); ctx.fill();
+    ctx.fillStyle = '#111'; ctx.fillRect(x - 13, y - 21, 26, 4); ctx.fillStyle = '#7ee07e'; ctx.fillRect(x - 13, y - 21, 26 * Math.max(0, e.hp / e.maxHp), 4);
+    e.seen = seen;
+  }
+  // nodes
+  for (const n of g.nodes) {
+    const x = px(n.x), y = px(n.y), T = TYPES[n.type], f = S.flashes.get(n.id);
+    if (n.type === 'source') { ctx.fillStyle = '#e8e2d0'; ctx.fillRect(x - 13, y - 20, 26, 40); ctx.fillStyle = '#c33'; ctx.fillRect(x - 13, y - 6, 26, 8); ctx.fillStyle = '#ffd34d'; ctx.beginPath(); ctx.arc(x, y - 24, 9, 0, 7); ctx.fill(); continue; }
+    if (n.type === 'relay') { ctx.fillStyle = n.powered ? '#ffd34d' : '#666'; ctx.beginPath(); ctx.moveTo(x, y - 18); ctx.lineTo(x + 12, y + 14); ctx.lineTo(x - 12, y + 14); ctx.closePath(); ctx.fill(); ctx.fillStyle = '#222'; ctx.fillRect(x - 3, y - 4, 6, 6); }
+    else {
+      const col = { gun: '#6fa8ff', mortar: '#d68cff', frost: '#7fe0ff' }[n.type];
+      ctx.fillStyle = '#20252f'; ctx.fillRect(x - 20, y - 20, 40, 40);
+      ctx.fillStyle = n.powered ? col : '#555b66'; ctx.beginPath(); ctx.arc(x, y, 14, 0, 7); ctx.fill();
+      if (n.lastShot && battle.t - n.lastShot.at < 0.08 && n.powered) { ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(px(n.lastShot.x), px(n.lastShot.y)); ctx.stroke(); }
+      if (!n.powered) { ctx.fillStyle = n.connected ? '#ffb347' : '#ff6b5a'; ctx.font = '700 16px system-ui'; ctx.textAlign = 'center'; ctx.fillText(n.connected ? '⚡!' : '⚡✕', x, y + 6); }
+      if (battle.night && n.powered) { ctx.strokeStyle = '#ffffff30'; ctx.setLineDash([4, 5]); ctx.beginPath(); ctx.arc(x, y, T.range * RULES.night.sight * C, 0, 7); ctx.stroke(); ctx.setLineDash([]); }
+    }
+    if (f) { ctx.strokeStyle = n.powered ? `rgba(255,211,77,${f})` : `rgba(255,90,70,${f})`; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(x, y, 26 + (1.2 - f) * 12, 0, 7); ctx.stroke(); }
+  }
+  // night: darkness with light holes; dark enemies show only their eyes
+  if (battle.night) {
+    dctx.globalCompositeOperation = 'source-over'; dctx.clearRect(0, 0, 960, 540); dctx.fillStyle = 'rgba(4,8,22,0.82)'; dctx.fillRect(0, 0, 960, 540);
+    dctx.globalCompositeOperation = 'destination-out';
+    for (const n of g.nodes) if (n.type === 'source' || (n.type === 'relay' && n.powered)) hole(dctx, px(n.x), px(n.y), TYPES[n.type].lamp * C * 1.15);
+    for (const n of g.nodes) if (TYPES[n.type].draw && n.powered) hole(dctx, px(n.x), px(n.y), 26, 0.6);
+    hole(dctx, px(battle.beam.x), px(battle.beam.y), RULES.beam.radius * C * 1.12);
+    ctx.drawImage(dark, 0, 0);
+    for (const e of battle.enemies) if (!e.seen && e.x > -0.6) { ctx.fillStyle = '#ff4040'; ctx.fillRect(px(e.x) - 6, px(e.y) - 3, 4, 3); ctx.fillRect(px(e.x) + 2, px(e.y) - 3, 4, 3); }
+  }
+  // the lighthouse beam (always drawn so you can aim by day too)
+  const src = g.nodes[0], bx = px(battle.beam.x), by = px(battle.beam.y), sx = px(src.x), sy = px(src.y) - 24;
+  const ang = Math.atan2(by - sy, bx - sx), r = RULES.beam.radius * C;
+  ctx.fillStyle = battle.night ? 'rgba(255,240,170,0.16)' : 'rgba(255,240,170,0.08)';
+  ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(bx + Math.cos(ang + 1.57) * r, by + Math.sin(ang + 1.57) * r); ctx.lineTo(bx + Math.cos(ang - 1.57) * r, by + Math.sin(ang - 1.57) * r); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = 'rgba(255,240,170,0.55)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(bx, by, r, 0, 7); ctx.stroke();
+  // HUD (sits on the water strip and top-right grass, away from the path)
+  ctx.fillStyle = '#000a'; ctx.fillRect(722, 380, 232, 112);
+  ctx.fillStyle = '#fff'; ctx.font = '700 16px system-ui'; ctx.textAlign = 'left';
+  ctx.fillText(`Power ${g.capacity - g.spare}/${g.capacity}⚡  spare ${g.spare}`, 734, 404);
+  ctx.fillText(`Lives ${battle.lives}   Kills ${battle.kills}`, 734, 428);
+  ctx.font = '13px system-ui'; ctx.fillStyle = '#ccd';
+  ctx.fillText(battle.night ? 'Night: towers see 70% unless lit' : 'Day: full tower range', 734, 452);
+  ctx.fillText(`Tool: ${S.tool} · 1-4 · X sell · B · N`, 734, 474);
+  S.popups.forEach((p, i) => { ctx.globalAlpha = Math.min(1, p.t); ctx.fillStyle = p.color; ctx.font = '800 26px system-ui'; ctx.textAlign = 'center'; ctx.fillText(p.text, 480, 300 - i * 32 - (1.6 - p.t) * 20); ctx.globalAlpha = 1; });
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

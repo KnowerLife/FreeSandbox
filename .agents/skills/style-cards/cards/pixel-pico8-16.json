@@ -1,0 +1,36 @@
+{
+  "id": "pixel-pico8-16",
+  "name": "PICO-8 16-colour pixel art",
+  "kind": "image",
+  "use_for": "Bright fantasy-console sprites and tiles",
+  "limits": {
+    "canvas_multiple": 8,
+    "max_colours": 16,
+    "palette": [
+      "#000000",
+      "#1d2b53",
+      "#7e2553",
+      "#008751",
+      "#ab5236",
+      "#5f574f",
+      "#c2c3c7",
+      "#fff1e8",
+      "#ff004d",
+      "#ffa300",
+      "#ffec27",
+      "#00e436",
+      "#29adff",
+      "#83769c",
+      "#ff77a8",
+      "#ffccaa"
+    ],
+    "alpha": "binary",
+    "coverage": 1.0
+  },
+  "prompt": "Pixel art using only the 16 PICO-8 colours: #000000, #1d2b53, #7e2553, #008751, #ab5236, #5f574f, #c2c3c7, #fff1e8, #ff004d, #ffa300, #ffec27, #00e436, #29adff, #83769c, #ff77a8, #ffccaa. 8 px grid, sprites 8x8 or 16x16. One colour per pixel, no anti-aliasing, fully clear or fully opaque pixels only.",
+  "avoid": [
+    "colours outside the 16",
+    "soft shading or gradients",
+    "semi-transparent edges"
+  ]
+}

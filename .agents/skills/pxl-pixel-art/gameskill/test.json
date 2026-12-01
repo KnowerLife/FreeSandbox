@@ -1,0 +1,44 @@
+{
+  "engine": "pxl 0.1.0 CLI on Node 22.23.4",
+  "env": [
+    "Node 22.23.4 (pxl runs its TypeScript sources directly and needs 22.18+; Node 20 refuses)",
+    "npm ci with the repo's package-lock (typescript 7, @types/node 24)",
+    "Python 3.13 + Pillow 12.3 for pixel checks and the page image",
+    "The gallery GIFs and PNGs under docs/gallery/ are left out of this download"
+  ],
+  "runs": [
+    {
+      "name": "author checks, SKILL.md Template, DSL promises, CI smoke build",
+      "cwd": "examples",
+      "cmd": [
+        "sh",
+        "-c",
+        "PATH=${NODE22_BIN:-/workspace/tools/node-v22.23.4-linux-x64/bin}:$PATH python3 tests/run_tests.py"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "python3",
+      "tests/card.py",
+      "../screenshot.png"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "Draw a 16x16 pixel art slime sprite with a red palette swap",
+      "Make a pixel art tileset and sprite sheet for my game assets",
+      "Design pixel art icons and items for an inventory"
+    ],
+    "negative": [
+      "Set up a Three.js scene with a GLB model",
+      "Write a launch checklist for release day"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: make pixel-art game assets (sprites, tiles, scenes, sheets, animations) by writing a .px.js file that the pxl CLI renders."
+  }
+}

@@ -1,0 +1,202 @@
+{
+  "slug": "godot-tilemap",
+  "skill": "godot-tilemap",
+  "upstream": "gamedev-skills/awesome-gamedev-agent-skills@19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9",
+  "upstreamSha": "19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9",
+  "date": "2026-10-30",
+  "engine": "Godot 4.7.2",
+  "env": [
+    "Node v22.23.4",
+    "Godot 4.7.2-stable (linux x86_64), headless, TileMapLayer + TileSet built in code",
+    "xvfb + OpenGL 3 (gl_compatibility) for the screenshot"
+  ],
+  "trigger": "static",
+  "passed": 34,
+  "total": 34,
+  "commands": [
+    "(cd examples && {godot} --headless --path . -s tests/run_tests.gd)",
+    "(cd examples && xvfb-run -a -s -screen 0 1280x720x24 {godot} --path . --rendering-driver opengl3 --resolution 640x360 -s tests/screenshot.gd)"
+  ],
+  "checks": [
+    {
+      "criterion": "trigger",
+      "name": "SKILL.md description says when to use it",
+      "pass": true,
+      "detail": "Build and edit tile-based 2D levels in Godot 4.7 with TileMapLayer and TileSet: paint layers, set up collision/navigatio"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Set up a Godot TileMapLayer with a TileSet and tile collision\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 6"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Use terrain sets to autotile my Godot tilemap\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 5"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Read tile custom data from code with get_cell_tile_data\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 7"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Write a dialogue tree for NPCs\"",
+      "pass": true,
+      "detail": "rank 14/117, overlap 1"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Tune FPS recoil and spread\"",
+      "pass": true,
+      "detail": "rank 5/117, overlap 0"
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: tileset_has_atlas_source",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: atlas_texture_generated",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: atlas_tile_size",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: physics_layer_added",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: custom_data_layers",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: terrain_set_added",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: wall_has_collision",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: wall_damage_custom_data",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: set_get_cell_source_id",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: get_cell_atlas_coords",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: cell_damage_read",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: cell_walkable_false_for_wall",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: empty_cell_tile_data_null",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: cell_damage_empty_safe",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: local_to_map_roundtrip",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: used_cells_positive",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: erase_cell_removes",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: terrain_connect_uses_grass_row",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: find_damaging_cells",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: wall_collision_query_hits",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: floor_collision_query_miss",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: uses_tilemaplayer",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "output",
+      "name": "screenshot screenshot.png rendered",
+      "pass": true
+    },
+    {
+      "criterion": "output",
+      "name": "self-check list has at least 3 items",
+      "pass": true,
+      "detail": "5 items"
+    },
+    {
+      "criterion": "single",
+      "name": "one job per skill (reviewed)",
+      "pass": true,
+      "detail": "One job: Godot 4 tile maps (TileSet, TileMapLayer, physics and custom data layers, terrains, cell access). Level design and procedural layout are handed to sibling skills."
+    },
+    {
+      "criterion": "bilingual",
+      "name": "English SKILL.md from upstream",
+      "pass": true
+    },
+    {
+      "criterion": "bilingual",
+      "name": "Chinese guide written",
+      "pass": true,
+      "detail": "1044 chars"
+    }
+  ]
+}

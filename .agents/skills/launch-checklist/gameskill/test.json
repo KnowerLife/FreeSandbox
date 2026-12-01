@@ -1,0 +1,55 @@
+{
+  "engine": "Claude Code skill (CCGS), no engine",
+  "env": [
+    "bash 5.2, Python 3.13 (no third-party packages; Pillow only for the screenshot)",
+    "install simulated in a scratch git project, as .claude/skills/<name>/",
+    "no agent run: the checks cover install, the helper call and the skill's decision rules"
+  ],
+  "runs": [
+    {
+      "name": "install alone vs with upstream-support",
+      "cwd": "examples",
+      "cmd": [
+        "python3",
+        "tests/check_install.py",
+        "tests/config.json"
+      ]
+    },
+    {
+      "name": "scan and go/no-go rules as code (launch.py)",
+      "cwd": "examples",
+      "cmd": [
+        "python3",
+        "tests/run_launch.py"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "python3",
+      "tests/card.py",
+      "ccgs launch-checklist: scan and go/no-go",
+      "../screenshot.png",
+      "--",
+      "python3",
+      "tests/run_launch.py"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "Is my game ready to launch? Run a launch readiness checklist",
+      "Go / no-go review across code, store, marketing and legal before release",
+      "Make a launch checklist with sign-offs for our release date"
+    ],
+    "negative": [
+      "Build a behavior tree for enemies",
+      "Write an art bible for our game"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: a launch-readiness checklist across departments with one go/no-go status. Exporting builds is handed to engine export skills."
+  }
+}

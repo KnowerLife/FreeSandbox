@@ -1,0 +1,122 @@
+{
+  "slug": "img2threejs",
+  "skill": "img2threejs",
+  "upstream": "img2threejs/img2threejs@3e7099e1b7fe93e187e06db4bdbe1e1906c21a28",
+  "upstreamSha": "3e7099e1b7fe93e187e06db4bdbe1e1906c21a28",
+  "date": "2026-10-28",
+  "engine": "Three.js procedural factory (Python 3.13 forge)",
+  "env": [
+    "Node v20.19.2",
+    "Python 3.13 (stdlib only, as forge/requirements.txt says)",
+    "Node 22.23.4 (one parity test needs --experimental-strip-types; Node 20 fails it)",
+    "Pillow 12.3 for the page image only"
+  ],
+  "trigger": "static",
+  "passed": 17,
+  "total": 17,
+  "commands": [
+    "(cd examples && sh -c PATH=${NODE22_BIN:-/workspace/tools/node-v22.23.4-linux-x64/bin}:$PATH python3 tests/run_tests.py)",
+    "(cd examples && python3 tests/card.py ../screenshot.png)"
+  ],
+  "checks": [
+    {
+      "criterion": "trigger",
+      "name": "SKILL.md description says when to use it",
+      "pass": true,
+      "detail": "Turn an object or character reference image into a quality-gated, animation-ready procedural Three.js model built in cod"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Turn this reference image of a mug into a procedural Three.js model\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 6"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Rebuild this character from an image as Three.js code with a rig\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 5"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Image to 3D model in Three.js built in code, not photogrammetry\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 5"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Make a Godot 2D platformer jump feel better\"",
+      "pass": true,
+      "detail": "rank 32/117, overlap 0"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Write a launch checklist for release day\"",
+      "pass": true,
+      "detail": "rank 13/117, overlap 0"
+    },
+    {
+      "criterion": "runs",
+      "name": "author tests, installer tests, strict-quality gate: author's test suite forge/tests passes",
+      "pass": true,
+      "detail": "1416 tests, OK (skipped=64)"
+    },
+    {
+      "criterion": "runs",
+      "name": "author tests, installer tests, strict-quality gate: installer tests (bin/img2threejs.mjs-test.mjs) pass",
+      "pass": true,
+      "detail": "11 pass, 0 fail"
+    },
+    {
+      "criterion": "runs",
+      "name": "author tests, installer tests, strict-quality gate: new_sculpt_spec.py writes a starter ObjectSculptSpec",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "author tests, installer tests, strict-quality gate: validate_sculpt_spec.py flags the starter spec as blockout quality",
+      "pass": true,
+      "detail": "12 warnings"
+    },
+    {
+      "criterion": "runs",
+      "name": "author tests, installer tests, strict-quality gate: strict-quality gate blocks code generation from an unassessed spec (exit 2, BLOCKED report, no .ts written)",
+      "pass": true,
+      "detail": "11 failures, next: refine-spec: author a subject-specific ObjectSculptSpec, then rerun strict-quali"
+    },
+    {
+      "criterion": "runs",
+      "name": "author tests, installer tests, strict-quality gate: exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "output",
+      "name": "screenshot screenshot.png rendered",
+      "pass": true
+    },
+    {
+      "criterion": "output",
+      "name": "self-check list has at least 3 items",
+      "pass": true,
+      "detail": "5 items"
+    },
+    {
+      "criterion": "single",
+      "name": "one job per skill (reviewed)",
+      "pass": true,
+      "detail": "One job: rebuild the object in a reference image as a procedural Three.js model, through a staged, quality-gated pipeline."
+    },
+    {
+      "criterion": "bilingual",
+      "name": "English SKILL.md from upstream",
+      "pass": true
+    },
+    {
+      "criterion": "bilingual",
+      "name": "Chinese guide written",
+      "pass": true,
+      "detail": "1024 chars"
+    }
+  ]
+}

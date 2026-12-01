@@ -1,0 +1,207 @@
+{
+  "slug": "novel-to-game-concept",
+  "skill": "game-concept",
+  "upstream": "zenstory-ai/novel-to-game@9dddcd2dfdf02d46da23b1050aa7e45dfac3fae9",
+  "upstreamSha": "9dddcd2dfdf02d46da23b1050aa7e45dfac3fae9",
+  "date": "2026-10-30",
+  "engine": "agent skill (design docs), no engine",
+  "env": [
+    "Node v22.23.4",
+    "Python 3.13 (no third-party packages; Pillow only for the screenshot)",
+    "no agent run: the checks cover the skill's rules as code on our own fixtures"
+  ],
+  "trigger": "static",
+  "passed": 35,
+  "total": 35,
+  "commands": [
+    "(cd examples && python3 tests/run_rules.py)",
+    "(cd examples && python3 tests/card.py novel-to-game concept: gate rules ../screenshot.png -- python3 tests/run_rules.py)"
+  ],
+  "checks": [
+    {
+      "criterion": "trigger",
+      "name": "SKILL.md description says when to use it",
+      "pass": true,
+      "detail": "\"Design game concepts from a novel. From SOURCE_BIBLE and PRODUCT_BRIEF, compare meaningful alternatives on the dimensio"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"What game should this novel become? Compare a few game concepts for it.\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 5"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Help me choose a game direction for this book using the source bible and product brief.\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 7"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Should this novel become an interactive story, or something else?\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 5"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Write the Godot scene and player movement script for my platformer.\"",
+      "pass": true,
+      "detail": "rank 47/117, overlap 0"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Balance the damage numbers and enemy stats in my RPG.\"",
+      "pass": true,
+      "detail": "rank 13/117, overlap 0"
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: gate_missing_brief_stops",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: gate_both_present_passes",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: output_path_concepts_concept_md",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: sections_all_seven_present",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: sections_missing_detected",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: card_all_fields_present",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: card_missing_field_flagged",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: profile_enum_enforced",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: signature_command_NA_accepted",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: signature_command_fields_required",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: narrative_needs_branch_and_budget",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: system_led_no_branch_needed",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: veto_paid_railroad_fires",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: all_vetoed_no_viable_direction",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: quick_autoselects",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: director_recommends_await_user",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: locked_conflict_detected",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: locked_inherited_ok",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: slice_within_duration_cap",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: slice_exceeds_cap_flagged",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: pipeline_good_ok",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: pipeline_locked_conflict_rejected",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: language_follows_brief",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "output",
+      "name": "screenshot screenshot.png rendered",
+      "pass": true
+    },
+    {
+      "criterion": "output",
+      "name": "self-check list has at least 3 items",
+      "pass": true,
+      "detail": "5 items"
+    },
+    {
+      "criterion": "single",
+      "name": "one job per skill (reviewed)",
+      "pass": true,
+      "detail": "One job: produce `concepts/CONCEPT.md` with compared candidates, veto results, trade-offs and a selected playable direction, then hand world, narrative and systems detail to sibling skills."
+    },
+    {
+      "criterion": "bilingual",
+      "name": "English SKILL.md from upstream",
+      "pass": true
+    },
+    {
+      "criterion": "bilingual",
+      "name": "Chinese guide written",
+      "pass": true,
+      "detail": "1312 chars"
+    }
+  ]
+}

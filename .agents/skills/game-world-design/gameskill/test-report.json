@@ -1,0 +1,207 @@
+{
+  "slug": "novel-to-game-world-design",
+  "skill": "game-world-design",
+  "upstream": "zenstory-ai/novel-to-game@9dddcd2dfdf02d46da23b1050aa7e45dfac3fae9",
+  "upstreamSha": "9dddcd2dfdf02d46da23b1050aa7e45dfac3fae9",
+  "date": "2026-10-30",
+  "engine": "agent skill (design docs), no engine",
+  "env": [
+    "Node v22.23.4",
+    "Python 3.13 (no third-party packages; Pillow only for the screenshot)",
+    "no agent run: the checks cover the skill's rules as code on our own fixtures"
+  ],
+  "trigger": "static",
+  "passed": 35,
+  "total": 35,
+  "commands": [
+    "(cd examples && python3 tests/run_rules.py)",
+    "(cd examples && python3 tests/card.py novel-to-game world design rules ../screenshot.png -- python3 tests/run_rules.py)"
+  ],
+  "checks": [
+    {
+      "criterion": "trigger",
+      "name": "SKILL.md description says when to use it",
+      "pass": true,
+      "detail": "\"Design game experience, systems, and levels. Converge the chosen concept into one GAME_DESIGN defining the player promi"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Write the game design document for the chosen concept: player promise, core loop, and level pacing.\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 11"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Deepen the gameplay and levels, and define feedback and failure for the playable slice.\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 7"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Design the branching story structure, scenes, dialogue and consequences for this game.\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 7"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Draw the character sprites and build the art direction for this game.\"",
+      "pass": true,
+      "detail": "rank 43/117, overlap 0"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Set up the Godot project, scenes, and build pipeline for this game.\"",
+      "pass": true,
+      "detail": "rank 18/117, overlap 1"
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: inputs_required",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: inputs_all_present",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: structure_good",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: structure_missing_section5",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: section1_good",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: section1_requires_experienceProfile",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: narrative_na_ok",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: narrative_incomplete_rejected",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: slice_good",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: slice_missing_field",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: shell_hybrid_needs_table",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: shell_narrative_skips",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: shell_table_verdicts",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: shell_bad_verdict",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: signature_groups_required",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: signature_absent_ok",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: numeric_good",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: numeric_missing_feedback",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: numeric_readpoint_undeclared",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: drift_requires_verdict",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: drift_adopt_ok",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: route_narrative_no_shell",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: fallback_language_follows_conversation",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "output",
+      "name": "screenshot screenshot.png rendered",
+      "pass": true
+    },
+    {
+      "criterion": "output",
+      "name": "self-check list has at least 3 items",
+      "pass": true,
+      "detail": "5 items"
+    },
+    {
+      "criterion": "single",
+      "name": "one job per skill (reviewed)",
+      "pass": true,
+      "detail": "One job: turn the chosen concept into one GAME_DESIGN contract, then hand art direction and build to sibling skills."
+    },
+    {
+      "criterion": "bilingual",
+      "name": "English SKILL.md from upstream",
+      "pass": true
+    },
+    {
+      "criterion": "bilingual",
+      "name": "Chinese guide written",
+      "pass": true,
+      "detail": "1810 chars"
+    }
+  ]
+}

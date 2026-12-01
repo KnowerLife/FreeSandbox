@@ -1,0 +1,55 @@
+{
+  "engine": "Claude Code skill (CCGS), no engine",
+  "env": [
+    "bash 5.2, Python 3.13 (no third-party packages; Pillow only for the screenshot)",
+    "install simulated in a scratch git project, as .claude/skills/<name>/",
+    "no agent run: the checks cover install, the helper call and the skill's rules as code"
+  ],
+  "runs": [
+    {
+      "name": "install alone vs with upstream-support",
+      "cwd": "examples",
+      "cmd": [
+        "python3",
+        "tests/check_install.py",
+        "tests/config.json"
+      ]
+    },
+    {
+      "name": "rules as code",
+      "cwd": "examples",
+      "cmd": [
+        "python3",
+        "tests/run_rules.py"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "python3",
+      "tests/card.py",
+      "ccgs quick-design: spec rules",
+      "../screenshot.png",
+      "--",
+      "python3",
+      "tests/run_rules.py"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "Write a lightweight spec for a small tuning change to jump height, skip the full GDD",
+      "Add a parry window to the block mechanic, small change, no full GDD",
+      "Quick design spec for a minor mechanic tweak, a small change under a week of work"
+    ],
+    "negative": [
+      "Write branching dialogue for the blacksmith scene",
+      "Run a balance check on the current weapon damage numbers"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: write a lightweight quick design spec for a small change, and hand full GDD work to `/design-system`."
+  }
+}

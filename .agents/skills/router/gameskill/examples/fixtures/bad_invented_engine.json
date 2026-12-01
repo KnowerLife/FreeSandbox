@@ -1,0 +1,6 @@
+{
+  "name": "bad_invented_engine",
+  "files": ["project.godot"],
+  "task_tags": ["shader"],
+  "engine_hint": "cryengine"
+}

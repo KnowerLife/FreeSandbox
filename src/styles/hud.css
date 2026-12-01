@@ -1,0 +1,417 @@
+/* HUD */
+.hud{position:absolute;inset:0;pointer-events:none;font-size:calc(12px * var(--density-font))}.hud>*{pointer-events:auto}
+/* Visible HUD panels sit above the full-screen drag layer in landscape. */
+.topbar,.survival-hud,.minimap-wrap,.capture-prompt,.hotbar,.help{z-index:3}
+.topbar{
+  position:absolute;top:env(safe-area-inset-top,0);left:0;right:0;
+  display:flex;justify-content:space-between;gap:calc(var(--hud-gap) * var(--density-gap));
+  padding:calc(var(--hud-pad) * var(--density-pad)) calc(var(--hud-pad) * var(--density-pad) + max(0px,env(safe-area-inset-right,0px))) calc(var(--hud-pad) * var(--density-pad)) calc(var(--hud-pad) * var(--density-pad) + max(0px,env(safe-area-inset-left,0px)));
+  align-items:flex-start;flex-wrap:wrap;
+}
+.topbar > div:first-child{display:flex;gap:calc(6px * var(--density-gap));flex-wrap:wrap;flex:1;min-width:0}
+.pill{
+  background:var(--panel-dark);padding:calc(var(--pill-pad-y) * var(--density-pad)) calc(var(--pill-pad-x) * var(--density-pad));font-family:var(--px);font-size:calc(var(--pill-font) * var(--density-font));line-height:1.4;
+  color:#fff;max-width:100%;border-color:#3d3456;box-shadow:2px 2px 0 rgba(0,0,0,.35);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.pill.target{font-family:var(--mono);font-size:calc(var(--pill-target-font) * var(--density-font));opacity:.95;max-width:220px}
+#menuBtn{font-size:calc(var(--menu-btn-font) * var(--density-font));padding:calc(var(--menu-btn-pad-y) * var(--density-pad)) calc(var(--menu-btn-pad-x) * var(--density-pad));min-height:36px}
+.hud-seed-input{
+  width:92px;min-height:36px;padding:6px 8px;background:var(--panel-dark);color:#fff;
+  border:2px solid #3d3456;box-shadow:2px 2px 0 rgba(0,0,0,.35);font-family:var(--px);font-size:9px;
+}
+.hud-seed-input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+
+/* Persistent notifications. #hudStatus above stays a compact world-status pill;
+   messages live in #toastStack.toast-stack[role=log]. Expected children:
+   .toast[data-kind="info|success|warn|error"] > .toast-text + button.toast-dismiss.
+   CSS caps the visible stack at three toasts (newest appended last); JS should
+   still trim older nodes so screen readers do not announce an unbounded backlog. */
+#toastStack,.toast-stack{
+  position:fixed;
+  right:max(12px,env(safe-area-inset-right,0px));
+  bottom:calc(max(12px,env(safe-area-inset-bottom,0px)) + 116px);
+  /* Above the HUD (z-index 3) but below dialogs (pause 40, inventory 60). */
+  z-index:30;
+  display:flex;flex-direction:column;align-items:flex-end;gap:6px;
+  width:min(340px,calc(100vw - 24px));max-width:calc(100vw - 24px);
+  pointer-events:none;
+}
+.toast-stack .toast{
+  /* Toasts must never swallow gameplay touches; only their dismiss button is
+     interactive. The text itself lets drag-to-look events reach the world. */
+  pointer-events:none;
+  display:flex;align-items:center;gap:8px;
+  width:100%;min-height:44px;padding:8px 10px;
+  background:#100c1c;border:2px solid #6f6191;border-left:5px solid var(--toast-accent,#9b84ff);
+  box-shadow:3px 3px 0 rgba(0,0,0,.6);
+  color:#fff;font-family:var(--ui);font-size:12px;line-height:1.4;
+  animation:toast-in 120ms ease-out;
+}
+/* Only the three newest toasts are visible; older ones stay removed from view. */
+.toast-stack .toast:nth-last-child(n+4){display:none}
+.toast-stack .toast-text{flex:1 1 auto;min-width:0;color:#fff;overflow-wrap:anywhere}
+.toast-stack .toast-dismiss{
+  pointer-events:auto;
+  flex:0 0 auto;display:grid;place-items:center;
+  min-width:44px;min-height:44px;padding:0;
+  border:2px solid #6f6191;background:#241c38;color:#fff;
+  font-family:var(--ui);font-size:18px;line-height:1;cursor:pointer;touch-action:manipulation;
+}
+.toast-stack .toast-dismiss:hover{background:#352a52;border-color:#9b84ff}
+.toast-stack .toast-dismiss:focus-visible{
+  outline:3px solid #fff;outline-offset:2px;
+  box-shadow:0 0 0 5px rgba(124,92,255,.9),0 0 0 8px rgba(0,0,0,.65);
+}
+.toast[data-kind="info"]{--toast-accent:#9b84ff}
+.toast[data-kind="success"]{--toast-accent:#7ee787}
+.toast[data-kind="warn"]{--toast-accent:#ffd166}
+.toast[data-kind="error"]{--toast-accent:#ff9b9b}
+/* Opacity-only entrance: never fly a message upward into the player's view. */
+@keyframes toast-in{from{opacity:0}to{opacity:1}}
+/* Keep the world-status pill compact; never let notifications inherit its size. */
+#hudStatus{
+  font-size:calc(var(--pill-font) * var(--density-font));line-height:1.4;
+  max-width:min(220px,42vw);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+
+/* Crosshair */
+.crosshair{position:absolute;left:50%;top:50%;width:20px;height:20px;margin-left:-10px;margin-top:-10px;pointer-events:none;mix-blend-mode:difference}
+.crosshair::before,.crosshair::after{content:"";position:absolute;background:#fff}
+.crosshair::before{left:9px;top:0;width:2px;height:20px}.crosshair::after{top:9px;left:0;width:20px;height:2px}
+.world-reticle{position:absolute;left:50%;top:50%;width:12px;height:12px;margin-left:-6px;margin-top:-6px;pointer-events:none;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 2px rgba(0,0,0,.55)}
+.world-reticle::after{content:"";position:absolute;left:4px;top:4px;width:4px;height:4px;background:#fff}
+
+/* Minimap */
+.minimap-wrap{
+  position:absolute;top:max(56px,calc(env(safe-area-inset-top,0) + 56px));right:10px;width:164px;
+  background:var(--panel-dark);padding:6px;pointer-events:none;border-color:#3d3456;
+}
+#minimap{width:148px;height:148px;display:block;background:rgba(0,0,0,.35);image-rendering:pixelated;border:2px solid #3d3456}
+.minimap-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:calc(6px * var(--density-gap));margin-top:4px;font-family:var(--mono);font-size:max(12px,calc(9px * var(--density-font)));line-height:1.3;color:#f4f0ff}
+.minimap-hint{color:#e4dcff}
+
+/* Capture prompt */
+.capture-prompt{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin-top:42px;
+  padding:calc(var(--capture-pad-y) * var(--density-pad)) calc(var(--capture-pad-x) * var(--density-pad));background:var(--panel-dark);font-family:var(--px);font-size:calc(var(--capture-font) * var(--density-font));line-height:1.8;
+  color:#fff;text-align:center;pointer-events:none;border-color:var(--primary);
+}
+.capture-prompt small{color:#e4dcff;font-size:12px}
+
+/* Hotbar */
+.hotbar{
+  position:absolute;left:50%;bottom:max(12px,env(safe-area-inset-bottom,0));transform:translateX(-50%);
+  display:flex;gap:calc(var(--hotbar-gap) * var(--density-gap));padding:calc(var(--hotbar-pad) * var(--density-pad));background:var(--panel-dark);border-color:#3d3456;
+  max-width:calc(100vw - 20px);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;
+}
+.hotbar::-webkit-scrollbar{display:none}
+.hotbar-slot .block-name{display:none}
+.hotbar-slot{
+  width:48px;height:48px;flex:0 0 auto;border:3px solid #3d3456;background:#1e1830;cursor:pointer;
+  position:relative;display:grid;place-items:center;padding:0;box-shadow:inset 2px 2px 0 rgba(255,255,255,.05);
+}
+.hotbar-slot:hover{border-color:#6a5d86;background:#2a2240}
+.hotbar-slot.active{
+  border-color:#fff;background:#352a52;
+  box-shadow:inset 0 0 0 2px var(--primary), 0 0 0 2px var(--primary);
+}
+.hotbar-slot span{position:absolute;top:2px;left:4px;font:calc(var(--slot-font) * var(--density-font))/1 var(--px);color:rgba(255,255,255,.82);text-shadow:1px 1px 0 #000}
+/* Pixel swatches are real generated top-face canvases, not flat fills or
+   fake bevel gradients. JS supplies background-image and background-size. */
+.block-swatch{width:26px;height:26px;border:2px solid rgba(0,0,0,.25);background-position:center;background-repeat:no-repeat;background-size:contain;image-rendering:pixelated}
+.hotbar-slot .count{position:absolute;right:3px;bottom:2px;font:700 calc(var(--count-font) * var(--density-font))/1 var(--mono);color:#fff;text-shadow:1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000}
+.hotbar-slot.empty{opacity:.4;filter:grayscale(.4)}
+/* Help */
+.help{
+  position:absolute;right:10px;bottom:max(10px,env(safe-area-inset-bottom,0));
+  max-width:min(320px,calc(100vw - 20px));padding:calc(var(--help-pad-y) * var(--density-pad)) calc(var(--help-pad-x) * var(--density-pad));
+  background:var(--panel-dark);font-size:calc(var(--help-font) * var(--density-font));line-height:1.6;color:#e8e0f5;border-color:#3d3456;
+}
+.help kbd{background:#3d3456;padding:1px 5px;font-family:var(--mono);font-size:12px;border:1px solid #5a4f76;color:#fff}
+
+/* Touch controls. Orientation blocks at the end of this file place the zones;
+   the base rules only define appearance and pointer behaviour. */
+.touch-controls{position:absolute;inset:0;pointer-events:none;display:none}.touch-controls.visible{display:block}
+.joystick{
+  position:absolute;z-index:4;background:rgba(24,18,40,.55);border-color:#4a3f66;pointer-events:auto;touch-action:none;
+}
+.joystick-knob{
+  position:absolute;left:50%;top:50%;
+  background:rgba(124,92,255,.45);border:3px solid #9b84ff;box-shadow:2px 2px 0 rgba(0,0,0,.3);
+}
+.touch-actions{position:absolute;z-index:4;display:grid;pointer-events:auto}
+.touch-btn{
+  /* Every gameplay touch action stays a 44px target even without a media query. */
+  min-width:44px;min-height:44px;
+  background:var(--panel-dark);border-color:#4a3f66;
+  font-family:var(--px);font-size:calc(var(--touch-font) * var(--density-font));cursor:pointer;color:#fff;
+  touch-action:manipulation;user-select:none;-webkit-user-select:none;
+}
+.touch-btn[data-action="jump"]{background:var(--primary);border-color:#9b84ff}
+.touch-btn:active{background:var(--primary-dark);transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(0,0,0,.4)}
+.touch-look{position:absolute;z-index:1;pointer-events:auto;touch-action:none}
+
+/* Overlay menu */
+.overlay-menu{
+  position:absolute;inset:0;display:flex;align-items:flex-start;justify-content:center;
+  background:rgba(10,8,18,.72);padding:max(12px,env(safe-area-inset-top,0)) 12px max(12px,env(safe-area-inset-bottom,0));
+  overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;z-index:40;
+}
+.menu-card{
+  width:min(560px,100%);padding:calc(var(--menu-card-pad) * var(--density-pad));margin:auto;background:var(--panel);
+  max-height:calc(100dvh - max(12px,env(safe-area-inset-top,0)) - max(12px,env(safe-area-inset-bottom,0)));
+  overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;border-color:#5a4f76;
+}
+.menu-card h2{margin:0 0 8px;font-size:20px;font-family:var(--px);color:#fff;text-shadow:2px 2px 0 rgba(0,0,0,.4);line-height:1.4}
+.menu-card p{color:var(--muted);line-height:1.6;margin:0;font-size:13px}
+.menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(8px * var(--density-gap));margin-top:16px}
+.menu-grid .btn{width:100%;min-height:42px;padding:calc(var(--menu-grid-pad-y) * var(--density-pad)) calc(var(--menu-grid-pad-x) * var(--density-pad));font-size:calc(var(--menu-grid-font) * var(--density-font))}
+
+/* Settings */
+.settings{
+  margin-top:14px;display:grid;gap:10px;padding:10px;
+  background:var(--panel-dark);border-color:#3d3456;box-shadow:inset 2px 2px 0 rgba(0,0,0,.2);
+  max-height:min(56vh,520px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;
+}
+.settings-section{display:grid;gap:8px;padding:10px;border:1px solid #4a3f66;background:rgba(255,255,255,.02)}
+.settings-heading,.settings-hud-title{margin:0;font:10px/1.4 var(--px);color:#ddd6fe;text-transform:uppercase;letter-spacing:.02em}
+.settings label{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;font-size:12px;color:#e8e0f5}
+.settings label>span:first-child{min-width:0;overflow-wrap:anywhere}
+.settings-val{font:11px/1 var(--mono);color:#c4f0ff;white-space:nowrap}
+.settings input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--primary);height:8px;margin:0}
+.settings select{
+  grid-column:1/-1;width:100%;min-height:40px;background:#1e1830;color:#fff;border:2px solid #4a3f66;
+  padding:8px 10px;font-family:var(--ui);font-size:13px;
+}
+.settings .toggle{grid-template-columns:minmax(0,1fr) auto}
+.settings .toggle input[type=checkbox]{width:20px;height:20px;accent-color:var(--primary)}
+.settings-action{width:100%;min-height:44px}
+.settings-hud-grid{display:grid;gap:6px;padding-top:2px}
+@media (min-width:720px){
+  .settings{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  .settings-section{min-width:0}
+}
+/* Compact pixel-art language selects: home seed row and settings panel.
+   The arrow is drawn with gradients, so no external assets or fonts are added. */
+#languageSelect,#settingsLanguageSelect{
+  min-height:44px;padding:6px 28px 6px 10px;
+  background-color:#141020;color:#fff;border:2px solid #6f6191;
+  box-shadow:2px 2px 0 rgba(0,0,0,.35);
+  font-family:var(--px);font-size:12px;line-height:1.4;text-transform:none;
+  appearance:none;-webkit-appearance:none;color-scheme:dark;cursor:pointer;touch-action:manipulation;
+  background-image:linear-gradient(45deg,transparent 50%,#d3c9e8 50%),linear-gradient(135deg,#d3c9e8 50%,transparent 50%);
+  background-position:calc(100% - 14px) 50%,calc(100% - 9px) 50%;
+  background-size:5px 5px,5px 5px;background-repeat:no-repeat;
+}
+#languageSelect{width:min(170px,100%)}
+#languageSelect option,#settingsLanguageSelect option{background:#141020;color:#fff}
+#languageSelect:focus-visible,#settingsLanguageSelect:focus-visible{
+  outline:3px solid #fff;outline-offset:2px;
+  box-shadow:0 0 0 5px rgba(124,92,255,.9),0 0 0 8px rgba(0,0,0,.65);
+}
+.settings span{color:#fff;font-family:var(--mono);font-size:calc(11px * var(--density-font))}
+.settings .toggle{grid-template-columns:1fr auto;display:grid;align-items:center}
+.settings .toggle input{width:18px;height:18px;accent-color:var(--primary)}
+@media (max-width:900px){.hero{grid-template-columns:1fr}.preview{min-height:320px}.help{display:none}}
+@media (max-width:700px){
+  :root{
+    --hud-pad:8px;--pill-font:7px;--pill-pad-y:5px;--pill-pad-x:7px;
+    --menu-btn-font:8px;--menu-btn-pad-y:6px;--menu-btn-pad-x:10px;
+    --hotbar-gap:3px;--hotbar-pad:4px;--menu-card-pad:16px;
+    --capture-font:8px;--capture-pad-y:10px;--capture-pad-x:12px;
+    --survival-bar-width:clamp(88px,16vw,128px);--survival-font:8px;
+  }
+  .hero-copy{padding:24px}.stats{grid-template-columns:1fr}
+  .hotbar{bottom:max(8px,env(safe-area-inset-bottom,0))}
+  .hotbar-slot{width:40px;height:40px}.block-swatch{width:20px;height:20px}
+  .minimap-wrap{width:116px;right:8px;top:max(52px,calc(env(safe-area-inset-top,0) + 52px));padding:calc(4px * var(--density-pad))}
+  #minimap{width:104px;height:104px}.minimap-hint{display:none}
+  .menu-card h2{font-size:16px}.menu-grid{grid-template-columns:1fr}.settings{max-height:min(38vh,300px)}
+}
+/* Very small screens: compact touch targets and icons; hotbar scrolls instead of overflowing the page. */
+@media (max-width:430px), (pointer:coarse) and (max-width:520px){
+  :root{
+    --touch-size:56px;--touch-gap:8px;--touch-font:8px;
+    --count-font:9px;--survival-bar-width:clamp(82px,22vw,112px);--survival-gap:4px;
+  }
+  .hotbar{gap:3px;padding:4px}
+  .hotbar-slot{width:38px;height:38px}
+  .block-swatch{width:22px;height:22px}
+  .survival-hud{max-width:calc(100vw - 120px);top:max(56px,calc(env(safe-area-inset-top,0) + 56px))}
+}
+@media (pointer:coarse){
+  .help{display:none !important}
+}
+@media (max-height:700px){
+  :root{--menu-card-pad:16px;--menu-grid-pad-y:10px;--menu-grid-pad-x:12px}
+  .menu-card h2{font-size:24px;margin-bottom:4px}.menu-card p{font-size:13px;line-height:1.45}
+  .menu-grid{margin-top:12px;gap:calc(8px * var(--density-gap))}.menu-grid .btn{min-height:40px}
+}
+/* Mobile scroll containers: top-align tall content so it can be reached from the first pixel. */
+@media (max-width:700px){
+  .screen{display:block;place-items:initial;overflow-y:auto;padding:16px}
+  .hero{width:100%;margin:0 auto}
+  .menu-card{margin:0 auto;max-height:none}
+}
+@media (max-width:520px){
+  .preview,.stats{display:none}
+  .hero-copy{padding:20px}
+  h1{font-size:clamp(24px,8vw,34px);margin:14px 0}
+  .lead{font-size:14px;line-height:1.5}
+  .pill.target{max-width:120px}
+  .minimap-wrap{width:100px}
+  #minimap{width:88px;height:88px}
+}
+@media (max-width:430px){
+  #hudBlocks,#hudFps,#hudSave,#hudTime{display:none}
+  .topbar > div:first-child{gap:4px}
+}
+@media (pointer:coarse) and (max-width:700px){
+  body[data-ui-density="normal"]{--density-pad:.8;--density-font:.85;--density-gap:.8}
+}
+
+/* ---------- Explicit mobile orientations ----------
+   Portrait: joystick under the left thumb, hotbar directly to its right,
+   jump cluster under the right thumb. Landscape: the same order in a row.
+   Both use the same edge gaps so no zone can overlap another. */
+@media (orientation:portrait) and (max-width:520px){
+  /* Toasts sit above the touch cluster, never over a thumb zone. */
+  #toastStack,.toast-stack{
+    right:max(10px,calc(env(safe-area-inset-right,0px) + 10px));
+    bottom:calc(max(14px,env(safe-area-inset-bottom,0px)) + 168px);
+    width:min(320px,calc(100vw - 20px));max-width:calc(100vw - 20px);
+  }
+  /* Keep the status row to one line; the seed input already shows the seed. */
+  .topbar{padding:6px calc(8px + max(0px,env(safe-area-inset-right,0px))) 6px calc(8px + max(0px,env(safe-area-inset-left,0px)));flex-wrap:nowrap}
+  .topbar > div:first-child{flex:0 1 auto}
+  .topbar > div:first-child > .pill:first-child,#hudSeed,#hudTarget,#hudLevel,#hudXp,#hudGear{display:none}
+  .hud-seed-input{width:82px}
+  #menuBtn{min-height:34px}
+  .touch-look{
+    left:max(8px,calc(env(safe-area-inset-left,0px) + 8px));
+    right:max(8px,calc(env(safe-area-inset-right,0px) + 8px));
+    top:max(168px,calc(env(safe-area-inset-top,0px) + 168px));
+    bottom:max(168px,calc(env(safe-area-inset-bottom,0px) + 168px));
+  }
+  .joystick{
+    left:max(10px,calc(env(safe-area-inset-left,0px) + 10px));
+    bottom:max(14px,calc(env(safe-area-inset-bottom,0px) + 14px));
+    width:94px;height:94px;
+  }
+  .joystick-knob{width:46px;height:46px;margin-left:-23px;margin-top:-23px}
+  .touch-actions{
+    right:max(10px,calc(env(safe-area-inset-right,0px) + 10px));
+    bottom:max(14px,calc(env(safe-area-inset-bottom,0px) + 14px));
+    width:94px;grid-template-columns:repeat(2,44px);grid-template-rows:52px 44px 44px;gap:6px;
+  }
+  .touch-btn{width:44px;height:44px;font-size:calc(8px * var(--density-font))}
+  .touch-btn[data-action="jump"]{grid-column:1/3;grid-row:1;width:94px;height:52px;font-size:calc(9px * var(--density-font))}
+  .touch-btn[data-action="break"]{grid-column:1;grid-row:2}
+  .touch-btn[data-action="place"]{grid-column:2;grid-row:2}
+  .touch-btn[data-action="eat"]{grid-column:1;grid-row:3}
+  .touch-btn[data-action="menu"]{grid-column:2;grid-row:3}
+  .hotbar{
+    left:calc(max(10px,env(safe-area-inset-left,0px)) + 112px);
+    right:calc(max(10px,env(safe-area-inset-right,0px)) + 112px);
+    bottom:max(14px,calc(env(safe-area-inset-bottom,0px) + 14px));
+    transform:none;width:auto;max-width:none;height:42px;gap:3px;padding:4px;
+    touch-action:pan-x;justify-content:flex-start;
+  }
+  .hotbar-slot{width:34px;height:34px}
+  .block-swatch{width:20px;height:20px}
+  #hudNet{display:none}
+  .pill.target{max-width:100px}
+  .survival-hud{max-width:calc(100vw - 120px);top:max(76px,calc(env(safe-area-inset-top,0px) + 76px))}
+  .minimap-wrap{width:88px;top:max(76px,calc(env(safe-area-inset-top,0px) + 76px));padding:3px}
+  #minimap{width:76px;height:76px}.minimap-hint{display:none}
+  .menu-grid{grid-template-columns:1fr}
+  .settings{grid-template-columns:1fr}
+}
+@media (orientation:landscape) and (max-height:520px){
+  /* Short landscape: stay bottom/right, one row above the hotbar and touch
+     buttons, so the stack never flies into view near the crosshair. */
+  #toastStack,.toast-stack{
+    /* Stay left of the minimap and just above the two-row action cluster. */
+    right:calc(max(10px,env(safe-area-inset-right,0px)) + 88px);
+    bottom:calc(max(10px,env(safe-area-inset-bottom,0px)) + 112px);
+    top:auto;
+    width:min(300px,calc(100vw - 220px));max-width:calc(100vw - 220px);
+  }
+  /* Landscape drag-to-look covers the full screen; visible controls sit above
+     it with their own z-index and still receive taps and drags. */
+  .touch-look{left:0;right:0;top:0;bottom:0}
+  .joystick{
+    left:max(10px,calc(env(safe-area-inset-left,0px) + 10px));
+    bottom:max(10px,calc(env(safe-area-inset-bottom,0px) + 10px));
+    width:88px;height:88px;
+  }
+  .joystick-knob{width:44px;height:44px;margin-left:-22px;margin-top:-22px}
+  .touch-actions{
+    right:max(10px,calc(env(safe-area-inset-right,0px) + 10px));
+    bottom:max(10px,calc(env(safe-area-inset-bottom,0px) + 10px));
+    width:240px;grid-template-columns:repeat(5,44px);grid-template-rows:46px 46px;gap:5px;
+  }
+  .touch-btn{width:44px;height:46px;font-size:calc(8px * var(--density-font))}
+  .touch-btn[data-action="jump"]{grid-column:1;grid-row:1;width:44px;height:46px}
+  .touch-btn[data-action="break"]{grid-column:2;grid-row:1}
+  .touch-btn[data-action="place"]{grid-column:3;grid-row:1}
+  .touch-btn[data-action="eat"]{grid-column:4;grid-row:1}
+  .touch-btn[data-action="menu"]{grid-column:5;grid-row:1}
+  .touch-btn[data-action="camera"]{grid-column:1;grid-row:2}
+  .hotbar{
+    left:calc(max(10px,env(safe-area-inset-left,0px)) + 106px);
+    right:calc(max(10px,env(safe-area-inset-right,0px)) + 258px);
+    bottom:max(10px,calc(env(safe-area-inset-bottom,0px) + 10px));
+    transform:none;width:auto;max-width:none;height:40px;gap:3px;padding:4px;
+    touch-action:pan-x;justify-content:flex-start;
+  }
+  .hotbar-slot{width:32px;height:32px}
+  .block-swatch{width:18px;height:18px}
+  .topbar{padding:6px calc(8px + max(0px,env(safe-area-inset-right,0px))) 6px calc(8px + max(0px,env(safe-area-inset-left,0px)))}
+  #hudNet,#hudTarget,#hudBlocks,#hudFps,#hudSave,#hudTime{display:none}
+  .survival-hud{left:max(10px,env(safe-area-inset-left,0px));top:max(80px,calc(env(safe-area-inset-top,0px) + 80px));max-width:calc(100vw - 110px)}
+  .survival-bar{min-width:82px;max-width:120px;min-height:18px;padding:3px 5px}
+  .minimap-wrap{width:74px;top:max(80px,calc(env(safe-area-inset-top,0px) + 80px));right:max(10px,env(safe-area-inset-right,0px));padding:3px}
+  #minimap{width:62px;height:62px}.minimap-hint{display:none}
+  .menu-card{width:min(760px,100%);max-height:none}
+  .menu-card h2{font-size:18px;margin-bottom:4px}
+  .menu-card p{font-size:12px;line-height:1.4}
+  .menu-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:10px}
+  .settings{grid-template-columns:repeat(2,minmax(0,1fr));max-height:min(44vh,220px)}
+  .settings label{min-width:0}
+}
+/* Taller landscape touch screens (e.g. 1024x600): same bottom row order as
+   short landscape, but scaled so six actions fit a 3x2 grid without clipping. */
+@media (orientation:landscape) and (min-width:700px) and (min-height:521px){
+  .touch-look{left:0;right:0;top:0;bottom:0}
+  .joystick{
+    left:max(12px,calc(env(safe-area-inset-left,0px) + 12px));
+    bottom:max(12px,calc(env(safe-area-inset-bottom,0px) + 12px));
+    width:96px;height:96px;
+  }
+  .joystick-knob{width:48px;height:48px;margin-left:-24px;margin-top:-24px}
+  .touch-actions{
+    right:max(12px,calc(env(safe-area-inset-right,0px) + 12px));
+    bottom:max(12px,calc(env(safe-area-inset-bottom,0px) + 12px));
+    width:144px;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(2,46px);gap:6px;
+  }
+  .touch-btn{width:44px;height:46px}
+  .touch-btn[data-action="jump"]{grid-column:1;grid-row:1}
+  .touch-btn[data-action="break"]{grid-column:2;grid-row:1}
+  .touch-btn[data-action="place"]{grid-column:3;grid-row:1}
+  .touch-btn[data-action="eat"]{grid-column:1;grid-row:2}
+  .touch-btn[data-action="camera"]{grid-column:2;grid-row:2}
+  .touch-btn[data-action="menu"]{grid-column:3;grid-row:2}
+  .hotbar{
+    left:calc(max(12px,env(safe-area-inset-left,0px)) + 120px);
+    right:calc(max(12px,env(safe-area-inset-right,0px)) + 168px);
+    bottom:max(12px,env(safe-area-inset-bottom,0px));
+    transform:none;width:auto;max-width:none;height:44px;gap:4px;padding:4px;touch-action:pan-x;
+  }
+  .hotbar-slot{width:40px;height:40px}
+}
+/* ---------- Inventory modal ----------
+   The page itself never scrolls (html/body overflow:hidden). Vertical panning
+   is scoped to this overlay and its two scroll containers; gameplay surfaces
+   keep their own touch-action rules untouched. */

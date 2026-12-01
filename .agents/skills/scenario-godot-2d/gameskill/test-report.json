@@ -1,0 +1,260 @@
+{
+  "slug": "scenario-godot-2d",
+  "skill": "scenario-godot-2d",
+  "upstream": "scenario-labs/skills@d44410f058991f677ccf733a8e86ce95110857eb",
+  "upstreamSha": "d44410f058991f677ccf733a8e86ce95110857eb",
+  "date": "2026-10-28",
+  "engine": "Godot 4.7.2",
+  "env": [
+    "Node v20.19.2",
+    "Godot 4.7.2-stable (linux x86_64), headless, --fixed-fps 60",
+    "Python 3.13 + Pillow 12.3 (the skill gd_2d.py helpers)",
+    "xvfb + OpenGL 3 for the screenshot"
+  ],
+  "trigger": "static",
+  "passed": 40,
+  "total": 40,
+  "commands": [
+    "(cd examples && env GODOT={godot} bash tests/run.sh)",
+    "(cd examples && env GODOT={godot} bash tests/screenshot.sh)"
+  ],
+  "checks": [
+    {
+      "criterion": "trigger",
+      "name": "SKILL.md description says when to use it",
+      "pass": true,
+      "detail": "\"Use when building a 2D game in Godot 4.7: make a platformer or top-down controller that feels right (coyote time, jump "
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"My Godot platformer jump feels wrong, add coyote time and a jump buffer\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 8"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Pixel art looks blurry in Godot 4, set up integer scaling\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 7"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Build a TileSet with 47-tile terrain autotiles in code\"",
+      "pass": true,
+      "detail": "rank 2/117, overlap 4"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Export my Blender character to Unreal\"",
+      "pass": true,
+      "detail": "rank 45/117, overlap 0"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Write a launch checklist for release day\"",
+      "pass": true,
+      "detail": "rank 13/117, overlap 0"
+    },
+    {
+      "criterion": "runs",
+      "name": "kit measured against SKILL.md numbers: jump_params",
+      "pass": true,
+      "detail": "gravity_up = 2h/t^2 = 914.3: 914.29"
+    },
+    {
+      "criterion": "runs",
+      "name": "kit measured against SKILL.md numbers: jump_params",
+      "pass": true,
+      "detail": "take-off speed -2h/t = -320: -320.0"
+    },
+    {
+      "criterion": "runs",
+      "name": "kit measured against SKILL.md numbers: jump_params",
+      "pass": true,
+      "detail": "compensated speed adds g*dt/2 at 60 ticks: -327.619"
+    },
+    {
+      "criterion": "runs",
+      "name": "kit measured against SKILL.md numbers: 640x360 integer-scales to 720p/1080p/1440p/4K with no bars",
+      "pass": true,
+      "detail": "[2, 3, 4, 6]"
+    },
+    {
+      "criterion": "runs",
+      "name": "kit measured against SKILL.md numbers: 320x180 integer-scales to 720p/1080p/1440p/4K with no bars",
+      "pass": true,
+      "detail": "[4, 6, 8, 12]"
+    },
+    {
+      "criterion": "runs",
+      "name": "kit measured against SKILL.md numbers: a 1 px strip drops 640x360 on 4K from 6x to 5x",
+      "pass": true,
+      "detail": "{'window': [3840, 2159], 'scale': 5, 'bars': [320, 179], 'fractional': 5.997}"
+    },
+    {
+      "criterion": "runs",
+      "name": "kit measured against SKILL.md numbers: 1366x768 at 320x180",
+      "pass": true,
+      "detail": "4x with 43 px and 24 px bars: {'window': [1366, 768], 'scale': 4, 'bars': [43, 24], 'fractional': 4.267}"
+    },
+    {
+      "criterion": "runs",
+      "name": "kit measured against SKILL.md numbers: blob47_masks gives 47 distinct masks",
+      "pass": true,
+      "detail": "47"
+    },
+    {
+      "criterion": "runs",
+      "name": "kit measured against SKILL.md numbers: compensated jump lands on the 56 px design (SKILL",
+      "pass": true,
+      "detail": "56.25 px): 56.25 px"
+    },
+    {
+      "criterion": "runs",
+      "name": "kit measured against SKILL.md numbers: without compensation the apex is short (SKILL",
+      "pass": true,
+      "detail": "53.5 px): 53.51 px"
+    },
+    {
+      "criterion": "runs",
+      "name": "kit measured against SKILL.md numbers: releasing jump early cuts the height (variable jump)",
+      "pass": true,
+      "detail": "34.74 px"
+    },
+    {
+      "criterion": "runs",
+      "name": "kit measured against SKILL.md numbers: 0.1 s coyote window is 6 ticks at 60 Hz",
+      "pass": true,
+      "detail": "6"
+    },
+    {
+      "criterion": "runs",
+      "name": "kit measured against SKILL.md numbers: a jump still works on airborne ticks 1..6 after the ledge, not later",
+      "pass": true,
+      "detail": "last airborne tick that jumped: 6"
+    },
+    {
+      "criterion": "runs",
+      "name": "kit measured against SKILL.md numbers: a jump pressed shortly before landing is buffered, and early presses are not",
+      "pass": true,
+      "detail": "works for presses 1..5 steps before the jump step"
+    },
+    {
+      "criterion": "runs",
+      "name": "kit measured against SKILL.md numbers: head clipping a ceiling corner by 3 px is nudged sideways",
+      "pass": true,
+      "detail": "corrections 1, dx 4.0"
+    },
+    {
+      "criterion": "runs",
+      "name": "kit measured against SKILL.md numbers: after the nudge the jump keeps rising past the ceiling",
+      "pass": true,
+      "detail": "apex y -63.3"
+    },
+    {
+      "criterion": "runs",
+      "name": "kit measured against SKILL.md numbers: linear",
+      "pass": true,
+      "detail": "diagonal speed is capped at 120 px/s: 120.00"
+    },
+    {
+      "criterion": "runs",
+      "name": "kit measured against SKILL.md numbers: linear",
+      "pass": true,
+      "detail": "stops at exactly zero with no sign flip: (0.0, 0.0), 0 flips"
+    },
+    {
+      "criterion": "runs",
+      "name": "kit measured against SKILL.md numbers: steer",
+      "pass": true,
+      "detail": "diagonal speed is capped at 120 px/s: 120.00"
+    },
+    {
+      "criterion": "runs",
+      "name": "kit measured against SKILL.md numbers: steer",
+      "pass": true,
+      "detail": "stops at exactly zero with no sign flip: (0.0, 0.0), 0 flips"
+    },
+    {
+      "criterion": "runs",
+      "name": "kit measured against SKILL.md numbers: camera leads by lookahead minus speed/damping (SKILL",
+      "pass": true,
+      "detail": "16 px at 120 px/s): 15.98 px"
+    },
+    {
+      "criterion": "runs",
+      "name": "kit measured against SKILL.md numbers: a new body starts on layer 1 and mask 1",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "kit measured against SKILL.md numbers: adding layer 3 without clearing 1 leaves 2 bits set",
+      "pass": true,
+      "detail": "5"
+    },
+    {
+      "criterion": "runs",
+      "name": "kit measured against SKILL.md numbers: tileset_builder makes a 47-tile terrain TileSet from the atlas art",
+      "pass": true,
+      "detail": "47"
+    },
+    {
+      "criterion": "runs",
+      "name": "kit measured against SKILL.md numbers: terrain solver picks the right tile for every cell (0 mismatches)",
+      "pass": true,
+      "detail": "19"
+    },
+    {
+      "criterion": "runs",
+      "name": "kit measured against SKILL.md numbers: dual grid",
+      "pass": true,
+      "detail": "one world cell gives display indices BR=8, BL=4, TR=2, TL=1: [8, 4, 2, 1]"
+    },
+    {
+      "criterion": "runs",
+      "name": "kit measured against SKILL.md numbers: dual grid",
+      "pass": true,
+      "detail": "display layer is offset by minus half a tile: (-8.0, -8.0)"
+    },
+    {
+      "criterion": "runs",
+      "name": "kit measured against SKILL.md numbers: audit_2d flags idle camera smoothing, a light with no texture, shadows with no occluder, mask 0",
+      "pass": true,
+      "detail": "[\"camera_idle_smoothing\", \"light_no_texture\", \"mask_zero\", \"empty_body\", \"lights_no_modulate\", \"shadow_no_occluder\"]"
+    },
+    {
+      "criterion": "runs",
+      "name": "kit measured against SKILL.md numbers: exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "output",
+      "name": "screenshot screenshot.png rendered",
+      "pass": true
+    },
+    {
+      "criterion": "output",
+      "name": "self-check list has at least 3 items",
+      "pass": true,
+      "detail": "5 items"
+    },
+    {
+      "criterion": "single",
+      "name": "one job per skill (reviewed)",
+      "pass": true,
+      "detail": "One job: 2D game feel and pixels in Godot (controllers, tiles, camera, pixel-perfect scaling, 2D lights). Project scaffolding and the run/review loop come from scenario-godot-expert; VFX goes to scenario-godot-vfx."
+    },
+    {
+      "criterion": "bilingual",
+      "name": "English SKILL.md from upstream",
+      "pass": true
+    },
+    {
+      "criterion": "bilingual",
+      "name": "Chinese guide written",
+      "pass": true,
+      "detail": "1328 chars"
+    }
+  ]
+}

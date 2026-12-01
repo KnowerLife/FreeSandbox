@@ -1,0 +1,16 @@
+{
+  "DLG_OREN_GREET": "Hail, traveler. The river runs high tonight. Cross with me, if you've the coin or the need.",
+  "DLG_OREN_RIVER": "The Lantern Keep ferry has run this crossing for three hundred years. I am Oren, its keeper. The river does not bargain, but I might.",
+  "DLG_OREN_HELP": "No coin? The Keep takes other payment. Help me haul the east mooring line, and I'll see you across.",
+  "DLG_OREN_PAID": "Forty gold. The lantern's lit, the boat is sound. Step aboard.",
+  "DLG_CROSSING": "The ferry slips across the black water. Lantern light ripples on the current. The far bank draws near.",
+  "DLG_OREN_WARM": "You've a steady hand, friend. The Keep will remember it. Fair roads beyond the crossing.",
+  "OPT_PAY": "Pay the ferryman (40 gold)",
+  "OPT_HELP": "Offer to help with the mooring line",
+  "OPT_ASK_RIVER": "Ask about the river",
+  "OPT_LEAVE": "Turn back from the crossing",
+  "OPT_HELP_YES": "Take up the mooring line",
+  "OPT_HELP_NO": "Step back and reconsider",
+  "OPT_THANK": "Thank him warmly",
+  "OPT_NOD": "Nod and step ashore"
+}

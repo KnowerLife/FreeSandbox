@@ -1,0 +1,24 @@
+PASS layout is deterministic for the seed - cell=(3,-2), type=town
+PASS a different seed changes the layout
+PASS all four settlement types occur - {"hamlet":154,"village":135,"town":136,"city":151}
+PASS type rolls follow the 25% thresholds within sampling error - {"hamlet":0.267,"village":0.234,"town":0.236,"city":0.262}
+PASS hamlet district count in range - 1
+PASS hamlet has valid building lots - 3 lots
+PASS village district count in range - 1
+PASS village has valid building lots - 6 lots
+PASS town district count in range - 2
+PASS town has valid building lots - 6 lots
+PASS city district count in range - 2
+PASS city has valid building lots - 7 lots
+PASS ocean cells never host settlement blocks - violations=0
+PASS the real generator emits blocks for every settlement type - {"hamlet":1154,"village":1643,"town":5043,"city":4895}
+PASS generated settlement blocks are terrain-anchored (no floating solids) - 12735 solid blocks checked, floating=0
+PASS settlement queries only use registered block ids - bad=0
+PASS resident spawn descriptors are deterministic and populated - 8 residents
+PASS residents sit inside their cell and have valid trade tables - 8 checked
+PASS resident schedules send everyone to market by day and home/watch by night - 2 night guards
+PASS trade offers resolve into give/want/count triples - 8 offers
+PASS settlement LOD is full within 2 chunks, silhouette to 4, skipped beyond - 0,0,0,1,1,2
+Wrote artifacts/settlements-147f.json
+
+SETTLEMENT_PASS

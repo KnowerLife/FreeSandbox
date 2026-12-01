@@ -1,0 +1,34 @@
+{
+  "engine": "Canvas 2D in headless Chrome + Node 22",
+  "env": [
+    "Node 22 standard library only (built-in WebSocket for the DevTools protocol), no npm packages",
+    "Google Chrome headless=new, driven over the DevTools protocol"
+  ],
+  "runs": [
+    {
+      "name": "lint on The Lantern Ferry and planted problems, schedule, pure state, cues with seek and skip; pixel-identical renders, dialogue, fades and Esc skip in headless Chrome",
+      "cwd": "../original",
+      "cmd": ["node", "test/run_tests.mjs"]
+    }
+  ],
+  "screenshot": {
+    "name": "The Lantern Ferry, our original night-dock cutscene, at the bell beat",
+    "cwd": ".",
+    "file": "screenshot.png",
+    "cmd": ["node", "../original/test/run_tests.mjs", "--shot", "screenshot.png"]
+  },
+  "triggers": {
+    "positive": [
+      "Add an intro cutscene to my browser game with dialogue, a camera move and a fade, and make it skippable",
+      "My scripted scene's dialogue disappears before players can read it and the sound cue plays twice when skipping",
+      "Write the ending cutscene of my canvas game as a timeline I can test"
+    ],
+    "negative": [
+      "Make a gameplay trailer video of my game",
+      "Balance the economy of my idle game"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: in-engine cutscenes as checked data with a pure state function and a player. Trailers and rendered video stay with game-trailer-from-code; dialogue trees and branching stay with narrative skills."
+  }
+}

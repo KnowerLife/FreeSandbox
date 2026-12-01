@@ -1,0 +1,208 @@
+{
+  "slug": "dialogue-systems",
+  "skill": "dialogue-systems",
+  "upstream": "gamedev-skills/awesome-gamedev-agent-skills@184b72be02884f782a0058f2eeae2ce4277453e4",
+  "upstreamSha": "184b72be02884f782a0058f2eeae2ce4277453e4",
+  "date": "2026-10-28",
+  "engine": "Python 3 + Godot 4.7.2",
+  "env": [
+    "Node v22.11.0",
+    "Python 3 (stdlib) running the runner code blocks from references/runner.md",
+    "Godot 4.7.2-stable (linux x86_64) headless for the GDScript port",
+    "xvfb + OpenGL 3 (gl_compatibility) for the screenshot"
+  ],
+  "trigger": "static",
+  "passed": 35,
+  "total": 35,
+  "commands": [
+    "(cd examples && env GODOT={godot} bash tests/run_all.sh)",
+    "(cd examples && xvfb-run -a -s -screen 0 1280x720x24 {godot} --path godot --rendering-driver opengl3 --resolution 640x360 -s tests/screenshot.gd)"
+  ],
+  "checks": [
+    {
+      "criterion": "trigger",
+      "name": "SKILL.md description says when to use it",
+      "pass": true,
+      "detail": "Build branching dialogue and narrative — a node/choice graph with conditions, variables, and localization hooks — and ch"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Build a branching dialogue tree with choices and conditions for my NPC\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 6"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Should I use Ink or Yarn Spinner for my game dialogue\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 4"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Write a data-driven dialogue runner with variables and localization keys\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 6"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Lay out a HUD with anchors in Godot\"",
+      "pass": true,
+      "detail": "rank 30/117, overlap 0"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Set up an ENet multiplayer server\"",
+      "pass": true,
+      "detail": "rank 10/117, overlap 0"
+    },
+    {
+      "criterion": "runs",
+      "name": "reference runner, Godot port, parity: code blocks loaded",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "reference runner, Godot port, parity: evaluate basics",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "reference runner, Godot port, parity: sandbox blocks dangerous calls",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "reference runner, Godot port, parity: typo surfaces KeyError",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "reference runner, Godot port, parity: paid path",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "reference runner, Godot port, parity: condition hides choice",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "reference runner, Godot port, parity: revisit-safe greet",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "reference runner, Godot port, parity: help path",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "reference runner, Godot port, parity: help-no loops back",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "reference runner, Godot port, parity: simultaneous set snapshot",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "reference runner, Godot port, parity: zh localization",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "reference runner, Godot port, parity: fallback to en",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "reference runner, Godot port, parity: all branches terminate",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "reference runner, Godot port, parity: validator",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "reference runner, Godot port, parity: string key coverage",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "reference runner, Godot port, parity: eval_cond gold >= 40 with gold 60",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "reference runner, Godot port, parity: OPT_PAY hidden when gold 10",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "reference runner, Godot port, parity: gold == 20",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "reference runner, Godot port, parity: oren_trust == 2",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "reference runner, Godot port, parity: crossed true",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "reference runner, Godot port, parity: closed emitted",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "reference runner, Godot port, parity: greet line shown 3 times",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "reference runner, Godot port, parity: Godot port matches the Python runner line for line (8 lines)",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "reference runner, Godot port, parity: exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "output",
+      "name": "screenshot screenshot.png rendered",
+      "pass": true
+    },
+    {
+      "criterion": "output",
+      "name": "self-check list has at least 3 items",
+      "pass": true,
+      "detail": "3 items"
+    },
+    {
+      "criterion": "single",
+      "name": "one job per skill (reviewed)",
+      "pass": true,
+      "detail": "One job: branching dialogue (graph, conditions, variables, localization keys) and the Ink / Yarn / custom-runner choice. Text-box UI and saving narrative state are handed to sibling skills, so no split or merge is needed."
+    },
+    {
+      "criterion": "bilingual",
+      "name": "English SKILL.md from upstream",
+      "pass": true
+    },
+    {
+      "criterion": "bilingual",
+      "name": "Chinese guide written",
+      "pass": true,
+      "detail": "243 chars"
+    }
+  ]
+}

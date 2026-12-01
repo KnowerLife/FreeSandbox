@@ -1,0 +1,335 @@
+{
+  "slug": "pixijs-skills",
+  "skill": "pixijs",
+  "upstream": "pixijs/pixijs-skills@83760c6f53462ca9cecd68055041f5a8c94758ce",
+  "upstreamSha": "83760c6f53462ca9cecd68055041f5a8c94758ce",
+  "patches": {
+    "count": 16,
+    "sha256": "cac522cb31489acd929c634ea8a494486acfe6fa3df53099b2728777351ce37b"
+  },
+  "date": "2026-10-28",
+  "engine": "PixiJS 8.22.0",
+  "env": [
+    "Node v22.11.0",
+    "pixi.js 8.22.0 and TypeScript 5.9.3 from npm (package-lock.json)",
+    "Google Chrome 156 headless, WebGL through SwiftShader",
+    "Node 20, Python 3.13"
+  ],
+  "trigger": "static",
+  "passed": 52,
+  "total": 52,
+  "commands": [
+    "(cd examples && sh -c npm ci --silent --no-audit --no-fund && node tests/typecheck.mjs)",
+    "(cd examples && python3 tests/run_runtime.py)",
+    "(cd examples && sh -c python3 tests/run_runtime.py ../screenshot.png >/dev/null 2>&1; test -s ../screenshot.png)"
+  ],
+  "checks": [
+    {
+      "criterion": "trigger",
+      "name": "every skill in the pack says when to use it (26 skills)",
+      "pass": true,
+      "detail": "26/26"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Set up a PixiJS v8 Application with a sprite\"",
+      "pass": true,
+      "detail": "rank 1/118, overlap 3, via pixijs"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Migrate my PixiJS v7 code to v8\"",
+      "pass": true,
+      "detail": "rank 1/118, overlap 3, via pixijs-migration-v8"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Write a custom PixiJS filter shader\"",
+      "pass": true,
+      "detail": "rank 1/118, overlap 4, via pixijs"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Export my Blender character to Unreal\"",
+      "pass": true,
+      "detail": "rank 12/118, overlap 1, via pixijs-scene-graphics"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Make a Godot 2D platformer jump feel better\"",
+      "pass": true,
+      "detail": "rank 32/118, overlap 0, via pixijs"
+    },
+    {
+      "criterion": "runs",
+      "name": "type-check every ts block: ts blocks extracted",
+      "pass": true,
+      "detail": "771 from 25 skills"
+    },
+    {
+      "criterion": "runs",
+      "name": "type-check every ts block: pixijs-accessibility",
+      "pass": true,
+      "detail": "every block type-checks against pixi.js 8.22.0 or only lacks names from earlier blocks: 7/12 clean"
+    },
+    {
+      "criterion": "runs",
+      "name": "type-check every ts block: pixijs-application",
+      "pass": true,
+      "detail": "every block type-checks against pixi.js 8.22.0 or only lacks names from earlier blocks: 7/31 clean"
+    },
+    {
+      "criterion": "runs",
+      "name": "type-check every ts block: pixijs-assets",
+      "pass": true,
+      "detail": "every block type-checks against pixi.js 8.22.0 or only lacks names from earlier blocks: 82/127 clean"
+    },
+    {
+      "criterion": "runs",
+      "name": "type-check every ts block: pixijs-blend-modes",
+      "pass": true,
+      "detail": "every block type-checks against pixi.js 8.22.0 or only lacks names from earlier blocks: 1/12 clean"
+    },
+    {
+      "criterion": "runs",
+      "name": "type-check every ts block: pixijs-color",
+      "pass": true,
+      "detail": "every block type-checks against pixi.js 8.22.0 or only lacks names from earlier blocks: 12/16 clean"
+    },
+    {
+      "criterion": "runs",
+      "name": "type-check every ts block: pixijs-core-concepts",
+      "pass": true,
+      "detail": "every block type-checks against pixi.js 8.22.0 or only lacks names from earlier blocks: 7/36 clean"
+    },
+    {
+      "criterion": "runs",
+      "name": "type-check every ts block: pixijs-create",
+      "pass": true,
+      "detail": "every block type-checks against pixi.js 8.22.0 or only lacks names from earlier blocks: 2/2 clean"
+    },
+    {
+      "criterion": "runs",
+      "name": "type-check every ts block: pixijs-custom-rendering",
+      "pass": true,
+      "detail": "every block type-checks against pixi.js 8.22.0 or only lacks names from earlier blocks: 11/33 clean"
+    },
+    {
+      "criterion": "runs",
+      "name": "type-check every ts block: pixijs-environments",
+      "pass": true,
+      "detail": "every block type-checks against pixi.js 8.22.0 or only lacks names from earlier blocks: 12/17 clean"
+    },
+    {
+      "criterion": "runs",
+      "name": "type-check every ts block: pixijs-events",
+      "pass": true,
+      "detail": "every block type-checks against pixi.js 8.22.0 or only lacks names from earlier blocks: 5/18 clean"
+    },
+    {
+      "criterion": "runs",
+      "name": "type-check every ts block: pixijs-filters",
+      "pass": true,
+      "detail": "every block type-checks against pixi.js 8.22.0 or only lacks names from earlier blocks: 0/16 clean"
+    },
+    {
+      "criterion": "runs",
+      "name": "type-check every ts block: pixijs-html-source",
+      "pass": true,
+      "detail": "every block type-checks against pixi.js 8.22.0 or only lacks names from earlier blocks: 3/14 clean"
+    },
+    {
+      "criterion": "runs",
+      "name": "type-check every ts block: pixijs-math",
+      "pass": true,
+      "detail": "every block type-checks against pixi.js 8.22.0 or only lacks names from earlier blocks: 15/22 clean"
+    },
+    {
+      "criterion": "runs",
+      "name": "type-check every ts block: pixijs-migration-v8",
+      "pass": true,
+      "detail": "every block type-checks against pixi.js 8.22.0 or only lacks names from earlier blocks: 8/22 clean"
+    },
+    {
+      "criterion": "runs",
+      "name": "type-check every ts block: pixijs-performance",
+      "pass": true,
+      "detail": "every block type-checks against pixi.js 8.22.0 or only lacks names from earlier blocks: 8/23 clean"
+    },
+    {
+      "criterion": "runs",
+      "name": "type-check every ts block: pixijs-scene-container",
+      "pass": true,
+      "detail": "every block type-checks against pixi.js 8.22.0 or only lacks names from earlier blocks: 4/18 clean"
+    },
+    {
+      "criterion": "runs",
+      "name": "type-check every ts block: pixijs-scene-core-concepts",
+      "pass": true,
+      "detail": "every block type-checks against pixi.js 8.22.0 or only lacks names from earlier blocks: 15/76 clean"
+    },
+    {
+      "criterion": "runs",
+      "name": "type-check every ts block: pixijs-scene-dom-container",
+      "pass": true,
+      "detail": "every block type-checks against pixi.js 8.22.0 or only lacks names from earlier blocks: 4/14 clean"
+    },
+    {
+      "criterion": "runs",
+      "name": "type-check every ts block: pixijs-scene-gif",
+      "pass": true,
+      "detail": "every block type-checks against pixi.js 8.22.0 or only lacks names from earlier blocks: 5/14 clean"
+    },
+    {
+      "criterion": "runs",
+      "name": "type-check every ts block: pixijs-scene-graphics",
+      "pass": true,
+      "detail": "every block type-checks against pixi.js 8.22.0 or only lacks names from earlier blocks: 11/32 clean"
+    },
+    {
+      "criterion": "runs",
+      "name": "type-check every ts block: pixijs-scene-mesh",
+      "pass": true,
+      "detail": "every block type-checks against pixi.js 8.22.0 or only lacks names from earlier blocks: 2/56 clean"
+    },
+    {
+      "criterion": "runs",
+      "name": "type-check every ts block: pixijs-scene-particle-container",
+      "pass": true,
+      "detail": "every block type-checks against pixi.js 8.22.0 or only lacks names from earlier blocks: 4/18 clean"
+    },
+    {
+      "criterion": "runs",
+      "name": "type-check every ts block: pixijs-scene-sprite",
+      "pass": true,
+      "detail": "every block type-checks against pixi.js 8.22.0 or only lacks names from earlier blocks: 13/65 clean"
+    },
+    {
+      "criterion": "runs",
+      "name": "type-check every ts block: pixijs-scene-text",
+      "pass": true,
+      "detail": "every block type-checks against pixi.js 8.22.0 or only lacks names from earlier blocks: 37/63 clean"
+    },
+    {
+      "criterion": "runs",
+      "name": "type-check every ts block: pixijs-ticker",
+      "pass": true,
+      "detail": "every block type-checks against pixi.js 8.22.0 or only lacks names from earlier blocks: 6/14 clean"
+    },
+    {
+      "criterion": "runs",
+      "name": "type-check every ts block: exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "runs",
+      "name": "run skill code in Chrome: new Application() + await app.init() gives a WebGL renderer and app.canvas",
+      "pass": true,
+      "detail": "webgl"
+    },
+    {
+      "criterion": "runs",
+      "name": "run skill code in Chrome: Graphics v8 chain rect().fill().stroke() and circle().fill() draw",
+      "pass": true,
+      "detail": "bounds 583x206"
+    },
+    {
+      "criterion": "runs",
+      "name": "run skill code in Chrome: new Text({ text, style }) renders with a stroke object",
+      "pass": true,
+      "detail": "width 549"
+    },
+    {
+      "criterion": "runs",
+      "name": "run skill code in Chrome: sprite.blendMode = \"add\" (string) is accepted",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "run skill code in Chrome: BLEND_MODES is not a runtime export (SKILL says",
+      "pass": true,
+      "detail": "runtime error, BLEND_MODES is undefined)"
+    },
+    {
+      "criterion": "runs",
+      "name": "run skill code in Chrome: pixi.js exports defaultFilterVert",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "run skill code in Chrome: pixijs-filters / pixijs-custom-rendering",
+      "pass": true,
+      "detail": "Filter.from({ gl: { vertex: defaultFilterVert, fragment } }) builds"
+    },
+    {
+      "criterion": "runs",
+      "name": "run skill code in Chrome: pixijs-assets Quick Start",
+      "pass": true,
+      "detail": "textures[\"hero.png\"] / textures[\"enemy.png\"] from Assets.load([...]) are Textures: 4x4"
+    },
+    {
+      "criterion": "runs",
+      "name": "run skill code in Chrome: pixijs-color",
+      "pass": true,
+      "detail": "setValue(tint).toArray(rgba) then Color.shared.toRgbArray(rgb) fill reused buffers: rgb 1.000,0.533,0.000, alpha 1"
+    },
+    {
+      "criterion": "runs",
+      "name": "run skill code in Chrome: app.ticker.add((ticker) => ...) passes the Ticker with deltaTime",
+      "pass": true,
+      "detail": "10 ticks, deltaTime 1.00"
+    },
+    {
+      "criterion": "runs",
+      "name": "run skill code in Chrome: Container({ label }) and getChildByLabel()",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "run skill code in Chrome: pixijs-ticker",
+      "pass": true,
+      "detail": "onRender = this.spin.bind(this) runs every render: 0.020"
+    },
+    {
+      "criterion": "runs",
+      "name": "run skill code in Chrome: the custom filter with defaultFilterVert runs (red scaled to 0.2 on a white box)",
+      "pass": true,
+      "detail": "rgba 51,255,255,255"
+    },
+    {
+      "criterion": "runs",
+      "name": "run skill code in Chrome: exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "output",
+      "name": "screenshot screenshot.png rendered",
+      "pass": true
+    },
+    {
+      "criterion": "output",
+      "name": "self-check list has at least 3 items",
+      "pass": true,
+      "detail": "5 items"
+    },
+    {
+      "criterion": "single",
+      "name": "one job per skill (reviewed)",
+      "pass": true,
+      "detail": "A pack of 26 PixiJS v8 skills, one topic each, with a router skill (pixijs) that points to the right one; reviewed as one PixiJS reference."
+    },
+    {
+      "criterion": "bilingual",
+      "name": "English SKILL.md from upstream",
+      "pass": true
+    },
+    {
+      "criterion": "bilingual",
+      "name": "Chinese guide written",
+      "pass": true,
+      "detail": "1535 chars"
+    }
+  ]
+}

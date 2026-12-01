@@ -1,0 +1,36 @@
+{
+  "engine": "Node (picker, ink, Matter.js, Colyseus, ship check) + Chrome headless (packed game)",
+  "env": [
+    "kaplay 3001.0.19, inkjs 2.4.0, matter-js 0.20.0, @colyseus/core 0.18.25 + sdk 0.18.9 from package-lock.json",
+    "puppeteer-core 25 from package-lock.json",
+    "Google Chrome headless"
+  ],
+  "runs": [
+    {
+      "name": "stack data, picker on 3,840 briefs, ink paths, Matter.js, two-client Colyseus room, pack + ship check, Lantern Courier in Chrome",
+      "cwd": "../original",
+      "format": "tap",
+      "cmd": ["sh", "-c", "npm ci --silent --no-audit --no-fund && node test/run.mjs --shot shots/courier.png"]
+    }
+  ],
+  "screenshot": {
+    "name": "Lantern Courier, packed build after three deliveries",
+    "cwd": ".",
+    "file": "screenshot.png",
+    "cmd": ["cp", "../original/shots/courier.png", "screenshot.png"]
+  },
+  "triggers": {
+    "positive": [
+      "I want to make a game for free, which open-source engine and libraries should I use?",
+      "Turn this list of 12 free GitHub repos into a game project, but only use what I need",
+      "Add branching dialogue and online multiplayer to my small browser game and ship it to itch.io"
+    ],
+    "negative": [
+      "Balance the damage numbers in my RPG spreadsheet",
+      "Rig a character in Blender for a cutscene"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: choose the smallest free stack for a game from twelve open-source tools, wire the chosen pieces and check the build before itch.io. Deep engine work is left to engine skills such as the godot-* pages and pixijs-skills."
+  }
+}

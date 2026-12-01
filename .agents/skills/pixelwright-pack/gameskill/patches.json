@@ -1,0 +1,38 @@
+[
+  {
+    "file": "pixelwright/SKILL.md",
+    "find": "Use on 'make me a pixel art sprite of'",
+    "replace": "Use for 'make me a pixel art sprite of'",
+    "why": "The description says 'Use on ...', which agents and strict skill loaders do not read as a when-to-use clause. Changed 'on' to 'for'; nothing else in the description changed (it stays within 1024 characters)."
+  },
+  {
+    "file": "pixelwright/SKILL.md",
+    "find": "Evergreen unit at the plugin root: `evergreen.json`, [RESEARCH.md](../../RESEARCH.md),\n[CHANGELOG.md](../../CHANGELOG.md), [LEARNINGS.md](../../LEARNINGS.md), [TESTS.md](../../TESTS.md),\n[MAINTENANCE.md](../../MAINTENANCE.md).",
+    "replace": "Evergreen unit at the plugin root (in GameSkill's ZIP: `../pixelwright-pack/upstream-support/`): `evergreen.json`, [RESEARCH.md](../pixelwright-pack/upstream-support/RESEARCH.md),\n[CHANGELOG.md](../pixelwright-pack/upstream-support/CHANGELOG.md), [LEARNINGS.md](../pixelwright-pack/upstream-support/LEARNINGS.md), [TESTS.md](../pixelwright-pack/upstream-support/TESTS.md),\n[MAINTENANCE.md](../pixelwright-pack/upstream-support/MAINTENANCE.md).",
+    "why": "These files sit at the root of the author's plugin, two folders up, which is outside the skills folder after install. GameSkill ships them unchanged in pixelwright-pack/upstream-support/, so the links point there."
+  },
+  {
+    "file": "pixelwright-make/SKILL.md",
+    "find": "Use on 'make this real pixel art'",
+    "replace": "Use for 'make this real pixel art'",
+    "why": "The description says 'Use on ...', which agents and strict skill loaders do not read as a when-to-use clause. Changed 'on' to 'for'; nothing else in the description changed (it stays within 1024 characters)."
+  },
+  {
+    "file": "pixelwright-make/SKILL.md",
+    "find": "Evergreen unit at the plugin root: `evergreen.json`, [RESEARCH.md](../../RESEARCH.md),\n[CHANGELOG.md](../../CHANGELOG.md), [LEARNINGS.md](../../LEARNINGS.md), [TESTS.md](../../TESTS.md),\n[MAINTENANCE.md](../../MAINTENANCE.md).",
+    "replace": "Evergreen unit at the plugin root (in GameSkill's ZIP: `../pixelwright-pack/upstream-support/`): `evergreen.json`, [RESEARCH.md](../pixelwright-pack/upstream-support/RESEARCH.md),\n[CHANGELOG.md](../pixelwright-pack/upstream-support/CHANGELOG.md), [LEARNINGS.md](../pixelwright-pack/upstream-support/LEARNINGS.md), [TESTS.md](../pixelwright-pack/upstream-support/TESTS.md),\n[MAINTENANCE.md](../pixelwright-pack/upstream-support/MAINTENANCE.md).",
+    "why": "These files sit at the root of the author's plugin, two folders up, which is outside the skills folder after install. GameSkill ships them unchanged in pixelwright-pack/upstream-support/, so the links point there."
+  },
+  {
+    "file": "pixelwright-animate/SKILL.md",
+    "find": "Use on 'animate this building'",
+    "replace": "Use for 'animate this building'",
+    "why": "The description says 'Use on ...', which agents and strict skill loaders do not read as a when-to-use clause. Changed 'on' to 'for'; nothing else in the description changed (it stays within 1024 characters)."
+  },
+  {
+    "file": "pixelwright-animate/SKILL.md",
+    "find": "Evergreen unit at the plugin root: `evergreen.json`, [RESEARCH.md](../../RESEARCH.md),\n[CHANGELOG.md](../../CHANGELOG.md), [LEARNINGS.md](../../LEARNINGS.md), [TESTS.md](../../TESTS.md),\n[MAINTENANCE.md](../../MAINTENANCE.md).",
+    "replace": "Evergreen unit at the plugin root (in GameSkill's ZIP: `../pixelwright-pack/upstream-support/`): `evergreen.json`, [RESEARCH.md](../pixelwright-pack/upstream-support/RESEARCH.md),\n[CHANGELOG.md](../pixelwright-pack/upstream-support/CHANGELOG.md), [LEARNINGS.md](../pixelwright-pack/upstream-support/LEARNINGS.md), [TESTS.md](../pixelwright-pack/upstream-support/TESTS.md),\n[MAINTENANCE.md](../pixelwright-pack/upstream-support/MAINTENANCE.md).",
+    "why": "These files sit at the root of the author's plugin, two folders up, which is outside the skills folder after install. GameSkill ships them unchanged in pixelwright-pack/upstream-support/, so the links point there."
+  }
+]

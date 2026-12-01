@@ -1,0 +1,46 @@
+{
+  "engine": "Claude Code skill (CCGS), no engine",
+  "env": [
+    "bash 5.2, Python 3.13 (no third-party packages; Pillow only for the screenshot)",
+    "install simulated in a scratch git project, as .claude/skills/<name>/",
+    "no agent run: the checks cover install, the helper call and the skill's decision rules (team.size, artifact paths, BLOCKING, NOT ASSESSED)"
+  ],
+  "runs": [
+    {
+      "name": "install alone vs with upstream-support, then decision rules",
+      "cwd": "examples",
+      "cmd": [
+        "bash",
+        "tests/run_all.sh"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "python3",
+      "tests/card.py",
+      "ccgs team-audio: install + rule checks",
+      "../screenshot.png",
+      "--",
+      "bash",
+      "tests/run_all.sh"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "Design the audio for my boss encounter: sound direction, SFX list and integration plan",
+      "Design the audio for the forest biome area of my game: SFX specs and sound direction",
+      "Run the audio team on the main menu, including subtitles for critical sounds"
+    ],
+    "negative": [
+      "Export my Godot game to the web",
+      "Write a GLSL dissolve shader"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: orchestrating the audio team for one feature, from direction to an audio design document. Sound-bible authoring and asset audits are handed to other CCGS steps (/asset-audit), so no split or merge is needed."
+  }
+}

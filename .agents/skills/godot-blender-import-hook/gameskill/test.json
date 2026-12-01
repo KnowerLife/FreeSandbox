@@ -1,0 +1,36 @@
+{
+  "engine": "Blender 5.2.3 LTS (background export) + Godot 4.7.2 (headless import with EditorScenePostImport)",
+  "env": [
+    "Python 3 standard library only",
+    "Blender 5.2.3 LTS (linux x64), background mode, glTF exporter with extras",
+    "Godot 4.7.2-stable headless: --import with [importer_defaults] scene import_script, PackedScene probe",
+    "xvfb + OpenGL 3 (opengl3) and --write-movie for the screenshot"
+  ],
+  "runs": [
+    {
+      "name": "tagged potting shed exported from Blender, hook installed, 10/10 tag checks in Godot; no-hook, already-imported, bad-tag and conflicting-hook cases",
+      "cwd": "../original",
+      "cmd": ["env", "GODOT={godot}", "BLENDER={blender}", "python3", "test/run_tests.py"]
+    }
+  ],
+  "screenshot": {
+    "name": "the potting shed as Godot imported it, colliders tinted green",
+    "cwd": ".",
+    "file": "screenshot.png",
+    "cmd": ["env", "GODOT={godot}", "BLENDER={blender}", "python3", "../original/test/run_tests.py", "--shot", "screenshot.png"]
+  },
+  "triggers": {
+    "positive": [
+      "Add colliders to my Blender level automatically when Godot imports the glb, without editing the imported scene",
+      "My manual fixes in the Godot imported scene get lost on reimport, set up a post import script from Blender custom properties",
+      "Tag Blender objects so Godot 4 puts them in groups and deletes the layout guides on import"
+    ],
+    "negative": [
+      "Write a dialogue system for my RPG",
+      "Make the pause menu look less generic"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: carry game tags from Blender to Godot through the GLB and apply them on every import (colliders, groups, removal), with an install and a headless check. Checking whether a model is game-ready stays with glb-godot-acceptance; modelling stays with the Blender skills."
+  }
+}

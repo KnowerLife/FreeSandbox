@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seed Courier</title>
+<link rel="icon" href="data:,">
+<style>
+  html, body { margin: 0; height: 100%; background: #1a1c2c; display: grid; place-items: center; }
+  canvas { image-rendering: pixelated; image-rendering: crisp-edges; display: block; }
+</style>
+</head>
+<body>
+<canvas id="game" width="320" height="180" tabindex="0"></canvas>
+<script>
+  // whole-number scale only, so every art pixel stays a square block
+  function fit() {
+    const c = document.getElementById('game');
+    const s = Math.max(1, Math.floor(Math.min(innerWidth / 320, innerHeight / 180)));
+    c.style.width = 320 * s + 'px'; c.style.height = 180 * s + 'px';
+  }
+  addEventListener('resize', fit); fit();
+</script>
+<script type="module" src="./game.js"></script>
+</body>
+</html>

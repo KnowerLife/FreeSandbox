@@ -1,0 +1,137 @@
+{
+  "tag": "147g",
+  "url": "http://localhost:4173/index.html?autostart=1&seed=1337",
+  "generatedAt": "2026-11-30T09:33:09.036Z",
+  "scenes": [
+    {
+      "name": "surface",
+      "file": "docs/screenshots/v147-surface-147g.png",
+      "measured": {
+        "seed": 1337,
+        "cameraMode": "first",
+        "player": [
+          0.5,
+          14,
+          0.5
+        ],
+        "chunks": 22,
+        "drawCalls": 100
+      }
+    },
+    {
+      "name": "third-person",
+      "file": "docs/screenshots/v147-third-person-147g.png",
+      "measured": {
+        "mode": "third",
+        "avatarVisible": true,
+        "worldReticle": true,
+        "cameraDistance": 1.65
+      }
+    },
+    {
+      "name": "equipment",
+      "file": "docs/screenshots/v147-equipment-147g.png",
+      "measured": {
+        "visible": true,
+        "slots": 6,
+        "itemCards": 38,
+        "level": 1,
+        "xp": null,
+        "text": "Level 1 XP 0 Defense 0 Damage 0 Mining +0 Weight 0 Speed ×1 head: empty Equip an item to gain its stats. chest: empty Equip an item to gain its stats. legs: empty Equip an item to gain its stats. feet: empty Equip an item to gain its stats. weapon: empty Equip"
+      }
+    },
+    {
+      "name": "underground",
+      "file": "docs/screenshots/v147-underground-147g.png",
+      "measured": {
+        "player": [
+          14.5,
+          -14.28,
+          16.5
+        ],
+        "chunks": 15,
+        "around": [
+          "deepstone",
+          null,
+          null,
+          null,
+          null
+        ],
+        "band": "deep"
+      }
+    },
+    {
+      "name": "settlement",
+      "file": "docs/screenshots/v147-settlement-147g.png",
+      "measured": {
+        "player": [
+          -93.5,
+          14.7,
+          -30.5
+        ],
+        "chunks": 22,
+        "centerBlock": "cobble",
+        "drawCalls": 72
+      }
+    },
+    {
+      "name": "mobs-a",
+      "file": "docs/screenshots/v147-mobs-a-147g.png",
+      "requested": [
+        "rabbit",
+        "chicken",
+        "horse",
+        "wolf",
+        "bear",
+        "fox",
+        "zombie",
+        "skeleton"
+      ],
+      "spawned": [
+        "rabbit",
+        "chicken",
+        "horse",
+        "wolf",
+        "bear",
+        "fox",
+        "zombie",
+        "skeleton"
+      ],
+      "count": 8
+    },
+    {
+      "name": "mobs-b",
+      "file": "docs/screenshots/v147-mobs-b-147g.png",
+      "requested": [
+        "spider",
+        "bat",
+        "cave_slime",
+        "cave_spider",
+        "wraith",
+        "resident"
+      ],
+      "spawned": [
+        "spider",
+        "bat",
+        "cave_slime",
+        "cave_spider",
+        "wraith",
+        "resident"
+      ],
+      "count": 6
+    },
+    {
+      "name": "bosses",
+      "file": "docs/screenshots/v147-bosses-147g.png",
+      "requested": [
+        "deep_guardian",
+        "ruin_king"
+      ],
+      "spawned": [
+        "deep_guardian",
+        "ruin_king"
+      ],
+      "count": 2
+    }
+  ]
+}

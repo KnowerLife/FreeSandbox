@@ -1,0 +1,249 @@
+// Pure, deterministic underground generation. No THREE, no DOM, no caches that
+// depend on call order: the same (x, y, z, seed, surfaceY) always produces the
+// same answer in Node and in a browser worker.
+
+export const WORLD_MIN_Y = -32;
+export const WORLD_MAX_Y = 24;
+
+export const UNDERGROUND_BANDS = Object.freeze([
+  Object.freeze({ id: 'surface', minY: 0, maxY: 24 }),
+  Object.freeze({ id: 'shallow', minY: -12, maxY: -1 }),
+  Object.freeze({ id: 'deep', minY: -24, maxY: -13 }),
+  Object.freeze({ id: 'core', minY: -32, maxY: -25 }),
+]);
+
+// Hash signatures follow the project convention used by world/ores.js and
+// world/generate.js: seed first, then coordinates.
+export function hash2(seed, x, z) {
+  let h = (seed | 0) ^ Math.imul(x | 0, 374761393) ^ Math.imul(z | 0, 668265263);
+  h = Math.imul(h ^ (h >>> 13), 1274126177);
+  return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+}
+
+export function hash3(seed, x, y, z) {
+  let h = (seed | 0) ^ Math.imul(x | 0, 374761393) ^ Math.imul(y | 0, 1442695041) ^ Math.imul(z | 0, 668265263);
+  h = Math.imul(h ^ (h >>> 13), 1274126177);
+  return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+}
+
+function hash3s(seed, salt, x, y, z) {
+  return hash3((seed | 0) ^ salt, x, y, z);
+}
+
+function smoothstep(t) {
+  return t * t * (3 - 2 * t);
+}
+
+function valueNoise3(seed, x, y, z) {
+  const x0 = Math.floor(x), y0 = Math.floor(y), z0 = Math.floor(z);
+  const x1 = x0 + 1, y1 = y0 + 1, z1 = z0 + 1;
+  const sx = smoothstep(x - x0), sy = smoothstep(y - y0), sz = smoothstep(z - z0);
+  const n000 = hash3(seed, x0, y0, z0), n100 = hash3(seed, x1, y0, z0);
+  const n010 = hash3(seed, x0, y1, z0), n110 = hash3(seed, x1, y1, z0);
+  const n001 = hash3(seed, x0, y0, z1), n101 = hash3(seed, x1, y0, z1);
+  const n011 = hash3(seed, x0, y1, z1), n111 = hash3(seed, x1, y1, z1);
+  const nx00 = n000 * (1 - sx) + n100 * sx;
+  const nx10 = n010 * (1 - sx) + n110 * sx;
+  const nx01 = n001 * (1 - sx) + n101 * sx;
+  const nx11 = n011 * (1 - sx) + n111 * sx;
+  const nxy0 = nx00 * (1 - sy) + nx10 * sy;
+  const nxy1 = nx01 * (1 - sy) + nx11 * sy;
+  return nxy0 * (1 - sz) + nxy1 * sz;
+}
+
+// Out-of-range y values clamp to the nearest band so callers always get a
+// band id string. Non-finite input is the only case without a band.
+export function bandForY(y) {
+  if (!Number.isFinite(y)) return null;
+  if (y >= 0) return 'surface';
+  if (y >= -12) return 'shallow';
+  if (y >= -24) return 'deep';
+  return 'core';
+}
+
+// Rarity grows with depth: coal is common near the surface, diamond is only
+// ever generated in the core band (y <= -25).
+export function oreAtDepth(x, y, z, seed) {
+  if (!Number.isFinite(y) || y >= 0) return null;
+  const roll = hash3s(seed, 0xA11E, x, y, z);
+  if (y <= -25) {
+    if (roll < 0.002) return 'diamond_ore';
+    if (roll < 0.008) return 'gold_ore';
+    if (roll < 0.014) return 'iron_ore';
+    if (roll < 0.020) return 'coal_ore';
+    return null;
+  }
+  if (y <= -16) {
+    if (roll < 0.006) return 'gold_ore';
+    if (roll < 0.020) return 'iron_ore';
+    if (roll < 0.040) return 'coal_ore';
+    return null;
+  }
+  if (y <= -6) {
+    if (roll < 0.030) return 'iron_ore';
+    if (roll < 0.065) return 'coal_ore';
+    return null;
+  }
+  return roll < 0.09 ? 'coal_ore' : null;
+}
+
+const ENTRANCE_CELL = 24;
+const MIN_ENTRANCE_DEPTH = 12;
+
+// One cell grid of 24x24 blocks. Even/even cells always hold a shaft, which
+// guarantees a reachable entrance inside any 96x96 scan; other cells are a
+// sparse random addition and may be a cave mouth instead.
+function entranceInCell(x, z, seed) {
+  const cellX = Math.floor(x / ENTRANCE_CELL);
+  const cellZ = Math.floor(z / ENTRANCE_CELL);
+  const guaranteed = (cellX & 1) === 0 && (cellZ & 1) === 0;
+  const roll = hash2((seed | 0) ^ 0xE17A, cellX, cellZ);
+  if (!guaranteed && roll >= 0.10) return null;
+  // Keep a radius-1 cave mouth inside its own cell: offsets are 3..20.
+  const ox = 3 + Math.floor(hash2((seed | 0) ^ 0xE17B, cellX, cellZ) * 18);
+  const oz = 3 + Math.floor(hash2((seed | 0) ^ 0xE17C, cellX, cellZ) * 18);
+  const type = guaranteed || hash2((seed | 0) ^ 0xE17D, cellX, cellZ) < 0.65 ? 'shaft' : 'cave';
+  const depth = MIN_ENTRANCE_DEPTH + Math.floor(hash2((seed | 0) ^ 0xE17E, cellX, cellZ) * 7);
+  return {
+    x: cellX * ENTRANCE_CELL + ox,
+    z: cellZ * ENTRANCE_CELL + oz,
+    y: null, // surface height is supplied by the caller
+    type,
+    depth,
+  };
+}
+
+// Public query: only the exact entrance block answers, every other coordinate
+// is null. `y` stays null because entranceAt has no surface height argument.
+export function entranceAt(x, z, seed) {
+  if (!Number.isFinite(x) || !Number.isFinite(z)) return null;
+  const e = entranceInCell(x, z, seed);
+  return e && e.x === x && e.z === z ? e : null;
+}
+
+function entranceBottom(e, seed, minY) {
+  const extra = Math.floor(hash2((seed | 0) ^ 0x5211, e.x, e.z) * 6); // 0..5
+  return Math.max(minY + 1, -MIN_ENTRANCE_DEPTH - extra);
+}
+
+function entranceTop(surfaceY, height) {
+  const s = Number.isFinite(surfaceY) ? Math.floor(surfaceY) : height - 1;
+  return Math.min(s, height - 1);
+}
+
+function inEntranceColumn(e, x, y, z, seed, surfaceY, height, minY) {
+  const radius = e.type === 'cave' ? 1 : 0;
+  if (Math.abs(x - e.x) > radius || Math.abs(z - e.z) > radius) return false;
+  return y >= entranceBottom(e, seed, minY) && y <= entranceTop(surfaceY, height);
+}
+
+export function isUndergroundCaveAt(x, y, z, seed, surfaceY, height = WORLD_MAX_Y, minY = WORLD_MIN_Y) {
+  if (!Number.isFinite(y) || y < minY || y >= height || y >= 0 || y > -2) return false;
+  // A cave mouth must not be undercut by unrelated random caves right below
+  // the surface; a shaft is intentional, so noise is allowed around it.
+  const e = entranceInCell(x, z, seed);
+  if (e && e.type !== 'shaft' && Number.isFinite(surfaceY)) {
+    const dx = x - e.x, dz = z - e.z;
+    const top = Math.min(Math.floor(surfaceY), 0) - 1;
+    if (dx * dx + dz * dz <= 4 && y >= top - 2) return false;
+  }
+  const band = bandForY(y);
+  const scale = band === 'shallow' ? 10 : band === 'deep' ? 16 : 22;
+  const a = valueNoise3((seed | 0) ^ 0xC0A1, x / scale, y / (scale * 0.65), z / scale);
+  const b = valueNoise3((seed | 0) ^ 0xC0A2, x / (scale * 0.5), y / (scale * 0.35), z / (scale * 0.5));
+  const threshold = band === 'shallow' ? 0.78 : band === 'deep' ? 0.71 : 0.66;
+  return a * 0.68 + b * 0.32 > threshold;
+}
+
+function isRuinedCorridorAt(x, y, z, seed) {
+  if (y < -22 || y > -13) return false;
+  const cell = 16;
+  const cx = Math.floor(x / cell), cz = Math.floor(z / cell);
+  const lx = ((x % cell) + cell) % cell, lz = ((z % cell) + cell) % cell;
+  const pick = hash2((seed | 0) ^ 0xC017, cx, cz);
+  let inPlan = false;
+  if (pick < 0.12) inPlan = lx >= 6 && lx <= 9;
+  else if (pick < 0.24) inPlan = lz >= 6 && lz <= 9;
+  if (!inPlan) return false;
+  return hash3s(seed, 0xC018, cx, y, cz) > 0.15;
+}
+
+function isLavaPocketAt(x, y, z, seed) {
+  if (y > -25) return false;
+  const cell = 5;
+  const cx = Math.floor(x / cell), cz = Math.floor(z / cell);
+  if (hash3s(seed, 0x1A7A, cx, Math.floor(y / 3), cz) > 0.035) return false;
+  return hash3s(seed, 0x1A7B, x, y, z) < 0.55;
+}
+
+function isShaftWall(e, x, y, z, seed, surfaceY, height, minY) {
+  if (e.type !== 'shaft') return false;
+  const dx = Math.abs(x - e.x), dz = Math.abs(z - e.z);
+  if (!((dx === 1 && dz === 0) || (dx === 0 && dz === 1))) return false;
+  return y >= entranceBottom(e, seed, minY) && y <= entranceTop(surfaceY, height);
+}
+
+function hasCorridorNeighbor(x, y, z, seed) {
+  return isRuinedCorridorAt(x - 1, y, z, seed)
+    || isRuinedCorridorAt(x + 1, y, z, seed)
+    || isRuinedCorridorAt(x, y, z - 1, seed)
+    || isRuinedCorridorAt(x, y, z + 1, seed);
+}
+
+export function undergroundBlockAt(x, y, z, seed, surfaceY, height = WORLD_MAX_Y, minY = WORLD_MIN_Y) {
+  if (!Number.isFinite(y) || y < minY || y >= height || y >= 0) return null;
+  if (y === minY) return 'stone'; // bedrock-like floor, never carved
+  const e = entranceInCell(x, z, seed);
+  if (e && inEntranceColumn(e, x, y, z, seed, surfaceY, height, minY)) return null;
+  if (isUndergroundCaveAt(x, y, z, seed, surfaceY, height, minY)) return null;
+
+  const band = bandForY(y);
+  const corridor = isRuinedCorridorAt(x, y, z, seed);
+  let block = corridor ? 'stone_bricks' : (band === 'shallow' ? 'stone' : 'deepstone');
+  // Lava pockets are fluid pools, not isolated single-block holes. Absorb the
+  // six neighbours too so a solid voxel never floats inside a pool.
+  if (band === 'core' && !corridor && (
+    isLavaPocketAt(x, y, z, seed)
+    || isLavaPocketAt(x - 1, y, z, seed)
+    || isLavaPocketAt(x + 1, y, z, seed)
+    || isLavaPocketAt(x, y - 1, z, seed)
+    || isLavaPocketAt(x, y + 1, z, seed)
+    || isLavaPocketAt(x, y, z - 1, seed)
+    || isLavaPocketAt(x, y, z + 1, seed)
+  )) block = 'lava';
+
+  const ore = oreAtDepth(x, y, z, seed);
+  if (ore && block !== 'lava') block = ore;
+
+  if (e && block !== 'lava' && !corridor
+    && isShaftWall(e, x, y, z, seed, surfaceY, height, minY)
+    && hash3s(seed, 0xDADD, x, y, z) < 0.45) return 'ladder';
+  if (!corridor && block !== 'lava' && band !== 'shallow'
+    && hasCorridorNeighbor(x, y, z, seed)
+    && hash3s(seed, 0x7012, x, y, z) < 0.08) return 'torch';
+  return block;
+}
+
+// Section indices are relative to minY: floor((y - minY) / sectionHeight).
+// Default -32..24 with height 8 yields sections 0..6.
+export function undergroundSectionRange(minY = WORLD_MIN_Y, maxY = WORLD_MAX_Y, sectionHeight = 8) {
+  if (!Number.isFinite(minY) || !Number.isFinite(maxY) || !Number.isFinite(sectionHeight)) return [];
+  if (sectionHeight <= 0 || maxY <= minY) return [];
+  const count = Math.ceil((maxY - minY) / sectionHeight);
+  const out = [];
+  for (let i = 0; i < count; i++) out.push(i);
+  return out;
+}
+
+export function isReachableEntrance(x, z, seed, surfaceY) {
+  const e = entranceAt(x, z, seed);
+  if (!e || !Number.isFinite(surfaceY)) return false;
+  const target = Math.max(WORLD_MIN_Y + 1, -MIN_ENTRANCE_DEPTH);
+  const start = Math.floor(surfaceY) + 1;
+  if (start < target) return false;
+  for (let y = start; y >= target; y--) {
+    const block = undergroundBlockAt(x, y, z, seed, surfaceY);
+    if (block !== null && block !== 'ladder' && block !== 'torch') return false;
+  }
+  return true;
+}

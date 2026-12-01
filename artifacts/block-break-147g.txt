@@ -1,0 +1,8 @@
+PASS game booted in the expected mesher mode with chunks and meshes - {"chunks":9,"meshes":73,"greedy":true,"fps":60}
+PASS found an exposed solid support block - {"x":5,"y":10,"z":0,"type":"grass"}
+PASS block exists after place - {"greedy":3,"instances":0,"hits":[{"id":"0,-1:s-1:grass","type":"grass","section":null,"face":"z","normal":[0,0,-1],"vertex":[5,11,0]},{"id":"0,0:s-1:grass","type":"grass","section":null,"face":"z","normal":[0,0,-1],"vertex":[5,10,0]},{"id":"0,0:s-1:grass","type":"grass","section":null,"face":"z","normal":[0,0,1],"vertex":[5,-2,1]}],"chunks":20,"meshes":213,"worldType":"grass","greedyMode":true}
+PASS placed block is visibly rendered - {"greedy":3,"instances":0,"hits":[{"id":"0,-1:s-1:grass","type":"grass","section":null,"face":"z","normal":[0,0,-1],"vertex":[5,11,0]},{"id":"0,0:s-1:grass","type":"grass","section":null,"face":"z","normal":[0,0,-1],"vertex":[5,10,0]},{"id":"0,0:s-1:grass","type":"grass","section":null,"face":"z","normal":[0,0,1],"vertex":[5,-2,1]}],"chunks":20,"meshes":213,"worldType":"grass","greedyMode":true}
+PASS voxel is air after break - {"greedy":0,"instances":0,"hits":[],"chunks":9,"meshes":15,"worldType":null,"greedyMode":true}
+PASS no greedy quad is still owned by the broken voxel - {"greedy":0,"instances":0,"hits":[],"chunks":9,"meshes":15,"worldType":null,"greedyMode":true}
+PASS no stud instance still references the broken voxel - {"greedy":0,"instances":0,"hits":[],"chunks":9,"meshes":15,"worldType":null,"greedyMode":true}
+PASS no JS console errors

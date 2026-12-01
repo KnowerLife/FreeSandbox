@@ -1,0 +1,20 @@
+{
+  "game": { "en": "Lantern Moth", "zh": "灯蛾", "rest": { "en": "All code, levels, music, sound and writing were made by the team without generative AI.", "zh": "所有代码、关卡、音乐、音效和文字均由团队制作，未使用生成式 AI。" } },
+  "items": [
+    {
+      "kind": "pre",
+      "what": { "en": "6 of the 40 background prop models (lanterns and rocks)", "zh": "40 个背景道具模型中的 6 个（灯笼和石头）" },
+      "where": { "en": "in game", "zh": "游戏内" },
+      "tool": "TRELLIS (image-to-3D, MIT)",
+      "human": { "en": "reduced, retextured and checked by our artist before use", "zh": "由美术减面、重做贴图并检查后使用" }
+    },
+    {
+      "kind": "live",
+      "what": { "en": "the moth's one-line hints on the retry screen (all hints)", "zh": "重试界面上灯蛾的一句话提示（全部提示）" },
+      "where": { "en": "in game, generated while playing", "zh": "游戏内，运行时生成" },
+      "tool": "a local 1B language model bundled with the game",
+      "human": { "en": "we wrote the prompt and 60 fallback lines", "zh": "提示词和 60 条备用台词由我们编写" },
+      "guardrails": { "en": "60-character cap, word blocklist, falls back to a written line on any filter hit; no player text is sent to the model", "zh": "限 60 个字符、屏蔽词表，命中过滤就换成写好的台词；不把玩家输入发给模型" }
+    }
+  ]
+}

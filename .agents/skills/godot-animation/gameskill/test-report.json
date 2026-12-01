@@ -1,0 +1,187 @@
+{
+  "slug": "godot-animation",
+  "skill": "godot-animation",
+  "upstream": "gamedev-skills/awesome-gamedev-agent-skills@19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9",
+  "upstreamSha": "19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9",
+  "date": "2026-10-30",
+  "engine": "Godot 4.7.2",
+  "env": [
+    "Node v22.23.4",
+    "Godot 4.7.2-stable (linux x86_64), headless, AnimationPlayer/AnimationTree/Tween driven by advance()",
+    "xvfb + OpenGL 3 (gl_compatibility) for the screenshot"
+  ],
+  "trigger": "static",
+  "passed": 31,
+  "total": 31,
+  "commands": [
+    "(cd examples && {godot} --headless --path . -s tests/run_tests.gd)",
+    "(cd examples && xvfb-run -a -s -screen 0 1280x720x24 {godot} --path . --rendering-driver opengl3 --resolution 640x360 -s tests/screenshot.gd)"
+  ],
+  "checks": [
+    {
+      "criterion": "trigger",
+      "name": "SKILL.md description says when to use it",
+      "pass": true,
+      "detail": "Animate in Godot 4.7 three ways: AnimationPlayer for keyframed clips (incl. Call Method tracks), AnimationTree with stat"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Play a keyframed clip with AnimationPlayer and await animation_finished\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 4"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Blend walk and run states with an AnimationTree state machine and travel()\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 4"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Tween a UI element's scale and modulate:a with create_tween()\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 2"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Set up 2D character movement with velocity and gravity\"",
+      "pass": true,
+      "detail": "rank 15/117, overlap 1"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Build a responsive UI layout with Control containers\"",
+      "pass": true,
+      "detail": "rank 15/117, overlap 0"
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: clip_player_ready",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: clip_has_swing",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: clip_playing",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: clip_key_start",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: clip_key_mid",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: clip_key_end",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: call_method_track_fires",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: tree_active",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: tree_anim_player_set",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: tree_travel_run",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: tree_travel_jump",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: tween_created",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: tween_parallel_scale_zero",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: tween_parallel_alpha_zero",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: tween_scale_done",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: tween_alpha_done",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: retween_kills_previous",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: retween_new_valid",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: subproperty_keeps_scale",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "output",
+      "name": "screenshot screenshot.png rendered",
+      "pass": true
+    },
+    {
+      "criterion": "output",
+      "name": "self-check list has at least 3 items",
+      "pass": true,
+      "detail": "5 items"
+    },
+    {
+      "criterion": "single",
+      "name": "one job per skill (reviewed)",
+      "pass": true,
+      "detail": "One job: drive AnimationPlayer clips, AnimationTree state machines and code Tweens, and hand movement logic, UI layout and shader effects to sibling skills."
+    },
+    {
+      "criterion": "bilingual",
+      "name": "English SKILL.md from upstream",
+      "pass": true
+    },
+    {
+      "criterion": "bilingual",
+      "name": "Chinese guide written",
+      "pass": true,
+      "detail": "1660 chars"
+    }
+  ]
+}

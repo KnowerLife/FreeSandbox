@@ -1,0 +1,97 @@
+PASS game booted with spawn chunks and idle mesh queue - chunks=9
+{
+  "samples": 228,
+  "p50Ms": 16.7,
+  "p95Ms": 83.3,
+  "maxMs": 483.3,
+  "fpsFromP50": 59.9,
+  "fpsFromP95": 12,
+  "p50WorkMs": 2.1,
+  "p95WorkMs": 7.7,
+  "maxWorkMs": 485.3,
+  "drawCalls": 55.9,
+  "triangles": 4757,
+  "visibleSections": 43.9,
+  "totalSections": 257.2,
+  "visibleGroups": 43.9,
+  "totalGroups": 257.2,
+  "cull": {
+    "frustum": 234,
+    "distance": 0,
+    "visible": 67
+  },
+  "perfAvailable": true,
+  "oldGateSkips": 0,
+  "stages": {
+    "idle": {
+      "count": 286,
+      "avgMs": 0.09,
+      "p50Ms": 0,
+      "p95Ms": 1.1,
+      "maxMs": 2
+    },
+    "frameClock": {
+      "count": 286,
+      "avgMs": 0.1,
+      "p50Ms": 0,
+      "p95Ms": 0.6,
+      "maxMs": 1
+    },
+    "meshRetry": {
+      "count": 286,
+      "avgMs": 0,
+      "p50Ms": 0,
+      "p95Ms": 0,
+      "maxMs": 0.3
+    },
+    "yRemesh": {
+      "count": 286,
+      "avgMs": 10.69,
+      "p50Ms": 0,
+      "p95Ms": 1.2,
+      "maxMs": 543.2
+    },
+    "chunks": {
+      "count": 286,
+      "avgMs": 0.01,
+      "p50Ms": 0,
+      "p95Ms": 0,
+      "maxMs": 0.7
+    },
+    "world": {
+      "count": 286,
+      "avgMs": 0.12,
+      "p50Ms": 0,
+      "p95Ms": 0.7,
+      "maxMs": 1.1
+    },
+    "gameplay": {
+      "count": 286,
+      "avgMs": 2.66,
+      "p50Ms": 1.7,
+      "p95Ms": 5,
+      "maxMs": 204.3
+    },
+    "render": {
+      "count": 286,
+      "avgMs": 0,
+      "p50Ms": 0,
+      "p95Ms": 0,
+      "maxMs": 0.3
+    },
+    "betweenFrames": {
+      "count": 285,
+      "avgMs": 27.71,
+      "p50Ms": 15.8,
+      "p95Ms": 70.1,
+      "maxMs": 332
+    }
+  }
+}
+Headless rAF interval: p50 16.7 ms, p95 83.3 ms (compositor-paced, not a CPU budget gate)
+PASS collected enough measured frames - 228/240
+PASS p95 main-thread frame work <= 33.3 ms - 7.7 ms
+PASS median main-thread frame work <= 25 ms - 2.1 ms
+PASS culling measurably reduces visible sections - 43.9/257.2
+PASS no JS errors
+Wrote /Users/gladyshev/Downloads/CubeCraftWorld/artifacts/perf-148a-baseline.json

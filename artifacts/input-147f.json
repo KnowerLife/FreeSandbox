@@ -1,0 +1,79 @@
+{
+  "url": "http://localhost:4173/index.html?autostart=1&seed=1337",
+  "passed": 12,
+  "total": 12,
+  "results": [
+    {
+      "ok": true,
+      "name": "game exposes window.__gameInput.debug()",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "ok": true,
+      "name": "game element \"canvas\" found and clicked",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "ok": true,
+      "name": "holding a key (with 12 OS repeats) is one press, held until release",
+      "detail": "presses +1",
+      "fix": ""
+    },
+    {
+      "ok": true,
+      "name": "releasing the key releases the action",
+      "detail": "held []",
+      "fix": ""
+    },
+    {
+      "ok": true,
+      "name": "WASD uses physical keys (AZERTY: the W position works, the key labelled W does not move)",
+      "detail": "code KeyW/key z -> [up], code KeyZ/key w -> []",
+      "fix": ""
+    },
+    {
+      "ok": true,
+      "name": "two keys at once (up + left) are both held",
+      "detail": "[up,left]",
+      "fix": ""
+    },
+    {
+      "ok": true,
+      "name": "two keys bound to one action: released only when both are up",
+      "detail": "after ArrowLeft up [left], after A up []",
+      "fix": ""
+    },
+    {
+      "ok": true,
+      "name": "window blur (alt-tab) releases held keys",
+      "detail": "held after blur []",
+      "fix": ""
+    },
+    {
+      "ok": true,
+      "name": "3 quick taps (down and up inside one frame) give 3 presses",
+      "detail": "presses +3",
+      "fix": ""
+    },
+    {
+      "ok": true,
+      "name": "typing \"wasd j\" in #hudSeedInput does not move the game, and the text arrives",
+      "detail": "held while typing [], value \"1337wasd j\"",
+      "fix": ""
+    },
+    {
+      "ok": true,
+      "name": "Tab, F5, Ctrl+R and Ctrl+W are not blocked",
+      "detail": "",
+      "fix": ""
+    },
+    {
+      "ok": true,
+      "name": "no JavaScript errors on the page",
+      "detail": "",
+      "fix": ""
+    }
+  ]
+}

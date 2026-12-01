@@ -1,0 +1,13 @@
+{
+  "name": "CubeCraft World",
+  "short_name": "CubeCraft",
+  "description": "A lightweight pixel-voxel sandbox. Mine, build and explore an endless block world.",
+  "lang": "en",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#120a24",
+  "theme_color": "#7C3AED",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

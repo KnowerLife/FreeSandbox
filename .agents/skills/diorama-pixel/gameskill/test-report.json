@@ -1,0 +1,293 @@
+{
+  "slug": "diorama-educlopez",
+  "skill": "diorama-pixel",
+  "upstream": "educlopez/diorama@21363b694a5c87f461ed5f86ede21ee158cdc000",
+  "upstreamSha": "21363b694a5c87f461ed5f86ede21ee158cdc000",
+  "patches": {
+    "count": 1,
+    "sha256": "f3c8ba8853f4fa72fa2715435a306e96b20e7c17f423bbc2c2fb5b7cb135f6ff"
+  },
+  "date": "2026-10-30",
+  "engine": "Node 22 + headless Chromium",
+  "env": [
+    "Node v24.22.1",
+    "Node 22 + npm (playwright-core from the skill's package.json)",
+    "Google Chrome / Chromium headless, network blocked during the look"
+  ],
+  "trigger": "static",
+  "passed": 48,
+  "total": 48,
+  "commands": [
+    "(cd examples && python3 tests/run_tests.py)",
+    "(cd examples && python3 tests/screenshot.py ../screenshot.png)"
+  ],
+  "checks": [
+    {
+      "criterion": "trigger",
+      "name": "SKILL.md description says when to use it",
+      "pass": true,
+      "detail": "'Build animated pixel-art miniatures: a small isometric place drawn at low resolution and enlarged crisp, with ordered d"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Build an animated pixel art isometric diorama for my landing page\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 7"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Make a dithered 16-bit cozy little scene in one HTML file with no dependencies\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 8"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Create a retro pixel vignette with tiny looping people for a blog post\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 8"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Write a GDScript state machine for enemy AI\"",
+      "pass": true,
+      "detail": "rank 25/117, overlap 0"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Convert my PNG sprite into a palette-locked pixel sprite sheet\"",
+      "pass": true,
+      "detail": "rank 15/117, overlap 1"
+    },
+    {
+      "criterion": "runs",
+      "name": "build, validate and look: build.mjs writes pixel-lantern-corner.html",
+      "pass": true,
+      "detail": "/tmp/onsite-diorama-educlopez-DfeAWw/diorama-educlopez/gameskill/examples/out/pixel-lantern-corner.html (53034 bytes)"
+    },
+    {
+      "criterion": "runs",
+      "name": "build, validate and look: the page is about 50 KB, as SKILL.md says",
+      "pass": true,
+      "detail": "53034 bytes"
+    },
+    {
+      "criterion": "runs",
+      "name": "build, validate and look: no http(s) URL and no external script or stylesheet in the page",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "build, validate and look: the same scene builds to the same bytes",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "build, validate and look: validate.mjs passes our scene and page",
+      "pass": true,
+      "detail": "18 ok lines"
+    },
+    {
+      "criterion": "runs",
+      "name": "build, validate and look: author example allotment.js builds and validates",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "build, validate and look: author example flower-stall.js builds and validates",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "build, validate and look: author example pier.js builds and validates",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "build, validate and look: validate.mjs rejects Math.random and a URL in a scene",
+      "pass": true,
+      "detail": "FAIL 3 clock: Math.random in the scene: pose from ctx.t in tick (and P.hash for variety); FAIL 5 no URLs: https://example.com/lamp.png"
+    },
+    {
+      "criterion": "runs",
+      "name": "build, validate and look: validate.mjs rejects a page whose kernel was edited",
+      "pass": true,
+      "detail": "FAIL 6 kernel: the page's kernel differs from kit/pixel.js: rebuild with scripts/build.mjs"
+    },
+    {
+      "criterion": "runs",
+      "name": "build, validate and look: npm ci --ignore-scripts installs playwright-core from the lockfile",
+      "pass": true,
+      "detail": "npm warn Unknown env config \"_jsr-registry\". This will stop working in the next major version of npm. See `npm help npmr"
+    },
+    {
+      "criterion": "runs",
+      "name": "build, validate and look: fill",
+      "pass": true,
+      "detail": "the scene covers enough of the frame"
+    },
+    {
+      "criterion": "runs",
+      "name": "build, validate and look: motion",
+      "pass": true,
+      "detail": "the loop changes the picture"
+    },
+    {
+      "criterion": "runs",
+      "name": "build, validate and look: seam",
+      "pass": true,
+      "detail": "the loop's end matches its start"
+    },
+    {
+      "criterion": "runs",
+      "name": "build, validate and look: pointer",
+      "pass": true,
+      "detail": "every hot group can be picked"
+    },
+    {
+      "criterion": "runs",
+      "name": "build, validate and look: hover",
+      "pass": true,
+      "detail": "the hovered group lights up and the read-out names it"
+    },
+    {
+      "criterion": "runs",
+      "name": "build, validate and look: press",
+      "pass": true,
+      "detail": "a tap changes the scene (the hint promises one)"
+    },
+    {
+      "criterion": "runs",
+      "name": "build, validate and look: reduced motion",
+      "pass": true,
+      "detail": "the page holds the still frame"
+    },
+    {
+      "criterion": "runs",
+      "name": "build, validate and look: frame cost",
+      "pass": true,
+      "detail": "median within the 41.7 ms frame budget"
+    },
+    {
+      "criterion": "runs",
+      "name": "build, validate and look: mobile",
+      "pass": true,
+      "detail": "no horizontal overflow"
+    },
+    {
+      "criterion": "runs",
+      "name": "build, validate and look: no browser errors",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "build, validate and look: offline",
+      "pass": true,
+      "detail": "no network request"
+    },
+    {
+      "criterion": "runs",
+      "name": "build, validate and look: look.mjs exits 0",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "build, validate and look: look check fill",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "build, validate and look: look check motion",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "build, validate and look: look check seam",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "build, validate and look: look check pointer",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "build, validate and look: look check hover",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "build, validate and look: look check press",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "build, validate and look: look check reduced motion",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "build, validate and look: look check frame cost",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "build, validate and look: look check mobile",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "build, validate and look: look check no browser errors",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "build, validate and look: look check offline",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "build, validate and look: look writes the still, four loop moments, hover, press and mobile",
+      "pass": true,
+      "detail": "8 images"
+    },
+    {
+      "criterion": "runs",
+      "name": "build, validate and look: no network request and no browser error recorded",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "build, validate and look: exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "output",
+      "name": "screenshot screenshot.png rendered",
+      "pass": true
+    },
+    {
+      "criterion": "output",
+      "name": "self-check list has at least 3 items",
+      "pass": true,
+      "detail": "5 items"
+    },
+    {
+      "criterion": "single",
+      "name": "one job per skill (reviewed)",
+      "pass": true,
+      "detail": "One job: build one self-contained animated pixel-art diorama page and check it with the skill's own build, validate and look scripts."
+    },
+    {
+      "criterion": "bilingual",
+      "name": "English SKILL.md from upstream",
+      "pass": true
+    },
+    {
+      "criterion": "bilingual",
+      "name": "Chinese guide written",
+      "pass": true,
+      "detail": "1360 chars"
+    }
+  ]
+}

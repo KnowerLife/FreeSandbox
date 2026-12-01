@@ -1,0 +1,8 @@
+[
+  {
+    "file": "SKILL.md",
+    "find": "description: \"Author the Art Bible — visual identity gating asset production. Run before /map-systems.\"",
+    "replace": "description: \"Use when a game needs an art bible or visual style guide before art production. Author the Art Bible — visual identity (mood, shape language, color system, asset standards) gating asset production. Run before /map-systems.\"",
+    "why": "The description did not say when to use the skill, which agents rely on to pick it. Added a leading 'Use when …' sentence taken from what the skill body already covers; the author's text follows unchanged."
+  }
+]

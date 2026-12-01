@@ -1,0 +1,18 @@
+{
+  "feature": "lantern-moth-glow-dash",
+  "team_size": "small",
+  "ai_involved": false,
+  "engine_name": "godot",
+  "automation": "guided",
+  "workflow": "standard",
+  "has_numeric_rules": true,
+  "design_doc": {
+    "sections": ["Summary", "Overview", "Detailed Design", "Edge Cases",
+                 "Dependencies", "Acceptance Criteria", "Formulas"]
+  },
+  "phase_results": [
+    {"id": 1, "blocked": false},
+    {"id": 2, "blocked": false},
+    {"id": 5, "blocked": false}
+  ]
+}

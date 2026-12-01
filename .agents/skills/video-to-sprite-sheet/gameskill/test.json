@@ -1,0 +1,35 @@
+{
+  "engine": "ffmpeg 7.1 + Python 3, sheet loaded in Godot 4.7.2",
+  "env": [
+    "Python 3 standard library only",
+    "ffmpeg 7.1.5 and ffprobe (colorkey, rawvideo pipes, libx264 for the test clip)",
+    "Godot 4.7.2-stable headless: imports the PNG and loads the SpriteFrames .tres"
+  ],
+  "runs": [
+    {
+      "name": "Kettlebot walk clip keyed, looped, cropped, palette-locked and exported; Godot loads the SpriteFrames; failure cases",
+      "cwd": "../original",
+      "cmd": ["env", "GODOT={godot}", "python3", "test/run_tests.py"]
+    }
+  ],
+  "screenshot": {
+    "name": "our Kettlebot walk sheet, 6 frames from the test clip, at 4x",
+    "cwd": ".",
+    "file": "screenshot.png",
+    "cmd": ["env", "GODOT={godot}", "python3", "../original/test/run_tests.py", "--shot", "screenshot.png"]
+  },
+  "triggers": {
+    "positive": [
+      "Turn this AI generated video of my character walking on green screen into a sprite sheet for Godot",
+      "My sprite animation from a video pops at the loop and has a green halo, fix it",
+      "Extract frames from a short clip, remove the background and pack a looping sprite sheet with a JSON"
+    ],
+    "negative": [
+      "Write the save system for my Godot RPG",
+      "Edit my gameplay trailer and add music"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: turn one character clip on a plain background into a looping, aligned sprite sheet with metadata. Generating the clip and drawing sprites by hand are left to other skills."
+  }
+}

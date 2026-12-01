@@ -1,0 +1,36 @@
+{
+  "headings": ["Core Loop", "Mechanics", "Economy", "Success Metrics", "Assumptions", "Open Questions"],
+  "mechanics": [
+    {
+      "name": "Carry Light",
+      "purpose": "Give the moth a resource to ferry through the garden.",
+      "player_experience_goal": "Feel responsible for a fragile glow.",
+      "inputs": ["player move direction"],
+      "outputs": ["light carried flag"],
+      "edge_cases": ["light dims to zero"],
+      "failure_states": ["moth drops light in water"],
+      "playtested": false
+    },
+    {
+      "name": "Glow Pulse",
+      "purpose": "Let the player reveal hidden paths briefly.",
+      "player_experience_goal": "Feel a burst of discovery.",
+      "inputs": ["pulse button"],
+      "outputs": ["revealed tiles"],
+      "edge_cases": ["pulse while empty"],
+      "failure_states": ["pulse drains all light"],
+      "playtested": false
+    }
+  ],
+  "economy": {
+    "start": 10,
+    "variables": [
+      {"name": "light_units", "value": "[PLACEHOLDER]", "rationale": "Tuned to garden size in playtest.", "playtested": false},
+      {"name": "pulse_cost", "value": "[PLACEHOLDER]", "rationale": "Must be less than one night's refill.", "playtested": false}
+    ],
+    "paths": [
+      [{"delta": -3}, {"delta": -3}, {"delta": 5}],
+      [{"delta": -1}, {"delta": -1}, {"delta": -1}]
+    ]
+  }
+}

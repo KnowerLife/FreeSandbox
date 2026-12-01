@@ -1,0 +1,55 @@
+{
+  "engine": "Godot 4.7.2",
+  "env": [
+    "Godot 4.7.2-stable (linux x86_64), dummy audio driver (mixes, so bus peak meters are real)",
+    "xvfb + OpenGL 3 (gl_compatibility) for the screenshot"
+  ],
+  "runs": [
+    {
+      "name": "headless checks",
+      "cwd": "examples",
+      "cmd": [
+        "{godot}",
+        "--headless",
+        "--path",
+        ".",
+        "-s",
+        "tests/run_tests.gd"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "xvfb-run",
+      "-a",
+      "-s",
+      "-screen 0 1280x720x24",
+      "{godot}",
+      "--path",
+      ".",
+      "--rendering-driver",
+      "opengl3",
+      "--resolution",
+      "640x360",
+      "-s",
+      "tests/screenshot.gd"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "Duck the music under dialogue with a sidechain",
+      "Plan the audio bus mix and a volume slider for music and SFX",
+      "Add SFX variation so repeated footsteps don't sound identical"
+    ],
+    "negative": [
+      "Generate a solvable sliding puzzle",
+      "Add squash and stretch to the player"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: game audio mixing (bus routing, slider-to-gain, ducking, variation, beat sync, adaptive music). Engine APIs are deferred to godot-audio and unity-audio."
+  }
+}

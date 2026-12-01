@@ -1,0 +1,41 @@
+{
+  "overview": "Lantern Moth carries light through a night garden.",
+  "layout": {
+    "graph": {
+      "start": "gate",
+      "nodes": {
+        "gate": {"next": ["hedge"], "dead_end": false},
+        "hedge": {"next": ["pond", "trellis"], "dead_end": false},
+        "pond": {"next": ["moonbed"], "dead_end": false},
+        "trellis": {"next": ["moonbed"], "dead_end": false},
+        "moonbed": {"next": [], "dead_end": true}
+      }
+    }
+  },
+  "pacing": "tension at hedge, release at pond",
+  "encounters": [
+    {
+      "id": "e1",
+      "kind": "combat",
+      "entry_read_time_s": 2.5,
+      "approaches": ["over_hedge", "under_trellis"],
+      "fallback": "gate_shadow",
+      "observed_approaches": ["over_hedge", "under_trellis"]
+    },
+    {
+      "id": "e2",
+      "kind": "explore",
+      "entry_read_time_s": 0.0,
+      "approaches": [],
+      "fallback": "",
+      "observed_approaches": ["pond_rim", "reed_path"]
+    }
+  ],
+  "environmental_narrative": "A dropped lantern marks the gardener's path.",
+  "playtest": {
+    "greybox_signed_off": true,
+    "pacing_chart_s": 600,
+    "pacing_actual_s": 660
+  },
+  "art_dressed": false
+}

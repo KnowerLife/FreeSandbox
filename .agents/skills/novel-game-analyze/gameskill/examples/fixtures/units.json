@@ -1,0 +1,12 @@
+{
+  "full": [
+    {"id": "ch1", "status": "reviewed"},
+    {"id": "ch2", "status": "no_finding"},
+    {"id": "ch3", "status": "reviewed"}
+  ],
+  "partial": [
+    {"id": "ch1", "status": "reviewed"},
+    {"id": "ch2", "status": "unreviewed"},
+    {"id": "ch3", "status": "failed"}
+  ]
+}

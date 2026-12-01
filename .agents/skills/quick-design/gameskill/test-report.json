@@ -1,0 +1,291 @@
+{
+  "slug": "ccgs-quick-design",
+  "skill": "quick-design",
+  "upstream": "Donchitos/Claude-Code-Game-Studios@05ad7c8a5b8aa2aa86bbd3439ae7cf7295cac418",
+  "upstreamSha": "05ad7c8a5b8aa2aa86bbd3439ae7cf7295cac418",
+  "patches": {
+    "count": 1,
+    "sha256": "fe0ef3b0687102d2f890816ff9c782f3df6a16cfe1ed3845dcdad9a97bf2f140"
+  },
+  "date": "2026-10-30",
+  "engine": "Claude Code skill (CCGS), no engine",
+  "env": [
+    "Node v22.23.4",
+    "bash 5.2, Python 3.13 (no third-party packages; Pillow only for the screenshot)",
+    "install simulated in a scratch git project, as .claude/skills/<name>/",
+    "no agent run: the checks cover install, the helper call and the skill's rules as code"
+  ],
+  "trigger": "static",
+  "passed": 49,
+  "total": 49,
+  "commands": [
+    "(cd examples && python3 tests/check_install.py tests/config.json)",
+    "(cd examples && python3 tests/run_rules.py)",
+    "(cd examples && python3 tests/card.py ccgs quick-design: spec rules ../screenshot.png -- python3 tests/run_rules.py)"
+  ],
+  "checks": [
+    {
+      "criterion": "trigger",
+      "name": "SKILL.md description says when to use it",
+      "pass": true,
+      "detail": "\"Use when a change is small (a tuning value, a minor behaviour tweak, a small addition or a self-contained system under "
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Write a lightweight spec for a small tuning change to jump height, skip the full GDD\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 8"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Add a parry window to the block mechanic, small change, no full GDD\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 5"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Quick design spec for a minor mechanic tweak, a small change under a week of work\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 9"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Write branching dialogue for the blacksmith scene\"",
+      "pass": true,
+      "detail": "rank 23/117, overlap 0"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Run a balance check on the current weapon damage numbers\"",
+      "pass": true,
+      "detail": "rank 18/117, overlap 0"
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: frontmatter name matches the folder",
+      "pass": true,
+      "detail": "quick-design"
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: description is set and under 1024 characters",
+      "pass": true,
+      "detail": "296"
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: allowed-tools lists the helper call",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: the allowed-tools path pattern names the install folder",
+      "pass": true,
+      "detail": "install as .claude/skills/quick-design/"
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: every references/*.md that SKILL.md points to is in the folder",
+      "pass": true,
+      "detail": "0 referenced, missing []"
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: SKILL.md has one dynamic-context command",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: installed alone, the context command fails (helper missing)",
+      "pass": true,
+      "detail": "exit 127"
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: with upstream-support merged, the context command exits 0",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: with no project.yaml it falls back to the documented defaults",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: default automation resolves to collaborative",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: default workflow resolves to minimal",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: every .claude/docs and hooks file the skill reads is present",
+      "pass": true,
+      "detail": "1 files, missing []"
+    },
+    {
+      "criterion": "runs",
+      "name": "install alone vs with upstream-support: exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: test_classify_tuning",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: test_classify_addition",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: test_classify_new_small_system",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: test_tuning_with_behavioral_change_rejected",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: test_addition_needs_1_or_2_states",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: test_redirect_cross_system",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: test_redirect_over_one_week",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: test_within_week_ceiling",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: test_small_system_within_week_complete",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: test_tuning_spec_valid",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: test_addition_spec_valid",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: test_new_small_system_spec_valid",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: test_missing_section_rejected",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: test_missing_motivation_section_rejected",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: test_new_small_system_needs_json_data",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: test_knob_rows_valid",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: test_knob_bad_category_rejected",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: test_knob_default_outside_range_rejected",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: test_tuning_mapping_within_range",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: test_tuning_mapping_outside_needs_explanation",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: test_spec_path_kebab_and_date",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: test_context_fallbacks_no_gdd_no_index",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: test_context_names_prior_spec",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: test_fixtures_expect_valid_match",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "rules as code: exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "output",
+      "name": "screenshot screenshot.png rendered",
+      "pass": true
+    },
+    {
+      "criterion": "output",
+      "name": "self-check list has at least 3 items",
+      "pass": true,
+      "detail": "5 items"
+    },
+    {
+      "criterion": "single",
+      "name": "one job per skill (reviewed)",
+      "pass": true,
+      "detail": "One job: write a lightweight quick design spec for a small change, and hand full GDD work to `/design-system`."
+    },
+    {
+      "criterion": "bilingual",
+      "name": "English SKILL.md from upstream",
+      "pass": true
+    },
+    {
+      "criterion": "bilingual",
+      "name": "Chinese guide written",
+      "pass": true,
+      "detail": "1629 chars"
+    }
+  ]
+}

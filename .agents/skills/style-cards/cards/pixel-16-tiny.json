@@ -1,0 +1,18 @@
+{
+  "id": "pixel-16-tiny",
+  "name": "Tiny pixel art, 16 px, 8 colours",
+  "kind": "image",
+  "use_for": "Icons, pickups and very small characters",
+  "limits": {
+    "canvas_multiple": 16,
+    "max_colours": 8,
+    "alpha": "binary",
+    "coverage": 1.0
+  },
+  "prompt": "Pixel art on a 16x16 canvas, at most 8 colours including the outline. One-pixel lines, no anti-aliasing, no transparency except fully clear pixels.",
+  "avoid": [
+    "more than 8 colours",
+    "detail smaller than one pixel",
+    "dithering at this size"
+  ]
+}

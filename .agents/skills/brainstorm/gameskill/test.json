@@ -1,0 +1,55 @@
+{
+  "engine": "Claude Code skill (CCGS), no engine",
+  "env": [
+    "bash 5.2, Python 3.13 (no third-party packages; Pillow only for the screenshot)",
+    "install simulated in a scratch git project, as .claude/skills/<name>/",
+    "no agent run: the checks cover install, the helper call and the skill's rules as code"
+  ],
+  "runs": [
+    {
+      "name": "install alone vs with upstream-support",
+      "cwd": "examples",
+      "cmd": [
+        "python3",
+        "tests/check_install.py",
+        "tests/config.json"
+      ]
+    },
+    {
+      "name": "rules as code (brainstorm.py)",
+      "cwd": "examples",
+      "cmd": [
+        "python3",
+        "tests/run_rules.py"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "python3",
+      "tests/card.py",
+      "ccgs brainstorm: lean brief rules",
+      "../screenshot.png",
+      "--",
+      "python3",
+      "tests/run_rules.py"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "Brainstorm game ideas and pick a new concept",
+      "Help me find a game jam idea and write a one-page brief",
+      "Explore other directions for my game concept"
+    ],
+    "negative": [
+      "Run my GDScript tests headless in CI",
+      "Make towers auto-target enemies"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: finding and choosing a game concept and writing it down (a one-page brief at minimal, the full concept doc at standard/full). Building it is handed to /create-stories and /dev-story."
+  }
+}

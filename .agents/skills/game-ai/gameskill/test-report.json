@@ -1,0 +1,202 @@
+{
+  "slug": "game-ai",
+  "skill": "game-ai",
+  "upstream": "gamedev-skills/awesome-gamedev-agent-skills@19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9",
+  "upstreamSha": "19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9",
+  "date": "2026-10-30",
+  "engine": "Godot 4.7.2",
+  "env": [
+    "Node v22.23.4",
+    "Godot 4.7.2-stable (linux x86_64), headless, pure GDScript logic",
+    "xvfb + OpenGL 3 (gl_compatibility) for the screenshot"
+  ],
+  "trigger": "static",
+  "passed": 34,
+  "total": 34,
+  "commands": [
+    "(cd examples && {godot} --headless --path . -s tests/run_tests.gd)",
+    "(cd examples && xvfb-run -a -s -screen 0 1280x720x24 {godot} --path . --rendering-driver opengl3 --resolution 640x360 -s tests/screenshot.gd)"
+  ],
+  "checks": [
+    {
+      "criterion": "trigger",
+      "name": "SKILL.md description says when to use it",
+      "pass": true,
+      "detail": "Design NPC and enemy decision-making with finite state machines, behavior trees, steering behaviors, and A* pathfinding "
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Add an FSM to my enemy so it patrols, chases on sight, and searches when it loses the player.\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 3"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Add A* pathfinding so my enemy AI finds a path around walls\"",
+      "pass": true,
+      "detail": "rank 2/117, overlap 2"
+    },
+    {
+      "criterion": "trigger",
+      "name": "triggers on: \"Add seek and arrive steering so the NPC moves smoothly to the target.\"",
+      "pass": true,
+      "detail": "rank 1/117, overlap 3"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Tune the jump feel and camera shake in my platformer.\"",
+      "pass": true,
+      "detail": "rank 15/117, overlap 0"
+    },
+    {
+      "criterion": "trigger",
+      "name": "does not trigger on: \"Set up input mapping for keyboard and gamepad.\"",
+      "pass": true,
+      "detail": "rank 16/117, overlap 0"
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: astar straight path",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: astar starts at start",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: astar ends at goal",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: astar detours around wall",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: astar no path through wall",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: octile heuristic admissible",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: astar diagonal path",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: seek points at target",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: seek limited by max_force",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: arrive full speed far",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: flee away from threat",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: separation cancels symmetric",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: sees target in cone",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: blind behind",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: blind out of range",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: hears nearby",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: deaf far",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: fsm starts patrol",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: fsm patrol->chase on sight",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: fsm chase holds briefly",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: fsm chase->search on lost",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: fsm search->patrol on timeout",
+      "pass": true
+    },
+    {
+      "criterion": "runs",
+      "name": "headless checks: exits 0 with no script errors",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "criterion": "output",
+      "name": "screenshot screenshot.png rendered",
+      "pass": true
+    },
+    {
+      "criterion": "output",
+      "name": "self-check list has at least 3 items",
+      "pass": true,
+      "detail": "5 items"
+    },
+    {
+      "criterion": "single",
+      "name": "one job per skill (reviewed)",
+      "pass": true,
+      "detail": "One job: engine-neutral decision, steering, and pathfinding algorithms, handing engine-specific navmesh and agent APIs to the engine skills."
+    },
+    {
+      "criterion": "bilingual",
+      "name": "English SKILL.md from upstream",
+      "pass": true
+    },
+    {
+      "criterion": "bilingual",
+      "name": "Chinese guide written",
+      "pass": true,
+      "detail": "1354 chars"
+    }
+  ]
+}

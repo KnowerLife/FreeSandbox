@@ -1,0 +1,6 @@
+.godot/
+*.glb
+*.import
+construct_joints.gd
+construct_joints.gd.uid
+scene.json

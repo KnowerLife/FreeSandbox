@@ -1,0 +1,15 @@
+{
+  "tag": "147h",
+  "targets": [
+    {
+      "url": "http://192.168.1.61:8080/index.html",
+      "status": 200,
+      "bytes": 18793
+    },
+    {
+      "url": "http://192.168.1.61:4173/index.html",
+      "status": 200,
+      "bytes": 18793
+    }
+  ]
+}

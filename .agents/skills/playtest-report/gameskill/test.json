@@ -1,0 +1,55 @@
+{
+  "engine": "Claude Code skill (CCGS), no engine",
+  "env": [
+    "bash 5.2, Python 3.13 (no third-party packages; Pillow only for the screenshot)",
+    "install simulated in a scratch git project, as .claude/skills/<name>/",
+    "no agent run: the checks cover install, the helper call and the skill's rules as code"
+  ],
+  "runs": [
+    {
+      "name": "install alone vs with upstream-support",
+      "cwd": "examples",
+      "cmd": [
+        "python3",
+        "tests/check_install.py",
+        "tests/config.json"
+      ]
+    },
+    {
+      "name": "rules as code (playtest.py)",
+      "cwd": "examples",
+      "cmd": [
+        "python3",
+        "tests/run_rules.py"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "python3",
+      "tests/card.py",
+      "ccgs playtest-report: modes, routing and the CD-PLAYTEST gate",
+      "../screenshot.png",
+      "--",
+      "python3",
+      "tests/run_rules.py"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "Write a playtest report from my playtest notes",
+      "Give me a structured playtest report template",
+      "Turn raw playtest notes into findings and route bugs"
+    ],
+    "negative": [
+      "Build a tower defense with waves",
+      "Write an art bible for our game"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: a playtest report (blank template or analysed notes) with findings routed to design, balance, bugs and polish. Fixing the findings is handed to other CCGS skills."
+  }
+}

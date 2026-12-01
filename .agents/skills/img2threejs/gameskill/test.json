@@ -1,0 +1,43 @@
+{
+  "engine": "Three.js procedural factory (Python 3.13 forge)",
+  "env": [
+    "Python 3.13 (stdlib only, as forge/requirements.txt says)",
+    "Node 22.23.4 (one parity test needs --experimental-strip-types; Node 20 fails it)",
+    "Pillow 12.3 for the page image only"
+  ],
+  "runs": [
+    {
+      "name": "author tests, installer tests, strict-quality gate",
+      "cwd": "examples",
+      "cmd": [
+        "sh",
+        "-c",
+        "PATH=${NODE22_BIN:-/workspace/tools/node-v22.23.4-linux-x64/bin}:$PATH python3 tests/run_tests.py"
+      ]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": [
+      "python3",
+      "tests/card.py",
+      "../screenshot.png"
+    ]
+  },
+  "triggers": {
+    "positive": [
+      "Turn this reference image of a mug into a procedural Three.js model",
+      "Rebuild this character from an image as Three.js code with a rig",
+      "Image to 3D model in Three.js built in code, not photogrammetry"
+    ],
+    "negative": [
+      "Make a Godot 2D platformer jump feel better",
+      "Write a launch checklist for release day"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: rebuild the object in a reference image as a procedural Three.js model, through a staged, quality-gated pipeline."
+  }
+}

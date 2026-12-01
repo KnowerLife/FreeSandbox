@@ -1,0 +1,18 @@
+{
+  "id": "paper-cutout",
+  "name": "Paper cut-out 2D",
+  "kind": "image",
+  "use_for": "Storybook games, puppet animation",
+  "limits": {
+    "canvas_multiple": 1,
+    "max_colours": 10,
+    "alpha": "binary",
+    "coverage": 0.97
+  },
+  "prompt": "Shapes cut from coloured paper: at most 10 colours, a hard edge on every piece, a one-step drop shadow offset down-right. Separate parts on transparent background with no soft alpha.",
+  "avoid": [
+    "soft alpha",
+    "airbrushed shading",
+    "more than 10 colours"
+  ]
+}

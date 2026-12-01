@@ -1,0 +1,16 @@
+{
+  "platform": "PC desktop",
+  "market_language": "zh-CN",
+  "genre_precedent": "exploration",
+  "experienceProfile": "hybrid",
+  "art_finish": "hand-painted",
+  "content_rating": "all ages",
+  "core_fantasy": "carry light",
+  "duration_structure": "15 min",
+  "budget": "40 model-hours",
+  "release_positioning": "N/A",
+  "engine_runtime": "web",
+  "player_structure": "single player",
+  "targetFinish": "playable-prototype",
+  "blocking_items": []
+}

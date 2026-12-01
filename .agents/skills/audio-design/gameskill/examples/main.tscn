@@ -1,0 +1,15 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://mixer.gd" id="1_mixer"]
+
+[node name="Mixer" type="Node"]
+script = ExtResource("1_mixer")
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+bus = &"Music"
+
+[node name="Voice" type="AudioStreamPlayer" parent="."]
+bus = &"Voice"
+
+[node name="Footsteps" type="AudioStreamPlayer" parent="."]
+bus = &"SFX"

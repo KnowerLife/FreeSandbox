@@ -1,0 +1,36 @@
+{
+  "engine": "Godot 4.7.2",
+  "env": ["Godot 4.7.2-stable (linux x86_64)", "Python 3 (skill's check_godot_project.py)", "xvfb + OpenGL 3 (gl_compatibility) for the screenshot"],
+  "runs": [
+    {
+      "name": "headless scene-tree checks",
+      "cwd": "examples",
+      "cmd": ["{godot}", "--headless", "--path", ".", "-s", "tests/run_tests.gd"]
+    },
+    {
+      "name": "skill's own reference checker on the example project",
+      "cwd": "examples",
+      "cmd": ["python3", "../../upstream/scripts/check_godot_project.py", "."]
+    }
+  ],
+  "screenshot": {
+    "name": "screenshot",
+    "cwd": "examples",
+    "file": "screenshot.png",
+    "cmd": ["xvfb-run", "-a", "-s", "-screen 0 1280x720x24", "{godot}", "--path", ".", "--rendering-driver", "opengl3", "--resolution", "640x360", "-s", "tests/screenshot.gd"]
+  },
+  "triggers": {
+    "positive": [
+      "How should I split my Godot game into reusable .tscn scenes and instance them at runtime?",
+      "get_node returns null and I get attempt to call on a previously freed instance in Godot",
+      "Set up an autoload singleton for global game state in Godot 4"
+    ],
+    "negative": [
+      "Tune screen shake and hit-stop so attacks feel punchy",
+      "Add gamepad rebinding with deadzones"
+    ]
+  },
+  "review": {
+    "singleResponsibility": "One job: structuring a Godot project as scenes and nodes (instancing, safe node access, autoloads, scene changes). Language syntax, signals and physics are separate sibling skills."
+  }
+}

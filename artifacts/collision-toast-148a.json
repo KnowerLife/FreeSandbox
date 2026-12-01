@@ -1,0 +1,246 @@
+{
+  "gate": "collision-toast-148a",
+  "result": "PASS",
+  "checks": [
+    {
+      "name": "old_y_plus_2_support_scan_absent",
+      "status": "PASS",
+      "measured": {
+        "occurrences": 0
+      }
+    },
+    {
+      "name": "perf_hud_never_writes_status",
+      "status": "PASS",
+      "measured": {
+        "statusWrites": 0
+      }
+    },
+    {
+      "name": "all_status_writers_route_through_notify",
+      "status": "PASS",
+      "measured": {
+        "setHudStatusCalls": 2,
+        "simTickStatusCalls": 0
+      }
+    },
+    {
+      "name": "i18n_import_contract",
+      "status": "PASS",
+      "measured": {
+        "exactImport": true
+      }
+    },
+    {
+      "name": "feet_based_support_scan",
+      "status": "PASS",
+      "measured": {
+        "feetBased": true
+      }
+    },
+    {
+      "name": "full_player_aabb_sample",
+      "status": "PASS",
+      "measured": {
+        "radiusUsed": true,
+        "heightUsed": true,
+        "axes": 3,
+        "solidOracle": true,
+        "emptyIds": [
+          "air",
+          "water"
+        ]
+      }
+    },
+    {
+      "name": "toast_constants",
+      "status": "PASS",
+      "measured": {
+        "limit": 3,
+        "ttlMs": {
+          "info": 3500,
+          "success": 3500,
+          "warn": 6000,
+          "error": 6000
+        }
+      }
+    },
+    {
+      "name": "exact_toast_markup",
+      "status": "PASS",
+      "measured": {
+        "dismissLabel": "Dismiss",
+        "glyph": "×"
+      }
+    },
+    {
+      "name": "statuses_use_localized_content_names",
+      "status": "PASS",
+      "measured": {
+        "contentNameCalls": 10,
+        "rawStatusNameCalls": 0
+      }
+    },
+    {
+      "name": "equipment_and_server_reason_mapping",
+      "status": "PASS",
+      "measured": {
+        "equipmentPrefix": true,
+        "serverKeys": 2
+      }
+    },
+    {
+      "name": "ground_correction_clamped_and_ceiling_safe",
+      "status": "PASS",
+      "measured": {
+        "maxLiftVoxels": 1,
+        "ceilingSafe": true,
+        "simUsesSafeLift": true
+      }
+    },
+    {
+      "name": "collision_samples_full_radius",
+      "status": "PASS",
+      "measured": {
+        "radius": 0.3,
+        "radiusVoxelHit": true,
+        "centerOnlyHit": false
+      }
+    },
+    {
+      "name": "collision_samples_head_volume",
+      "status": "PASS",
+      "measured": {
+        "height": 1.7,
+        "headVoxelHit": true,
+        "belowFeetVoxelHit": false
+      }
+    },
+    {
+      "name": "air_water_and_non_solid_are_empty",
+      "status": "PASS",
+      "measured": {
+        "waterEmpty": true,
+        "nonSolidEmpty": true
+      }
+    },
+    {
+      "name": "support_scan_never_uses_block_above_feet",
+      "status": "PASS",
+      "measured": {
+        "aboveFeetResult": 0,
+        "belowFeetResult": 1,
+        "feetVoxel": 0
+      }
+    },
+    {
+      "name": "floor_embedding_resolves_without_embedding",
+      "status": "PASS",
+      "measured": {
+        "embeddedBefore": true,
+        "steps": 2,
+        "embeddedAfter": false,
+        "y": 12.2,
+        "xUnchanged": true,
+        "zUnchanged": true
+      }
+    },
+    {
+      "name": "ceiling_blocks_upward_teleport",
+      "status": "PASS",
+      "measured": {
+        "steps": 0,
+        "y": 10.2,
+        "startingY": 10.2,
+        "ceilingTopVoxel": 11
+      }
+    },
+    {
+      "name": "ground_lift_is_ceiling_safe",
+      "status": "PASS",
+      "measured": {
+        "openCeilingY": 11.2,
+        "blockedCeilingY": 10.2,
+        "supportY": 10,
+        "maxLift": 1
+      }
+    },
+    {
+      "name": "notify_renders_localized_hud_and_dom_toast",
+      "status": "PASS",
+      "measured": {
+        "hudKey": "status.blockPlaced",
+        "outerHTML": "<div class=\"toast\" data-kind=\"success\"><span class=\"toast-text\">Block placed</span><button class=\"toast-dismiss\" aria-label=\"Dismiss\">×</button></div>"
+      }
+    },
+    {
+      "name": "toast_cap_removes_oldest",
+      "status": "PASS",
+      "measured": {
+        "descriptors": 3,
+        "domToasts": 3,
+        "toastTexts": [
+          "Block broken",
+          "Not hungry",
+          "Save failed"
+        ]
+      }
+    },
+    {
+      "name": "toast_ttls_match_kind_policy",
+      "status": "PASS",
+      "measured": {
+        "timers": [
+          3500,
+          3500,
+          6000,
+          6000
+        ],
+        "info": 3500,
+        "warn": 6000
+      }
+    },
+    {
+      "name": "toast_dismiss_removes_immediately",
+      "status": "PASS",
+      "measured": {
+        "domToasts": 2,
+        "descriptors": 2
+      }
+    },
+    {
+      "name": "locale_rerender_updates_hud_and_toast_descriptors",
+      "status": "PASS",
+      "measured": {
+        "beforeRu": "Not hungry",
+        "afterRu": "Вы не голодны",
+        "hudRu": "Ошибка сохранения",
+        "appleRu": "Яблоко"
+      }
+    },
+    {
+      "name": "dynamic_checks_completed",
+      "status": "PASS",
+      "measured": {
+        "completed": true
+      }
+    }
+  ],
+  "measured": {
+    "player": {
+      "height": 1.7,
+      "radius": 0.3
+    },
+    "oldScanOccurrences": 0,
+    "toastLimit": 3,
+    "toastTtlMs": {
+      "info": 3500,
+      "success": 3500,
+      "warn": 6000,
+      "error": 6000
+    },
+    "setHudStatusCalls": 2,
+    "contentNameCalls": 10,
+    "failures": []
+  }
+}
