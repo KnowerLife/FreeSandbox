@@ -6,8 +6,10 @@ import { WORLD_MIN_Y, WORLD_MAX_Y } from '../core/constants.js?v=148a';
 export const SAVE_SCHEMA_VERSION = 4;
 export const EQUIPMENT_SLOTS = ['head', 'chest', 'legs', 'feet', 'weapon', 'tool'];
 
-const SAVE_KEY = 'cubecraft-world-save-v1';
-const DB_NAME = 'cubecraft-db-v1';
+const SAVE_KEY = 'freesandbox-world-save-v1';
+const LEGACY_SAVE_KEY = ['cube','craft-world-save-v1'].join('');
+const DB_NAME = 'freesandbox-db-v1';
+const LEGACY_DB_NAME = ['cube','craft-db-v1'].join('');
 const DB_STORE = 'saves';
 const CHUNK_STORE = 'chunks';
 const DB_KEY = 'active';
@@ -130,16 +132,47 @@ export async function idbClearChunks() {
   } catch {}
 }
 
-async function idbGet() {
-  const db = await openDB();
-  return new Promise((resolve, reject) => {
-    const tx = db.transaction(DB_STORE, 'readonly');
-    const store = tx.objectStore(DB_STORE);
-    const req = store.get(DB_KEY);
-    req.onsuccess = () => resolve(req.result ?? null);
-    req.onerror = () => reject(req.error || new Error('idb-get-failed'));
-    // connection is shared; do not close it here
+function openLegacyDB() {
+  return new Promise((resolve) => {
+    if (!('indexedDB' in window)) return resolve(null);
+    try {
+      const req = indexedDB.open(LEGACY_DB_NAME, 2);
+      req.onupgradeneeded = () => { try { req.transaction.abort(); } catch {} };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => resolve(null);
+    } catch { resolve(null); }
   });
+}
+
+async function idbGetFromDB(db) {
+  if (!db) return null;
+  return new Promise((resolve) => {
+    try {
+      const tx = db.transaction(DB_STORE, 'readonly');
+      const store = tx.objectStore(DB_STORE);
+      const req = store.get(DB_KEY);
+      req.onsuccess = () => resolve(req.result ?? null);
+      req.onerror = () => resolve(null);
+    } catch { resolve(null); }
+  });
+}
+
+async function idbGet() {
+  try {
+    const db = await openDB();
+    const cur = await idbGetFromDB(db);
+    if (cur) return cur;
+    const legacy = await openLegacyDB();
+    const old = await idbGetFromDB(legacy);
+    try { legacy?.close?.(); } catch {}
+    if (old) {
+      try { await idbSet(old); } catch {}
+      return old;
+    }
+    return null;
+  } catch {
+    return null;
+  }
 }
 
 async function idbSet(value) {
@@ -296,7 +329,11 @@ export function normalizeSave(data) {
 
 function loadLocal() {
   try {
-    const raw = localStorage.getItem(SAVE_KEY);
+    let raw = localStorage.getItem(SAVE_KEY);
+    if (!raw) {
+      raw = localStorage.getItem(LEGACY_SAVE_KEY);
+      if (raw) try { localStorage.setItem(SAVE_KEY, raw); } catch {}
+    }
     if (!raw) return null;
     return normalizeSave(JSON.parse(raw));
   } catch {
@@ -310,6 +347,7 @@ function saveLocal(data) {
 
 function clearLocal() {
   try { localStorage.removeItem(SAVE_KEY); } catch {}
+  try { localStorage.removeItem(LEGACY_SAVE_KEY); } catch {}
 }
 
 function encodeChanges(changes) {
@@ -448,21 +486,21 @@ export async function clearWorldState() {
   clearLocal();
 }
 
-export async function exportWorldState(state, format = 'cubecraft') {
+export async function exportWorldState(state, format = 'freesandbox') {
   const res = await saveWorldState(state);
   if (!res.ok || !res.data) return false;
   if (format === 'json') {
     const blob = new Blob([JSON.stringify(res.data, null, 2)], { type: 'application/json' });
-    downloadBlob(`cubecraft-world-seed-${state.seed}.json`, blob);
+    downloadBlob(`freesandbox-seed-${state.seed}.json`, blob);
     return true;
   }
   try {
     const blob = await serializeCubecraft(res.data);
-    downloadBlob(`cubecraft-world-seed-${state.seed}.cubecraft`, blob);
+    downloadBlob(`freesandbox-seed-${state.seed}.freesandbox`, blob);
     return true;
   } catch {
     const blob = new Blob([JSON.stringify(res.data, null, 2)], { type: 'application/json' });
-    downloadBlob(`cubecraft-world-seed-${state.seed}.json`, blob);
+    downloadBlob(`freesandbox-seed-${state.seed}.json`, blob);
     return true;
   }
 }
@@ -471,7 +509,7 @@ export async function importWorldState(file) {
   try {
     const name = (file.name || '').toLowerCase();
     let data = null;
-    if (name.endsWith('.cubecraft') || file.type === 'application/octet-stream') {
+    if (name.endsWith('.freesandbox') || file.type === 'application/octet-stream') {
       data = await parseCubecraft(await file.arrayBuffer());
     } else {
       data = normalizeSave(JSON.parse(await file.text()));

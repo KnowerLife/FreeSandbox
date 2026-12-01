@@ -100,16 +100,16 @@ let tag = null;
 let tagDetail = '';
 try {
   swText = readText('sw.js');
-  const direct = /cubecraft-shell-v(\d{3}[a-z])/.exec(swText);
+  const direct = /freesandbox-shell-v(\d{3}[a-z])/.exec(swText);
   const version = /\bVERSION\s*=\s*['"](\d{3}[a-z])['"]/.exec(swText);
   if (direct) {
     tag = direct[1];
-    tagDetail = 'literal cubecraft-shell-v(147[a-z]) match in sw.js';
-  } else if (version && /cubecraft-shell-v\$\{VERSION\}/.test(swText)) {
+    tagDetail = 'literal shell cache tag match in sw.js';
+  } else if (version && /freesandbox-shell-v\$\{VERSION\}/.test(swText)) {
     tag = version[1];
-    tagDetail = 'sw.js VERSION interpolated into cubecraft-shell-v${VERSION}';
+    tagDetail = 'sw.js VERSION interpolated into shell cache tag';
   } else {
-    tagDetail = 'no cubecraft-shell-v(147[a-z]) or VERSION match in sw.js';
+    tagDetail = 'no shell cache tag (NNN[a-z]) match in sw.js';
   }
 } catch (error) {
   tagDetail = `could not read sw.js: ${error?.message || error}`;

@@ -18,8 +18,8 @@
     },
     {
       "ok": true,
-      "name": "only cubecraft-shell-v147f remains",
-      "detail": "cubecraft-shell-v147f"
+      "name": "only freesandbox-shell-v147f remains",
+      "detail": "freesandbox-shell-v147f"
     },
     {
       "ok": true,
@@ -34,7 +34,7 @@
     {
       "ok": true,
       "name": "PWA manifest is installable",
-      "detail": "{\"status\":200,\"name\":\"CubeCraft World\",\"start\":\"./index.html\",\"display\":\"standalone\"}"
+      "detail": "{\"status\":200,\"name\":\"FreeSandbox\",\"start\":\"./index.html\",\"display\":\"standalone\"}"
     }
   ]
 }

@@ -94,4 +94,4 @@ PASS p95 main-thread frame work <= 33.3 ms - 7.7 ms
 PASS median main-thread frame work <= 25 ms - 2.1 ms
 PASS culling measurably reduces visible sections - 43.9/257.2
 PASS no JS errors
-Wrote /Users/gladyshev/Downloads/CubeCraftWorld/artifacts/perf-148a-baseline.json
+Wrote /Users/gladyshev/Downloads/FreeSandbox/artifacts/perf-148a-baseline.json

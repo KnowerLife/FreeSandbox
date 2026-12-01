@@ -1,6 +1,6 @@
 {
-  "name": "CubeCraft World — песочница",
-  "short_name": "CubeCraft",
+  "name": "FreeSandbox — песочница",
+  "short_name": "FreeSandbox",
   "description": "Лёгкая пиксельно-блочная песочница: добывай ресурсы, строй и исследуй бесконечный мир.",
   "lang": "ru",
   "start_url": "./index.html",

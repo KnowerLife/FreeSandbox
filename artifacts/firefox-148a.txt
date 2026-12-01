@@ -2,8 +2,8 @@ PASS Firefox binary exists - /Applications/Tor Browser.app/Contents/MacOS/firefo
 PASS geckodriver exists - /opt/homebrew/bin/geckodriver
 PASS geckodriver is ready - http://127.0.0.1:56202
 PASS Firefox session created - b7d76e20-a44c-4abc-a935-a8e833178d9f
-PASS Firefox booted with visible world - {"chunks":9,"fps":58,"greedy":true,"meshes":74,"netMode":"loopback","seed":1337,"title":"CubeCraft World"}
-PASS title uses the localized CubeCraft brand - CubeCraft World
+PASS Firefox booted with visible world - {"chunks":9,"fps":58,"greedy":true,"meshes":74,"netMode":"loopback","seed":1337,"title":"FreeSandbox"}
+PASS title uses the localized FreeSandbox brand - FreeSandbox
 PASS expected mesher mode - greedy=true, studs=off
 PASS no browser-level errors during boot
 PASS found an exposed support block - {"type":"stone","x":-3,"y":9,"z":-2}

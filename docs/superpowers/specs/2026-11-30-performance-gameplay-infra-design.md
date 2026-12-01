@@ -1,4 +1,4 @@
-# CubeCraft World v146 — Performance + Gameplay + Infrastructure Design
+# FreeSandbox v146 — Performance + Gameplay + Infrastructure Design
 
 **Date:** 2026-11-30  
 **Status:** Complete — v146 implemented and regression-gated (final cache/import tag `146e`).  
@@ -95,7 +95,7 @@ Derive UI swatches from the generated top-face texture rather than hardcoded col
 ### 3.3 Mesher fixes
 
 - X-facing side textures are rotated in both `src/render/meshWorker.js` and `src/render/chunkMesher.js`: UV axes are assigned by dimension index without normalizing for the +X/−X face. Fix side UV orientation in both meshers so wood/planks/brick sides read correctly.
-- Remove baked LEGO studs from top-face textures in `drawFace()`; detailed 3D studs are a separate explicit mode, and baked studs conflict with adaptive detail/fast pixel mode.
+- Remove baked block studs from top-face textures in `drawFace()`; detailed 3D studs are a separate explicit mode, and baked studs conflict with adaptive detail/fast pixel mode.
 - Adaptive food blocks (`apple`, `bread`) have `solid: false` but are not emitted by the greedy mesher. Keep them non-placeable inventory/crafting items, not world blocks. They should still have textures for previews and drops.
 - Fix or remove the duplicate `chunkMesher.js`; if retained, it must match `meshWorker.js` behavior exactly.
 
@@ -179,7 +179,7 @@ Derive UI swatches from the generated top-face texture rather than hardcoded col
 
 ## 7. HTTPS / PWA / access
 
-- Generate local `mkcert` CA/cert with SANs: `localhost`, `127.0.0.1`, `192.168.1.61`, optional `cubecraft.local`.
+- Generate local `mkcert` CA/cert with SANs: `localhost`, `127.0.0.1`, `192.168.1.61`, optional `freesandbox.local`.
 - `certs/` is gitignored/ignored from sharing.
 - Add `server/https-proxy.mjs`:
   - HTTPS `:8443` serves static content by proxying `:4173`;
@@ -197,9 +197,9 @@ All gates passed before v146 was called done. Final cache/import tag is `146e` (
 2. `node --test` — PASS **93/93**, including PvP, capacity, block-render, save, world and audio suites.
 3. `tools/input_check.mjs 'http://localhost:4173/index.html?autostart=1&seed=1337' --text '#hudSeedInput'` with Yandex — **12/12** PASS, 2 layout-conditional checks skipped, no JS errors.
 4. `tools/block_break_check.mjs --studs off` and `--studs on` — PASS, place renders and break removes all mesh references.
-5. `tools/firefox_smoke.mjs --studs off` and `--studs on` — PASS, title `CubeCraft World v146`, no browser/console errors.
+5. `tools/firefox_smoke.mjs --studs off` and `--studs on` — PASS, title `FreeSandbox v146`, no browser/console errors.
 6. `tools/mobile_layout_check.mjs` — PASS **49/49** at `390×720` and `844×390`, including inventory tabs, texture swatches and zero control overlaps.
-7. `tools/pwa_check.mjs` — PASS: single `cubecraft-shell-v146e` cache, 57 entries / 56 versioned, index/game/vendor precached, installable manifest.
+7. `tools/pwa_check.mjs` — PASS: single `freesandbox-shell-v146e` cache, 57 entries / 56 versioned, index/game/vendor precached, installable manifest.
 8. LAN checks — HTTP `:8080`, static `:4173`, `localhost:4173` and WS `:8788/health` all return `200`.
 9. `tools/perf_budget_check.mjs` — PASS main-thread gate: p50 work `1.8 ms`, p95 work `7.6 ms`, draw calls `21.7` vs v145 baseline `102`, visible `20.4/108.6` sections, no JS errors. The rAF/compositor interval under throttled headless SwiftShader is still p95 `100 ms`; see §9 for the caveat. Report: `docs/performance/check-v146e-quiet.json`.
 10. `tools/net_capacity_check.mjs` — PASS 32/32 clients, inbound `19.7 Hz`, tick p95 `2.89 ms`, `0` degraded clients, `0` hard errors. Report: `docs/performance/net-capacity-v146e.json`.

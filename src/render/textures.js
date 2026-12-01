@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { BLOCKS } from '../core/constants.js?v=148a';
 
 function hash2(x, y, seed) {
-  // Keep the original v145 generator byte-for-byte: the block patterns, studs
+  // Keep the original v145 generator byte-for-byte: the block patterns, stud hints
   // and two-tone pixel noise are the look the game had before the v146 atlas
   // migration. Do not "fix" this with Math.imul - it changes every pattern.
   let n = x * 374761393 + y * 668265263 + seed * 1442695041;
@@ -96,7 +96,7 @@ function drawFace(id, face, seedBase) {
       else if (r > 0.84) px(ctx, x, y, p.light);
     }
 
-    // Original v145 pixel-LEGO stud hint on top faces. It is part of the
+    // Original v145 pixel stud hint on top faces. It is part of the
     // block identity, not a lighting gradient, so keep it in the texture.
     if (face === 'top' && !['water', 'glass', 'ice', 'leaves'].includes(id)) {
       const studs = [[3, 3], [11, 3], [3, 11], [11, 11]];

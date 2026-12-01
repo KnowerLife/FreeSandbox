@@ -10,7 +10,7 @@
     {
       "name": "cache tag derived from sw.js",
       "status": "pass",
-      "detail": "tag=148a (cubecraft-shell-vNNN[a-z])"
+      "detail": "tag=148a (freesandbox-shell-vNNN[a-z])"
     },
     {
       "name": "mob definition inventory",

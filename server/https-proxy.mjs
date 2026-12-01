@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /**
- * Local-only HTTPS/WSS reverse proxy for CubeCraft World (Node 22+, no npm deps).
+ * Local-only HTTPS/WSS reverse proxy for FreeSandbox (Node 22+, no npm deps).
  *
  * Usage:
  *   mkdir -p certs
- *   mkcert -install && mkcert -cert-file certs/cert.pem -key-file certs/key.pem localhost 127.0.0.1 192.168.1.61 cubecraft.local
+ *   mkcert -install && mkcert -cert-file certs/cert.pem -key-file certs/key.pem localhost 127.0.0.1 192.168.1.61 freesandbox.local
  *   python3 -m http.server 4173          # static origin
  *   node server/ws-server.mjs            # WS origin (:8788)
  *   node server/https-proxy.mjs          # https://localhost:8443/index.html
@@ -26,7 +26,7 @@ const PORT = Number(process.env.TLS_PORT || process.env.PORT || 8443);
 const SETUP = [
   'Generate local trusted certificates / Создайте локальные доверенные сертификаты:',
   '  mkdir -p certs',
-  '  mkcert -install && mkcert -cert-file certs/cert.pem -key-file certs/key.pem localhost 127.0.0.1 192.168.1.61 cubecraft.local',
+  '  mkcert -install && mkcert -cert-file certs/cert.pem -key-file certs/key.pem localhost 127.0.0.1 192.168.1.61 freesandbox.local',
   'Then install certs/ca.pem on the phone (mkcert -CAROOT) and open https://192.168.1.61:8443/index.html',
 ].join('\n');
 

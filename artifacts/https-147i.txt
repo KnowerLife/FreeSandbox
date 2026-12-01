@@ -1,7 +1,7 @@
 SKIP  no TLS certificate: certs/cert.pem or certs/fullchain.pem is missing
 Setup / Настройка:
   mkdir -p certs
-  mkcert -install && mkcert -cert-file certs/cert.pem -key-file certs/key.pem localhost 127.0.0.1 192.168.1.61 cubecraft.local
+  mkcert -install && mkcert -cert-file certs/cert.pem -key-file certs/key.pem localhost 127.0.0.1 192.168.1.61 freesandbox.local
   python3 -m http.server 4173
   node server/ws-server.mjs
   node server/https-proxy.mjs

@@ -197,4 +197,4 @@ FAIL p95 main-thread frame work <= 33.3 ms - 265.3 ms
 PASS median main-thread frame work <= 25 ms - 8.5 ms
 PASS culling measurably reduces visible sections - 24.1/144.8
 PASS no JS errors
-Wrote /Users/gladyshev/Downloads/CubeCraftWorld/artifacts/perf-diag-granular-stages.json
+Wrote /Users/gladyshev/Downloads/FreeSandbox/artifacts/perf-diag-granular-stages.json

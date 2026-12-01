@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { BLOCKS, BLOCK_BY_ID, RECIPES } from '../core/constants.js?v=148a';
 import { generateWorld } from '../world/generate.js?v=148a';
-import { makeLegoGeometry } from '../render/legoGeometry.js?v=148a';
+import { makeBlockGeometry } from '../render/blockGeometry.js?v=148a';
 import { blockSwatchUrl, createMaterials } from '../render/textures.js?v=148a';
 import { EQUIP_SLOTS, ENCHANTMENTS, TIERS, TIER_BY_ID, itemId } from '../features/equipment/items.js?v=148a';
 import { totalStats, repairCost, enchantCost } from '../features/equipment/rules.js?v=148a';

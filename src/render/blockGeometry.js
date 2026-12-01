@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 
-// Returns cube geometry (fast) or cube+studs geometry (LEGO look), both with groups [side,top,bottom].
-export function makeLegoGeometry({ studs = false } = {}) {
+// Returns cube geometry (fast) or cube+studs geometry, both with groups [side,top,bottom].
+export function makeBlockGeometry({ studs = false } = {}) {
   if (!studs) {
     const geo = new THREE.BoxGeometry(1, 1, 1);
     const g = geo.toNonIndexed();
@@ -33,7 +33,7 @@ export function makeLegoGeometry({ studs = false } = {}) {
     return out;
   }
 
-  // Studded LEGO-style cube (more expensive; use in detailed mode)
+  // Studded cube (more expensive; use in detailed mode)
   const base = new THREE.BoxGeometry(0.985, 0.94, 0.985);
   base.translate(0, -0.03, 0);
   const stud = new THREE.CylinderGeometry(0.13, 0.14, 0.1, 8);

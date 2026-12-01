@@ -1,6 +1,6 @@
 # Voxel Engine Architecture (Migration Target)
 
-This document defines the target architecture for CubeCraft World: voxel-native simulation, cross-platform runtime, and authoritative multiplayer server.
+This document defines the target architecture for FreeSandbox: voxel-native simulation, cross-platform runtime, and authoritative multiplayer server.
 
 ## Goals
 

@@ -11,7 +11,7 @@ const jsonOut = argv.includes('--json') ? argv[argv.indexOf('--json') + 1] : nul
 const URL_TARGET = argv.find((a) => !a.startsWith('--') && a !== jsonOut) || 'http://localhost:4173/index.html?autostart=1&seed=1337';
 const CHROME = process.env.CHROME || '/Applications/Yandex.app/Contents/MacOS/Yandex';
 const EXPECTED_VERSION = '148a';
-const EXPECTED_CACHE = `cubecraft-shell-v${EXPECTED_VERSION}`;
+const EXPECTED_CACHE = `freesandbox-shell-v${EXPECTED_VERSION}`;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const results = [];
 const check = (ok, name, detail = '') => {
@@ -129,7 +129,7 @@ try {
     try { data = await res.json(); } catch {}
     return { code, status: res.status, name: data?.name || '', lang: data?.lang || '', start: data?.start_url || '', display: data?.display || '' };
   })))()`);
-  check(manifests.every((m) => m.status === 200 && /CubeCraft/.test(m.name) &&
+  check(manifests.every((m) => m.status === 200 && /FreeSandbox/.test(m.name) &&
       m.lang === m.code && m.display === 'standalone') && manifests[0].name !== manifests[1].name,
   'localized PWA manifests are installable', JSON.stringify(manifests));
 } catch (e) {

@@ -5,7 +5,7 @@ Status: implemented and verified in v145 (scroll/compact base in v143; PE-style 
 
 ## Context
 
-CubeCraft World is a full-screen browser game. On smartphones the start screen and the in-game pause/settings/crafting menus overflow the viewport, but `body { touch-action: none; overscroll-behavior: none }` disables touch panning globally. The user reported both that scrolling does not work and that the interface is too large.
+FreeSandbox is a full-screen browser game. On smartphones the start screen and the in-game pause/settings/crafting menus overflow the viewport, but `body { touch-action: none; overscroll-behavior: none }` disables touch panning globally. The user reported both that scrolling does not work and that the interface is too large.
 
 The existing UI already has a density system (`data-ui-density` plus `--density-*` variables) and media queries for narrow screens, but the global touch-action rule defeats their scroll containers, and the default density is `normal` even on touch devices.
 

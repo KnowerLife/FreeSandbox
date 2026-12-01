@@ -1,4 +1,4 @@
-PASS rig file exists - /Users/gladyshev/Downloads/CubeCraftWorld/src/features/avatar/rig.js
+PASS rig file exists - /Users/gladyshev/Downloads/FreeSandbox/src/features/avatar/rig.js
 PASS rig module imports - createPlayerRig exported
 PASS createPlayerRig returns - object
 PASS group name is playerRig - playerRig

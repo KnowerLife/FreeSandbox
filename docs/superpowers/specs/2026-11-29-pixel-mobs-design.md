@@ -1,4 +1,4 @@
-# Pixel Mobs Design — CubeCraftWorld v134
+# Pixel Mobs Design — FreeSandbox v134
 
 ## Goal
 Replace the single placeholder green wandering box with a small cast of distinct pixel-voxel mobs: five peaceful animals and one non-damaging "hostile" slime that hops toward the player. Mobs must read as part of the existing pixel-voxel world and stay cheap enough for the current chunk-streaming performance budget.

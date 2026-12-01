@@ -13,7 +13,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const argv = process.argv.slice(2);
 const jsonOut = argv.includes('--json') ? argv[argv.indexOf('--json') + 1] : path.join(root, 'artifacts/i18n-runtime-148a.json');
 const CHROME = process.env.CHROME || '/Applications/Yandex.app/Contents/MacOS/Yandex';
-const STORAGE_KEY = 'cubecraft.locale';
+const STORAGE_KEY = 'freesandbox.locale';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const results = [];
 const check = (ok, name, detail = '') => {
@@ -126,7 +126,7 @@ try {
 
   check(await navigate('lang=en&probe=1'), 'English page boots');
   const en = await snapshot();
-  check(en.lang === 'en' && /CubeCraft/.test(en.title) && en.manifest === './manifest.en.webmanifest',
+  check(en.lang === 'en' && /FreeSandbox/.test(en.title) && en.manifest === './manifest.en.webmanifest',
     'English runtime uses en document, title and manifest', JSON.stringify({ lang: en.lang, manifest: en.manifest }));
   check(en.saved === null, 'URL locale override is not persisted', String(en.saved));
   check(await navigate('lang=ru&probe=2'), 'Russian page boots');

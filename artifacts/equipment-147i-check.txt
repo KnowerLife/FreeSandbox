@@ -1,4 +1,4 @@
-PASS cache tag derived from sw.js — 147i — sw.js VERSION interpolated into cubecraft-shell-v${VERSION}; artifact artifacts/equipment-147i.json
+PASS cache tag derived from sw.js — 147i — sw.js VERSION interpolated into freesandbox-shell-v${VERSION}; artifact artifacts/equipment-147i.json
 PASS items: 6 slots x 5 tiers produce valid items — 30/30 templates valid; id=tier_slot, levelReq/durability match TIERS, enchants within tier.enchantSlots
 PASS equip/unequip round-trip and diamond level gate — equip wood_head then iron_head returned previous wood_head; unequip returned iron_head; diamond below level 8 rejected (requires level 8)
 PASS applyDurability, unbreaking rng and item break — iron 150->149; unbreaking rng=0 saved 150, rng=0.99 gave 149; wood 1->0 broke (slot null)

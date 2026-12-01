@@ -11,6 +11,6 @@ export function createHttpServer({ game }) {
       return;
     }
     res.writeHead(200, { 'content-type': 'text/plain; charset=utf-8' });
-    res.end('CubeCraft authoritative WS server. Connect via WebSocket.\n');
+    res.end('FreeSandbox authoritative WS server. Connect via WebSocket.\n');
   });
 }

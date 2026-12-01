@@ -35,7 +35,7 @@ const server = http.createServer((req, res) => {
     return;
   }
   res.writeHead(200, { 'content-type': 'text/plain; charset=utf-8' });
-  res.end('CubeCraft voxel server skeleton. Use WebSocket transport in production; this process validates world/sim modules.\n');
+  res.end('FreeSandbox voxel server skeleton. Use WebSocket transport in production; this process validates world/sim modules.\n');
 });
 
 setInterval(() => sim.step(0.05), 50);

@@ -51,11 +51,34 @@ export function formatMessage(descriptor, vars = {}) {
   return String(descriptor);
 }
 
+const _EQUIP_SLOTS = new Set(['head', 'chest', 'legs', 'feet', 'weapon', 'tool']);
+const _TIERS = new Set(['wood', 'pine', 'stone', 'sandstone', 'cactus', 'iron', 'crystal', 'gold', 'diamond']);
+
+function equipmentLabel(id) {
+  if (typeof id !== 'string') return null;
+  const split = id.indexOf('_');
+  if (split <= 0 || split === id.length - 1) return null;
+  const tier = id.slice(0, split);
+  const slot = id.slice(split + 1);
+  if (!_EQUIP_SLOTS.has(slot) || !_TIERS.has(tier)) return null;
+  return t('equipment.itemLabel', {
+    tier: contentName('tier', tier),
+    slot: contentName('slot', slot),
+  });
+}
+
 export function contentName(kind, id) {
   if (!id) return t('content.unknown');
-  const key = `content.${kind}.${id}.name`;
-  const resolved = t(key);
-  return resolved === key ? t('content.unknown', { id }) : resolved;
+  const kinds = [kind, 'item', 'block', 'mob', 'tier', 'slot', 'enchant', 'recipe']
+    .filter((k, i, arr) => k && arr.indexOf(k) === i);
+  for (const k of kinds) {
+    const key = `content.${k}.${id}.name`;
+    const resolved = t(key);
+    if (resolved !== key) return resolved;
+  }
+  const equip = equipmentLabel(id);
+  if (equip) return equip;
+  return t('content.unknown', { id });
 }
 
 export function getLocale() { return locale; }

@@ -1,7 +1,7 @@
 {
-  "name": "CubeCraft World",
-  "short_name": "CubeCraft",
-  "description": "Browser-based voxel sandbox with LEGO-style blocks.",
+  "name": "FreeSandbox",
+  "short_name": "FreeSandbox",
+  "description": "Browser-based pixel-voxel sandbox. Mine, build, explore.",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#120a24",

@@ -2,11 +2,11 @@
 // Intl.PluralRules('ru') categories: one / few / many / other.
 
 export default {
-  'meta.title': 'CubeCraft World',
-  'meta.description': 'CubeCraft World — лёгкая пиксельно-блочная песочница. Добывай, строй, исследуй.',
+  'meta.title': 'FreeSandbox',
+  'meta.description': 'FreeSandbox — лёгкая пиксельно-блочная песочница. Добывай, строй, исследуй.',
 
-  'home.badge': 'MVP • Блочная песочница в браузере',
-  'home.title': 'CubeCraft World',
+  'home.badge': 'Блочная песочница в браузере',
+  'home.title': 'FreeSandbox',
   'home.lead': 'Добывай ресурсы, строй и исследуй бесконечный пиксельный мир. Работает в браузере, офлайн и хранит сохранения на этом устройстве.',
   'home.play': 'Играть',
   'home.newSeed': 'Новый сид',
@@ -24,7 +24,7 @@ export default {
   'home.language': 'Язык / Language',
   'home.languageAria': 'Язык интерфейса',
 
-  'hud.title': 'CubeCraft MVP',
+  'hud.title': 'FreeSandbox',
   'hud.edits': { one: '{count} изменение', few: '{count} изменения', many: '{count} изменений', other: '{count} изменения' },
   'hud.fps': '{count} FPS',
   'hud.day': 'День',
@@ -74,7 +74,7 @@ export default {
   'pause.help': 'ПК: нажмите для захвата мыши, WASD — движение, Shift — бег, Space — прыжок, F — поесть, левая кнопка — разрушить, правая кнопка — поставить (зажмите правую кнопку, чтобы осмотреться), Q/E или колесо — панель блоков, V — камера, I — инвентарь, Esc — освободить мышь. Мобильные: левый стик — движение, проведите по области обзора для поворота, кнопки разрушить/поставить/съесть/прыжок, свайп двумя пальцами открывает инвентарь.',
   'pause.resume': 'Продолжить',
   'pause.save': 'Сохранить',
-  'pause.exportCc': 'Экспорт .cubecraft',
+  'pause.exportCc': 'Экспорт .freesandbox',
   'pause.exportJson': 'Экспорт JSON',
   'pause.import': 'Импорт мира',
   'pause.settings': 'Настройки',
@@ -150,7 +150,9 @@ export default {
   'inventory.chooseSlot': 'Выберите слот, чтобы увидеть детали',
   'inventory.inspectHint': 'Нажмите или выделите слот с клавиатуры, чтобы осмотреть предмет.',
   'inventory.selectHotbar': 'Выбрать на панель',
+  'inventory.selectHotbarAria': 'Выбрать {name} на панель',
   'inventory.eatOne': 'Съесть одну',
+  'inventory.eatOneAria': 'Съесть: {name}',
   'inventory.help': 'Нажмите на слот для осмотра. Введите запрос для поиска. Переключайте вкладки крафта и снаряжения. В игре правая кнопка ставит блок, зажатие правой кнопки — осмотр.',
   'inventory.canCraft': 'Можно крафтить',
   'inventory.needMaterials': 'Нужны материалы',
@@ -333,6 +335,10 @@ export default {
 
   'content.mob.rabbit.name': 'Кролик',
   'content.mob.chicken.name': 'Курица',
+  'content.mob.pig.name': 'Свинья',
+  'content.mob.cow.name': 'Корова',
+  'content.mob.sheep.name': 'Овца',
+  'content.mob.slime.name': 'Слизень',
   'content.mob.horse.name': 'Лошадь',
   'content.mob.wolf.name': 'Волк',
   'content.mob.bear.name': 'Медведь',
@@ -363,6 +369,11 @@ export default {
   'content.tier.iron.name': 'Железо',
   'content.tier.gold.name': 'Золото',
   'content.tier.diamond.name': 'Алмаз',
+  'content.item.diamond.name': 'Алмаз',
+  'content.item.enchant_dust.name': 'Чародейская пыль',
+  'content.item.diamond_armor.name': 'Алмазная броня',
+  'content.item.diamond_sword.name': 'Алмазный меч',
+
   'content.enchant.sharpness.name': 'Острота',
   'content.enchant.efficiency.name': 'Эффективность',
   'content.enchant.protection.name': 'Защита',

@@ -2,7 +2,7 @@
 // one entry here, and add it to sw.js ASSETS. No game code changes required.
 
 export const SOURCE_LOCALE = 'en';
-export const STORAGE_KEY = 'cubecraft.locale';
+export const STORAGE_KEY = 'freesandbox.locale';
 
 export const LOCALES = Object.freeze({
   en: Object.freeze({ name: 'English', nativeName: 'English', dir: 'ltr' }),

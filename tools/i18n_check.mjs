@@ -19,7 +19,7 @@ const RU_PLURAL_CATEGORIES = ['one', 'few', 'many', 'other'];
 // Latin words that are intentional in Russian UI: product names, file formats,
 // key names and the bilingual language-switch label.
 const LATIN_ALLOWED = new Set([
-  'cubecraft', 'world', 'mvp', 'pwa', 'json', 'fps', 'hp', 'xp', 'lod',
+  'world', 'freesandbox', 'pwa', 'json', 'fps', 'hp', 'xp', 'lod',
   'esc', 'wasd', 'shift', 'space', 'webgl', 'language',
   'v', 'i', 'f', 'q', 'e', 'd',
 ]);

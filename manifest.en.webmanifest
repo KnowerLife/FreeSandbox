@@ -1,6 +1,6 @@
 {
-  "name": "CubeCraft World",
-  "short_name": "CubeCraft",
+  "name": "FreeSandbox",
+  "short_name": "FreeSandbox",
   "description": "A lightweight pixel-voxel sandbox. Mine, build and explore an endless block world.",
   "lang": "en",
   "start_url": "./index.html",

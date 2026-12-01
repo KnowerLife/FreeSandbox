@@ -44,7 +44,7 @@
     {
       "ok": true,
       "name": "Live switch restores English static, dynamic and manifest state",
-      "detail": "{\"lang\":\"en\",\"title\":\"CubeCraft World\",\"play\":\"Play World\",\"status\":\"Ready\",\"net\":\"Online\",\"manifest\":\"./manifest.en.webmanifest\",\"saved\":\"en\"}"
+      "detail": "{\"lang\":\"en\",\"title\":\"FreeSandbox\",\"play\":\"Play World\",\"status\":\"Ready\",\"net\":\"Online\",\"manifest\":\"./manifest.en.webmanifest\",\"saved\":\"en\"}"
     },
     {
       "ok": true,

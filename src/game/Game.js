@@ -12,7 +12,7 @@ import { SETTLEMENT_CELL, isInsideSettlementFootprint, settlementForWorldXZ } fr
 import { saveWorldState, loadWorldState, clearWorldState, exportWorldState, importWorldState, decodeChanges, selectSavedState } from '../world/storage.js?v=148a';
 import { makeStudTexture, createMaterials } from '../render/textures.js?v=148a';
 import { SectionVisibility } from '../render/visibility.js?v=148a';
-import { makeLegoGeometry } from '../render/legoGeometry.js?v=148a';
+import { makeBlockGeometry } from '../render/blockGeometry.js?v=148a';
 import { buildChunkMeshes } from '../render/chunkMesher.js?v=148a';
 import { attachInput, isTouchDevice } from '../input/controller.js?v=148a';
 import { renderHotbar, renderCrafting, setHud, setUiDensity } from '../ui/dom.js?v=148a';
@@ -385,7 +385,7 @@ export class Game {
     this.fastMaterials = createMaterials(this.studTex, this.blocks, { fast: true });
     this.materials = this.fullMaterials;
     this._usingFastMaterials = false;
-    this.blockGeo = makeLegoGeometry({ studs: this.settings.studs === 'on' });
+    this.blockGeo = makeBlockGeometry({ studs: this.settings.studs === 'on' });
     this.outline = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1, 1, 1)), new THREE.LineBasicMaterial({ color: '#fff', transparent: true, opacity: 0.9 }));
     this.outline.visible = false; this.scene.add(this.outline);
     this.instanced = new Map(); // type -> { mesh, entries }
@@ -2053,7 +2053,7 @@ export class Game {
     return res.ok;
   }
 
-  async exportSave(format = 'cubecraft') {
+  async exportSave(format = 'freesandbox') {
     log.action('export.start', { format });
     const ok = await exportWorldState(this.getSnapshot(), format);
     log[ok ? 'info' : 'error'](ok ? 'export.ok' : 'export.failed', { format });

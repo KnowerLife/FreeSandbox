@@ -10,7 +10,7 @@ function emit(entry) {
 
 function fmt(level, msg, data) {
   const t = new Date().toISOString().slice(11, 23);
-  const base = `[CubeCraft ${t}] ${level.toUpperCase()} ${msg}`;
+  const base = `[FreeSandbox ${t}] ${level.toUpperCase()} ${msg}`;
   return { t: Date.now(), level, msg, data, text: base };
 }
 

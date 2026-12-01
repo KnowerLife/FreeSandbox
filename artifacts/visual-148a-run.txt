@@ -30,10 +30,10 @@ PASS v148-bosses screenshot written - docs/screenshots/v148-bosses-148a.png
 PASS all 16 v148 mob types rendered - rabbit,chicken,horse,wolf,bear,fox,zombie,skeleton,spider,bat,cave_slime,cave_spider,wraith,resident,deep_guardian,ruin_king
 PASS both bosses rendered
 PASS home en loaded
-PASS home uses en catalog and manifest - {"requested":"en","locale":"en","select":"en","documentLang":"en","documentDir":"ltr","title":"CubeCraft World","expectedTitle":"CubeCraft World","play":"Play World","expectedPlay":"Play World","manifest":"./manifest.en.webmanifest"}
+PASS home uses en catalog and manifest - {"requested":"en","locale":"en","select":"en","documentLang":"en","documentDir":"ltr","title":"FreeSandbox","expectedTitle":"FreeSandbox","play":"Play World","expectedPlay":"Play World","manifest":"./manifest.en.webmanifest"}
 PASS v148-home-en screenshot written - docs/screenshots/v148-home-en-148a.png
 PASS home ru loaded
-PASS home uses ru catalog and manifest - {"requested":"ru","locale":"ru","select":"ru","documentLang":"ru","documentDir":"ltr","title":"CubeCraft World","expectedTitle":"CubeCraft World","play":"Играть","expectedPlay":"Играть","manifest":"./manifest.ru.webmanifest"}
+PASS home uses ru catalog and manifest - {"requested":"ru","locale":"ru","select":"ru","documentLang":"ru","documentDir":"ltr","title":"FreeSandbox","expectedTitle":"FreeSandbox","play":"Играть","expectedPlay":"Играть","manifest":"./manifest.ru.webmanifest"}
 PASS v148-home-ru screenshot written - docs/screenshots/v148-home-ru-148a.png
 PASS no browser JS errors
 ARTIFACT artifacts/visual-148a.json

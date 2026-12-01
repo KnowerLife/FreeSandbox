@@ -1,4 +1,4 @@
-PASS cache tag derived from sw.js — tag=148a (cubecraft-shell-vNNN[a-z])
+PASS cache tag derived from sw.js — tag=148a (freesandbox-shell-vNNN[a-z])
 PASS mob definition inventory — defs=16, new=13, bosses=2, resident=1, legacy=3
 PASS all required v147 mob types present — required=15, found=15, missing=none
 PASS new def field/biology completeness — defs=16, fields=13, bodyParts=114, bad=none
@@ -24,5 +24,5 @@ PENDING game.js grants XP on mob kill — src/game.js: mobKillCalls=0, allCalls=
 PENDING game.js entity packet/remote mob AI fields — src/game.js: makeEntityPacket=false, applyRemoteEntity.mobType=false, applyRemoteEntity.aiState=false; not integrated yet
 PASS AuthoritativeServer emits mob/boss fields in packets — fields=4/4 present=mobType,aiState,bossPhase,hp
 PASS AuthoritativeServer exposes /metrics mob counters — route=true, counters=4/4 present=activeMobs,bosses,residents,undergroundSections
-Wrote /Users/gladyshev/Downloads/CubeCraftWorld/artifacts/mob-ai-148a.json
+Wrote /Users/gladyshev/Downloads/FreeSandbox/artifacts/mob-ai-148a.json
 PASS 22/22 — pending=4

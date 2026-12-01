@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// firefox_smoke.mjs - Gecko smoke check for CubeCraftWorld via geckodriver.
+// firefox_smoke.mjs - Gecko smoke check for FreeSandbox via geckodriver.
 // Uses only Node built-ins. No npm packages.
 //
 // usage: node tools/firefox_smoke.mjs [URL] [--binary PATH] [--driver PATH]
@@ -243,7 +243,7 @@ try {
     };
   })()`);
   check('Firefox booted with visible world', booted && boot.chunks >= 9 && boot.meshes > 0, JSON.stringify(boot));
-  check('title uses the localized CubeCraft brand', /^CubeCraft( World| Мир)$/.test(boot.title || ''), boot.title);
+  check('title uses the localized FreeSandbox brand', /^FreeSandbox( — песочница)?$/.test(boot.title || ''), boot.title);
   check('expected mesher mode', boot.greedy === (STUDS !== 'on'), `greedy=${boot.greedy}, studs=${STUDS}`);
   await collectLogs();
   check('no browser-level errors during boot', browserErrors.length === 0, browserErrors.slice(0, 2).join(' | '));

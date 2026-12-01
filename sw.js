@@ -1,5 +1,5 @@
 const VERSION = '148a';
-const CACHE = `cubecraft-shell-v${VERSION}`;
+const CACHE = `freesandbox-shell-v${VERSION}`;
 const ASSETS = [
   './',
   './index.html',
@@ -66,7 +66,7 @@ const ASSETS = [
   'src/mod/schema.js',
   'src/net/chunkDecode.js',
   'src/render/chunkMesher.js',
-  'src/render/legoGeometry.js',
+  'src/render/blockGeometry.js',
   'src/render/meshWorker.js',
   'src/render/textureAtlas.js',
   'src/render/textures.js',

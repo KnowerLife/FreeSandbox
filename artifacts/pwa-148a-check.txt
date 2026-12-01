@@ -1,9 +1,9 @@
 PASS service worker controls the page
 PASS controlled page finished booting
 PASS active service worker is /sw.js - http://localhost:4173/sw.js
-PASS only cubecraft-shell-v148a remains - cubecraft-shell-v148a
+PASS only freesandbox-shell-v148a remains - freesandbox-shell-v148a
 PASS cache is fully versioned for v148a - 99 entries, 97 versioned
 PASS index, game module and vendored Three.js are precached
 PASS i18n modules, locale catalogs and localized manifests are precached - i18n=true locales=true manifests=true
 PASS manifest link follows the active locale - {"lang":"ru","href":"./manifest.ru.webmanifest"}
-PASS localized PWA manifests are installable - [{"code":"en","status":200,"name":"CubeCraft World","lang":"en","start":"./index.html","display":"standalone"},{"code":"ru","status":200,"name":"CubeCraft World — песочница","lang":"ru","start":"./index.html","display":"standalone"}]
+PASS localized PWA manifests are installable - [{"code":"en","status":200,"name":"FreeSandbox","lang":"en","start":"./index.html","display":"standalone"},{"code":"ru","status":200,"name":"FreeSandbox — песочница","lang":"ru","start":"./index.html","display":"standalone"}]

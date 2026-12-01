@@ -2,11 +2,11 @@
 // Adding a language: copy this file, translate values, register in registry + sw.
 
 export default {
-  'meta.title': 'CubeCraft World',
-  'meta.description': 'CubeCraft World is a lightweight pixel-voxel sandbox. Mine, build, explore.',
+  'meta.title': 'FreeSandbox',
+  'meta.description': 'FreeSandbox is a lightweight pixel-voxel sandbox. Mine, build, explore.',
 
-  'home.badge': 'MVP • Browser voxel sandbox',
-  'home.title': 'CubeCraft World',
+  'home.badge': 'Browser pixel-voxel sandbox',
+  'home.title': 'FreeSandbox',
   'home.lead': 'Mine, build and explore an endless pixel world. Runs in your browser, works offline, keeps your saves on this device.',
   'home.play': 'Play World',
   'home.newSeed': 'New Seed',
@@ -24,7 +24,7 @@ export default {
   'home.language': 'Language / Язык',
   'home.languageAria': 'Interface language',
 
-  'hud.title': 'CubeCraft MVP',
+  'hud.title': 'FreeSandbox',
   'hud.edits': { one: '{count} edit', other: '{count} edits' },
   'hud.fps': '{count} FPS',
   'hud.day': 'Day',
@@ -74,7 +74,7 @@ export default {
   'pause.help': 'Desktop: click to capture, WASD move, Shift sprint, Space jump, F eat, left click break, right click place (hold right button to look around), Q/E or wheel hotbar, V camera, I inventory, Esc release. Mobile: left stick moves, drag the look area to rotate, buttons break/place/eat/jump, two-finger swipe opens inventory.',
   'pause.resume': 'Resume',
   'pause.save': 'Save Now',
-  'pause.exportCc': 'Export .cubecraft',
+  'pause.exportCc': 'Export .freesandbox',
   'pause.exportJson': 'Export JSON',
   'pause.import': 'Import World',
   'pause.settings': 'Settings',
@@ -150,7 +150,9 @@ export default {
   'inventory.chooseSlot': 'Choose a slot to see its details',
   'inventory.inspectHint': 'Tap or keyboard-focus any slot to inspect it.',
   'inventory.selectHotbar': 'Select for hotbar',
+  'inventory.selectHotbarAria': 'Select {name} for hotbar',
   'inventory.eatOne': 'Eat one',
+  'inventory.eatOneAria': 'Eat one {name}',
   'inventory.help': 'Tap a slot to inspect it. Type to search. Switch tabs for crafting and equipment. Right-click or hold the right button to look around while playing.',
   'inventory.canCraft': 'Can craft',
   'inventory.needMaterials': 'Need materials',
@@ -333,6 +335,10 @@ export default {
 
   'content.mob.rabbit.name': 'Rabbit',
   'content.mob.chicken.name': 'Chicken',
+  'content.mob.pig.name': 'Pig',
+  'content.mob.cow.name': 'Cow',
+  'content.mob.sheep.name': 'Sheep',
+  'content.mob.slime.name': 'Slime',
   'content.mob.horse.name': 'Horse',
   'content.mob.wolf.name': 'Wolf',
   'content.mob.bear.name': 'Bear',
@@ -363,6 +369,11 @@ export default {
   'content.tier.iron.name': 'Iron',
   'content.tier.gold.name': 'Gold',
   'content.tier.diamond.name': 'Diamond',
+  'content.item.diamond.name': 'Diamond',
+  'content.item.enchant_dust.name': 'Enchant Dust',
+  'content.item.diamond_armor.name': 'Diamond Armor',
+  'content.item.diamond_sword.name': 'Diamond Sword',
+
   'content.enchant.sharpness.name': 'Sharpness',
   'content.enchant.efficiency.name': 'Efficiency',
   'content.enchant.protection.name': 'Protection',

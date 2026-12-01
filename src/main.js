@@ -35,8 +35,8 @@ const blockRegistry = createBlockRegistry(BLOCKS, events);
 const recipeRegistry = createRecipeRegistry(RECIPES, events);
 let modApi;
 modApi = createModAPI({ blockRegistry, recipeRegistry, events, getGame: () => game });
-window.CubeCraftModAPI = modApi;
-window.CubeCraftModAPI.ready = false;
+window.FreeSandboxModAPI = modApi;
+window.FreeSandboxModAPI.ready = false;
 events.on('registry:block', () => {
   if (!game) return;
   game.blocks = blockRegistry.all();
@@ -176,7 +176,7 @@ function startGame(newSeed = seed) {
   window.__game = game;
   const hudSeedInput = document.getElementById('hudSeedInput');
   if (hudSeedInput) hudSeedInput.value = String(seed);
-  window.CubeCraftModAPI.ready = true;
+  window.FreeSandboxModAPI.ready = true;
   events.emit('game:start', { seed });
 }
 
@@ -196,7 +196,7 @@ onclick('invBtn', () => inventoryUI?.open());
 onclick('inventoryBtn', () => inventoryUI?.open());
 onclick('resumeBtn', () => game?.togglePause(false));
 onclick('saveBtn', async () => { log.action('save.click'); await game?.save(); });
-onclick('exportBtn', async () => { log.action('export.click', { format:'cubecraft' }); await game?.exportSave('cubecraft'); });
+onclick('exportBtn', async () => { log.action('export.click', { format:'freesandbox' }); await game?.exportSave('freesandbox'); });
 onclick('exportJsonBtn', async () => { log.action('export.click', { format:'json' }); await game?.exportSave('json'); });
 onclick('settingsBtn', () => {
   const panel = document.getElementById('settingsPanel');
@@ -213,15 +213,17 @@ onclick('craftBtn', async () => {
     renderCrafting(game.inventory, (id) => game.craft(id), recipeRegistry.all(), blockRegistry.all());
   }
 });
-window.addEventListener('cubecraft:mod', (e) => {
+const handleModEvent = (e) => {
   const mod = e.detail;
   try {
-    if (typeof mod === 'function') mod(window.CubeCraftModAPI);
-    else if (mod && typeof mod.init === 'function') mod.init(window.CubeCraftModAPI);
+    if (typeof mod === 'function') mod(window.FreeSandboxModAPI);
+    else if (mod && typeof mod.init === 'function') mod.init(window.FreeSandboxModAPI);
     log.info('mod.loaded', { hasInit: typeof mod?.init === 'function' });
     events.emit('mod:loaded', { mod });
   } catch (err) { log.error('mod.failed', { message: String(err?.message || err) }); }
-});
+};
+window.addEventListener('freesandbox:mod', handleModEvent);
+window.addEventListener(['cube','craft:mod'].join(''), handleModEvent);
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) game?.save?.();
 });

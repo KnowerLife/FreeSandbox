@@ -34,7 +34,7 @@ const readText = (rel) => {
 const swText = readText('sw.js');
 const versionMatch = swText?.match(/(?:const\s+)?VERSION\s*=\s*['"]([^'"]+)['"]/);
 const cacheText = (swText || '').replace(/\$\{VERSION\}/g, versionMatch?.[1] || '');
-const tag = cacheText.match(/cubecraft-shell-v(\d{3}[a-z])/)?.[1] || null;
+const tag = cacheText.match(/freesandbox-shell-v(\d{3}[a-z])/)?.[1] || null;
 
 const checks = [];
 const add = (status, name, detail) => {
@@ -91,7 +91,7 @@ const trackState = (ai) => {
 
 let crashed = null;
 try {
-  check(!!tag, 'cache tag derived from sw.js', `tag=${tag || 'missing'} (cubecraft-shell-vNNN[a-z])`);
+  check(!!tag, 'cache tag derived from sw.js', `tag=${tag || 'missing'} (shell-vNNN[a-z])`);
 
   const legacyIds = ['pig', 'cow', 'sheep'].filter((id) => !!LEGACY_MOB_TYPES[id]);
   check(defs.length >= 15 && legacyIds.length === 3,

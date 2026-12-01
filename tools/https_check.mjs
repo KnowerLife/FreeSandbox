@@ -24,7 +24,7 @@ const WS_TIMEOUT = 4000;
 const SETUP = [
   'Setup / Настройка:',
   '  mkdir -p certs',
-  '  mkcert -install && mkcert -cert-file certs/cert.pem -key-file certs/key.pem localhost 127.0.0.1 192.168.1.61 cubecraft.local',
+  '  mkcert -install && mkcert -cert-file certs/cert.pem -key-file certs/key.pem localhost 127.0.0.1 192.168.1.61 freesandbox.local',
   '  python3 -m http.server 4173',
   '  node server/ws-server.mjs',
   '  node server/https-proxy.mjs',
@@ -87,7 +87,7 @@ const guard = setTimeout(() => {
 
 function isLocalHostname(rawHost) {
   const host = String(rawHost || '').replace(/^\[|\]$/g, '').toLowerCase();
-  if (host === 'localhost' || host === '::1' || host.endsWith('.localhost') || host === 'cubecraft.local') return true;
+  if (host === 'localhost' || host === '::1' || host.endsWith('.localhost') || host === 'freesandbox.local') return true;
   if (/^127\./.test(host) || /^192\.168\./.test(host) || /^10\./.test(host)) return true;
   const private172 = /^172\.(\d+)\./.exec(host);
   return !!private172 && Number(private172[1]) >= 16 && Number(private172[1]) <= 31;
@@ -164,7 +164,7 @@ function readSans(certPath) {
 await check('HTTPS page loads', async () => {
   const res = await fetch(args.url, { signal: AbortSignal.timeout(FETCH_TIMEOUT), redirect: 'follow' });
   pageHtml = await res.text();
-  const ok = res.ok && /CubeCraft World/i.test(pageHtml);
+  const ok = res.ok && /FreeSandbox/i.test(pageHtml);
   return { ok, detail: `HTTP ${res.status}, ${pageHtml.length} bytes, final=${new URL(res.url).origin}` };
 });
 
