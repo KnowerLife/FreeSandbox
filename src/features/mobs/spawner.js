@@ -66,6 +66,9 @@ export function canSpawnMob(def, ctx = {}) {
   if (def.role === MOB_ROLES.RESIDENT && !insideSettlement) return false;
   // Settlement interiors are reserved for residents, the ruin king and cave life.
   if (insideSettlement && band === MOB_BANDS.SURFACE && def.role !== MOB_ROLES.UNDERGROUND) return false;
+  // Keep hostile/night mobs away from settlement cores.
+  if ((def.role === MOB_ROLES.HOSTILE || def.role === MOB_ROLES.NIGHT || def.role === MOB_ROLES.BOSS)
+      && ctx.nearSettlement) return false;
 
   if (def.role === MOB_ROLES.BOSS && ctx.rareRoll !== undefined && ctx.rareRoll !== null &&
       Number.isFinite(Number(ctx.rareRoll)) &&

@@ -120,12 +120,15 @@ export function trySpawnMob(game, nearPlayer = false, typeId = null) {
       if (!pos) continue;
       const gy = Math.floor(pos.y);
       const block = game.world.blockAt(x, gy, z);
+      const settlement = settlementForWorldXZ(x, z, game.seed, biome);
+      const nearSettlement = !!(settlement && Math.hypot(x - settlement.centerX, z - settlement.centerZ) <= (settlement.radius || 20) + 4);
       const ctx = {
         x, y: gy, z,
         biome,
         band,
         timeOfDay: game.timeOfDay,
         insideSettlement,
+        nearSettlement,
         isSolid: game.isSolidAt(x, gy, z),
         isWater: block === 'water',
         distanceToPlayer: Math.hypot(pos.x - eye.x, pos.y - eye.y, pos.z - eye.z),

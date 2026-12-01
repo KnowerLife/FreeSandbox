@@ -15,7 +15,7 @@ import { createMobAI, stepMobAI, damageMob } from '../../features/mobs/fsm.js?v=
 import { createBossState, stepBossPhase, bossDrops } from '../../features/mobs/bosses.js?v=148a';
 import { canSpawnMob, chooseMobSpawn, spawnPlan } from '../../features/mobs/spawner.js?v=148a';
 import { terrainHeight } from '../../world/generate.js?v=148a';
-import { isInsideSettlementFootprint } from '../../features/settlements/layout.js?v=148a';
+import { isInsideSettlementFootprint, settlementForWorldXZ } from '../../features/settlements/layout.js?v=148a';
 import { bandForY } from '../../features/underground/layers.js?v=148a';
 
 const CHUNK_KEY_RE = /^-?\d+,-?\d+$/;
@@ -242,8 +242,10 @@ export class AuthoritativeServer {
     const surface = terrainHeight(Math.floor(x), Math.floor(z), this.world.seed, this.world.height);
     const biome = surface?.biome || 'plains';
     const insideSettlement = !!isInsideSettlementFootprint(Math.floor(x), Math.floor(z), this.world.seed, biome);
+    const settlement = settlementForWorldXZ(Math.floor(x), Math.floor(z), this.world.seed, biome);
+    const nearSettlement = !!(settlement && Math.hypot(x - settlement.centerX, z - settlement.centerZ) <= (settlement.radius || 20) + 4);
     const band = bandForY(y);
-    return { x, y, z, biome, band, insideSettlement, isSolid: () => false, isWater: () => false, timeOfDay: 0.5 };
+    return { x, y, z, biome, band, insideSettlement, nearSettlement, isSolid: () => false, isWater: () => false, timeOfDay: 0.5 };
   }
 
   _pickInitialMobDef(i, defs) {

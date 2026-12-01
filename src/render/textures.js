@@ -65,6 +65,7 @@ const PALETTES = {
   permafrost: { base: '#9fb3c8', dark: '#7a93aa', light: '#c9dbe8', ice: '#dff0ff' },
   crystal: { base: '#a78bfa', dark: '#7c3aed', light: '#ddd6fe', glow: '#f5f3ff' },
   glow_moss: { base: '#4d7c5f', dark: '#365f45', light: '#6ee7b7', glow: '#bbf7d0' },
+  mushroom: { base: '#c084fc', dark: '#7e22ce', light: '#e9d5ff', stem: '#f5f5f4', spot: '#fdf4ff' },
   coal_ore: { base: '#6b7280', dark: '#4b5563', light: '#9ca3af', ore: '#111827', spark: '#374151' },
   iron_ore: { base: '#9aa3ad', dark: '#6b7280', light: '#c7cbd1', ore: '#d9a06b', spark: '#f0c49a' },
   gold_ore: { base: '#a3a3a3', dark: '#737373', light: '#c9c9c9', ore: '#facc15', spark: '#fde68a' },
@@ -513,6 +514,21 @@ function drawFace(id, face, seedBase) {
           px(ctx, gx, gy, p.glow);
         }
       }
+    }
+
+    if (id === 'mushroom') {
+      ctx.clearRect(0, 0, size, size);
+      // stem
+      for (let y = 8; y < 15; y++) { px(ctx, 7, y, p.stem); px(ctx, 8, y, p.stem); }
+      // cap
+      for (let y = 3; y <= 8; y++) for (let x = 3; x <= 12; x++) {
+        const dx = Math.abs(x - 7.5), dy = Math.abs(y - 5.5);
+        if (dx + dy * 1.2 <= 5.5) {
+          const r = hash2(x, y, seed + 41);
+          px(ctx, x, y, r > 0.85 ? p.spot : r < 0.2 ? p.dark : p.base);
+        }
+      }
+      if (face === 'top') { px(ctx, 6, 5, p.spot); px(ctx, 9, 6, p.spot); }
     }
   });
 }

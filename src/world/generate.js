@@ -340,9 +340,10 @@ function aboveSurfaceBlock(x, y, z, seed, h, biome) {
   // Bushes / ground cover
   if (y === h + 1 && h > 3) {
     const gr = hash2(seed ^ 0xB051, x, z);
-    if ((biome === 'forest' || biome === 'plains' || biome === 'jungle' || biome === 'rainforest') && gr < 0.03) return 'leaves';
-    if ((biome === 'taiga' || biome === 'snow') && gr < 0.015) return 'pine_leaves';
-    if (biome === 'swamp' && gr < 0.04) return gr < 0.02 ? 'moss' : 'leaves';
+    if ((biome === 'swamp' || biome === 'jungle' || biome === 'rainforest') && gr < 0.015) return 'mushroom';
+    if ((biome === 'forest' || biome === 'plains' || biome === 'jungle' || biome === 'rainforest') && gr < 0.035) return 'leaves';
+    if ((biome === 'taiga' || biome === 'snow') && gr < 0.018) return 'pine_leaves';
+    if (biome === 'swamp' && gr < 0.055) return gr < 0.035 ? 'moss' : 'leaves';
     if (biome === 'savanna' && gr < 0.015) return 'leaves';
   }
 
