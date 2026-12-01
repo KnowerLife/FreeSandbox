@@ -29,6 +29,7 @@ const BLOCK_DEFS = [
   { id: 'crystal', name: 'Crystal', color: '#a78bfa', top: '#c4b5fd', bottom: '#7c3aed', roughness: 0.15, metalness: 0.1, transparent: true, cutout: true, opacity: 1, solid: true, light: true },
   { id: 'glow_moss', name: 'Glow Moss', color: '#4d7c5f', top: '#6ee7b7', bottom: '#365f45', roughness: 0.95, metalness: 0, solid: true, light: true },
   { id: 'mushroom', name: 'Mushroom', color: '#c084fc', top: '#e9d5ff', bottom: '#7e22ce', roughness: 0.9, metalness: 0, solid: false, transparent: true, cutout: true, opacity: 1 },
+  { id: 'loot_crate', name: 'Loot Crate', color: '#92400e', top: '#b45309', bottom: '#78350f', roughness: 0.85, metalness: 0.05, solid: true, placeable: false },
   { id: 'coal_ore', name: 'Coal Ore', color: '#6b7280', top: '#7b8088', bottom: '#4b5563', roughness: 0.95, metalness: 0.05, solid: true },
   { id: 'iron_ore', name: 'Iron Ore', color: '#9aa3ad', top: '#b8b1a6', bottom: '#6b7280', roughness: 0.85, metalness: 0.15, solid: true },
   { id: 'gold_ore', name: 'Gold Ore', color: '#a3a3a3', top: '#facc15', bottom: '#7a7a7a', roughness: 0.75, metalness: 0.35, solid: true },

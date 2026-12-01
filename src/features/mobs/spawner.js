@@ -66,22 +66,32 @@ export function canSpawnMob(def, ctx = {}) {
   if (def.role === MOB_ROLES.RESIDENT && !insideSettlement) return false;
   // Settlement interiors are reserved for residents, the ruin king and cave life.
   if (insideSettlement && band === MOB_BANDS.SURFACE && def.role !== MOB_ROLES.UNDERGROUND) return false;
+  const structureKind = ctx.structureKind || null;
+
   // Keep hostile/night mobs away from settlement cores.
   if ((def.role === MOB_ROLES.HOSTILE || def.role === MOB_ROLES.NIGHT || def.role === MOB_ROLES.BOSS)
       && ctx.nearSettlement) return false;
 
+  // Structure-biased spawns
+  if (structureKind === 'shrine' && (def.role === MOB_ROLES.HOSTILE || def.role === MOB_ROLES.NIGHT)) return false;
+  if (structureKind === 'ruin' && def.role === MOB_ROLES.RESIDENT) return false;
+
   if (def.role === MOB_ROLES.BOSS && ctx.rareRoll !== undefined && ctx.rareRoll !== null &&
-      Number.isFinite(Number(ctx.rareRoll)) &&
-      Number(ctx.rareRoll) > (Number.isFinite(def.spawnChance) ? def.spawnChance : 0.05)) {
-    return false;
+      Number.isFinite(Number(ctx.rareRoll))) {
+    const chance = Number.isFinite(def.spawnChance) ? def.spawnChance : 0.05;
+    const boosted = (structureKind === 'ruin' && def.id === 'ruin_king') ? Math.min(0.35, chance * 6) : chance;
+    if (Number(ctx.rareRoll) > boosted) return false;
   }
 
   if (ctx.distanceToPlayer !== undefined && ctx.distanceToPlayer !== null && Number.isFinite(Number(ctx.distanceToPlayer))) {
     const distance = Number(ctx.distanceToPlayer);
-    const min = Number.isFinite(def.minDistance)
+    let min = Number.isFinite(def.minDistance)
       ? def.minDistance
       : (def.role === MOB_ROLES.BOSS ? 16 : def.role === MOB_ROLES.HOSTILE ? 8 : 4);
     const max = Number.isFinite(def.maxDistance) ? def.maxDistance : 48;
+    if ((structureKind === 'ruin' || structureKind === 'outpost') && (def.role === MOB_ROLES.HOSTILE || def.role === MOB_ROLES.NIGHT || def.id === 'ruin_king')) {
+      min = Math.max(4, Math.floor(min * 0.5));
+    }
     if (distance < min || distance > max) return false;
   }
 
@@ -104,7 +114,32 @@ export function chooseMobSpawn(seed, defs, ctx = {}, rng) {
   if (!candidates.length) return null;
 
   const next = typeof rng === 'function' ? rng : makeRng(`${seed}:${ctx.biome || ''}:${ctx.band || ''}`);
-  const weights = candidates.map((def) => Math.max(0, (Number(def.weight) || 1) * jitter(seed, def, ctx)));
+  const structureKind = ctx.structureKind || null;
+  const weights = candidates.map((def) => {
+    let w = Math.max(0, (Number(def.weight) || 1) * jitter(seed, def, ctx));
+    if (structureKind === 'ruin') {
+      if (def.id === 'ruin_king') w *= 8;
+      else if (def.role === MOB_ROLES.HOSTILE || def.role === MOB_ROLES.NIGHT) w *= 2.2;
+      else if (def.role === MOB_ROLES.PASSIVE) w *= 0.25;
+    } else if (structureKind === 'outpost') {
+      if (def.role === MOB_ROLES.HOSTILE || def.role === MOB_ROLES.NIGHT) w *= 2.0;
+      else if (def.role === MOB_ROLES.PASSIVE) w *= 0.4;
+    } else if (structureKind === 'shrine') {
+      if (def.role === MOB_ROLES.PASSIVE) w *= 1.5;
+    }
+    const caveBiome = ctx.caveBiome || null;
+    if (caveBiome === 'crystal_caves') {
+      if (def.id === 'cave_spider' || def.id === 'bat') w *= 1.8;
+      if (def.id === 'deep_guardian') w *= 1.4;
+    } else if (caveBiome === 'moss_caves') {
+      if (def.id === 'cave_slime') w *= 1.8;
+      if (def.id === 'bat') w *= 1.2;
+    } else if (caveBiome === 'magma_caves') {
+      if (def.role === MOB_ROLES.HOSTILE || def.role === MOB_ROLES.BOSS) w *= 1.4;
+      if (def.id === 'deep_guardian') w *= 1.8;
+    }
+    return w;
+  });
   const total = weights.reduce((sum, weight) => sum + weight, 0);
   if (!(total > 0)) return null;
 

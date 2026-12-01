@@ -56,6 +56,15 @@ export function isInsideExtraStructureFootprint(x, z, seed, biome) {
   return Math.abs(lx) <= 3 && Math.abs(lz) <= 3;
 }
 
+export function extraStructureKindAt(x, z, seed, biome) {
+  const a = extraStructureAnchor(x, z, seed);
+  if (!a) return null;
+  if (biome === 'ocean') return null;
+  const lx = x - a.sx, lz = z - a.sz;
+  if (Math.abs(lx) > 4 || Math.abs(lz) > 4) return null; // small margin around structure
+  return kindFor(a.cx, a.cz, seed, biome);
+}
+
 // Deterministic small structures: camps/ruins/shrines/outposts by biome.
 // Rare loot points are represented as valuable ore/crystal blocks hidden inside.
 export function extraStructureBlockAt(x, y, z, seed, surfaceY, biome) {
@@ -66,8 +75,10 @@ export function extraStructureBlockAt(x, y, z, seed, surfaceY, biome) {
   const lx = x - a.sx, lz = z - a.sz, ly = y - surfaceY;
   if (Math.abs(lx) > 3 || Math.abs(lz) > 3 || ly < 0 || ly > 5) return null;
 
-  const loot = hash2(seed ^ 0x1007, a.cx, a.cz) < 0.35 ? 'gold_ore'
-    : hash2(seed ^ 0x1008, a.cx, a.cz) < 0.12 ? 'diamond_ore'
+  const lootRoll = hash2(seed ^ 0x1007, a.cx, a.cz);
+  const loot = lootRoll < 0.45 ? 'loot_crate'
+    : lootRoll < 0.7 ? 'gold_ore'
+    : hash2(seed ^ 0x1008, a.cx, a.cz) < 0.15 ? 'diamond_ore'
     : 'iron_ore';
 
   if (kind === 'camp') {

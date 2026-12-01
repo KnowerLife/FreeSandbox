@@ -16,7 +16,8 @@ import { createBossState, stepBossPhase, bossDrops } from '../../features/mobs/b
 import { canSpawnMob, chooseMobSpawn, spawnPlan } from '../../features/mobs/spawner.js?v=148a';
 import { terrainHeight } from '../../world/generate.js?v=148a';
 import { isInsideSettlementFootprint, settlementForWorldXZ } from '../../features/settlements/layout.js?v=148a';
-import { bandForY } from '../../features/underground/layers.js?v=148a';
+import { extraStructureKindAt } from '../../world/structures.js?v=148a';
+import { bandForY, caveBiomeAt } from '../../features/underground/layers.js?v=148a';
 
 const CHUNK_KEY_RE = /^-?\d+,-?\d+$/;
 const DEFAULT_ALLOWED = new Set([...BLOCKS.map((b) => b.id), 'air']);
@@ -244,8 +245,10 @@ export class AuthoritativeServer {
     const insideSettlement = !!isInsideSettlementFootprint(Math.floor(x), Math.floor(z), this.world.seed, biome);
     const settlement = settlementForWorldXZ(Math.floor(x), Math.floor(z), this.world.seed, biome);
     const nearSettlement = !!(settlement && Math.hypot(x - settlement.centerX, z - settlement.centerZ) <= (settlement.radius || 20) + 4);
+    const structureKind = extraStructureKindAt(Math.floor(x), Math.floor(z), this.world.seed, biome);
     const band = bandForY(y);
-    return { x, y, z, biome, band, insideSettlement, nearSettlement, isSolid: () => false, isWater: () => false, timeOfDay: 0.5 };
+    const caveBiome = y < 0 ? caveBiomeAt(Math.floor(x), Math.floor(y), Math.floor(z), this.world.seed) : null;
+    return { x, y, z, biome, band, caveBiome, insideSettlement, nearSettlement, structureKind, isSolid: () => false, isWater: () => false, timeOfDay: 0.5 };
   }
 
   _pickInitialMobDef(i, defs) {

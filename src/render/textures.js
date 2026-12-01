@@ -66,6 +66,7 @@ const PALETTES = {
   crystal: { base: '#a78bfa', dark: '#7c3aed', light: '#ddd6fe', glow: '#f5f3ff' },
   glow_moss: { base: '#4d7c5f', dark: '#365f45', light: '#6ee7b7', glow: '#bbf7d0' },
   mushroom: { base: '#c084fc', dark: '#7e22ce', light: '#e9d5ff', stem: '#f5f5f4', spot: '#fdf4ff' },
+  loot_crate: { base: '#92400e', dark: '#78350f', light: '#d97706', band: '#fbbf24', mark: '#fef3c7' },
   coal_ore: { base: '#6b7280', dark: '#4b5563', light: '#9ca3af', ore: '#111827', spark: '#374151' },
   iron_ore: { base: '#9aa3ad', dark: '#6b7280', light: '#c7cbd1', ore: '#d9a06b', spark: '#f0c49a' },
   gold_ore: { base: '#a3a3a3', dark: '#737373', light: '#c9c9c9', ore: '#facc15', spark: '#fde68a' },
@@ -529,6 +530,18 @@ function drawFace(id, face, seedBase) {
         }
       }
       if (face === 'top') { px(ctx, 6, 5, p.spot); px(ctx, 9, 6, p.spot); }
+    }
+
+    if (id === 'loot_crate') {
+      fill(ctx, size, p.base);
+      for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+        const r = hash2(x, y, seed + 47);
+        if (r < 0.12) px(ctx, x, y, p.dark);
+        else if (r > 0.9) px(ctx, x, y, p.light);
+        if (x === 0 || x === 15 || y === 0 || y === 15) px(ctx, x, y, p.dark);
+      }
+      for (let i = 1; i < 15; i++) { px(ctx, i, 4, p.band); px(ctx, i, 11, p.band); }
+      px(ctx, 7, 7, p.mark); px(ctx, 8, 7, p.mark); px(ctx, 7, 8, p.mark); px(ctx, 8, 8, p.mark);
     }
   });
 }

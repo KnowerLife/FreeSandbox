@@ -207,6 +207,27 @@ function hasCorridorNeighbor(x, y, z, seed) {
     || isRuinedCorridorAt(x, y, z + 1, seed);
 }
 
+export function caveBiomeAt(x, y, z, seed) {
+  if (!Number.isFinite(y) || y >= 0) return null;
+  const band = bandForY(y);
+  const n = hash3s(seed, 0xCAB1, Math.floor(x / 24), Math.floor(y / 16), Math.floor(z / 24));
+  if (band === 'shallow') {
+    if (n < 0.12) return 'gravel_caves';
+    if (n > 0.86) return 'moss_caves';
+    return 'stone_caves';
+  }
+  if (band === 'deep') {
+    if (n < 0.10) return 'gravel_caves';
+    if (n > 0.90) return 'crystal_caves';
+    return 'deepstone_caves';
+  }
+  // core
+  if (n > 0.90) return 'crystal_caves';
+  if (n < 0.08) return 'gravel_caves';
+  if (y <= -28) return 'magma_caves';
+  return 'deepstone_caves';
+}
+
 export function undergroundBlockAt(x, y, z, seed, surfaceY, height = WORLD_MAX_Y, minY = WORLD_MIN_Y) {
   if (!Number.isFinite(y) || y < minY || y >= height || y >= 0) return null;
   if (y === minY) return 'stone'; // bedrock-like floor, never carved
@@ -246,18 +267,12 @@ export function undergroundBlockAt(x, y, z, seed, surfaceY, height = WORLD_MAX_Y
 
   // Cave biome flavor for natural stone/deepstone (no ores/corridors/fluids).
   if (!ore && !corridor && block !== 'lava') {
-    const caveBiomeN = hash3s(seed, 0xCAB1, Math.floor(x / 24), Math.floor(y / 16), Math.floor(z / 24));
+    const cb = caveBiomeAt(x, y, z, seed);
     const local = hash3s(seed, 0xCAB2, x, y, z);
-    if (band === 'shallow') {
-      if (caveBiomeN < 0.12) block = local < 0.35 ? 'gravel' : block;
-      else if (caveBiomeN > 0.86) block = local < 0.28 ? 'moss' : (local < 0.34 ? 'glow_moss' : block);
-    } else if (band === 'deep') {
-      if (caveBiomeN < 0.10) block = local < 0.30 ? 'gravel' : block;
-      else if (caveBiomeN > 0.90) block = local < 0.18 ? 'crystal' : (local < 0.30 ? 'glow_moss' : block);
-    } else if (band === 'core') {
-      if (caveBiomeN > 0.90) block = local < 0.22 ? 'crystal' : block;
-      else if (caveBiomeN < 0.08) block = local < 0.20 ? 'gravel' : block;
-    }
+    if (cb === 'gravel_caves') block = local < 0.32 ? 'gravel' : block;
+    else if (cb === 'moss_caves') block = local < 0.28 ? 'moss' : (local < 0.34 ? 'glow_moss' : block);
+    else if (cb === 'crystal_caves') block = local < 0.20 ? 'crystal' : (local < 0.30 ? 'glow_moss' : block);
+    else if (cb === 'magma_caves') block = local < 0.08 ? 'gravel' : block;
   }
 
   if (e && block !== 'lava' && !corridor

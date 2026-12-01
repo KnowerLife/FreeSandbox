@@ -91,6 +91,7 @@ const EQUIPMENT_CRAFT_COST = {
   wood: { wood: 12 },
   stone: { stone: 16 },
   iron: { iron_ore: 12 },
+  crystal: { crystal: 10 },
   gold: { gold_ore: 12 },
   diamond: { diamond: 8 },
 };
@@ -1136,6 +1137,16 @@ export class Game {
     this.drops.push(mesh);
   }
 
+  spawnLootCrateDrops(x, y, z) {
+    const h = (n) => { let v = (this.seed ^ Math.imul(Math.floor(x) + n, 374761393) ^ Math.imul(Math.floor(y) + n * 3, 668265263) ^ Math.imul(Math.floor(z) + n * 7, 1442695041)) >>> 0; v = Math.imul(v ^ (v >>> 13), 1274126177); return ((v ^ (v >>> 16)) >>> 0) / 4294967296; };
+    const pool = ['apple','bread','coal_ore','iron_ore','gold_ore','diamond_ore','crystal','glow_moss','torch'];
+    const count = 2 + Math.floor(h(11) * 3); // 2-4
+    for (let i = 0; i < count; i++) {
+      const id = pool[Math.floor(h(20 + i * 13) * pool.length)];
+      if (this.blockById[id]) this.spawnDrop(x + (h(40 + i) - 0.5) * 0.4, y, z + (h(60 + i) - 0.5) * 0.4, id);
+    }
+  }
+
   mobRandom() {
     if (!this._mobRng) this._mobRng = mobRng(((this.seed || 1) ^ 0x9e3779b9) >>> 0);
     return this._mobRng;
@@ -1560,7 +1571,8 @@ export class Game {
     } else {
       if (this.net?.client && this.net.mode === 'loopback') this.net.client.sendEdit({ action: 'break', x, y, z, type: prev });
       this.setBlock(x, y, z, null);
-      this.spawnDrop(x + 0.5, y + 0.5, z + 0.5, prev);
+      if (prev === 'loot_crate') this.spawnLootCrateDrops(x + 0.5, y + 0.5, z + 0.5);
+      else this.spawnDrop(x + 0.5, y + 0.5, z + 0.5, prev);
       this.scheduleSave();
     }
     this.wearEquipment('tool');

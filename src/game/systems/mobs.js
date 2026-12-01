@@ -17,6 +17,8 @@ import { renderHotbar, renderCrafting, setHud } from '../../ui/dom.js?v=148a';
 import { log } from '../../core/log.js?v=148a';
 import { msg, formatMessage, contentName, t } from '../../i18n/index.js?v=148a';
 import { isInsideSettlementFootprint, settlementForWorldXZ, SETTLEMENT_CELL } from '../../features/settlements/layout.js?v=148a';
+import { caveBiomeAt } from '../../features/underground/layers.js?v=148a';
+import { extraStructureKindAt } from '../../world/structures.js?v=148a';
 import { damageFor, miningSpeedFor } from '../../features/equipment/rules.js?v=148a';
 
 export function spawnMob(game, x, y, z, typeId = null) {
@@ -122,13 +124,17 @@ export function trySpawnMob(game, nearPlayer = false, typeId = null) {
       const block = game.world.blockAt(x, gy, z);
       const settlement = settlementForWorldXZ(x, z, game.seed, biome);
       const nearSettlement = !!(settlement && Math.hypot(x - settlement.centerX, z - settlement.centerZ) <= (settlement.radius || 20) + 4);
+      const structureKind = extraStructureKindAt(x, z, game.seed, biome);
+      const caveBiome = gy < 0 ? caveBiomeAt(x, gy, z, game.seed) : null;
       const ctx = {
         x, y: gy, z,
         biome,
         band,
+        caveBiome,
         timeOfDay: game.timeOfDay,
         insideSettlement,
         nearSettlement,
+        structureKind,
         isSolid: game.isSolidAt(x, gy, z),
         isWater: block === 'water',
         distanceToPlayer: Math.hypot(pos.x - eye.x, pos.y - eye.y, pos.z - eye.z),

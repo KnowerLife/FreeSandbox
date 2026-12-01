@@ -34,8 +34,9 @@ const near = (a, b) => Math.abs(a - b) < 1e-9;
 
 test('registry generates every slot/tier item with parseable ids and scaling stats', () => {
   assert.equal(EQUIP_SLOTS.length, 6);
-  assert.equal(TIERS.length, 5);
-  assert.equal(Object.keys(ITEMS).length, 30);
+  assert.equal(TIERS.length, 6);
+  assert.equal(Object.keys(ITEMS).length, 36);
+  assert.ok(TIERS.some((t) => t.id === 'crystal'));
   for (const tier of TIERS) {
     for (const slot of EQUIP_SLOTS) {
       const item = ITEMS[itemId(slot, tier.id)];

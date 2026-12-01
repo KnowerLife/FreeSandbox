@@ -7,6 +7,7 @@ export const TIERS = [
   { id: 'wood', levelReq: 1, durability: 40, enchantSlots: 1, repair: 'wood', color: '#a87443', rank: 1, weight: 1, setId: 'wood' },
   { id: 'stone', levelReq: 2, durability: 80, enchantSlots: 1, repair: 'stone', color: '#9ca3af', rank: 2, weight: 2, setId: 'stone' },
   { id: 'iron', levelReq: 4, durability: 150, enchantSlots: 2, repair: 'iron_ore', color: '#d6dde5', rank: 3, weight: 3, setId: 'iron' },
+  { id: 'crystal', levelReq: 5, durability: 180, enchantSlots: 2, repair: 'crystal', color: '#a78bfa', rank: 4, weight: 3, setId: 'crystal' },
   { id: 'gold', levelReq: 6, durability: 100, enchantSlots: 2, repair: 'diamond', color: '#facc15', rank: 4, weight: 4, setId: 'gold' },
   { id: 'diamond', levelReq: 8, durability: 300, enchantSlots: 3, repair: 'diamond', color: '#4ee2d0', rank: 5, weight: 6, setId: 'diamond' },
 ];
