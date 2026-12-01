@@ -162,21 +162,41 @@ async function idbClear() {
   });
 }
 
-function defaultEquipment() {
+function defaultEquipmentSlots() {
   return Object.fromEntries(EQUIPMENT_SLOTS.map((slot) => [slot, null]));
 }
 
 export function normalizeEquipment(raw) {
-  const out = defaultEquipment();
-  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return out;
+  const slots = defaultEquipmentSlots();
+  let xp = 0;
+  let level = 1;
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return { slots, xp, level };
+  xp = Number.isFinite(raw.xp) ? Math.max(0, Math.floor(raw.xp)) : 0;
+  level = Number.isFinite(raw.level) ? Math.max(1, Math.floor(raw.level)) : 1;
   const source = raw.slots && typeof raw.slots === 'object' ? raw.slots : raw;
   for (const slot of EQUIPMENT_SLOTS) {
     const value = source[slot];
     if (value == null) continue;
-    if (typeof value === 'string') out[slot] = value;
-    else if (typeof value === 'object' && typeof value.id === 'string') out[slot] = value.id;
+    if (typeof value === 'string') {
+      slots[slot] = { id: value };
+      continue;
+    }
+    if (typeof value === 'object' && typeof value.id === 'string') {
+      slots[slot] = {
+        id: value.id,
+        slot: typeof value.slot === 'string' ? value.slot : slot,
+        tier: typeof value.tier === 'string' ? value.tier : undefined,
+        maxDurability: Number.isFinite(value.maxDurability) ? Math.max(0, Math.floor(value.maxDurability)) : undefined,
+        durability: Number.isFinite(value.durability) ? Math.max(0, Math.floor(value.durability)) : undefined,
+        enchantments: value.enchantments && typeof value.enchantments === 'object' && !Array.isArray(value.enchantments) ? value.enchantments : undefined,
+        levelReq: Number.isFinite(value.levelReq) ? Math.max(1, Math.floor(value.levelReq)) : undefined,
+        setId: typeof value.setId === 'string' ? value.setId : undefined,
+        weight: Number.isFinite(value.weight) ? Math.max(0, Number(value.weight)) : undefined,
+        stats: value.stats && typeof value.stats === 'object' && !Array.isArray(value.stats) ? value.stats : undefined,
+      };
+    }
   }
-  return out;
+  return { slots, xp, level };
 }
 
 export function normalizeEquipmentItems(raw) {
