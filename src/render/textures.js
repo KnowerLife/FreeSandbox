@@ -57,6 +57,12 @@ const PALETTES = {
   cobble: { base: '#78716c', dark: '#57534e', light: '#94908a', gap: '#44403c' },
   thatch: { base: '#b0893b', dark: '#92702a', light: '#c9a227', straw: '#7a5c1e' },
   mud:    { base: '#5b3a29', dark: '#4a2f20', light: '#6b4423', wet: '#3d2618' },
+  sandstone: { base: '#d4b45a', dark: '#b89840', light: '#e8ce7a', line: '#c9a84a' },
+  gravel: { base: '#8a8680', dark: '#6f6b66', light: '#a8a39d', pebble: '#55524e' },
+  moss: { base: '#5f7a3a', dark: '#4a5f2d', light: '#739447', spot: '#3f5224' },
+  pine_leaves: { base: '#2f5f2f', dark: '#234823', light: '#3f7a3f', gap: '#1a351a' },
+  cactus: { base: '#4f8a3a', dark: '#3d6b2d', light: '#6aab52', spine: '#d9e8c8', rib: '#2f5422' },
+  permafrost: { base: '#9fb3c8', dark: '#7a93aa', light: '#c9dbe8', ice: '#dff0ff' },
   coal_ore: { base: '#6b7280', dark: '#4b5563', light: '#9ca3af', ore: '#111827', spark: '#374151' },
   iron_ore: { base: '#9aa3ad', dark: '#6b7280', light: '#c7cbd1', ore: '#d9a06b', spark: '#f0c49a' },
   gold_ore: { base: '#a3a3a3', dark: '#737373', light: '#c9c9c9', ore: '#facc15', spark: '#fde68a' },
@@ -401,6 +407,75 @@ function drawFace(id, face, seedBase) {
           px(ctx, i, y, p.crust); px(ctx, i + 1, y, p.crust);
           if (face === 'top') px(ctx, i, y + 1, p.dark);
         }
+      }
+    }
+
+    if (id === 'sandstone') {
+      fill(ctx, size, p.base);
+      for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+        const r = hash2(x, y, seed + 7);
+        if (y === 4 || y === 12) px(ctx, x, y, p.line);
+        else if (r < 0.1) px(ctx, x, y, p.dark);
+        else if (r > 0.9) px(ctx, x, y, p.light);
+      }
+    }
+
+    if (id === 'gravel') {
+      fill(ctx, size, p.base);
+      for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+        const r = hash2(x, y, seed + 13);
+        if (r < 0.22) px(ctx, x, y, p.dark);
+        else if (r > 0.82) px(ctx, x, y, p.light);
+        if (r > 0.35 && r < 0.38) px(ctx, x, y, p.pebble);
+      }
+    }
+
+    if (id === 'moss') {
+      fill(ctx, size, p.base);
+      for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+        const r = hash2(x, y, seed + 17);
+        if (r < 0.14) px(ctx, x, y, p.spot);
+        else if (r > 0.86) px(ctx, x, y, p.light);
+      }
+    }
+
+    if (id === 'pine_leaves') {
+      ctx.clearRect(0, 0, size, size);
+      for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+        const r = hash2(x, y, seed + 19);
+        if (r < 0.14) { /* gap */ }
+        else if (r < 0.30) px(ctx, x, y, p.dark);
+        else if (r > 0.84) px(ctx, x, y, p.light);
+        else px(ctx, x, y, p.base);
+      }
+    }
+
+    if (id === 'cactus') {
+      fill(ctx, size, p.base);
+      for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+        const r = hash2(x, y, seed + 23);
+        if (x % 4 === 0) px(ctx, x, y, p.rib);
+        else if (r < 0.08) px(ctx, x, y, p.dark);
+        else if (r > 0.92) px(ctx, x, y, p.light);
+        if ((x % 4 === 2) && (y % 5 === 1) && face !== 'top' && face !== 'bottom') px(ctx, x, y, p.spine);
+      }
+      if (face === 'top' || face === 'bottom') {
+        for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+          const dx=x-7.5, dy=y-7.5;
+          if (Math.abs(dx*dx+dy*dy - 20) < 3) px(ctx, x, y, p.dark);
+          if (Math.abs(dx) < 1.5 && Math.abs(dy) < 1.5) px(ctx, x, y, p.light);
+        }
+      }
+    }
+
+    if (id === 'permafrost') {
+      fill(ctx, size, p.base);
+      for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+        const r = hash2(x, y, seed + 29);
+        if (r < 0.12) px(ctx, x, y, p.dark);
+        else if (r > 0.88) px(ctx, x, y, p.light);
+        if (face === 'top' && r > 0.75) px(ctx, x, y, p.ice);
+        if ((x + y) % 7 === 0 && r < 0.25) px(ctx, x, y, p.ice);
       }
     }
   });

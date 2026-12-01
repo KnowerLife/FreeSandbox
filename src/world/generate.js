@@ -1,5 +1,5 @@
 import { WORLD_SIZE, WORLD_HEIGHT, WORLD_MIN_Y, WORLD_MAX_Y, CHUNK_SIZE, key } from '../core/constants.js?v=148a';
-import { biomeAt, surfaceForBiome } from './biomes.js?v=148a';
+import { biomeAt, surfaceForBiome, climateAt } from './biomes.js?v=148a';
 import { oreAt } from './ores.js?v=148a';
 import { extraStructureBlockAt, isInsideExtraStructureFootprint } from './structures.js?v=148a';
 import { undergroundBlockAt, entranceAt } from '../features/underground/layers.js?v=148a';
@@ -46,24 +46,34 @@ function valueNoise3(seed, x, y, z) {
 }
 
 function caveNoise(seed, x, y, z) {
-  const a = valueNoise3(seed ^ 0xC0A1, x / 14, y / 10, z / 14);
-  const b = valueNoise3(seed ^ 0xC0A2, x / 7, y / 6, z / 7);
-  return a * 0.72 + b * 0.28;
+  // Two-layer "cheese + tunnels": broad caverns plus winding tunnels.
+  const cheese = valueNoise3(seed ^ 0xC0A1, x / 18, y / 14, z / 18);
+  const cheese2 = valueNoise3(seed ^ 0xC0A4, x / 10, y / 8, z / 10);
+  const t1 = valueNoise3(seed ^ 0xC0A2, x / 11, y / 11, z / 11);
+  const t2 = valueNoise3(seed ^ 0xC0A3, x / 11, y / 11, z / 11);
+  // Tunnel when both noises close to 0.5; cavern when cheese is high.
+  const tunnel = Math.abs(t1 - 0.5) + Math.abs(t2 - 0.5);
+  const cavern = cheese * 0.7 + cheese2 * 0.3;
+  return { tunnel, cavern };
 }
 
 export function isCaveAt(x, y, z, seed, surfaceY, height = WORLD_HEIGHT) {
   if (y < 2 || y >= height - 2) return false;
-  if (y >= surfaceY - 3) return false; // never breach near surface
+  if (y >= surfaceY - 4) return false; // never breach near surface
   if (surfaceY <= 3) return false; // skip ocean/water columns
-  const n = caveNoise(seed, x, y, z);
   const depth = surfaceY - y;
-  const depthFactor = Math.min(1, Math.max(0, (depth - 4) / 10));
-  const threshold = 0.72 - depthFactor * 0.05;
-  return n > threshold;
+  const { tunnel, cavern } = caveNoise(seed, x, y, z);
+  // Tunnels open up below surface; caverns appear deeper.
+  const tunnelThresh = 0.16 + Math.min(0.05, depth * 0.003);
+  const cavernThresh = 0.76 - Math.min(0.08, Math.max(0, depth - 8) * 0.004);
+  if (depth > 5 && tunnel < tunnelThresh) return true;
+  if (depth > 10 && cavern > cavernThresh) return true;
+  return false;
 }
 
 const _heightCache = new Map();
 const _biomeCache = new Map();
+const _climateCache = new Map();
 function _hkey(seed,x,z){ return seed+','+x+','+z; }
 function cachedTerrainHeight(x,z,seed,height=WORLD_HEIGHT){
   const k=_hkey(seed,x,z);
@@ -81,35 +91,84 @@ function cachedBiomeAt(x,z,seed){
   _biomeCache.set(k,v);
   return v;
 }
+function climateAtCached(x,z,seed){
+  const k=_hkey(seed,x,z);
+  if(_climateCache.has(k)) return _climateCache.get(k);
+  const v=climateAt(x,z,seed);
+  if(_climateCache.size>50000) _climateCache.clear();
+  _climateCache.set(k,v);
+  return v;
+}
+function riverFactor(x,z,seed){
+  // Ridge noise: values near 1 mean a river valley.
+  const n1 = valueNoise(seed ^ 0x5143)(x / 85, z / 85);
+  const n2 = valueNoise(seed ^ 0x5144)(x / 42, z / 42);
+  const v = n1 * 0.7 + n2 * 0.3;
+  return 1 - Math.abs(v - 0.5) * 2; // 0..1, 1 = center of valley
+}
 
+const _noise2Cache = new Map();
 function valueNoise(seed) {
+  if (_noise2Cache.has(seed)) return _noise2Cache.get(seed);
   const smooth = (t) => t * t * (3 - 2 * t);
-  return (x, z) => {
+  const fn = (x, z) => {
     const x0 = Math.floor(x), z0 = Math.floor(z), x1 = x0 + 1, z1 = z0 + 1;
     const sx = smooth(x - x0), sz = smooth(z - z0);
     const n00 = hash2(seed, x0, z0), n10 = hash2(seed, x1, z0), n01 = hash2(seed, x0, z1), n11 = hash2(seed, x1, z1);
     return (n00 * (1 - sx) + n10 * sx) * (1 - sz) + (n01 * (1 - sx) + n11 * sx) * sz;
   };
+  _noise2Cache.set(seed, fn);
+  return fn;
 }
 
 function _terrainHeightRaw(x, z, seed, height = WORLD_HEIGHT) {
   const noise = valueNoise(seed);
+  const noise2 = valueNoise(seed ^ 0x77A1);
   const biome = cachedBiomeAt(x, z, seed);
-  const n = noise(x / 20, z / 20) * 0.55 + noise(x / 8, z / 8) * 0.3 + noise(x / 3.5, z / 3.5) * 0.15;
-  let raw = n * 10 + 4;
-  if (biome === 'ocean') raw = n * 5 + 1.5;
-  if (biome === 'beach') raw = n * 4 + 3.2;
-  if (biome === 'desert') raw = n * 7 + 3.5;
-  if (biome === 'savanna') raw = n * 8 + 3.8;
-  if (biome === 'plains') raw = n * 8 + 4;
-  if (biome === 'forest') raw = n * 9 + 4.2;
-  if (biome === 'jungle' || biome === 'rainforest') raw = n * 10 + 4.5;
-  if (biome === 'taiga') raw = n * 10 + 4.5;
-  if (biome === 'tundra') raw = n * 8 + 3.8;
-  if (biome === 'snow') raw = n * 11 + 4.5;
-  if (biome === 'mountains') raw = n * 18 + 6;
-  if (biome === 'swamp') raw = n * 4.5 + 2.8;
-  if (biome === 'badlands') raw = n * 13 + 4.5;
+  // Continuous climate for smooth biome borders.
+  const climate = climateAtCached(x, z, seed);
+  const continent = climate.continent; // 0..1
+  const elev = climate.elev;
+  const moist = climate.moist;
+
+  const detail = noise(x / 20, z / 20) * 0.55 + noise(x / 8, z / 8) * 0.3 + noise(x / 3.5, z / 3.5) * 0.15;
+  const macro = noise2(x / 64, z / 64) * 0.6 + noise2(x / 32, z / 32) * 0.4;
+
+  // Base height from continentness: ocean -> land.
+  let base = 1.5 + continent * 5.5;
+  // Mountain influence from elevation and biome.
+  const mountainMask = Math.max(0, elev - 0.62) / 0.38;
+  const mountain = mountainMask * mountainMask * (8 + macro * 10);
+  // Hills/flat variation by climate.
+  const roughness = 0.6 + moist * 0.25 + elev * 0.45;
+  let raw = base + detail * 6 * roughness + mountain;
+  // Biome-specific nudges (small, so borders stay smooth)
+  if (biome === 'ocean') raw = 1.2 + detail * 3.5;
+  else if (biome === 'beach') raw = 2.6 + detail * 2.5;
+  else if (biome === 'swamp') raw = 2.8 + detail * 3.2;
+  else if (biome === 'plains') raw += 0.2;
+  else if (biome === 'desert') raw += 0.1 + detail * 0.5;
+  else if (biome === 'badlands') raw += 0.8 + mountainMask * 2.5;
+  else if (biome === 'snow') raw += 0.6;
+  else if (biome === 'mountains') raw += 2.0;
+
+  // Lakes: shallow basins in wet/flat biomes
+  if ((biome === 'swamp' || biome === 'plains' || biome === 'forest') && continent > 0.48 && continent < 0.75) {
+    const lakeN = valueNoise(seed ^ 0x1A4E)(x / 52, z / 52);
+    if (lakeN > 0.80) {
+      const d = (lakeN - 0.80) / 0.20;
+      raw = raw * (1 - d * 0.65) + 2.6 * d * 0.65;
+    }
+  }
+
+  // Rivers: ridge noise valley carving on land.
+  const r = riverFactor(x, z, seed);
+  if (r > 0.82 && continent > 0.46 && biome !== 'ocean' && biome !== 'beach') {
+    const carve = (r - 0.82) / 0.18; // 0..1
+    const riverBed = 2.2 + detail * 0.8;
+    raw = raw * (1 - carve) + riverBed * carve;
+  }
+
   const h = Math.max(1, Math.min(height - 4, Math.floor(raw)));
   return { h, biome };
 }
@@ -158,11 +217,50 @@ export function blockTypeAt(x, y, z, seed, height = WORLD_HEIGHT, minY = WORLD_M
     return null;
   }
   if (deepSkip) return y === 0 ? 'stone' : (y >= h - 1 ? (h <= seaLevel ? 'sand' : surf.top) : null);
+  // Surface and sub-surface composition with biome/sub-biome variety.
+  const depth = h - y; // 0 at surface
+  const soilVar = hash2(seed ^ 0x51A1, x, z);
+  const soilVar2 = hash2(seed ^ 0x51A2, x + z * 17, y);
   let type = surf.sub;
-  if (y === h) type = h <= seaLevel ? 'sand' : surf.top;
-  else if (y < h - 2) type = surf.stone;
-  if (h <= seaLevel && y >= h - 1) type = 'sand';
-  if (y < h - 2 && y > 1 && type === 'stone' && !deepSkip) {
+
+  if (y === h) {
+    // Top block
+    if (h <= seaLevel) type = (biome === 'ocean' || biome === 'beach') ? 'sand' : 'gravel';
+    else if (biome === 'desert') type = 'sand';
+    else if (biome === 'badlands') type = soilVar < 0.25 ? 'clay' : (soilVar < 0.35 ? 'gravel' : 'clay');
+    else if (biome === 'beach') type = soilVar < 0.15 ? 'gravel' : 'sand';
+    else if (biome === 'mountains') type = h > 12 ? (soilVar < 0.4 ? 'stone' : 'gravel') : (soilVar < 0.3 ? 'gravel' : surf.top);
+    else if (biome === 'snow') type = h > 10 ? 'snow' : 'snow';
+    else if (biome === 'tundra') type = soilVar < 0.35 ? 'permafrost' : 'snow';
+    else if (biome === 'swamp') type = soilVar < 0.3 ? 'mud' : (soilVar < 0.45 ? 'moss' : 'grass');
+    else if (biome === 'jungle' || biome === 'rainforest') type = soilVar < 0.2 ? 'moss' : 'grass';
+    else if (biome === 'taiga') type = soilVar < 0.2 ? 'gravel' : 'grass';
+    else type = surf.top;
+  } else if (depth <= 3) {
+    // Sub-surface
+    if (biome === 'desert' || biome === 'beach') type = depth === 1 ? 'sand' : 'sandstone';
+    else if (biome === 'badlands') type = soilVar2 < 0.5 ? 'clay' : 'sandstone';
+    else if (biome === 'mountains') type = soilVar2 < 0.3 ? 'gravel' : 'stone';
+    else if (biome === 'tundra' || biome === 'snow') type = depth === 1 ? (soilVar < 0.5 ? 'permafrost' : 'dirt') : 'permafrost';
+    else if (biome === 'swamp') type = soilVar2 < 0.4 ? 'mud' : 'dirt';
+    else if (biome === 'ocean') type = 'sand';
+    else type = surf.sub;
+  } else {
+    type = surf.stone;
+    // Stone variety by depth/biome
+    if (biome === 'desert' || biome === 'badlands') {
+      if (depth < 8) type = soilVar2 < 0.6 ? 'sandstone' : 'stone';
+    } else if (biome === 'mountains') {
+      type = soilVar2 < 0.15 ? 'gravel' : 'stone';
+    } else if (biome === 'swamp' && depth < 6) {
+      type = soilVar2 < 0.3 ? 'mud' : 'stone';
+    }
+  }
+
+  if (h <= seaLevel && y >= h - 1 && biome !== 'ocean') type = 'sand';
+  if (h <= seaLevel && y === h && biome === 'ocean') type = soilVar < 0.2 ? 'gravel' : 'sand';
+
+  if (y < h - 2 && y > 1 && (type === 'stone' || type === 'deepstone' || type === 'sandstone' || type === 'gravel') && !deepSkip) {
     const ore = oreAt(x, y, z, seed, h);
     if (ore) return ore;
     if (isCaveAt(x, y, z, seed, h, height)) return null;
@@ -176,50 +274,94 @@ function aboveSurfaceBlock(x, y, z, seed, h, biome) {
   // never grow through generated roofs; the settlement query already placed
   // every anchored structure above the surface.
   if (isInsideSettlementFootprint(x, z, seed, biome)) return null;
+  if (h <= 3) return null; // don't decorate water/shoreline
+
   // Trees / vegetation by biome
   const treeChance = ({
-    forest: 28, plains: 120, snow: 140, taiga: 34, swamp: 70, jungle: 20, rainforest: 18, savanna: 150, tundra: 220, mountains: 0, desert: 0, badlands: 0, beach: 0, ocean: 0
+    forest: 24, plains: 110, snow: 130, taiga: 30, swamp: 64, jungle: 18, rainforest: 16, savanna: 140, tundra: 200, mountains: 0, desert: 0, badlands: 0, beach: 0, ocean: 0
   })[biome] || 0;
   if (treeChance) {
     for (let ox = -3; ox <= 3; ox++) for (let oz = -3; oz <= 3; oz++) {
       const bx = x - ox, bz = z - oz;
       const base = cachedTerrainHeight(bx, bz, seed).h;
       const bBiome = cachedBiomeAt(bx, bz, seed);
-      const tc = ({ forest:28, plains:120, snow:140, taiga:34, swamp:70, jungle:20, rainforest:18, savanna:150, tundra:220 })[bBiome] || 0;
+      const tc = ({ forest:24, plains:110, snow:130, taiga:30, swamp:64, jungle:18, rainforest:16, savanna:140, tundra:200 })[bBiome] || 0;
       if (!tc || base <= 3) continue;
       const r = hash2(seed ^ 0x71d, bx, bz);
       if (r >= 1 / tc) continue;
-      const trunk = 3 + Math.floor(hash2(seed ^ 0x72d, bx, bz) * 3) + (bBiome === 'jungle' || bBiome === 'rainforest' ? 2 : 0);
+      const trunkBase = 3 + Math.floor(hash2(seed ^ 0x72d, bx, bz) * 3);
+      const tall = (bBiome === 'jungle' || bBiome === 'rainforest') ? 2 : 0;
+      const trunk = trunkBase + tall;
+      const pine = bBiome === 'taiga' || bBiome === 'snow' || bBiome === 'tundra';
+      const leafId = pine ? 'pine_leaves' : 'leaves';
+
       if (ox === 0 && oz === 0 && y > base && y <= base + trunk) return 'wood';
+
       const leafBase = base + trunk;
       const dy = y - leafBase;
-      if (dy >= -2 && dy <= 2) {
-        const dist = Math.abs(ox) + Math.abs(oz);
-        const radius = bBiome === 'jungle' || bBiome === 'rainforest' ? 4 : 3;
-        if (dist <= radius && !(ox === 0 && oz === 0 && dy <= 0)) {
-          if (bBiome === 'snow' || bBiome === 'tundra') return dy > 1 ? 'snow' : 'leaves';
-          if (bBiome === 'swamp' && dy === 2 && dist > 1) continue;
-          return 'leaves';
+      if (pine) {
+        // Conical pine: narrower at top
+        if (dy >= -2 && dy <= 2) {
+          const radius = dy >= 1 ? 1 : (dy === 0 ? 2 : 2);
+          const dist = Math.max(Math.abs(ox), Math.abs(oz));
+          const manh = Math.abs(ox) + Math.abs(oz);
+          if (dist <= radius && manh <= radius + 1 && !(ox === 0 && oz === 0 && dy <= 0)) {
+            if (bBiome === 'snow' || bBiome === 'tundra') return dy > 1 ? 'snow' : leafId;
+            return leafId;
+          }
         }
+        if (ox === 0 && oz === 0 && y === leafBase + 2) return (bBiome === 'snow' || bBiome === 'tundra') ? 'snow' : leafId;
+      } else {
+        if (dy >= -2 && dy <= 2) {
+          const dist = Math.abs(ox) + Math.abs(oz);
+          const radius = (bBiome === 'jungle' || bBiome === 'rainforest') ? 4 : 3;
+          if (dist <= radius && !(ox === 0 && oz === 0 && dy <= 0)) {
+            if (bBiome === 'swamp' && dy === 2 && dist > 1) continue;
+            return leafId;
+          }
+        }
+        if (ox === 0 && oz === 0 && y === leafBase + 2) return leafId;
       }
-      if (ox === 0 && oz === 0 && y === base + trunk + 2) return (bBiome === 'snow' || bBiome === 'tundra') ? 'snow' : 'leaves';
     }
   }
-  // desert cacti / dead shrubs simplified as wood
+
+  // Desert/badlands cacti
   if (biome === 'desert' || biome === 'badlands') {
-    if (((Math.imul(x, 73856093) ^ Math.imul(z, 19349663) ^ seed) >>> 0) % 180 === 0) {
-      if (y > h && y <= h + 2) return 'wood';
+    if (((Math.imul(x, 73856093) ^ Math.imul(z, 19349663) ^ (seed ^ 0xCA1)) >>> 0) % 140 === 0) {
+      const ch = 2 + (((Math.imul(x, 19349663) ^ Math.imul(z, 83492791) ^ seed) >>> 0) % 2);
+      if (y > h && y <= h + ch) return 'cactus';
+    }
+    // dead bush approximation as wood stump
+    if (((Math.imul(x, 73856093) ^ Math.imul(z, 19349663) ^ (seed ^ 0x0EAD)) >>> 0) % 260 === 0) {
+      if (y === h + 1) return 'wood';
     }
   }
 
-  // structures handled at blockTypeAt to allow terrain override
+  // Bushes / ground cover
+  if (y === h + 1 && h > 3) {
+    const gr = hash2(seed ^ 0xB051, x, z);
+    if ((biome === 'forest' || biome === 'plains' || biome === 'jungle' || biome === 'rainforest') && gr < 0.03) return 'leaves';
+    if ((biome === 'taiga' || biome === 'snow') && gr < 0.015) return 'pine_leaves';
+    if (biome === 'swamp' && gr < 0.04) return gr < 0.02 ? 'moss' : 'leaves';
+    if (biome === 'savanna' && gr < 0.015) return 'leaves';
+  }
 
-  // small rocks
-  if (biome !== 'desert' && biome !== 'swamp') {
-    if (((Math.imul(x, 73856093) ^ Math.imul(z, 19349663) ^ seed) >>> 0) % 211 === 0) {
-      if (y === h + 1) return 'stone';
+  // Small rocks / surface features
+  if (y === h + 1) {
+    const rr = ((Math.imul(x, 73856093) ^ Math.imul(z, 19349663) ^ seed) >>> 0);
+    if (biome === 'mountains' && rr % 40 === 0) return rr % 80 === 0 ? 'gravel' : (rr % 3 === 0 ? 'cobble' : 'stone');
+    if ((biome === 'tundra' || biome === 'snow') && rr % 180 === 0) return 'permafrost';
+    if (biome === 'beach' && rr % 220 === 0) return 'gravel';
+    if (biome !== 'desert' && biome !== 'swamp' && biome !== 'ocean' && biome !== 'mountains' && rr % 260 === 0) return 'stone';
+  }
+  // Mountain rock spires
+  if (biome === 'mountains' && y > h && y <= h + 4) {
+    const sr = ((Math.imul(x, 1597334677) ^ Math.imul(z, 3812015801) ^ seed ^ 0x50C) >>> 0);
+    if (sr % 700 === 0) {
+      if (y <= h + (2 + (sr % 3))) return 'stone';
     }
   }
+
   return null;
 }
 

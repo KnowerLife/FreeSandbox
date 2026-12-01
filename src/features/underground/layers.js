@@ -66,25 +66,34 @@ export function bandForY(y) {
 export function oreAtDepth(x, y, z, seed) {
   if (!Number.isFinite(y) || y >= 0) return null;
   const roll = hash3s(seed, 0xA11E, x, y, z);
+  const vein = hash3s(seed, 0xA11F, Math.floor(x / 3), Math.floor(y / 3), Math.floor(z / 3));
+  // Core: diamonds rare but present, gold/iron pockets.
   if (y <= -25) {
-    if (roll < 0.002) return 'diamond_ore';
-    if (roll < 0.008) return 'gold_ore';
-    if (roll < 0.014) return 'iron_ore';
-    if (roll < 0.020) return 'coal_ore';
+    if (roll < 0.0035) return 'diamond_ore';
+    if (roll < 0.010) return 'gold_ore';
+    if (roll < 0.018) return 'iron_ore';
+    if (roll < 0.024) return 'coal_ore';
+    if (vein < 0.015 && roll < 0.06) return 'diamond_ore';
     return null;
   }
+  // Deep: gold and iron more common.
   if (y <= -16) {
-    if (roll < 0.006) return 'gold_ore';
-    if (roll < 0.020) return 'iron_ore';
-    if (roll < 0.040) return 'coal_ore';
+    if (roll < 0.008) return 'gold_ore';
+    if (roll < 0.026) return 'iron_ore';
+    if (roll < 0.048) return 'coal_ore';
+    if (vein < 0.02 && roll < 0.07) return 'iron_ore';
     return null;
   }
+  // Shallow-deep transition.
   if (y <= -6) {
-    if (roll < 0.030) return 'iron_ore';
-    if (roll < 0.065) return 'coal_ore';
+    if (roll < 0.004) return 'gold_ore';
+    if (roll < 0.034) return 'iron_ore';
+    if (roll < 0.075) return 'coal_ore';
     return null;
   }
-  return roll < 0.09 ? 'coal_ore' : null;
+  // Near surface underground: coal dominant.
+  if (roll < 0.012) return 'iron_ore';
+  return roll < 0.095 ? 'coal_ore' : null;
 }
 
 const ENTRANCE_CELL = 24;
@@ -172,8 +181,16 @@ function isLavaPocketAt(x, y, z, seed) {
   if (y > -25) return false;
   const cell = 5;
   const cx = Math.floor(x / cell), cz = Math.floor(z / cell);
-  if (hash3s(seed, 0x1A7A, cx, Math.floor(y / 3), cz) > 0.035) return false;
-  return hash3s(seed, 0x1A7B, x, y, z) < 0.55;
+  if (hash3s(seed, 0x1A7A, cx, Math.floor(y / 3), cz) > 0.04) return false;
+  return hash3s(seed, 0x1A7B, x, y, z) < 0.58;
+}
+
+function isWaterPocketAt(x, y, z, seed) {
+  if (y > -6 || y < -24) return false;
+  const cell = 6;
+  const cx = Math.floor(x / cell), cz = Math.floor(z / cell);
+  if (hash3s(seed, 0xA17A, cx, Math.floor(y / 3), cz) > 0.03) return false;
+  return hash3s(seed, 0xA17B, x, y, z) < 0.52;
 }
 
 function isShaftWall(e, x, y, z, seed, surfaceY, height, minY) {
@@ -195,7 +212,19 @@ export function undergroundBlockAt(x, y, z, seed, surfaceY, height = WORLD_MAX_Y
   if (y === minY) return 'stone'; // bedrock-like floor, never carved
   const e = entranceInCell(x, z, seed);
   if (e && inEntranceColumn(e, x, y, z, seed, surfaceY, height, minY)) return null;
-  if (isUndergroundCaveAt(x, y, z, seed, surfaceY, height, minY)) return null;
+  const carved = isUndergroundCaveAt(x, y, z, seed, surfaceY, height, minY);
+  if (carved) {
+    // Underground lakes: water in shallow/deep, lava in core pockets.
+    if (y <= -25 && (
+      isLavaPocketAt(x, y, z, seed) || isLavaPocketAt(x - 1, y, z, seed) || isLavaPocketAt(x + 1, y, z, seed) ||
+      isLavaPocketAt(x, y - 1, z, seed) || isLavaPocketAt(x, y + 1, z, seed) || isLavaPocketAt(x, y, z - 1, seed) || isLavaPocketAt(x, y, z + 1, seed)
+    )) return 'lava';
+    if (y >= -24 && y <= -6 && (
+      isWaterPocketAt(x, y, z, seed) || isWaterPocketAt(x - 1, y, z, seed) || isWaterPocketAt(x + 1, y, z, seed) ||
+      isWaterPocketAt(x, y - 1, z, seed) || isWaterPocketAt(x, y + 1, z, seed) || isWaterPocketAt(x, y, z - 1, seed) || isWaterPocketAt(x, y, z + 1, seed)
+    )) return 'water';
+    return null;
+  }
 
   const band = bandForY(y);
   const corridor = isRuinedCorridorAt(x, y, z, seed);
@@ -214,6 +243,19 @@ export function undergroundBlockAt(x, y, z, seed, surfaceY, height = WORLD_MAX_Y
 
   const ore = oreAtDepth(x, y, z, seed);
   if (ore && block !== 'lava') block = ore;
+
+  // Cave biome flavor for natural stone/deepstone (no ores/corridors/fluids).
+  if (!ore && !corridor && block !== 'lava') {
+    const caveBiomeN = hash3s(seed, 0xCAB1, Math.floor(x / 24), Math.floor(y / 16), Math.floor(z / 24));
+    if (band === 'shallow') {
+      if (caveBiomeN < 0.12) block = hash3s(seed, 0xCAB2, x, y, z) < 0.35 ? 'gravel' : block;
+      else if (caveBiomeN > 0.88) block = hash3s(seed, 0xCAB3, x, y, z) < 0.25 ? 'moss' : block;
+    } else if (band === 'deep') {
+      if (caveBiomeN < 0.10) block = hash3s(seed, 0xCAB4, x, y, z) < 0.30 ? 'gravel' : block;
+    } else if (band === 'core') {
+      if (caveBiomeN > 0.92) block = hash3s(seed, 0xCAB5, x, y, z) < 0.20 ? 'gravel' : block;
+    }
+  }
 
   if (e && block !== 'lava' && !corridor
     && isShaftWall(e, x, y, z, seed, surfaceY, height, minY)
