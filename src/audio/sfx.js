@@ -6,6 +6,7 @@
 export const SFX_NAMES = Object.freeze([
   'step', 'jump', 'break', 'place', 'pickup', 'craft',
   'uiClick', 'uiConfirm', 'mobStep', 'slimeHop', 'splash',
+  'caveDrip', 'caveRumble', 'crystalChime',
 ]);
 
 /** Ambient layer ids used by both the decision helper and the WebAudio engine. */
@@ -90,6 +91,24 @@ export const SFX_RECIPES = Object.freeze({
       { src: 'sawtooth', dur: 0.26, attack: 0.002, decay: 0.08, sustain: 0.25, release: 0.10, gain: 0.24, freq: [420, 120] },
     ],
   },
+  caveDrip: {
+    layers: [
+      { src: 'sine', dur: 0.22, attack: 0.002, decay: 0.06, sustain: 0.0, release: 0.12, gain: 0.12, freq: [1800, 520] },
+      { src: 'noise', dur: 0.04, attack: 0.001, decay: 0.01, sustain: 0, release: 0.02, gain: 0.04, filter: { type: 'bandpass', freq: [2200, 900], q: 1.2 } },
+    ],
+  },
+  caveRumble: {
+    layers: [
+      { src: 'noise', dur: 1.2, attack: 0.15, decay: 0.3, sustain: 0.18, release: 0.6, gain: 0.10, filter: { type: 'lowpass', freq: [220, 90], q: 0.6 } },
+      { src: 'triangle', dur: 1.0, attack: 0.2, decay: 0.3, sustain: 0.12, release: 0.4, gain: 0.04, freq: [70, 45] },
+    ],
+  },
+  crystalChime: {
+    layers: [
+      { src: 'sine', dur: 0.7, attack: 0.002, decay: 0.18, sustain: 0.08, release: 0.45, gain: 0.10, notes: [0, 7, 12], base: 1320, step: 0.08 },
+      { src: 'sine', dur: 0.5, attack: 0.002, decay: 0.12, sustain: 0.05, release: 0.3, gain: 0.05, freq: [2640, 2200] },
+    ],
+  },
 });
 
 /** Per-sound overlap caps and minimum gap between starts, in seconds. */
@@ -99,6 +118,9 @@ export const VOICE_LIMITS = Object.freeze({
   mobStep: { max: 2, gap: 0.12 },
   uiClick: { max: 3, gap: 0.02 },
   slimeHop: { max: 2, gap: 0.08 },
+  caveDrip: { max: 1, gap: 4.0 },
+  caveRumble: { max: 1, gap: 12.0 },
+  crystalChime: { max: 1, gap: 6.0 },
 });
 
 const SOURCES = new Set(['sine', 'square', 'sawtooth', 'triangle', 'noise']);

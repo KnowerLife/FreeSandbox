@@ -32,6 +32,20 @@ export function onNetMessage(game, msg) {
     if (msg.type === MSG.ERROR && msg.reason) {
       game.notify('status.serverError', { reason: msg.reason }, 'error');
     }
+    if (msg.type === MSG.CONTAINER) {
+      const key = `${msg.x|0},${msg.y|0},${msg.z|0}`;
+      game.containers = game.containers || {};
+      game.containers[key] = { slots: Array.isArray(msg.slots) ? msg.slots : Array.from({length:9},()=>null) };
+      if (Array.isArray(msg.granted)) {
+        for (const g of msg.granted) {
+          if (g?.id && game.blockById?.[g.id]) game.inventory[g.id] = (game.inventory[g.id] || 0) + Math.max(1, g.count|0);
+        }
+        game.refreshHotbar?.();
+        game.scheduleSave?.();
+      }
+      window.__containerUI?.refresh?.(key);
+      return;
+    }
     if (msg.type === MSG.ENTITY_SPAWN || msg.type === MSG.ENTITY_UPDATE) {
       // Loopback keeps its own local mob simulation; only remote servers own
       // authoritative entities and interpolation.
@@ -55,8 +69,11 @@ export function onNetMessage(game, msg) {
         game.markChunkDirtyForBlock(msg.x, msg.y, msg.z);
       }
       // Server-side loot crate drops (ws). In loopback client already handled locally.
-      if (Array.isArray(msg.drops) && msg.prev === 'loot_crate' && msg.blockId == null) {
-        if (!loopback) {
+      if (msg.prev === 'loot_crate' && msg.blockId == null) {
+        const ck = `${msg.x|0},${msg.y|0},${msg.z|0}`;
+        if (game.containers) delete game.containers[ck];
+        window.__containerUI?.refresh?.(ck);
+        if (Array.isArray(msg.drops)) {
           for (const d of msg.drops) {
             if (d?.id && game.blockById?.[d.id]) game.spawnDrop((msg.x|0) + 0.5, (msg.y|0) + 0.5, (msg.z|0) + 0.5, d.id);
           }

@@ -428,6 +428,10 @@ export class AuthoritativeServer {
       if (this.options.pvp) this._handleAttack(c, clientId, cmd);
       return;
     }
+    if (cmd.type === CMD.CONTAINER_OPEN || cmd.type === CMD.CONTAINER_TAKE || cmd.type === CMD.CONTAINER_TAKE_ALL) {
+      this._handleContainerCmd(c, cmd);
+      return;
+    }
     if (cmd.type !== CMD.SET_BLOCK) return;
     const toId = cmd.blockId ?? null;
     if (toId && BLOCK_BY_ID[toId]?.placeable === false) { this._sendError(c, 'not_placeable'); return; }
@@ -690,7 +694,33 @@ export class AuthoritativeServer {
     return out;
   }
 
+  _lootCrateKey(x, y, z) { return `${x|0},${y|0},${z|0}`; }
+
+  _ensureContainer(x, y, z) {
+    if (!this.containers) this.containers = new Map();
+    const key = this._lootCrateKey(x, y, z);
+    if (this.containers.has(key)) return this.containers.get(key);
+    const h = (n) => { let v = ((this.world.seed ^ Math.imul((x|0) + n, 374761393) ^ Math.imul((y|0) + n * 3, 668265263) ^ Math.imul((z|0) + n * 7, 1442695041)) >>> 0); v = Math.imul(v ^ (v >>> 13), 1274126177); return ((v ^ (v >>> 16)) >>> 0) / 4294967296; };
+    const pool = ['apple','bread','coal_ore','iron_ore','gold_ore','diamond_ore','crystal','glow_moss','torch'];
+    const count = 2 + Math.floor(h(11) * 3);
+    const slots = Array.from({ length: 9 }, () => null);
+    for (let i = 0; i < count; i++) {
+      const id = pool[Math.floor(h(20 + i * 13) * pool.length)];
+      if (BLOCK_BY_ID[id]) slots[i] = { id, count: 1 };
+    }
+    const cont = { x: x|0, y: y|0, z: z|0, slots };
+    this.containers.set(key, cont);
+    return cont;
+  }
+
   _lootCrateDrops(x, y, z) {
+    const key = this._lootCrateKey(x, y, z);
+    const cont = this.containers?.get(key);
+    if (cont) {
+      this.containers.delete(key);
+      return cont.slots.filter(Boolean).map((it) => ({ id: it.id, count: Math.max(1, it.count|0) }));
+    }
+    // Not opened before: generate deterministic drops.
     const h = (n) => { let v = ((this.world.seed ^ Math.imul((x|0) + n, 374761393) ^ Math.imul((y|0) + n * 3, 668265263) ^ Math.imul((z|0) + n * 7, 1442695041)) >>> 0); v = Math.imul(v ^ (v >>> 13), 1274126177); return ((v ^ (v >>> 16)) >>> 0) / 4294967296; };
     const pool = ['apple','bread','coal_ore','iron_ore','gold_ore','diamond_ore','crystal','glow_moss','torch'];
     const count = 2 + Math.floor(h(11) * 3);
@@ -700,6 +730,69 @@ export class AuthoritativeServer {
       if (BLOCK_BY_ID[id]) drops.push({ id, count: 1 });
     }
     return drops;
+  }
+
+  _sendContainer(c, x, y, z, extra = {}) {
+    const cont = this._ensureContainer(x, y, z);
+    c.send(makeMsg(MSG.CONTAINER, { x: x|0, y: y|0, z: z|0, slots: cont.slots, ...extra }));
+  }
+
+  _broadcastContainer(x, y, z, excludeId = null, extraForId = null) {
+    const cont = this._ensureContainer(x, y, z);
+    const ck = `${Math.floor((x|0) / this.world.chunkSize)},${Math.floor((z|0) / this.world.chunkSize)}`;
+    for (const [id, other] of this.clients) {
+      if (!other.subs.has(ck)) continue;
+      const extra = (extraForId && extraForId === id) ? (extraForId._extra || {}) : {};
+      other.send(makeMsg(MSG.CONTAINER, { x: x|0, y: y|0, z: z|0, slots: cont.slots, ...extra }));
+    }
+  }
+
+  _handleContainerCmd(c, cmd) {
+    const x = cmd.x|0, y = cmd.y|0, z = cmd.z|0;
+    if (![cmd.x, cmd.y, cmd.z].every(Number.isInteger)) { this._sendError(c, 'bad_coords'); return; }
+    if (y < this.world.minY || y > this.world.height - 1) { this._sendError(c, 'out_of_bounds'); return; }
+    const p = c.player;
+    if (!p) { this._sendError(c, 'player_unknown'); return; }
+    const dx = x - p.x, dy = y - p.y, dz = z - p.z;
+    if (dx*dx + dy*dy + dz*dz > 10*10) { this._sendError(c, 'too_far'); return; }
+    if (this.world.getBlock(x, y, z) !== 'loot_crate') { this._sendError(c, 'not_container'); return; }
+    const cont = this._ensureContainer(x, y, z);
+
+    if (cmd.type === CMD.CONTAINER_OPEN) {
+      this._sendContainer(c, x, y, z);
+      return;
+    }
+    if (cmd.type === CMD.CONTAINER_TAKE) {
+      const slot = cmd.slot|0;
+      if (slot < 0 || slot >= cont.slots.length) { this._sendError(c, 'bad_slot'); return; }
+      const it = cont.slots[slot];
+      if (!it) { this._sendContainer(c, x, y, z); return; }
+      cont.slots[slot] = null;
+      // Send granted only to requester; others get updated slots.
+      c.send(makeMsg(MSG.CONTAINER, { x, y, z, slots: cont.slots, granted: [{ id: it.id, count: Math.max(1, it.count|0) }] }));
+      const ck = `${Math.floor(x / this.world.chunkSize)},${Math.floor(z / this.world.chunkSize)}`;
+      for (const [id, other] of this.clients) {
+        if (id === c.clientId || !other.subs.has(ck)) continue;
+        other.send(makeMsg(MSG.CONTAINER, { x, y, z, slots: cont.slots }));
+      }
+      return;
+    }
+    if (cmd.type === CMD.CONTAINER_TAKE_ALL) {
+      const granted = [];
+      for (let i = 0; i < cont.slots.length; i++) {
+        const it = cont.slots[i];
+        if (!it) continue;
+        granted.push({ id: it.id, count: Math.max(1, it.count|0) });
+        cont.slots[i] = null;
+      }
+      c.send(makeMsg(MSG.CONTAINER, { x, y, z, slots: cont.slots, granted }));
+      const ck = `${Math.floor(x / this.world.chunkSize)},${Math.floor(z / this.world.chunkSize)}`;
+      for (const [id, other] of this.clients) {
+        if (id === c.clientId || !other.subs.has(ck)) continue;
+        other.send(makeMsg(MSG.CONTAINER, { x, y, z, slots: cont.slots }));
+      }
+      return;
+    }
   }
 
   _nearestPlayerId(x, y, z) {

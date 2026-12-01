@@ -367,6 +367,7 @@ export class Game {
     this.camera.position.set(safe.x, safe.y, safe.z);
     this.fxGroup = new THREE.Group();
     this.scene.add(this.fxGroup);
+    this.fxGeo = new THREE.BoxGeometry(0.12, 0.12, 0.12);
     this.renderer = this.createRenderer();
     this._applyQualitySettings();
     this.renderer.setSize(window.innerWidth, window.innerHeight);
@@ -1521,6 +1522,69 @@ export class Game {
       const baseA = 0.08 + daylight * 0.22;
       this.ambient.intensity = caveBlend > 0 ? baseA * (1 - caveBlend * 0.5) + (caveAmb || 0.1) * caveBlend : baseA;
     }
+
+    this.updateCaveAmbience(dt, ey, caveBlend);
+  }
+
+  updateCaveAmbience(dt, eyeY = 0, caveBlend = 0) {
+    if (!Number.isFinite(dt)) return;
+    this._caveCueTimer = Number.isFinite(this._caveCueTimer) ? this._caveCueTimer - dt : 3 + Math.random() * 4;
+    if (this._caveCueTimer > 0) return;
+    this._caveCueTimer = 6 + Math.random() * 8; // no spam
+
+    const cb = this._caveAmbientBiome;
+    if (!cb || caveBlend < 0.2 || eyeY >= 0) return;
+
+    // Light audio cue, throttled. Respect audio engine volume/mute/limiter.
+    const pick = Math.random();
+    if (cb === 'crystal_caves') {
+      if (pick < 0.55) this.audio?.play?.('crystalChime', { volume: 0.18 });
+      else this.audio?.play?.('caveDrip', { volume: 0.12 });
+    } else if (cb === 'magma_caves') {
+      if (pick < 0.45) this.audio?.play?.('caveRumble', { volume: 0.16 });
+      else this.audio?.play?.('caveDrip', { volume: 0.10 });
+    } else if (cb === 'moss_caves') {
+      if (pick < 0.6) this.audio?.play?.('caveDrip', { volume: 0.14 });
+    } else {
+      if (pick < 0.35) this.audio?.play?.('caveDrip', { volume: 0.12 });
+      else if (pick < 0.45) this.audio?.play?.('caveRumble', { volume: 0.10 });
+    }
+
+    // Small particle cue: cheap, capped, short-lived.
+    if (this.fx && this.fx.length < 80 && Math.random() < 0.55) {
+      const eye = this.getEyePosition ? this.getEyePosition() : this.playerState;
+      if (!eye) return;
+      const colors = {
+        moss_caves: '#86efac',
+        crystal_caves: '#c4b5fd',
+        magma_caves: '#fb7185',
+        gravel_caves: '#d6d3d1',
+        deepstone_caves: '#93c5fd',
+        stone_caves: '#cbd5e1',
+      };
+      const color = new THREE.Color(colors[cb] || '#cbd5e1');
+      const n = 1 + Math.floor(Math.random() * 2);
+      for (let i = 0; i < n; i++) {
+        const m = new THREE.Mesh(
+          this.fxGeo || new THREE.BoxGeometry(0.08, 0.08, 0.08),
+          new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.7, depthWrite: false })
+        );
+        m.position.set(
+          eye.x + (Math.random() - 0.5) * 4,
+          eye.y + Math.random() * 2.2,
+          eye.z + (Math.random() - 0.5) * 4
+        );
+        m.userData = {
+          v: new THREE.Vector3((Math.random() - 0.5) * 0.2, 0.15 + Math.random() * 0.25, (Math.random() - 0.5) * 0.2),
+          r: new THREE.Vector3(Math.random() * 2, Math.random() * 2, Math.random() * 2),
+          life: 1.2 + Math.random() * 1.2,
+          max: 0,
+        };
+        m.userData.max = m.userData.life;
+        this.fxGroup?.add(m);
+        this.fx.push(m);
+      }
+    }
   }
   updateFX(dt) {
     for (let i = this.fx.length - 1; i >= 0; i--) {
@@ -1641,18 +1705,25 @@ export class Game {
     if (this.net?.enabled && this.net.client && this.net.mode !== 'loopback') {
       this.net.client.sendEdit({ action: 'break', x, y, z, type: prev });
     } else {
-      if (this.net?.client && this.net.mode === 'loopback') this.net.client.sendEdit({ action: 'break', x, y, z, type: prev });
+      const loopback = this.net?.client && this.net.mode === 'loopback';
+      if (loopback) this.net.client.sendEdit({ action: 'break', x, y, z, type: prev });
       this.setBlock(x, y, z, null);
       if (prev === 'loot_crate') {
-        const ck = `${x},${y},${z}`;
-        const cont = this.containers?.[ck];
-        if (cont?.slots) {
-          for (const it of cont.slots) {
-            if (it?.id && this.blockById[it.id]) this.spawnDrop(x + 0.5, y + 0.5, z + 0.5, it.id);
+        // In loopback, server is authoritative for container contents; drops arrive via EVENT.
+        if (!loopback) {
+          const ck = `${x},${y},${z}`;
+          const cont = this.containers?.[ck];
+          if (cont?.slots) {
+            for (const it of cont.slots) {
+              if (it?.id && this.blockById[it.id]) this.spawnDrop(x + 0.5, y + 0.5, z + 0.5, it.id);
+            }
+            delete this.containers[ck];
+          } else {
+            this.spawnLootCrateDrops(x + 0.5, y + 0.5, z + 0.5);
           }
-          delete this.containers[ck];
         } else {
-          this.spawnLootCrateDrops(x + 0.5, y + 0.5, z + 0.5);
+          const ck = `${x},${y},${z}`;
+          if (this.containers) delete this.containers[ck];
         }
       } else this.spawnDrop(x + 0.5, y + 0.5, z + 0.5, prev);
       this.scheduleSave();

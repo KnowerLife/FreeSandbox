@@ -1,6 +1,7 @@
 import { BLOCK_BY_ID } from '../core/constants.js?v=148a';
 import { blockSwatchUrl } from '../render/textures.js?v=148a';
 import { contentName } from '../i18n/index.js?v=148a';
+import { CMD } from '../engine/protocol.js?v=148a';
 
 function escapeHtml(s) { return String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
@@ -11,6 +12,8 @@ export function createContainerUI({ getGame, onOpen, onClose } = {}) {
   const closeBtn = document.getElementById('containerCloseBtn');
   const takeAllBtn = document.getElementById('containerTakeAllBtn');
   let currentKey = null;
+
+  function isNet(game) { return !!game?.net?.client; }
 
   function close(returnToPause = false) {
     if (modal.classList.contains('hidden')) return;
@@ -24,7 +27,15 @@ export function createContainerUI({ getGame, onOpen, onClose } = {}) {
     const game = getGame?.();
     if (!game || !key) return;
     currentKey = key;
-    game.ensureContainer?.(key);
+    if (isNet(game)) {
+      const [x,y,z] = key.split(',').map(Number);
+      game.net.client.sendCmd({ type: CMD.CONTAINER_OPEN, x, y, z });
+      // Show immediately with local/empty state; server response refreshes.
+      game.containers = game.containers || {};
+      if (!game.containers[key]) game.containers[key] = { slots: Array.from({length:9},()=>null) };
+    } else {
+      game.ensureContainer?.(key);
+    }
     render();
     modal.classList.remove('hidden');
     modal.addEventListener('keydown', onKey);
@@ -62,6 +73,11 @@ export function createContainerUI({ getGame, onOpen, onClose } = {}) {
   function takeSlot(index) {
     const game = getGame?.();
     if (!game || !currentKey) return;
+    const [x,y,z] = currentKey.split(',').map(Number);
+    if (isNet(game)) {
+      game.net.client.sendCmd({ type: CMD.CONTAINER_TAKE, x, y, z, slot: index|0 });
+      return; // server responds with CONTAINER + granted
+    }
     const cont = game.containers?.[currentKey];
     const it = cont?.slots?.[index];
     if (!it || !it.id) return;
@@ -76,6 +92,11 @@ export function createContainerUI({ getGame, onOpen, onClose } = {}) {
   function takeAll() {
     const game = getGame?.();
     if (!game || !currentKey) return;
+    const [x,y,z] = currentKey.split(',').map(Number);
+    if (isNet(game)) {
+      game.net.client.sendCmd({ type: CMD.CONTAINER_TAKE_ALL, x, y, z });
+      return;
+    }
     const cont = game.containers?.[currentKey];
     const slots = Array.isArray(cont?.slots) ? cont.slots : [];
     let taken = 0;
@@ -93,6 +114,14 @@ export function createContainerUI({ getGame, onOpen, onClose } = {}) {
     }
   }
 
+  function refresh(key) {
+    if (key && currentKey && key !== currentKey) return;
+    if (modal.classList.contains('hidden')) return;
+    const game = getGame?.();
+    if (key && !game?.containers?.[key]) { close(true); return; }
+    render();
+  }
+
   function onKey(e) {
     if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(true); }
   }
@@ -106,5 +135,5 @@ export function createContainerUI({ getGame, onOpen, onClose } = {}) {
   });
   modal?.addEventListener('click', (e) => { if (e.target === modal) close(true); });
 
-  return { open, close, isOpen: () => !modal.classList.contains('hidden'), currentKey: () => currentKey };
+  return { open, close, refresh, isOpen: () => !modal.classList.contains('hidden'), currentKey: () => currentKey };
 }

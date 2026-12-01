@@ -25,6 +25,7 @@ export const MSG = Object.freeze({
   ENTITY_DESPAWN: 'entity_despawn',
   EVENT: 'event',           // reliable game events
   ERROR: 'error',
+  CONTAINER: 'container', // server -> client: container state
 });
 
 export function encode(msg) { return JSON.stringify(msg); }
@@ -83,6 +84,9 @@ export const BACKPRESSURE_RESTORE_RATIO = 0.5;
 export const CMD = Object.freeze({
   SET_BLOCK: 'set_block',
   ATTACK: 'attack',
+  CONTAINER_OPEN: 'container_open',
+  CONTAINER_TAKE: 'container_take',
+  CONTAINER_TAKE_ALL: 'container_take_all',
 });
 
 // Reliable MSG.EVENT names for opt-in PvP.
