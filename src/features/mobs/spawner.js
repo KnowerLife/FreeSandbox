@@ -126,6 +126,9 @@ export function chooseMobSpawn(seed, defs, ctx = {}, rng) {
       else if (def.role === MOB_ROLES.PASSIVE) w *= 0.4;
     } else if (structureKind === 'shrine') {
       if (def.role === MOB_ROLES.PASSIVE) w *= 1.5;
+    } else if (structureKind === 'camp') {
+      if (def.role === MOB_ROLES.PASSIVE) w *= 1.6;
+      if (def.role === MOB_ROLES.HOSTILE || def.role === MOB_ROLES.NIGHT) w *= 0.35;
     }
     const caveBiome = ctx.caveBiome || null;
     if (caveBiome === 'crystal_caves') {

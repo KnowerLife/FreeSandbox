@@ -189,8 +189,9 @@ function isWaterPocketAt(x, y, z, seed) {
   if (y > -6 || y < -24) return false;
   const cell = 7;
   const cx = Math.floor(x / cell), cz = Math.floor(z / cell);
-  if (hash3s(seed, 0xA17A, cx, Math.floor(y / 4), cz) > 0.045) return false;
-  return hash3s(seed, 0xA17B, x, y, z) < 0.56;
+  const chance = y <= -12 ? 0.055 : 0.075;
+  if (hash3s(seed, 0xA17A, cx, Math.floor(y / 4), cz) > chance) return false;
+  return hash3s(seed, 0xA17B, x, y, z) < 0.60;
 }
 
 function isShaftWall(e, x, y, z, seed, surfaceY, height, minY) {
@@ -228,12 +229,36 @@ export function caveBiomeAt(x, y, z, seed) {
   return 'deepstone_caves';
 }
 
+// Small deterministic biome pockets: crystal geodes, fungal rooms, magma chambers.
+function cavePocketType(x, y, z, seed) {
+  if (y >= -2 || y < -31) return null;
+  const cell = 18;
+  const cx = Math.floor(x / cell), cy = Math.floor(y / 10), cz = Math.floor(z / cell);
+  const roll = hash3s(seed, 0xC0C4, cx, cy, cz);
+  const biome = caveBiomeAt(cx * cell + 9, cy * 10 - 5, cz * cell + 9, seed);
+  let chance = 0.06;
+  if (biome === 'crystal_caves') chance = 0.14;
+  else if (biome === 'moss_caves') chance = 0.12;
+  else if (biome === 'magma_caves') chance = 0.10;
+  if (roll > chance) return null;
+  const px = cx * cell + 3 + Math.floor(hash3s(seed, 0xC0C5, cx, cy, cz) * (cell - 6));
+  const py = cy * 10 - 8 + Math.floor(hash3s(seed, 0xC0C6, cx, cy, cz) * 6);
+  const pz = cz * cell + 3 + Math.floor(hash3s(seed, 0xC0C7, cx, cy, cz) * (cell - 6));
+  const r = 2.2 + hash3s(seed, 0xC0C8, cx, cy, cz) * 1.8;
+  const dx = x - px, dy = (y - py) * 1.2, dz = z - pz;
+  const d2 = dx*dx + dy*dy + dz*dz;
+  if (d2 > r*r) return null;
+  const edge = d2 > (r - 1.1) * (r - 1.1);
+  return { biome, edge, r, px, py, pz };
+}
+
 export function undergroundBlockAt(x, y, z, seed, surfaceY, height = WORLD_MAX_Y, minY = WORLD_MIN_Y) {
   if (!Number.isFinite(y) || y < minY || y >= height || y >= 0) return null;
   if (y === minY) return 'stone'; // bedrock-like floor, never carved
   const e = entranceInCell(x, z, seed);
   if (e && inEntranceColumn(e, x, y, z, seed, surfaceY, height, minY)) return null;
-  const carved = isUndergroundCaveAt(x, y, z, seed, surfaceY, height, minY);
+  const pocket = cavePocketType(x, y, z, seed);
+  const carved = isUndergroundCaveAt(x, y, z, seed, surfaceY, height, minY) || !!pocket;
   if (carved) {
     // Underground lakes: water in shallow/deep, lava in core pockets.
     if (y <= -25 && (
@@ -244,6 +269,18 @@ export function undergroundBlockAt(x, y, z, seed, surfaceY, height = WORLD_MAX_Y
       isWaterPocketAt(x, y, z, seed) || isWaterPocketAt(x - 1, y, z, seed) || isWaterPocketAt(x + 1, y, z, seed) ||
       isWaterPocketAt(x, y - 1, z, seed) || isWaterPocketAt(x, y + 1, z, seed) || isWaterPocketAt(x, y, z - 1, seed) || isWaterPocketAt(x, y, z + 1, seed)
     )) return 'water';
+    if (pocket) {
+      const local = hash3s(seed, 0xC0C9, x, y, z);
+      if (pocket.edge) {
+        if (pocket.biome === 'crystal_caves') return local < 0.35 ? 'crystal' : (local < 0.5 ? 'glow_moss' : 'deepstone');
+        if (pocket.biome === 'moss_caves') return local < 0.35 ? 'moss' : (local < 0.45 ? 'glow_moss' : 'stone');
+        if (pocket.biome === 'magma_caves') return local < 0.25 ? 'lava' : (local < 0.45 ? 'gravel' : 'deepstone');
+        return local < 0.3 ? 'gravel' : (bandForY(y) === 'shallow' ? 'stone' : 'deepstone');
+      }
+      // Interior air, with occasional floor decorations handled below by natural cave? No - we return null.
+      if (pocket.biome === 'moss_caves' && y <= pocket.py - Math.floor(pocket.r * 0.4) && local < 0.18) return 'water';
+      return null;
+    }
     return null;
   }
 

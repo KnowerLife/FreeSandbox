@@ -34,10 +34,11 @@ const near = (a, b) => Math.abs(a - b) < 1e-9;
 
 test('registry generates every slot/tier item with parseable ids and scaling stats', () => {
   assert.equal(EQUIP_SLOTS.length, 6);
-  assert.equal(TIERS.length, 7);
-  assert.equal(Object.keys(ITEMS).length, 42);
+  assert.equal(TIERS.length, 8);
+  assert.equal(Object.keys(ITEMS).length, 48);
   assert.ok(TIERS.some((t) => t.id === 'crystal'));
   assert.ok(TIERS.some((t) => t.id === 'sandstone'));
+  assert.ok(TIERS.some((t) => t.id === 'cactus'));
   for (const tier of TIERS) {
     for (const slot of EQUIP_SLOTS) {
       const item = ITEMS[itemId(slot, tier.id)];

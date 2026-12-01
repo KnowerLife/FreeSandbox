@@ -65,14 +65,65 @@ export function extraStructureKindAt(x, z, seed, biome) {
   return kindFor(a.cx, a.cz, seed, biome);
 }
 
+function nearestExtraAnchor(cx, cz, seed, biome) {
+  const a = extraStructureAnchor(cx * 24, cz * 24, seed);
+  if (!a) return null;
+  if (biome === 'ocean') return null;
+  return { ...a, kind: kindFor(a.cx, a.cz, seed, biome) };
+}
+
+function onStructurePath(x, z, seed, biome) {
+  const cell = 24;
+  const cx = Math.floor(x / cell), cz = Math.floor(z / cell);
+  for (let dz = -1; dz <= 1; dz++) for (let dx = -1; dx <= 1; dx++) {
+    const a = nearestExtraAnchor(cx + dx, cz + dz, seed, biome);
+    if (!a) continue;
+    // local path ring around structure
+    const lx = x - a.sx, lz = z - a.sz;
+    const d = Math.abs(lx) + Math.abs(lz);
+    if (d >= 3 && d <= 5 && Math.abs(lx) <= 4 && Math.abs(lz) <= 4) {
+      if (hash2(seed ^ 0xB0A7, x, z) < 0.55) return { kind: a.kind, type: 'ring' };
+    }
+    // connect to adjacent structure in 4-neighborhood
+    for (const [nx, nz] of [[1,0],[-1,0],[0,1],[0,-1]]) {
+      const b = nearestExtraAnchor(a.cx + nx, a.cz + nz, seed, biome);
+      if (!b) continue;
+      const x0=a.sx, z0=a.sz, x1=b.sx, z1=b.sz;
+      const vx=x1-x0, vz=z1-z0;
+      const len2 = vx*vx + vz*vz;
+      if (len2 < 1) continue;
+      let t = ((x-x0)*vx + (z-z0)*vz) / len2;
+      t = Math.max(0, Math.min(1, t));
+      const px=x0+vx*t, pz=z0+vz*t;
+      const dist = Math.abs(x-px) + Math.abs(z-pz);
+      if (dist <= 0.75 && hash2(seed ^ 0xB0A8, x, z) < 0.75) return { kind: a.kind, type: 'road' };
+    }
+  }
+  return null;
+}
+
 // Deterministic small structures: camps/ruins/shrines/outposts by biome.
 // Rare loot points are represented as valuable ore/crystal blocks hidden inside.
 export function extraStructureBlockAt(x, y, z, seed, surfaceY, biome) {
   const a = extraStructureAnchor(x, z, seed);
-  if (!a) return null;
   if (surfaceY <= 3 || biome === 'ocean') return null;
+  const ly = y - surfaceY;
+
+  // Paths around/connecting structures (surface only).
+  if (ly === 0) {
+    const path = onStructurePath(x, z, seed, biome);
+    if (path) {
+      const p = hash2(seed ^ 0xB0A9, x, z);
+      if (path.kind === 'ruin') return p < 0.25 ? 'gravel' : 'cobble';
+      if (path.kind === 'camp') return p < 0.3 ? 'gravel' : 'dirt';
+      if (path.kind === 'shrine') return p < 0.2 ? 'moss' : 'cobble';
+      return p < 0.35 ? 'gravel' : 'planks';
+    }
+  }
+
+  if (!a) return null;
   const kind = kindFor(a.cx, a.cz, seed, biome);
-  const lx = x - a.sx, lz = z - a.sz, ly = y - surfaceY;
+  const lx = x - a.sx, lz = z - a.sz;
   if (Math.abs(lx) > 3 || Math.abs(lz) > 3 || ly < 0 || ly > 5) return null;
 
   const lootRoll = hash2(seed ^ 0x1007, a.cx, a.cz);

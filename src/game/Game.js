@@ -92,6 +92,7 @@ const EQUIPMENT_CRAFT_COST = {
   wood: { wood: 12 },
   stone: { stone: 16 },
   sandstone: { sandstone: 14 },
+  cactus: { cactus: 12 },
   iron: { iron_ore: 12 },
   crystal: { crystal: 10 },
   gold: { gold_ore: 12 },
