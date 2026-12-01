@@ -36,15 +36,20 @@ test('v4 saves normalize equipment and settlement overrides with safe defaults',
     changes: [], equipment: { head: 'iron_helmet', weapon: { id: 'diamond_sword' }, feet: null },
     xp: -7, level: 0, settlementOverrides: { '0,0': { type: 'town' } },
   });
-  assert.deepEqual(d.equipment, {
-    head: 'iron_helmet', chest: null, legs: null, feet: null,
-    weapon: 'diamond_sword', tool: null,
-  });
+  assert.equal(d.equipment.slots.head?.id, 'iron_helmet');
+  assert.equal(d.equipment.slots.chest, null);
+  assert.equal(d.equipment.slots.legs, null);
+  assert.equal(d.equipment.slots.feet, null);
+  assert.equal(d.equipment.slots.weapon?.id, 'diamond_sword');
+  assert.equal(d.equipment.slots.tool, null);
+  assert.equal(d.equipment.xp, 0);
+  assert.equal(d.equipment.level, 1);
   assert.equal(d.xp, 0);
   assert.equal(d.level, 1);
   assert.deepEqual(d.settlementOverrides, { '0,0': { type: 'town' } });
   assert.deepEqual(normalizeEquipment(['bad']), {
-    head: null, chest: null, legs: null, feet: null, weapon: null, tool: null,
+    slots: { head: null, chest: null, legs: null, feet: null, weapon: null, tool: null },
+    xp: 0, level: 1,
   });
 });
 
@@ -62,7 +67,7 @@ test('buildSavePayload writes every v4 field and survives a save/load round-trip
   assert.deepEqual(payload.changes, [['0,-1,0', 'deepstone']]);
   const restored = normalizeSave(JSON.parse(JSON.stringify(payload)));
   assert.equal(restored.seed, 1337);
-  assert.equal(restored.equipment.weapon, 'iron_sword');
+  assert.equal(restored.equipment.slots.weapon?.id, 'iron_sword');
   assert.equal(restored.xp, 225);
   assert.deepEqual(restored.settlementOverrides, { '1,0': { type: 'city' } });
 });

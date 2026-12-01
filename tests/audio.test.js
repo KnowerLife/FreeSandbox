@@ -157,7 +157,7 @@ test('test_pitch_variation_is_deterministic_bounded_and_seed_sensitive', () => {
 
 test('test_sfx_recipes_cover_required_names_and_validate', () => {
   // Arrange
-  const required = ['step', 'jump', 'break', 'place', 'pickup', 'craft', 'uiClick', 'uiConfirm', 'mobStep', 'slimeHop', 'splash'];
+  const required = ['step', 'jump', 'break', 'place', 'pickup', 'craft', 'uiClick', 'uiConfirm', 'mobStep', 'slimeHop', 'splash', 'caveDrip', 'caveRumble', 'crystalChime'];
   // Act
   const names = [...SFX_NAMES].sort();
   // Assert

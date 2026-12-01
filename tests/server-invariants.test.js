@@ -59,7 +59,7 @@ test('chunk subscriptions validate keys and respect the per-client cap', () => {
   assert.deepEqual([...server.clients.get('c1').subs], ['1,0']);
 });
 
-test('block events reach only interested clients and never echo to the editor', () => {
+test('block events reach subscribed clients including the editor', () => {
   const { server, connect, messages, ofType } = makeServer();
   connect('c1'); connect('c2');
   server.handleMessage('c1', makeMsg(MSG.JOIN, {}));
@@ -70,7 +70,8 @@ test('block events reach only interested clients and never echo to the editor', 
   server.handleMessage('c2', makeMsg(MSG.CHUNK_SUB, { chunks: ['0,0'] }));
 
   server.handleMessage('c1', makeMsg(MSG.CMD, { cmd: { type: 'set_block', x: 1, y: 20, z: 1, blockId: 'stone' } }));
-  assert.equal(ofType('c1', MSG.EVENT).length, 0);
+  assert.equal(ofType('c1', MSG.EVENT).length, 1);
+  assert.equal(ofType('c1', MSG.EVENT)[0].blockId, 'stone');
   assert.equal(ofType('c2', MSG.EVENT).length, 1);
   assert.equal(ofType('c2', MSG.EVENT)[0].blockId, 'stone');
   assert.ok(messages('c1').some((m) => m.type === MSG.ERROR) === false);

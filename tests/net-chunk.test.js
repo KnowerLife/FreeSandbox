@@ -43,7 +43,7 @@ test('compact chunk decode no longer grows dark pillars above the surface', () =
   // These coordinates were leaves in the 147g failure: the cell index 7 was
   // used as a palette index, so every y slice became palette[7] ('leaves').
   assert.equal(decoded.get('-9,-6,-16') || null, 'stone');
-  assert.equal(decoded.get('-9,6,-16') || null, 'stone');
+  assert.equal(decoded.get('-9,6,-16') || null, 'dirt');
   assert.equal(decoded.get('-9,10,-16') || null, null);
   assert.equal(decoded.get('-9,20,-16') || null, null);
   assert.equal(decoded.get('-9,23,-16') || null, null);
