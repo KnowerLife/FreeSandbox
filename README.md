@@ -180,6 +180,12 @@ node --test tests/*.test.js
 └── sw.js                    # Service worker
 ```
 
+### GitHub Pages / 404
+
+- The repo includes a custom [`404.html`](./404.html) for GitHub Pages (RU/EN, styled to match FreeSandbox).
+- To serve it, enable **GitHub Pages** in repository settings: **Deploy from branch** → `main` / `/ (root)`.
+- The 404 page links back to the project home and GitHub repository.
+
 ### Releases & Packages
 
 - **Releases:** no published releases yet. Tag `v*` triggers draft release workflow (`.github/workflows/release-draft.yml`). Example:
@@ -307,6 +313,11 @@ node --test tests/*.test.js
 - [Game progress / evidence status](./artifacts/game-progress.md)
 - [v148 visual evidence](./docs/screenshots/v148-visual-evidence-148a.html)
 - [Specs & plans](./docs/superpowers/)
+
+## GitHub Pages / 404
+
+- **EN:** Custom [`404.html`](./404.html) is included for GitHub Pages. Enable Pages: **Settings → Pages → Deploy from branch → `main` / `(root)`**.
+- **RU:** В репозитории есть кастомная [`404.html`](./404.html) для GitHub Pages. Включите Pages: **Settings → Pages → Deploy from branch → `main` / `(root)`**.
 
 ## Releases & Packages / Релизы и пакеты
 
