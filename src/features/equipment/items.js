@@ -5,6 +5,7 @@ export const EQUIP_SLOTS = ['head', 'chest', 'legs', 'feet', 'weapon', 'tool'];
 
 export const TIERS = [
   { id: 'wood', levelReq: 1, durability: 40, enchantSlots: 1, repair: 'wood', color: '#a87443', rank: 1, weight: 1, setId: 'wood' },
+  { id: 'pine', levelReq: 2, durability: 70, enchantSlots: 1, repair: 'pine_leaves', color: '#5f7a46', rank: 1, weight: 1, setId: 'pine' },
   { id: 'stone', levelReq: 2, durability: 80, enchantSlots: 1, repair: 'stone', color: '#9ca3af', rank: 2, weight: 2, setId: 'stone' },
   { id: 'sandstone', levelReq: 3, durability: 110, enchantSlots: 1, repair: 'sandstone', color: '#d6b370', rank: 2, weight: 2, setId: 'sandstone' },
   { id: 'cactus', levelReq: 3, durability: 95, enchantSlots: 1, repair: 'cactus', color: '#5f8f4a', rank: 2, weight: 2, setId: 'cactus' },

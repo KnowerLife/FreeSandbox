@@ -31,6 +31,7 @@ import { decodeCompactChunkEntries } from '../net/chunkDecode.js?v=148a';
 import { createSurvivalState, deserializeSurvival, serializeSurvival, tickSurvival, applyDamage, feed, revive, setRespawnPoint, MAX_HEALTH, MAX_HUNGER, MAX_OXYGEN } from '../engine/sim/Survival.js?v=148a';
 import { flowWater } from '../world/waterFlow.js?v=148a';
 import { caveBiomeAt } from '../features/underground/layers.js?v=148a';
+import { extraStructureKindAt } from '../world/structures.js?v=148a';
 import { createAudioEngine } from '../audio/AudioEngine.js?v=148a';
 import { createReconciler } from '../engine/net/Reconciliation.js?v=148a';
 import { createInterest } from '../engine/net/Interest.js?v=148a';
@@ -90,6 +91,7 @@ function escapeHtml(value) {
 // `diamond` repair resource; the other ore ids are stored under their block id.
 const EQUIPMENT_CRAFT_COST = {
   wood: { wood: 12 },
+  pine: { pine_leaves: 12 },
   stone: { stone: 16 },
   sandstone: { sandstone: 14 },
   cactus: { cactus: 12 },

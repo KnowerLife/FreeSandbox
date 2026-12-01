@@ -17,6 +17,7 @@ import { renderHotbar, renderCrafting, setHud } from '../../ui/dom.js?v=148a';
 import { log } from '../../core/log.js?v=148a';
 import { msg, formatMessage, contentName, t } from '../../i18n/index.js?v=148a';
 import { damageFor, miningSpeedFor } from '../../features/equipment/rules.js?v=148a';
+import { extraStructureAnchor, extraStructureKindAt } from '../../world/structures.js?v=148a';
 
 export function updateMinimap(game) {
     const canvas = document.getElementById('minimap');
@@ -59,6 +60,24 @@ export function updateMinimap(game) {
       if (!started) { ctx.moveTo(sx, sy); started = true; } else ctx.lineTo(sx, sy);
     }
     ctx.stroke();
+    // Simple POI markers for nearby extra structures.
+    try {
+      const cell = 24;
+      const pcx = Math.floor(px / cell), pcz = Math.floor(pz / cell);
+      const colors = { camp:'#f59e0b', ruin:'#f87171', shrine:'#a78bfa', outpost:'#60a5fa' };
+      for (let dz = -2; dz <= 2; dz++) for (let dx = -2; dx <= 2; dx++) {
+        const cx = pcx + dx, cz = pcz + dz;
+        const a = extraStructureAnchor(cx * cell, cz * cell, game.seed || 1);
+        if (!a) continue;
+        const biome = game.getBiomeAt ? game.getBiomeAt(a.sx, a.sz) : 'plains';
+        const kind = extraStructureKindAt(a.sx, a.sz, game.seed || 1, biome) || a.kind;
+        const sx = halfW + (a.sx - px) / scale;
+        const sy = halfH + (a.sz - pz) / scale;
+        if (sx < 2 || sy < 2 || sx > w - 2 || sy > h - 2) continue;
+        ctx.fillStyle = colors[kind] || '#e5e7eb';
+        ctx.fillRect(sx - 2, sy - 2, 4, 4);
+      }
+    } catch {}
     if (game.initialSpawn) {
       const sx = halfW + (game.initialSpawn.x - px) / scale;
       const sy = halfH + (game.initialSpawn.z - pz) / scale;

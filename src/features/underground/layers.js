@@ -277,7 +277,14 @@ export function undergroundBlockAt(x, y, z, seed, surfaceY, height = WORLD_MAX_Y
         if (pocket.biome === 'magma_caves') return local < 0.25 ? 'lava' : (local < 0.45 ? 'gravel' : 'deepstone');
         return local < 0.3 ? 'gravel' : (bandForY(y) === 'shallow' ? 'stone' : 'deepstone');
       }
-      // Interior air, with occasional floor decorations handled below by natural cave? No - we return null.
+      // Pocket floor decoration pass (air above floor).
+      const floorY = Math.floor(pocket.py - pocket.r / 1.2) + 1;
+      if (y === floorY) {
+        if (pocket.biome === 'moss_caves' && local < 0.22) return local < 0.10 ? 'glow_moss' : 'mushroom';
+        if (pocket.biome === 'crystal_caves' && local < 0.18) return local < 0.08 ? 'crystal' : 'glow_moss';
+        if (pocket.biome === 'magma_caves' && local < 0.10) return 'gravel';
+        if (pocket.biome === 'gravel_caves' && local < 0.12) return 'gravel';
+      }
       if (pocket.biome === 'moss_caves' && y <= pocket.py - Math.floor(pocket.r * 0.4) && local < 0.18) return 'water';
       return null;
     }

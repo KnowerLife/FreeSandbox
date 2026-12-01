@@ -696,12 +696,23 @@ export class AuthoritativeServer {
 
   _lootCrateKey(x, y, z) { return `${x|0},${y|0},${z|0}`; }
 
+  _lootPoolFor(x, y, z) {
+    const surface = terrainHeight(Math.floor(x), Math.floor(z), this.world.seed, this.world.height);
+    const biome = surface?.biome || 'plains';
+    const kind = extraStructureKindAt(Math.floor(x), Math.floor(z), this.world.seed, biome);
+    if (kind === 'ruin') return ['gold_ore','iron_ore','diamond_ore','crystal','bread','torch'];
+    if (kind === 'shrine') return ['crystal','glow_moss','apple','bread','gold_ore','torch'];
+    if (kind === 'outpost') return ['iron_ore','coal_ore','bread','torch','apple','planks'];
+    if (kind === 'camp') return ['apple','bread','torch','wood','planks','coal_ore'];
+    return ['apple','bread','coal_ore','iron_ore','gold_ore','diamond_ore','crystal','glow_moss','torch'];
+  }
+
   _ensureContainer(x, y, z) {
     if (!this.containers) this.containers = new Map();
     const key = this._lootCrateKey(x, y, z);
     if (this.containers.has(key)) return this.containers.get(key);
     const h = (n) => { let v = ((this.world.seed ^ Math.imul((x|0) + n, 374761393) ^ Math.imul((y|0) + n * 3, 668265263) ^ Math.imul((z|0) + n * 7, 1442695041)) >>> 0); v = Math.imul(v ^ (v >>> 13), 1274126177); return ((v ^ (v >>> 16)) >>> 0) / 4294967296; };
-    const pool = ['apple','bread','coal_ore','iron_ore','gold_ore','diamond_ore','crystal','glow_moss','torch'];
+    const pool = this._lootPoolFor(x, y, z);
     const count = 2 + Math.floor(h(11) * 3);
     const slots = Array.from({ length: 9 }, () => null);
     for (let i = 0; i < count; i++) {
@@ -722,7 +733,7 @@ export class AuthoritativeServer {
     }
     // Not opened before: generate deterministic drops.
     const h = (n) => { let v = ((this.world.seed ^ Math.imul((x|0) + n, 374761393) ^ Math.imul((y|0) + n * 3, 668265263) ^ Math.imul((z|0) + n * 7, 1442695041)) >>> 0); v = Math.imul(v ^ (v >>> 13), 1274126177); return ((v ^ (v >>> 16)) >>> 0) / 4294967296; };
-    const pool = ['apple','bread','coal_ore','iron_ore','gold_ore','diamond_ore','crystal','glow_moss','torch'];
+    const pool = this._lootPoolFor(x, y, z);
     const count = 2 + Math.floor(h(11) * 3);
     const drops = [];
     for (let i = 0; i < count; i++) {
