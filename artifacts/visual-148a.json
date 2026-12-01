@@ -1,7 +1,7 @@
 {
   "tag": "148a",
   "url": "http://localhost:4173/index.html?autostart=1&seed=1337&lang=en",
-  "generatedAt": "2026-11-30T18:42:06.124Z",
+  "generatedAt": "2026-12-01T14:08:57.704Z",
   "scenes": [
     {
       "name": "surface",
@@ -15,7 +15,7 @@
           0.5
         ],
         "chunks": 9,
-        "drawCalls": 30
+        "drawCalls": 33
       }
     },
     {
@@ -34,10 +34,10 @@
       "measured": {
         "visible": true,
         "pixelated": true,
-        "declared": 24,
-        "accents": 24,
-        "meshes": 38,
-        "palette": 12
+        "declared": 0,
+        "accents": 0,
+        "meshes": 24,
+        "palette": 0
       }
     },
     {
@@ -49,19 +49,19 @@
           "changes": 0
         },
         "after": {
-          "yaw": -1.408,
+          "yaw": -0.704,
           "changes": 0
         },
         "mode": "look",
         "debug": {
           "mode": "look",
           "pressed": true,
-          "heldMs": 1618.3,
+          "heldMs": 1322.1,
           "distancePx": 160,
           "tapSlopPx": 8,
           "pointerId": 1
         },
-        "yawDelta": 1.408
+        "yawDelta": 0.704
       }
     },
     {
@@ -96,6 +96,16 @@
             "cobble": 24,
             "thatch": 24,
             "mud": 24,
+            "sandstone": 24,
+            "gravel": 24,
+            "moss": 24,
+            "pine_leaves": 24,
+            "cactus": 24,
+            "permafrost": 24,
+            "crystal": 24,
+            "glow_moss": 24,
+            "mushroom": 24,
+            "loot_crate": 24,
             "coal_ore": 24,
             "iron_ore": 24,
             "gold_ore": 24,
@@ -122,8 +132,8 @@
       "measured": [
         {
           "key": "can",
-          "title": "Can craft (9)Ready with the materials you carry",
-          "recipes": 9
+          "title": "Can craft (15)Ready with the materials you carry",
+          "recipes": 15
         },
         {
           "key": "need",
@@ -157,20 +167,20 @@
             "weapon",
             "tool"
           ],
-          "xp": 9999,
+          "xp": 9919,
           "inv": {
-            "wood": 476
+            "wood": 472
           }
         },
         "equip": {
           "visible": true,
           "slots": 6,
-          "itemCards": 38,
+          "itemCards": 62,
           "durabilityBars": 4,
           "enchantChips": 2,
-          "level": 1,
-          "xp": 9999,
-          "text": "CHARACTER Player Level 1 XP 9,999 Defense 3 Damage 3 Mining 0× Weight 2 Speed ×1.09 Empty Head slot Craft or equip gear to fill this slot. Wood Chest 40/40 durability · Protection 1 Protection 1 Unequip Repair (4 Wood) Enchant Protection 2 (80 XP + 4 Wood) Empty Legs slot Craft or equip gear to fill this slot. Empty Fe"
+          "level": 10,
+          "xp": 9919,
+          "text": "CHARACTER Player Level 10 XP 9,919 Defense 3 Damage 3 Mining 0× Weight 2 Speed ×1.09 Empty Head slot Craft or equip gear to fill this slot. Wood Chest 40/40 durability · Protection 1 Protection 1 Unequip Repair (4 Wood) Enchant Protection 2 (80 XP + 4 Wood) Empty Legs slot Craft or equip gear to fill this slot. Empty F"
         }
       }
     },
@@ -256,9 +266,9 @@
           12,
           -30.5
         ],
-        "chunks": 30,
-        "centerBlock": "cobble",
-        "drawCalls": 77
+        "chunks": 55,
+        "centerBlock": "water",
+        "drawCalls": 141
       }
     },
     {
@@ -315,8 +325,8 @@
         "ruin_king"
       ],
       "spawned": [
-        "deep_guardian",
-        "zombie"
+        "horse",
+        "deep_guardian"
       ],
       "count": 2
     },
