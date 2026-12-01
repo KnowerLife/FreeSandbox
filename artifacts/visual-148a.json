@@ -1,7 +1,7 @@
 {
   "tag": "148a",
   "url": "http://localhost:4173/index.html?autostart=1&seed=1337&lang=en",
-  "generatedAt": "2026-12-01T14:08:57.704Z",
+  "generatedAt": "2026-12-01T14:14:43.279Z",
   "scenes": [
     {
       "name": "surface",
@@ -56,7 +56,7 @@
         "debug": {
           "mode": "look",
           "pressed": true,
-          "heldMs": 1322.1,
+          "heldMs": 2247.9,
           "distancePx": 160,
           "tapSlopPx": 8,
           "pointerId": 1
