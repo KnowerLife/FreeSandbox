@@ -566,9 +566,18 @@ export class Game {
 
   equipmentItemName(id) {
     if (id && typeof id === 'object') id = id.id;
-    const parsed = typeof parseItemId === 'function' ? parseItemId(id) : null;
-    if (parsed) return contentName('item', String(id));
-    return contentName('item', String(id ?? 'unknown'));
+    const raw = String(id ?? 'unknown');
+    const parsed = typeof parseItemId === 'function' ? parseItemId(raw) : null;
+    if (parsed) {
+      const key = `content.item.${raw}.name`;
+      const resolved = t(key);
+      if (resolved !== key) return resolved;
+      return t('equipment.itemLabel', {
+        tier: contentName('tier', parsed.tier),
+        slot: contentName('slot', parsed.slot),
+      });
+    }
+    return contentName('item', raw);
   }
 
   equipmentReasonText(reason) {
