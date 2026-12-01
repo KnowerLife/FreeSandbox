@@ -63,6 +63,8 @@ const PALETTES = {
   pine_leaves: { base: '#2f5f2f', dark: '#234823', light: '#3f7a3f', gap: '#1a351a' },
   cactus: { base: '#4f8a3a', dark: '#3d6b2d', light: '#6aab52', spine: '#d9e8c8', rib: '#2f5422' },
   permafrost: { base: '#9fb3c8', dark: '#7a93aa', light: '#c9dbe8', ice: '#dff0ff' },
+  crystal: { base: '#a78bfa', dark: '#7c3aed', light: '#ddd6fe', glow: '#f5f3ff' },
+  glow_moss: { base: '#4d7c5f', dark: '#365f45', light: '#6ee7b7', glow: '#bbf7d0' },
   coal_ore: { base: '#6b7280', dark: '#4b5563', light: '#9ca3af', ore: '#111827', spark: '#374151' },
   iron_ore: { base: '#9aa3ad', dark: '#6b7280', light: '#c7cbd1', ore: '#d9a06b', spark: '#f0c49a' },
   gold_ore: { base: '#a3a3a3', dark: '#737373', light: '#c9c9c9', ore: '#facc15', spark: '#fde68a' },
@@ -476,6 +478,40 @@ function drawFace(id, face, seedBase) {
         else if (r > 0.88) px(ctx, x, y, p.light);
         if (face === 'top' && r > 0.75) px(ctx, x, y, p.ice);
         if ((x + y) % 7 === 0 && r < 0.25) px(ctx, x, y, p.ice);
+      }
+    }
+
+    if (id === 'crystal') {
+      ctx.clearRect(0, 0, size, size);
+      for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+        const r = hash2(x, y, seed + 31);
+        if (r < 0.28) { /* gap */ }
+        else if (r < 0.45) px(ctx, x, y, p.dark);
+        else if (r > 0.88) px(ctx, x, y, p.glow);
+        else if (r > 0.75) px(ctx, x, y, p.light);
+        else px(ctx, x, y, p.base);
+      }
+      // crystal shard highlights
+      for (let i = 2; i < 14; i += 4) {
+        px(ctx, i, i - 1 < 0 ? 0 : i - 1, p.glow);
+        px(ctx, i + 1, i, p.light);
+      }
+    }
+
+    if (id === 'glow_moss') {
+      fill(ctx, size, p.base);
+      for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+        const r = hash2(x, y, seed + 37);
+        if (r < 0.10) px(ctx, x, y, p.dark);
+        else if (r > 0.90) px(ctx, x, y, p.glow);
+        else if (r > 0.78) px(ctx, x, y, p.light);
+      }
+      if (face === 'top') {
+        for (let i = 0; i < 6; i++) {
+          const gx = 2 + ((seed + i * 7) % 12);
+          const gy = 2 + ((seed + i * 11) % 12);
+          px(ctx, gx, gy, p.glow);
+        }
       }
     }
   });

@@ -26,6 +26,8 @@ const BLOCK_DEFS = [
   { id: 'pine_leaves', name: 'Pine Leaves', color: '#2f5f2f', top: '#3f7a3f', bottom: '#234823', roughness: 1, metalness: 0, transparent: true, cutout: true, opacity: 1, solid: true },
   { id: 'cactus', name: 'Cactus', color: '#4f8a3a', top: '#5fa046', bottom: '#3d6b2d', roughness: 0.9, metalness: 0, solid: true },
   { id: 'permafrost', name: 'Permafrost', color: '#9fb3c8', top: '#c9dbe8', bottom: '#7a93aa', roughness: 0.95, metalness: 0.02, solid: true },
+  { id: 'crystal', name: 'Crystal', color: '#a78bfa', top: '#c4b5fd', bottom: '#7c3aed', roughness: 0.15, metalness: 0.1, transparent: true, cutout: true, opacity: 1, solid: true, light: true },
+  { id: 'glow_moss', name: 'Glow Moss', color: '#4d7c5f', top: '#6ee7b7', bottom: '#365f45', roughness: 0.95, metalness: 0, solid: true, light: true },
   { id: 'coal_ore', name: 'Coal Ore', color: '#6b7280', top: '#7b8088', bottom: '#4b5563', roughness: 0.95, metalness: 0.05, solid: true },
   { id: 'iron_ore', name: 'Iron Ore', color: '#9aa3ad', top: '#b8b1a6', bottom: '#6b7280', roughness: 0.85, metalness: 0.15, solid: true },
   { id: 'gold_ore', name: 'Gold Ore', color: '#a3a3a3', top: '#facc15', bottom: '#7a7a7a', roughness: 0.75, metalness: 0.35, solid: true },
@@ -57,6 +59,11 @@ export const RECIPES = [
   { id: 'thatch-bread', name: 'Bread', from: { thatch: 2 }, to: { bread: 1 } },
   { id: 'stone-stone-bricks', name: 'Stone Bricks', from: { stone: 2 }, to: { stone_bricks: 2 } },
   { id: 'deepstone-stone', name: 'Smooth Stone', from: { deepstone: 1 }, to: { stone: 1 } },
+  { id: 'sand-sandstone', name: 'Sandstone', from: { sand: 4 }, to: { sandstone: 2 } },
+  { id: 'gravel-cobble', name: 'Cobble', from: { gravel: 2 }, to: { cobble: 1 } },
+  { id: 'moss-glow-moss', name: 'Glow Moss', from: { moss: 2, glass: 1 }, to: { glow_moss: 2 } },
+  { id: 'pine-planks', name: 'Pine Planks', from: { pine_leaves: 4 }, to: { planks: 1 } },
+  { id: 'cactus-sand', name: 'Desert Sand', from: { cactus: 1 }, to: { sand: 2 } },
 ];
 export const BLOCK_BY_ID = Object.fromEntries(BLOCKS.map((b) => [b.id, b]));
 export const WORLD_SIZE = 32; // legacy/default finite size

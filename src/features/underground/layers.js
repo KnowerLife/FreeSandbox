@@ -179,18 +179,18 @@ function isRuinedCorridorAt(x, y, z, seed) {
 
 function isLavaPocketAt(x, y, z, seed) {
   if (y > -25) return false;
-  const cell = 5;
+  const cell = 6;
   const cx = Math.floor(x / cell), cz = Math.floor(z / cell);
-  if (hash3s(seed, 0x1A7A, cx, Math.floor(y / 3), cz) > 0.04) return false;
-  return hash3s(seed, 0x1A7B, x, y, z) < 0.58;
+  if (hash3s(seed, 0x1A7A, cx, Math.floor(y / 4), cz) > 0.055) return false;
+  return hash3s(seed, 0x1A7B, x, y, z) < 0.62;
 }
 
 function isWaterPocketAt(x, y, z, seed) {
   if (y > -6 || y < -24) return false;
-  const cell = 6;
+  const cell = 7;
   const cx = Math.floor(x / cell), cz = Math.floor(z / cell);
-  if (hash3s(seed, 0xA17A, cx, Math.floor(y / 3), cz) > 0.03) return false;
-  return hash3s(seed, 0xA17B, x, y, z) < 0.52;
+  if (hash3s(seed, 0xA17A, cx, Math.floor(y / 4), cz) > 0.045) return false;
+  return hash3s(seed, 0xA17B, x, y, z) < 0.56;
 }
 
 function isShaftWall(e, x, y, z, seed, surfaceY, height, minY) {
@@ -247,13 +247,16 @@ export function undergroundBlockAt(x, y, z, seed, surfaceY, height = WORLD_MAX_Y
   // Cave biome flavor for natural stone/deepstone (no ores/corridors/fluids).
   if (!ore && !corridor && block !== 'lava') {
     const caveBiomeN = hash3s(seed, 0xCAB1, Math.floor(x / 24), Math.floor(y / 16), Math.floor(z / 24));
+    const local = hash3s(seed, 0xCAB2, x, y, z);
     if (band === 'shallow') {
-      if (caveBiomeN < 0.12) block = hash3s(seed, 0xCAB2, x, y, z) < 0.35 ? 'gravel' : block;
-      else if (caveBiomeN > 0.88) block = hash3s(seed, 0xCAB3, x, y, z) < 0.25 ? 'moss' : block;
+      if (caveBiomeN < 0.12) block = local < 0.35 ? 'gravel' : block;
+      else if (caveBiomeN > 0.86) block = local < 0.28 ? 'moss' : (local < 0.34 ? 'glow_moss' : block);
     } else if (band === 'deep') {
-      if (caveBiomeN < 0.10) block = hash3s(seed, 0xCAB4, x, y, z) < 0.30 ? 'gravel' : block;
+      if (caveBiomeN < 0.10) block = local < 0.30 ? 'gravel' : block;
+      else if (caveBiomeN > 0.90) block = local < 0.18 ? 'crystal' : (local < 0.30 ? 'glow_moss' : block);
     } else if (band === 'core') {
-      if (caveBiomeN > 0.92) block = hash3s(seed, 0xCAB5, x, y, z) < 0.20 ? 'gravel' : block;
+      if (caveBiomeN > 0.90) block = local < 0.22 ? 'crystal' : block;
+      else if (caveBiomeN < 0.08) block = local < 0.20 ? 'gravel' : block;
     }
   }
 

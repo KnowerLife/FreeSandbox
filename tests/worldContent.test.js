@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { BLOCK_BY_ID, key, WORLD_HEIGHT } from '../src/core/constants.js';
 import { blockTypeAt, terrainHeight } from '../src/world/generate.js';
 import { oreAt } from '../src/world/ores.js';
+import { extraStructureBlockAt } from '../src/world/structures.js';
 import { flowWaterStep, flowWater } from '../src/world/waterFlow.js';
 
 function sampleColumn(x, z, seed, minY = 0, maxY = WORLD_HEIGHT - 1) {
@@ -43,10 +44,13 @@ test('ores generate only inside stone below surface', () => {
   const seed = 4242;
   for (let x = -40; x < 40; x++) {
     for (let z = -40; z < 40; z++) {
-      const { h } = terrainHeight(x, z, seed);
+      const { h, biome } = terrainHeight(x, z, seed);
       for (let y = 0; y < WORLD_HEIGHT; y++) {
         const t = blockTypeAt(x, y, z, seed, WORLD_HEIGHT);
         if (t === 'coal_ore' || t === 'iron_ore' || t === 'gold_ore') {
+          // Allow structure-placed loot ores above/near surface.
+          const struct = extraStructureBlockAt(x, y, z, seed, h, biome);
+          if (struct === t) continue;
           assert.ok(y <= h - 3, `ore too close to surface at ${x},${y},${z} h=${h}`);
           // ore should replace stone: block below/around are terrain; at least this position must not be air/water
           assert.ok(y < h, 'ore above surface');
