@@ -44,12 +44,24 @@ export function onNetMessage(game, msg) {
     }
     if (msg.type === MSG.EVENT && msg.event === 'block') {
       const localId = game.net?.client?.transport?.id;
-      if (msg.source && localId && msg.source === localId) return;
-      game.world.chunkManager.setBlock(msg.x, msg.y, msg.z, msg.blockId);
-      const k = key(msg.x, msg.y, msg.z);
-      if (msg.blockId == null) game.changes.set(k, null);
-      else game.changes.set(k, msg.blockId);
-      game.markChunkDirtyForBlock(msg.x, msg.y, msg.z);
+      const isSelf = msg.source && localId && msg.source === localId;
+      const loopback = game.net?.mode === 'loopback';
+      // In loopback, editor already applied locally. In ws, server is authority.
+      if (!isSelf || !loopback) {
+        game.world.chunkManager.setBlock(msg.x, msg.y, msg.z, msg.blockId);
+        const k = key(msg.x, msg.y, msg.z);
+        if (msg.blockId == null) game.changes.set(k, null);
+        else game.changes.set(k, msg.blockId);
+        game.markChunkDirtyForBlock(msg.x, msg.y, msg.z);
+      }
+      // Server-side loot crate drops (ws). In loopback client already handled locally.
+      if (Array.isArray(msg.drops) && msg.prev === 'loot_crate' && msg.blockId == null) {
+        if (!loopback) {
+          for (const d of msg.drops) {
+            if (d?.id && game.blockById?.[d.id]) game.spawnDrop((msg.x|0) + 0.5, (msg.y|0) + 0.5, (msg.z|0) + 0.5, d.id);
+          }
+        }
+      }
     }
     if (msg.type === MSG.CHUNK_DATA && Array.isArray(msg.chunks)) {
       for (const c of msg.chunks) game.applyRemoteChunk(c);

@@ -30,6 +30,7 @@ import { CompatChunk } from '../engine/voxel/ChunkCompat.js?v=148a';
 import { decodeCompactChunkEntries } from '../net/chunkDecode.js?v=148a';
 import { createSurvivalState, deserializeSurvival, serializeSurvival, tickSurvival, applyDamage, feed, revive, setRespawnPoint, MAX_HEALTH, MAX_HUNGER, MAX_OXYGEN } from '../engine/sim/Survival.js?v=148a';
 import { flowWater } from '../world/waterFlow.js?v=148a';
+import { caveBiomeAt } from '../features/underground/layers.js?v=148a';
 import { createAudioEngine } from '../audio/AudioEngine.js?v=148a';
 import { createReconciler } from '../engine/net/Reconciliation.js?v=148a';
 import { createInterest } from '../engine/net/Interest.js?v=148a';
@@ -90,6 +91,7 @@ function escapeHtml(value) {
 const EQUIPMENT_CRAFT_COST = {
   wood: { wood: 12 },
   stone: { stone: 16 },
+  sandstone: { sandstone: 14 },
   iron: { iron_ore: 12 },
   crystal: { crystal: 10 },
   gold: { gold_ore: 12 },
@@ -244,6 +246,7 @@ export class Game {
     }
     this.equipmentStats = totalStats(this.equipment);
     this.cameraMode = restored.cameraMode === 'third' ? 'third' : 'first';
+    this.containers = (restored.containers && typeof restored.containers === 'object') ? restored.containers : {};
     const prefersReducedMotion = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     const touchDensity = isTouchDevice() ? 'compact' : 'normal';
     const defaults = { fov: 75, sensitivity: 1, fog: 55, daySpeed: 1, reduceMotion: !!prefersReducedMotion, lod: 'auto', shake: prefersReducedMotion ? 0 : 1, studs: 'off', viewDistance: RENDER_DISTANCE, simDistance: SIMULATION_DISTANCE, pregenRadius: 3, quality: 'auto', fallDamage: true, uiDensity: touchDensity, masterVolume: 0.8, musicVolume: 0.6, sfxVolume: 0.9, ambientVolume: 0.7, muted: false, hud: { statusPills: true, survival: true, minimap: true, hotbar: true, help: true, crosshair: true, reticle: true } };
@@ -1147,6 +1150,28 @@ export class Game {
     }
   }
 
+  ensureContainer(key) {
+    this.containers = this.containers || {};
+    if (this.containers[key]) return this.containers[key];
+    const [x, y, z] = key.split(',').map(Number);
+    const h = (n) => { let v = (this.seed ^ Math.imul((x|0) + n, 374761393) ^ Math.imul((y|0) + n * 3, 668265263) ^ Math.imul((z|0) + n * 7, 1442695041)) >>> 0; v = Math.imul(v ^ (v >>> 13), 1274126177); return ((v ^ (v >>> 16)) >>> 0) / 4294967296; };
+    const pool = ['apple','bread','coal_ore','iron_ore','gold_ore','diamond_ore','crystal','glow_moss','torch'];
+    const count = 2 + Math.floor(h(11) * 3);
+    const slots = Array.from({ length: 9 }, () => null);
+    for (let i = 0; i < count; i++) {
+      const id = pool[Math.floor(h(20 + i * 13) * pool.length)];
+      if (this.blockById?.[id]) slots[i] = { id, count: 1 };
+    }
+    this.containers[key] = { slots };
+    return this.containers[key];
+  }
+
+  openContainer(x, y, z) {
+    const key = `${x},${y},${z}`;
+    this.ensureContainer(key);
+    window.__containerUI?.open?.(key);
+  }
+
   mobRandom() {
     if (!this._mobRng) this._mobRng = mobRng(((this.seed || 1) ^ 0x9e3779b9) >>> 0);
     return this._mobRng;
@@ -1434,21 +1459,68 @@ export class Game {
     const warm = dawn + dusk;
     const sky = new THREE.Color().setHSL(0.58, 0.55, 0.18 + daylight * 0.52);
     const fog = new THREE.Color().setHSL(0.58 - warm * 0.08, 0.25 + warm * 0.2, 0.35 + daylight * 0.45);
+
+    // Cave biome ambient: simple client-side fog/color tint by underground biome.
+    const eye = this.getEyePosition ? this.getEyePosition() : this.playerState;
+    const ey = Math.floor(eye?.y ?? 0);
+    let caveBlend = 0;
+    let caveFog = null, caveHemi = null, caveGround = null, caveAmb = null;
+    if (ey < 0 && Number.isFinite(eye?.x) && Number.isFinite(eye?.z)) {
+      const cb = caveBiomeAt(Math.floor(eye.x), ey, Math.floor(eye.z), this.seed || 1);
+      this._caveAmbientBiome = cb;
+      const depth = Math.min(1, Math.max(0, (-ey) / 24));
+      caveBlend = 0.25 + depth * 0.55;
+      const presets = {
+        moss_caves:    { fog: [0.28, 0.35, 0.18], hemi: [0.33, 0.30, 0.30], ground: [0.30, 0.25, 0.12], amb: 0.12 },
+        crystal_caves: { fog: [0.74, 0.35, 0.28], hemi: [0.72, 0.35, 0.45], ground: [0.78, 0.25, 0.18], amb: 0.16 },
+        magma_caves:   { fog: [0.04, 0.55, 0.20], hemi: [0.05, 0.60, 0.40], ground: [0.02, 0.45, 0.12], amb: 0.14 },
+        gravel_caves:  { fog: [0.08, 0.08, 0.22], hemi: [0.10, 0.05, 0.35], ground: [0.07, 0.08, 0.14], amb: 0.10 },
+        deepstone_caves:{ fog:[0.62, 0.15, 0.14], hemi: [0.62, 0.12, 0.28], ground: [0.60, 0.10, 0.08], amb: 0.09 },
+        stone_caves:   { fog: [0.58, 0.10, 0.20], hemi: [0.60, 0.08, 0.32], ground: [0.55, 0.08, 0.12], amb: 0.10 },
+      };
+      const p = presets[cb] || presets.stone_caves;
+      caveFog = new THREE.Color().setHSL(...p.fog);
+      caveHemi = new THREE.Color().setHSL(...p.hemi);
+      caveGround = new THREE.Color().setHSL(...p.ground);
+      caveAmb = p.amb;
+      fog.lerp(caveFog, caveBlend);
+      sky.lerp(caveFog, Math.min(0.85, caveBlend + 0.15));
+    } else {
+      this._caveAmbientBiome = null;
+    }
+
     if (this.scene) {
       this.scene.background = sky;
-      if (this.scene.fog) this.scene.fog.color.copy(fog);
+      if (this.scene.fog) {
+        this.scene.fog.color.copy(fog);
+        const fogDist = Math.max(30, (this.settings?.fog ?? 80) + (this.lod?.low ? -10 : 10));
+        const baseDensity = 1.15 / fogDist;
+        this.scene.fog.density = caveBlend > 0 ? Math.max(baseDensity, 0.018 + caveBlend * 0.012) : baseDensity;
+      }
+      if (this.camera) {
+        const fogDist = Math.max(30, (this.settings?.fog ?? 80) + (this.lod?.low ? -10 : 10));
+        const camFar = fogDist + 80;
+        if (Math.abs((this.camera.far || 0) - camFar) > 1) { this.camera.far = camFar; this.camera.updateProjectionMatrix(); }
+      }
     }
     if (this.hemiLight) {
-      this.hemiLight.intensity = 0.35 + daylight * 0.95;
+      const baseI = 0.35 + daylight * 0.95;
+      this.hemiLight.intensity = caveBlend > 0 ? baseI * (1 - caveBlend * 0.45) + 0.25 : baseI;
       this.hemiLight.color.setHSL(0.6, 0.2, 0.55 + daylight * 0.35);
       this.hemiLight.groundColor.setHSL(0.1, 0.2, 0.2 + daylight * 0.2);
+      if (caveHemi) this.hemiLight.color.lerp(caveHemi, caveBlend * 0.7);
+      if (caveGround) this.hemiLight.groundColor.lerp(caveGround, caveBlend * 0.8);
     }
     if (this.sun) {
-      this.sun.intensity = 0.1 + daylight * 1.25;
+      const baseSun = 0.1 + daylight * 1.25;
+      this.sun.intensity = caveBlend > 0 ? baseSun * (1 - caveBlend * 0.85) : baseSun;
       this.sun.position.set(Math.cos(t * Math.PI * 2) * 40, Math.sin(t * Math.PI * 2) * 50, 10);
       this.sun.color.setHSL(0.12 - warm * 0.02, 0.3 + warm * 0.3, 0.8);
     }
-    if (this.ambient) this.ambient.intensity = 0.08 + daylight * 0.22;
+    if (this.ambient) {
+      const baseA = 0.08 + daylight * 0.22;
+      this.ambient.intensity = caveBlend > 0 ? baseA * (1 - caveBlend * 0.5) + (caveAmb || 0.1) * caveBlend : baseA;
+    }
   }
   updateFX(dt) {
     for (let i = this.fx.length - 1; i >= 0; i--) {
@@ -1571,8 +1643,18 @@ export class Game {
     } else {
       if (this.net?.client && this.net.mode === 'loopback') this.net.client.sendEdit({ action: 'break', x, y, z, type: prev });
       this.setBlock(x, y, z, null);
-      if (prev === 'loot_crate') this.spawnLootCrateDrops(x + 0.5, y + 0.5, z + 0.5);
-      else this.spawnDrop(x + 0.5, y + 0.5, z + 0.5, prev);
+      if (prev === 'loot_crate') {
+        const ck = `${x},${y},${z}`;
+        const cont = this.containers?.[ck];
+        if (cont?.slots) {
+          for (const it of cont.slots) {
+            if (it?.id && this.blockById[it.id]) this.spawnDrop(x + 0.5, y + 0.5, z + 0.5, it.id);
+          }
+          delete this.containers[ck];
+        } else {
+          this.spawnLootCrateDrops(x + 0.5, y + 0.5, z + 0.5);
+        }
+      } else this.spawnDrop(x + 0.5, y + 0.5, z + 0.5, prev);
       this.scheduleSave();
     }
     this.wearEquipment('tool');
@@ -1816,6 +1898,7 @@ export class Game {
       cameraMode: this.cameraMode,
       xp: this.equipment?.xp || 0,
       level: this.equipment?.level || 1,
+      containers: this.containers || {},
     };
   }
 

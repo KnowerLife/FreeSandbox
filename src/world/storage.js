@@ -210,6 +210,28 @@ export function normalizeEquipmentItems(raw) {
   return out;
 }
 
+export function normalizeContainers(raw) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
+  const out = {};
+  const entries = Object.entries(raw);
+  for (let i = 0; i < entries.length && Object.keys(out).length < 256; i++) {
+    const [k, v] = entries[i];
+    if (typeof k !== 'string' || !/^-?\d+,-?\d+,-?\d+$/.test(k)) continue;
+    const slotsIn = Array.isArray(v?.slots) ? v.slots : (Array.isArray(v) ? v : []);
+    const slots = [];
+    for (let j = 0; j < 9; j++) {
+      const it = slotsIn[j];
+      if (!it || typeof it !== 'object') { slots.push(null); continue; }
+      const id = typeof it.id === 'string' ? it.id : null;
+      const count = Number.isFinite(it.count) ? Math.max(1, Math.floor(it.count)) : 1;
+      if (!id) { slots.push(null); continue; }
+      slots.push({ id, count: Math.min(99, count) });
+    }
+    out[k] = { slots };
+  }
+  return out;
+}
+
 export function normalizeSave(data) {
   if (!data || typeof data.seed !== 'number') return null;
   const version = data.version === 1 || data.version === 2 || data.version === 3 || data.version === 4
@@ -248,6 +270,7 @@ export function normalizeSave(data) {
   data.level = Number.isFinite(data.level) ? Math.max(1, Math.floor(data.level)) : 1;
   data.settlementOverrides = data.settlementOverrides && typeof data.settlementOverrides === 'object' && !Array.isArray(data.settlementOverrides)
     ? data.settlementOverrides : {};
+  data.containers = normalizeContainers(data.containers);
   return data;
 }
 
@@ -321,6 +344,7 @@ export function buildSavePayload(state) {
     level: Number.isFinite(state.level) ? Math.max(1, Math.floor(state.level)) : 1,
     settlementOverrides: state.settlementOverrides && typeof state.settlementOverrides === 'object' && !Array.isArray(state.settlementOverrides)
       ? state.settlementOverrides : {},
+    containers: normalizeContainers(state.containers),
     savedAt: Date.now(),
   };
 }
@@ -393,6 +417,7 @@ export function selectSavedState(saved, seed) {
     xp: useSaved ? saved.xp : undefined,
     level: useSaved ? saved.level : undefined,
     settlementOverrides: useSaved ? saved.settlementOverrides : undefined,
+    containers: useSaved ? saved.containers : undefined,
   };
 }
 

@@ -94,6 +94,10 @@ export function placeBlock(game) {
     }
     const hit = game.pick();
     if (!hit || !hit.face) { log.action('place.miss'); return; }
+    if (hit.type === 'loot_crate') {
+      game.openContainer?.(hit.x, hit.y, hit.z);
+      return;
+    }
     const { x, y, z } = hit; const n = hit.face.normal;
     const nx = x + Math.round(n.x), ny = y + Math.round(n.y), nz = z + Math.round(n.z);
     const floorY = game.world.minY ?? WORLD_MIN_Y;

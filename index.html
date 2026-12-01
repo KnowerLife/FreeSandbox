@@ -252,6 +252,20 @@
         </div>
       </div>
     </div>
+    <div id="containerModal" class="inventory-modal hidden" role="dialog" aria-modal="true" aria-labelledby="containerTitle">
+      <div class="inventory-card" role="document">
+        <div class="inv-head">
+          <h2 id="containerTitle">Loot Crate</h2>
+          <button id="containerCloseBtn" type="button" class="btn btn-ghost inv-close" aria-label="Close container">Close</button>
+        </div>
+        <p class="inv-help">Take items from the container. Esc closes it.</p>
+        <div id="containerGrid" class="inv-grid" role="group" aria-label="Container slots"></div>
+        <div class="inv-detail-actions" style="margin-top:12px">
+          <button id="containerTakeAllBtn" type="button" class="btn btn-primary">Take all</button>
+        </div>
+      </div>
+    </div>
+
     <div id="toastStack" class="toast-stack" role="log" aria-live="polite" aria-relevant="additions text" aria-atomic="false"></div>
     <script async src="./src/vendor/es-module-shims.js"></script>
     <script type="importmap">

@@ -1,5 +1,5 @@
 import { Game } from './game.js?v=148a';
-import { renderPreview, setHud, setUiDensity, createInventoryUI } from './ui/dom.js?v=148a';
+import { renderPreview, setHud, setUiDensity, createInventoryUI, createContainerUI } from './ui/dom.js?v=148a';
 import { isTouchDevice } from './input/controller.js?v=148a';
 import { clearWorldState, loadWorldState, importWorldState } from './world/storage.js?v=148a';
 import { createBlockRegistry, createRecipeRegistry, createEventBus, createModAPI } from './mod/api.js?v=148a';
@@ -128,8 +128,24 @@ inventoryUI = createInventoryUI({
 });
 window.__inventoryModal = inventoryUI;
 
+let containerUI = null;
+containerUI = createContainerUI({
+  getGame: () => game,
+  onOpen: () => {
+    game?.togglePause?.(true);
+    gameEl.classList.add('inventory-open');
+    pauseMenu.classList.add('hidden');
+  },
+  onClose: () => {
+    gameEl.classList.remove('inventory-open');
+    game?.togglePause?.(false);
+  },
+});
+window.__containerUI = containerUI;
+
 function startGame(newSeed = seed) {
   inventoryUI?.close?.();
+  containerUI?.close?.();
   seed = newSeed;
   renderPreview(seed);
   home.classList.add('hidden');

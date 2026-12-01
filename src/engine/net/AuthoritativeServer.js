@@ -429,11 +429,13 @@ export class AuthoritativeServer {
       return;
     }
     if (cmd.type !== CMD.SET_BLOCK) return;
+    const toId = cmd.blockId ?? null;
+    if (toId && BLOCK_BY_ID[toId]?.placeable === false) { this._sendError(c, 'not_placeable'); return; }
     const from = this.world.getBlock(cmd.x | 0, cmd.y | 0, cmd.z | 0);
     // Unknown generated ids stay breakable like air; placement stays palette-checked.
     const fromId = this.options.allowedBlocks?.has?.(from) ? from : 'air';
     const result = validateEdit({
-      x: cmd.x, y: cmd.y, z: cmd.z, from: fromId, to: cmd.blockId ?? null, player: c.player,
+      x: cmd.x, y: cmd.y, z: cmd.z, from: fromId, to: toId, player: c.player,
     }, {
       bounds: { minX: -1_000_000, maxX: 1_000_000, minY: this.world.minY, maxY: this.world.height - 1,
         minZ: -1_000_000, maxZ: 1_000_000 },
@@ -445,15 +447,19 @@ export class AuthoritativeServer {
     const prev = this.world.getBlock(cmd.x, cmd.y, cmd.z);
     const res = this.world.applyCommand({ ...cmd, playerId: clientId });
     if (!res.ok) { this._sendError(c, res.reason || 'cmd_rejected'); return; }
+    let drops = undefined;
+    if (prev === 'loot_crate' && !toId) {
+      drops = this._lootCrateDrops(cmd.x, cmd.y, cmd.z);
+    }
     const event = makeMsg(MSG.EVENT, {
-      event: 'block', x: cmd.x, y: cmd.y, z: cmd.z, blockId: cmd.blockId ?? null,
-      prev, tick: this.world.tick, source: clientId,
+      event: 'block', x: cmd.x, y: cmd.y, z: cmd.z, blockId: toId,
+      prev, tick: this.world.tick, source: clientId, ...(drops ? { drops } : {}),
     });
-    // Only clients subscribed to that chunk receive the edit; the editor already
-    // applied it locally and should not get its own event echoed back.
+    // Broadcast to subscribed clients. Source gets it too for ws/loot drops;
+    // client side dedupes/applies based on mode.
     const ck = `${Math.floor(cmd.x / this.world.chunkSize)},${Math.floor(cmd.z / this.world.chunkSize)}`;
     for (const [id, other] of this.clients) {
-      if (id === clientId || !other.subs.has(ck)) continue;
+      if (!other.subs.has(ck)) continue;
       other.send(event);
     }
   }
@@ -682,6 +688,18 @@ export class AuthoritativeServer {
       if (rng() < chance) out.push({ id: entry.id, count: Math.max(1, Math.floor(Number(entry.count) || 1)) });
     }
     return out;
+  }
+
+  _lootCrateDrops(x, y, z) {
+    const h = (n) => { let v = ((this.world.seed ^ Math.imul((x|0) + n, 374761393) ^ Math.imul((y|0) + n * 3, 668265263) ^ Math.imul((z|0) + n * 7, 1442695041)) >>> 0); v = Math.imul(v ^ (v >>> 13), 1274126177); return ((v ^ (v >>> 16)) >>> 0) / 4294967296; };
+    const pool = ['apple','bread','coal_ore','iron_ore','gold_ore','diamond_ore','crystal','glow_moss','torch'];
+    const count = 2 + Math.floor(h(11) * 3);
+    const drops = [];
+    for (let i = 0; i < count; i++) {
+      const id = pool[Math.floor(h(20 + i * 13) * pool.length)];
+      if (BLOCK_BY_ID[id]) drops.push({ id, count: 1 });
+    }
+    return drops;
   }
 
   _nearestPlayerId(x, y, z) {
