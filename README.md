@@ -27,7 +27,7 @@
 
 | Home (EN) | Home (RU) | Surface |
 |---|---|---|
-| ![Home EN](./docs/screenshots/v148-home-en-148a.png) | ![Home RU](./docs/screenshots/v148-home-ru-148a.png) | ![Surface](./docs/screenshots/v148-surface-148a.png) |
+| ![Home EN](./docs/screenshots/v148-home-en-148b.png) | ![Home RU](./docs/screenshots/v148-home-ru-148b.png) | ![Surface](./docs/screenshots/v148-surface-148a.png) |
 
 | Third person / 3-е лицо | Pixel avatar / Пиксельный аватар | RMB look / Осмотр ПКМ |
 |---|---|---|
