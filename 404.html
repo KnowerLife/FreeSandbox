@@ -26,9 +26,10 @@
         font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
         color: var(--text);
         background:
-          radial-gradient(circle at top, rgba(124,58,237,.22), transparent 35%),
-          radial-gradient(circle at 80% 20%, rgba(34,211,238,.12), transparent 25%),
-          linear-gradient(180deg, var(--bg2), var(--bg));
+          linear-gradient(180deg,rgba(28,20,48,.35) 0%,rgba(17,13,28,.55) 100%),
+          repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,.08) 2px, rgba(0,0,0,.08) 4px),
+          linear-gradient(180deg,#3b82c4 0%,#6bb3e0 35%,#86cf6a 55%,#5a9e3a 70%,#4a7a32 100%);
+        background-size: 100% 100%;
         display: grid;
         place-items: center;
         padding: 24px;
@@ -38,10 +39,7 @@
         content: "";
         position: fixed;
         inset: 0;
-        background-image:
-          linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
-        background-size: 24px 24px;
+        background: repeating-linear-gradient(90deg, transparent, transparent 3px, rgba(0,0,0,.03) 3px, rgba(0,0,0,.03) 4px);
         pointer-events: none;
       }
       .card {
