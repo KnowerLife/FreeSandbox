@@ -53,6 +53,14 @@
         padding: 32px 24px;
         text-align: center;
       }
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+      }
       .badge {
         display: inline-flex;
         align-items: center;
@@ -64,9 +72,28 @@
         font-size: 12px;
         letter-spacing: .04em;
         text-transform: uppercase;
-        margin-bottom: 20px;
       }
-      .badge img { width: 24px; height: 24px; image-rendering: pixelated; }
+      .badge svg { width: 24px; height: 24px; image-rendering: pixelated; flex: 0 0 auto; display: block; }
+      .lang-switch {
+        display: inline-flex;
+        border: 2px solid rgba(91,75,138,.7);
+        background: rgba(18,10,36,.35);
+      }
+      .lang-btn {
+        appearance: none;
+        border: 0;
+        border-right: 1px solid rgba(91,75,138,.7);
+        background: transparent;
+        color: var(--muted);
+        font: inherit;
+        font-size: 12px;
+        padding: 8px 12px;
+        cursor: pointer;
+        min-width: 52px;
+      }
+      .lang-btn:last-child { border-right: 0; }
+      .lang-btn:hover, .lang-btn:focus-visible { color: var(--text); background: rgba(124,58,237,.12); outline: none; }
+      .lang-btn[aria-pressed="true"] { color: #fff; background: rgba(124,58,237,.35); }
       .code {
         font-size: clamp(72px, 16vw, 140px);
         line-height: .9;
@@ -76,14 +103,17 @@
         letter-spacing: .04em;
       }
       h1 {
-        margin: 18px 0 8px;
+        margin: 18px 0 10px;
         font-size: clamp(20px, 4vw, 32px);
         line-height: 1.2;
       }
       p { margin: 0 auto; max-width: 52ch; color: var(--muted); line-height: 1.7; font-size: 14px; }
-      .langs { margin-top: 14px; display: grid; gap: 8px; }
-      .lang { padding: 12px 14px; border: 1px solid rgba(91,75,138,.55); background: rgba(18,10,36,.35); }
-      .lang strong { color: var(--text); }
+      .message {
+        padding: 14px 16px;
+        border: 1px solid rgba(91,75,138,.55);
+        background: rgba(18,10,36,.35);
+        margin-top: 14px;
+      }
       .actions {
         margin-top: 28px;
         display: flex;
@@ -127,23 +157,125 @@
         padding: 2px 6px;
         border: 1px solid rgba(124,58,237,.2);
       }
+      [hidden] { display: none !important; }
       @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+      @media (max-width: 520px) {
+        .topbar { justify-content: center; }
+        .btn { min-width: 100%; }
+      }
     </style>
   </head>
   <body>
     <main class="card" role="main">
-      <div class="badge"><img src="icon.svg" alt="" width="24" height="24" />FreeSandbox</div>
+      <div class="topbar">
+        <div class="badge" aria-label="FreeSandbox">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false">
+            <rect width="16" height="16" fill="#1b1028"/>
+            <rect x="0" y="11" width="16" height="5" fill="#8b5a2b"/>
+            <rect x="0" y="11" width="16" height="1" fill="#74c653"/>
+            <rect x="1" y="13" width="2" height="1" fill="#71461f"/>
+            <rect x="6" y="14" width="2" height="1" fill="#71461f"/>
+            <rect x="11" y="13" width="2" height="1" fill="#71461f"/>
+            <rect x="2" y="2" width="4" height="1" fill="#facc15"/>
+            <rect x="2" y="3" width="1" height="5" fill="#f59e0b"/>
+            <rect x="3" y="3" width="3" height="1" fill="#fde047"/>
+            <rect x="3" y="4" width="3" height="1" fill="#facc15"/>
+            <rect x="3" y="5" width="1" height="1" fill="#f59e0b"/>
+            <rect x="4" y="5" width="2" height="1" fill="#fde047"/>
+            <rect x="3" y="6" width="1" height="2" fill="#f59e0b"/>
+            <rect x="9" y="2" width="4" height="1" fill="#60a5fa"/>
+            <rect x="9" y="3" width="1" height="2" fill="#3b82f6"/>
+            <rect x="10" y="3" width="3" height="1" fill="#93c5fd"/>
+            <rect x="10" y="4" width="3" height="1" fill="#60a5fa"/>
+            <rect x="12" y="5" width="1" height="2" fill="#3b82f6"/>
+            <rect x="9" y="5" width="3" height="1" fill="#93c5fd"/>
+            <rect x="9" y="6" width="3" height="1" fill="#60a5fa"/>
+            <rect x="9" y="7" width="4" height="1" fill="#3b82f6"/>
+            <rect x="7" y="8" width="2" height="2" fill="#c98b4a"/>
+            <rect x="7" y="8" width="2" height="1" fill="#ddb06a"/>
+            <rect x="7" y="8" width="1" height="2" fill="#b07838"/>
+          </svg>
+          <span>FreeSandbox</span>
+        </div>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="ru" aria-pressed="true">RU</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+
       <p class="code" aria-hidden="true">404</p>
-      <h1>Страница не найдена / Page not found</h1>
-      <div class="langs">
-        <p class="lang"><strong>RU:</strong> Похоже, этот блок ещё не сгенерирован. Страница отсутствует или была перемещена.</p>
-        <p class="lang"><strong>EN:</strong> Looks like this chunk hasn't been generated. The page is missing or has been moved.</p>
-      </div>
+      <h1 data-i18n="title">Страница не найдена</h1>
+      <p class="message" data-i18n="message">Похоже, этот блок ещё не сгенерирован. Страница отсутствует или была перемещена.</p>
+
       <div class="actions">
-        <a class="btn btn-primary" href="./">На главную / Home</a>
-        <a class="btn" href="https://github.com/KnowerLife/FreeSandbox">GitHub</a>
+        <a class="btn btn-primary" href="./" data-i18n="home">На главную</a>
+        <a class="btn" href="https://github.com/KnowerLife/FreeSandbox" data-i18n="github">GitHub</a>
       </div>
-      <p class="hint">FreeSandbox • static voxel sandbox • <code>HTTP 404</code></p>
+
+      <p class="hint"><span data-i18n="hint">FreeSandbox • статическая воксель-песочница</span> • <code>HTTP 404</code></p>
     </main>
+
+    <script>
+      (() => {
+        const COPY = {
+          ru: {
+            title: 'Страница не найдена',
+            message: 'Похоже, этот блок ещё не сгенерирован. Страница отсутствует или была перемещена.',
+            home: 'На главную',
+            github: 'GitHub',
+            hint: 'FreeSandbox • статическая воксель-песочница',
+            docTitle: '404 — FreeSandbox'
+          },
+          en: {
+            title: 'Page not found',
+            message: "Looks like this chunk hasn't been generated. The page is missing or has been moved.",
+            home: 'Home',
+            github: 'GitHub',
+            hint: 'FreeSandbox • static voxel sandbox',
+            docTitle: '404 — FreeSandbox'
+          }
+        };
+        const KEY = 'freesandbox.locale';
+        const buttons = Array.from(document.querySelectorAll('.lang-btn[data-lang]'));
+        const nodes = Array.from(document.querySelectorAll('[data-i18n]'));
+
+        function normalizeLang(value) {
+          return value === 'en' ? 'en' : value === 'ru' ? 'ru' : null;
+        }
+
+        function detectLang() {
+          try {
+            const saved = normalizeLang(localStorage.getItem(KEY));
+            if (saved) return saved;
+          } catch {}
+          const langs = Array.isArray(navigator.languages) ? navigator.languages : [navigator.language];
+          for (const l of langs) {
+            if (typeof l === 'string' && l.toLowerCase().startsWith('ru')) return 'ru';
+          }
+          return 'en';
+        }
+
+        function applyLang(lang) {
+          const safe = normalizeLang(lang) || 'en';
+          const dict = COPY[safe];
+          document.documentElement.lang = safe;
+          document.title = dict.docTitle;
+          for (const node of nodes) {
+            const key = node.getAttribute('data-i18n');
+            if (key && dict[key]) node.textContent = dict[key];
+          }
+          for (const btn of buttons) {
+            btn.setAttribute('aria-pressed', String(btn.dataset.lang === safe));
+          }
+          try { localStorage.setItem(KEY, safe); } catch {}
+        }
+
+        for (const btn of buttons) {
+          btn.addEventListener('click', () => applyLang(btn.dataset.lang));
+        }
+
+        applyLang(detectLang());
+      })();
+    </script>
   </body>
 </html>
