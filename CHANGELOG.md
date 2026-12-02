@@ -7,7 +7,21 @@ and the project uses lightweight semantic/pre-release tags where practical.
 
 ## [Unreleased]
 
-- GitHub repository hygiene: README overhaul, contribution/security/community docs, CI, issue/PR templates, release draft workflow.
+- Nothing yet.
+
+## [0.1.1] - 2026-12-02
+
+### Added
+- Custom `404.html` for GitHub Pages (RU/EN, styled to match FreeSandbox).
+- GitHub Pages / 404 documentation in README.
+
+### Changed
+- README rewritten as bilingual RU/EN with screenshots, badges, quick start, controls, server/dev docs.
+- Refreshed v148a screenshots/visual evidence and removed legacy v147/texture screenshot artifacts.
+- CI badge pinned to `main`; fixed No Build Step badge anchor.
+
+### Fixed
+- Stale CI test expectations (save equipment shape, block event broadcast, net-chunk generation, SFX recipe list).
 
 ## [0.1.0] - 2026-12-01
 
