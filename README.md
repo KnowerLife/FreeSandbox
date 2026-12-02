@@ -8,7 +8,7 @@
 [![CI](https://github.com/KnowerLife/FreeSandbox/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/KnowerLife/FreeSandbox/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 [![Node 22+](https://img.shields.io/badge/node-22%2B-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
-[![No Build Step](https://img.shields.io/badge/build-none-static-blue)](#-quick-start--быстрый-старт)
+[![No Build Step](https://img.shields.io/badge/build-none-static-blue)](#quick-start)
 [![Three.js Vendored](https://img.shields.io/badge/Three.js-vendored-black?logo=three.js&logoColor=white)](./src/vendor/three.module.js)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](./CONTRIBUTING.md)
 
