@@ -11,6 +11,7 @@ export default {
   'home.play': 'Play World',
   'home.newSeed': 'New Seed',
   'home.install': 'Install App',
+  'home.github': 'GitHub',
   'home.seedLabel': 'World seed',
   'home.seedAria': 'World seed',
   'home.previewAria': 'World preview',

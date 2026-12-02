@@ -1,4 +1,4 @@
-const VERSION = '148a';
+const VERSION = '148b';
 const CACHE = `freesandbox-shell-v${VERSION}`;
 const ASSETS = [
   './',

@@ -128,7 +128,7 @@ h1 span{color:#a5f3a5;display:block;margin-top:8px}
 .btn{
   cursor:pointer;padding:calc(var(--btn-pad-y) * var(--density-pad)) calc(var(--btn-pad-x) * var(--density-pad));font-family:var(--px);font-size:calc(var(--btn-font) * var(--density-font));line-height:1.4;
   transition:transform .05s, filter .1s;min-height:44px;text-transform:uppercase;letter-spacing:.02em;
-  position:relative;
+  position:relative;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;
 }
 .btn:hover{filter:brightness(1.1);transform:translate(-1px,-1px);box-shadow:5px 5px 0 rgba(0,0,0,.45)}
 .btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 rgba(0,0,0,.45)}

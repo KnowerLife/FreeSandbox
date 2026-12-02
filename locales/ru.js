@@ -11,6 +11,7 @@ export default {
   'home.play': 'Играть',
   'home.newSeed': 'Новый сид',
   'home.install': 'Установить',
+  'home.github': 'GitHub',
   'home.seedLabel': 'Сид мира',
   'home.seedAria': 'Сид мира',
   'home.previewAria': 'Предпросмотр мира',
