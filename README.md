@@ -11,7 +11,7 @@
 [![No Build Step](https://img.shields.io/badge/build-none-static-blue)](#-quick-start--быстрый-старт)
 [![Three.js Vendored](https://img.shields.io/badge/Three.js-vendored-black?logo=three.js&logoColor=white)](./src/vendor/three.module.js)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](./CONTRIBUTING.md)
-[![404](https://img.shields.io/badge/404-custom_page-7C3AED.svg)](./404.html)
+[![404](https://img.shields.io/badge/404-custom_page-E05D44.svg)](./404.html)
 
 [English](#english) • [Русский](#русский) • [Screenshots / Скриншоты](#screenshots--скриншоты) • [Docs](#documentation--документация)
 
