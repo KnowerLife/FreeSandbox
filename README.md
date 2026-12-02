@@ -5,7 +5,7 @@
 **Browser-based pixel-voxel sandbox. Mine, build, explore.**  
 **Браузерная пиксельная воксель-песочница. Добывай, строй, исследуй.**
 
-[![CI](https://github.com/KnowerLife/FreeSandbox/actions/workflows/ci.yml/badge.svg)](https://github.com/KnowerLife/FreeSandbox/actions/workflows/ci.yml)
+[![CI](https://github.com/KnowerLife/FreeSandbox/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/KnowerLife/FreeSandbox/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 [![Node 22+](https://img.shields.io/badge/node-22%2B-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
 [![No Build Step](https://img.shields.io/badge/build-none-static-blue)](#-quick-start--быстрый-старт)
